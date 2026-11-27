@@ -115,6 +115,7 @@ defmodule DotcomWeb.LineDiagramLive do
   import DotcomWeb.Components.A11yParking, only: [a11y_and_parking: 1]
   import DotcomWeb.Components.FareCard, only: [fare_card: 1]
 
+  import Dotcom.Alerts, only: [alerts_on_route: 1]
   import DotcomWeb.Components.VariantPicker, only: [variant_picker: 1, variant_picker?: 1]
 
   import DotcomWeb.Components.ScheduleHeaderComponents, only: [route_header: 1]
@@ -174,7 +175,8 @@ defmodule DotcomWeb.LineDiagramLive do
 
     _ =
       if connected?(socket) do
-        Vehicles.Notifications.subscribe({:route, route_id, direction_id})
+        _ = Vehicles.Notifications.subscribe({:route, route_id, direction_id})
+        _ = Alerts.Cache.Store.subscribe()
       end
 
     {:ok,
@@ -223,6 +225,10 @@ defmodule DotcomWeb.LineDiagramLive do
   @impl true
   def handle_info({:vehicles_changed, _}, socket) do
     {:noreply, socket |> fetch_vehicle_icons() |> assign(:move_map, false)}
+  end
+
+  def handle_info(%{event: "alerts_updated"}, socket) do
+    {:noreply, assign_alerts(socket)}
   end
 
   @impl true
@@ -661,6 +667,14 @@ defmodule DotcomWeb.LineDiagramLive do
 
   def handle_event(_event, _params, socket) do
     {:noreply, socket}
+  end
+
+  defp assign_alerts(socket) do
+    alerts =
+      socket.assigns.route.id
+      |> alerts_on_route()
+
+    assign(socket, :alerts, alerts)
   end
 
   defp assign_route_data(socket) do
