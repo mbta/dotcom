@@ -9,7 +9,6 @@ defmodule DotcomWeb.LineDiagramLive do
   @route_patterns_repo Application.compile_env!(:dotcom, :repo_modules)[:route_patterns]
   @stops_repo Application.compile_env!(:dotcom, :repo_modules)[:stops]
   @routes_repo Application.compile_env!(:dotcom, :repo_modules)[:routes]
-  @alerts_repo Application.compile_env!(:dotcom, :repo_modules)[:alerts]
   @date_time_module Application.compile_env!(:dotcom, :date_time_module)
   @map_config Application.compile_env(:mbta_metro, :map)
   @vehicles_repo Application.compile_env!(:dotcom, :repo_modules)[:vehicles]
@@ -139,6 +138,7 @@ defmodule DotcomWeb.LineDiagramLive do
     only: [route_to_diagram_class: 1, get_segments: 4, stop_card_segment: 1]
 
   on_mount DotcomWeb.Hooks.AssignRoute
+  on_mount {DotcomWeb.Hooks.Alerts, :line_page}
   on_mount {DotcomWeb.Hooks.Breadcrumbs, :schedule_page}
 
   on_mount {SyncUrlParam,
@@ -422,13 +422,13 @@ defmodule DotcomWeb.LineDiagramLive do
     end
   end
 
-  def header_tabs(%{route: route} = assigns) do
+  def header_tabs(%{alerts: alerts, route: route} = assigns) do
     route = route
     info_link = make_link(assigns, "line")
     line_path = make_link(assigns, "line_new")
     timetable_link = make_link(assigns, "timetable", true)
     alerts_link = make_link(assigns, "alerts")
-    alert_count = @alerts_repo.by_route_ids([route.id], @date_time_module.now()) |> Enum.count()
+    alert_count = Enum.count(alerts)
 
     tabs = [
       %HeaderTab{
