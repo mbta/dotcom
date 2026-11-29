@@ -4,7 +4,7 @@ msgid "Show More Stops"
 msgstr "显示更多站点"
 
 msgid "Planned Service Alerts"
-msgstr "计划服务警报"
+msgstr "计划服务通知"
 
 msgid "Ferry Fares"
 msgstr "渡轮票价"
@@ -16,7 +16,7 @@ msgid "Business Opportunities"
 msgstr "商业机会"
 
 msgid "Slightly right"
-msgstr "略微偏右"
+msgstr "稍向右转"
 
 msgid "Choose a schedule type from the available options"
 msgstr "从可用选项中选择时刻表类型"
@@ -28,22 +28,22 @@ msgid "up to 20 min"
 msgstr "最多 20 分钟"
 
 msgid "Bus Map"
-msgstr "巴士地图"
+msgstr "巴士线路图"
 
 msgid "MBTA Pedal and Park bike storage"
-msgstr "MBTA 自行车停放处"
+msgstr "MBTA Pedal and Park 自行车停放区"
 
 msgid "Trip"
-msgstr "旅行"
+msgstr "行程"
 
 msgid "Bus Other"
-msgstr "巴士其他"
+msgstr "其他巴士"
 
 msgid "Contact"
 msgstr "联系"
 
 msgid "May not be accessible"
-msgstr "可能不太方便"
+msgstr "可能不具备无障碍条件"
 
 msgid "Red Line"
 msgstr "Red Line"
@@ -55,19 +55,19 @@ msgid "Toll Free"
 msgstr "免费电话"
 
 msgid "Blue Line subway platform inside State Street"
-msgstr "Blue Line地铁站台位于State Street 内"
+msgstr "State Street 站内的 Blue Line 地铁站台"
 
 msgid "1 stop"
 msgstr "1 站"
 
 msgid "MBTA riders can purchase CharlieTickets and reload and purchase CharlieCards for the bus, subway, Commuter Rail, and ferry in retailers throughout the Greater Boston and Providence areas."
-msgstr "MBTA乘客可以在大波士顿和Providence地区的零售商处购买CharlieTickets并充值和购买巴士、地铁、通勤铁路和渡轮的CharlieCards。"
+msgstr "MBTA 乘客可在大波士顿与普罗维登斯地区合作网点购买 CharlieTickets，也可购买、充值 CharlieCard，用于巴士、地铁、通勤铁路及渡轮。"
 
 msgid "Please try again or send us feedback at mbta.com/customer-support"
-msgstr "请重试或通过 mbta.com/customer-support 向我们发送反馈。"
+msgstr "请重试，或通过 mbta.com/customer-support 向我们发送反馈"
 
 msgid "Subway Status"
-msgstr "地铁状态"
+msgstr "地铁运行状态"
 
 msgid "Stations"
 msgstr "车站"
@@ -79,73 +79,73 @@ msgid "Friday"
 msgstr "星期五"
 
 msgid "Prefer accessible routes"
-msgstr "优先选择方便路线"
+msgstr "优先选择无障碍路线"
 
 msgid "Home Address"
 msgstr "家庭住址"
 
 msgid "Direction of your trip"
-msgstr "您的旅行方向"
+msgstr "您的行程方向"
 
 msgid "One-Day Pass"
-msgstr "一日通票"
+msgstr "1 日通票"
 
 msgid "Sign up for alert notifications"
-msgstr "订阅警报通知"
+msgstr "订阅通知提醒"
 
 msgid "If your civil rights have been violated, you can file a complaint with the MBTA Office of Diversity and Civil Rights."
-msgstr "如果您的公民权利受到侵犯，您可以向 MBTA 多元化和公民权利办公室提出投诉。"
+msgstr "如果您的民权受到侵犯，您可以向 MBTA 多元化与民权办公室提交投诉。"
 
 msgid "Schedules & Maps"
 msgstr "时刻表和地图"
 
 msgid "For Express Bus fares, read the complete %{link} page."
-msgstr "有关快速巴士票价，请阅读完整的%{link}页面。"
+msgstr "有关快速巴士票价，请阅读完整的 %{link} 页面。"
 
 msgid "Next Stop: %{stop_name}"
-msgstr "下一站： %{stop_name}"
+msgstr "下一站：%{stop_name}"
 
 msgid "Scheduled"
-msgstr "已安排"
+msgstr "已排定"
 
 msgid "Enter project keywords"
 msgstr "输入项目关键词"
 
 msgid "Washington’s Birthday"
-msgstr "华盛顿诞辰"
+msgstr "华盛顿诞辰日"
 
 msgid "Take the T to Vote"
-msgstr "乘坐地铁去投票"
+msgstr "乘坐 T 前往投票"
 
 msgid "%{y} of %{x} working"
-msgstr "%{y}的%{x}工作"
+msgstr "%{y} 个（共 %{x} 个）正常运行"
 
 msgid "View all bus routes"
 msgstr "查看所有巴士路线"
 
 msgid " for real-time track changes."
-msgstr " 用于实时跟踪更改。"
+msgstr " 以获取实时轨道变更信息。"
 
 msgid "All Alerts"
-msgstr "所有警报"
+msgstr "全部通知"
 
 msgid "arriving"
-msgstr "抵达"
+msgstr "即将到达"
 
 msgid "retail sales location finder"
-msgstr "零售店位置查找器"
+msgstr "零售网点查询工具"
 
 msgid "Preview Version"
 msgstr "预览版"
 
 msgid "Showing major stops."
-msgstr "显示主要站点。"
+msgstr "正在显示主要站点。"
 
 msgid "Elevator Closure"
-msgstr "电梯关闭"
+msgstr "电梯停用"
 
 msgid "There was a problem loading arrivals"
-msgstr "加载到达数据时出现问题"
+msgstr "加载到站信息时出现问题"
 
 msgid "Sign up for T-Alerts"
 msgstr "注册接收 T-Alerts"
@@ -154,37 +154,37 @@ msgid "Orange Line"
 msgstr "Orange Line"
 
 msgid "Saturday schedules"
-msgstr "周六时刻"
+msgstr "星期六时刻表"
 
 msgid "Boston Visitor's Guide to The T"
-msgstr "波士顿地铁游客指南"
+msgstr "波士顿游客 The T 指南"
 
 msgid "Delays"
 msgstr "延误"
 
 msgid "Civil Rights"
-msgstr "民权"
+msgstr "公民权利"
 
 msgid "No alerts here."
-msgstr "这里没有警报。"
+msgstr "暂无通知。"
 
 msgid " & Stops"
-msgstr " 和站点"
+msgstr " 和停靠站"
 
 msgid " that they wish to leave. Passengers waiting to board must be visible on the platform for the "
-msgstr " 他们想离开。等待上车的乘客必须在车站台上可见 "
+msgstr " 计划乘车出发。等候上车的乘客需在站台上清晰可见，以便 "
 
 msgid "Main"
-msgstr "主要的"
+msgstr "主"
 
 msgid "View phone numbers"
-msgstr "查看电话号码"
+msgstr "查看联系电话"
 
 msgid "outbound"
 msgstr "出站"
 
 msgid "MBTA Trip Planner"
-msgstr "MBTA行程规划器"
+msgstr "MBTA Trip Planner"
 
 msgid "View all"
 msgstr "查看全部"
@@ -199,19 +199,19 @@ msgid "From"
 msgstr "从"
 
 msgid "Predicted departure times aren’t available yet, but they’ll appear here before the scheduled first trip."
-msgstr "预计出发时间尚未公布，但会在首班航班出发前在此处显示。"
+msgstr "预计发车时间暂不可用，将会在首班车计划发车前在此显示。"
 
 msgid "Does not stop at"
-msgstr "并未就此止步"
+msgstr "不停靠"
 
 msgid "registration in advance"
-msgstr "提前注册"
+msgstr "提前登记"
 
 msgid "Details"
-msgstr "细节"
+msgstr "详情"
 
 msgid "EBT card"
-msgstr "EBT卡"
+msgstr "EBT 卡"
 
 msgid "Express Bus"
 msgstr "快速巴士"
@@ -220,7 +220,7 @@ msgid " on "
 msgstr " 在 "
 
 msgid "Schedule information for MBTA Commuter Rail lines in the Greater Boston region, including real-time updates and arrival predictions."
-msgstr "大波士顿地区 MBTA 通勤铁路线路的时刻表信息，包括实时更新和到站预测。"
+msgstr "大波士顿地区 MBTA 通勤铁线路路时刻表信息，包含实时更新与到站预判。"
 
 msgid "up to 25 min"
 msgstr "最多 25 分钟"
@@ -232,85 +232,85 @@ msgid "Bus Stop"
 msgstr "巴士站"
 
 msgid "Outdoor bike racks"
-msgstr "户外自行车架"
+msgstr "露天自行车停放架"
 
 msgid "Get T-Alerts"
-msgstr "获取T-Alerts"
+msgstr "获取 T-Alerts"
 
 msgid "Until %{date}"
-msgstr "直到%{date}"
+msgstr "直至 %{date}"
 
 msgid "Vote"
 msgstr "投票"
 
 msgid "This %{place} is not accessible."
-msgstr "此%{place}不方便。"
+msgstr "此 %{place} 不具备无障碍条件。"
 
 msgid "MBTA %{name} %{type} stations and schedules, including maps, real-time updates, parking and accessibility information, and connections."
-msgstr "MBTA %{name} %{type}车站和时刻表，包括地图、实时更新、停车和无障碍信息以及换乘信息。"
+msgstr "MBTA %{name} %{type} 车站与时刻表，包含地图、实时更新、停车、无障碍及换乘信息。"
 
 msgid "Juneteenth Independence Day"
-msgstr "六月节独立日"
+msgstr "六月节"
 
 msgid "train"
-msgstr "火车"
+msgstr "列车"
 
 msgid "Please select a destination location."
 msgstr "请选择目的地。"
 
 msgid "the conductor"
-msgstr "指挥家"
+msgstr "列车员"
 
 msgid "1 result"
-msgstr "1 个结果"
+msgstr "1 条结果"
 
 msgid "All Location Types"
-msgstr "所有位置类型"
+msgstr "所有地点类型"
 
 msgid "Charlie Service Center"
-msgstr "Charlie 服务中心"
+msgstr "Charlie Service Center"
 
 msgid "Developers"
 msgstr "开发者"
 
 msgid "%{count} trips later today"
-msgstr "今天晚些时候%{count}行程"
+msgstr "%{count} 班今日后续行程"
 
 msgid "Station & Service Alerts"
-msgstr "车站及服务警报"
+msgstr "车站和服务通知"
 
 msgid "Alerts"
-msgstr "警报"
+msgstr "通知"
 
 msgid "Lines and Routes"
 msgstr "线路和路线"
 
 msgid "No Scheduled Service"
-msgstr "无计划服务"
+msgstr "无排定班次"
 
 msgid "Charlestown Ferry"
 msgstr "Charlestown Ferry"
 
 msgid "Accessibility at %{name}"
-msgstr "无障碍访问%{name}"
+msgstr "%{name} 的无障碍设施"
 
 msgid "track "
-msgstr "追踪 "
+msgstr "轨道 "
 
 msgid "Arrive by"
-msgstr "到达时间"
+msgstr "抵达时间"
 
 msgid "Parking at %{name}"
-msgstr "停车场位于%{name}"
+msgstr "在 %{name} 停车"
 
 msgid "Documents"
-msgstr "文件"
+msgstr "文档"
 
 msgid "MBTA Threads"
-msgstr "MBTA线程"
+msgstr "MBTA Threads"
 
 msgid "Commuter Rail"
-msgstr "通勤火车"
+msgstr "Commuter Rail"
 
 msgid "station"
 msgstr "车站"
@@ -319,31 +319,31 @@ msgid "Make a U-turn"
 msgstr "掉头"
 
 msgid "Contact the MBTA customer support team and view additional contact numbers for the Transit Police, lost and found, and accessibility."
-msgstr "联系 MBTA 客户支持团队，并查看交通警察、失物招领处和无障碍设施的更多联系电话。"
+msgstr "联系 MBTA 客户支持团队，同时查看交通警察、失物招领以及无障碍服务的其他联系号码。"
 
 msgid "route"
 msgstr "路线"
 
 msgid "Invalid Duration"
-msgstr "无效持续时间"
+msgstr "期限无效"
 
 msgid "No transit modes selected"
 msgstr "未选择任何交通方式"
 
 msgid "Compliment"
-msgstr "赞扬"
+msgstr "表扬"
 
 msgid "View common fare information for the MBTA bus, subway, Commuter Rail, ferry, and The RIDE. Find online CharlieCard services and learn about bulk ordering programs."
-msgstr "查看 MBTA 巴士、地铁、通勤铁路、渡轮和The RIDE的常见票价信息。 在线查找 CharlieCard 服务并了解批量订购计划。"
+msgstr "查看 MBTA 巴士、地铁、通勤铁路、渡轮以及 The RIDE 的通用票价信息。查找 CharlieCard 线上服务，了解批量订购方案。"
 
 msgid "User Guides"
 msgstr "用户指南"
 
 msgid "Flag the bus in any safe place along the route"
-msgstr "在沿途任何安全地点拦停巴士"
+msgstr "请在沿线安全位置招手拦车"
 
 msgid "You can pay for your fare with"
-msgstr "您可以使用以下方式支付车费："
+msgstr "您可使用以下方式支付车费"
 
 msgid "Free"
 msgstr "免费"
@@ -352,19 +352,19 @@ msgid "Approaching"
 msgstr "即将进站"
 
 msgid "to %{destination}"
-msgstr "至%{destination}"
+msgstr "到 %{destination}"
 
 msgid "Before Today"
-msgstr "今天之前"
+msgstr "今日之前"
 
 msgid "Policies & Civil Rights"
-msgstr "政策与公民权利"
+msgstr "政策和公民权利"
 
 msgid "Fares Overview"
 msgstr "票价概览"
 
 msgid "This station does not have elevators."
-msgstr "这个车站没有电梯。"
+msgstr "本站无电梯。"
 
 msgid "Sign in"
 msgstr "登入"
@@ -373,7 +373,7 @@ msgid "The RIDE"
 msgstr "The RIDE"
 
 msgid "All modes"
-msgstr "所有模式"
+msgstr "所有交通方式"
 
 msgid "Accessibility"
 msgstr "无障碍"
@@ -388,172 +388,172 @@ msgid ", "
 msgstr "， "
 
 msgid "Bus Features"
-msgstr "巴士特色"
+msgstr "巴士服务说明"
 
 msgid "Plan your trip"
-msgstr "计划您的行程"
+msgstr "规划行程"
 
 msgid "To report a problem or emergency with a railroad crossing, call"
-msgstr "如需报告铁路道口的问题或紧急情况，请致电"
+msgstr "如需上报铁路道口故障或紧急情况，请拨打"
 
 msgid "of more than an hour"
-msgstr "超过一个小时"
+msgstr "时长超过一小时"
 
 msgid "Enter the traffic circle"
-msgstr "进入交通圈"
+msgstr "驶入环岛"
 
 msgid "Leadership"
-msgstr "领导"
+msgstr "管理团队"
 
 msgid "Please select the type of concern."
-msgstr "请选择问题类型。"
+msgstr "请选择反馈类型。"
 
 msgid "Dock Closure"
-msgstr "码头关闭"
+msgstr "码头停用"
 
 msgid "Detour"
-msgstr "绕行"
+msgstr "交通改道"
 
 msgid "An exterior shot of the Downtown Crossing Station entrance. US Flags line the street, and skyscrapers are visible in the background. Many pedestrians are walking by."
-msgstr "Downtown Crossing车站入口的外部照片。 街道两旁飘扬着美国国旗，远处可见摩天大楼。许多行人正从旁边经过。"
+msgstr "Downtown Crossing 车站入口外景图。沿街悬挂美国国旗，背景可见摩天大楼。许多行人途经此处。"
 
 msgid "Amber Alert"
-msgstr "安珀警报"
+msgstr "Amber Alert"
 
 msgid "Date"
 msgstr "日期"
 
 msgid "MBTA %{text} stops and schedules, including maps, parking and accessibility information, and fares."
-msgstr "MBTA %{text}站点和时刻表，包括地图、停车和无障碍信息以及票价。"
+msgstr "MBTA %{text} 站点与时刻表，包含地图、停车、无障碍及票价信息。"
 
 msgid "Please enter a valid email."
-msgstr "请输入有效的电子邮件地址。"
+msgstr "请输入有效的电子邮箱。"
 
 msgid "Massport Shuttle %{route_number}"
-msgstr "Massport 摆渡巴士%{route_number}"
+msgstr "Massport 摆渡巴士 %{route_number}"
 
 msgid "Trips from %{from} to %{to}"
-msgstr "从%{from}到%{to}行程"
+msgstr "从 %{from} 到 %{to} 的行程"
 
 msgid "up to 30 min"
 msgstr "最多 30 分钟"
 
 msgid "Monday - Thursday schedules"
-msgstr "星期一 - 星期四时刻表"
+msgstr "星期一至星期四时刻表"
 
 msgid "Single Tracking"
-msgstr "单轨"
+msgstr "单线运行"
 
 msgid "Ride the %{route} Train %{train}"
-msgstr "乘坐%{route}列车%{train}"
+msgstr "搭乘 %{route} 列车 %{train}"
 
 msgid "If applicable, please make sure to include the time and date of the incident, the route, and the vehicle number."
-msgstr "如有需要，请务必注明事件发生的时间和日期、路线以及车辆编号。"
+msgstr "如有相关信息，请一并填写事件日期时间、线路以及车辆编号。"
 
 msgid "Monthly Pass"
-msgstr "月票 通票"
+msgstr "月票"
 
 msgid "No Service"
-msgstr "无服务"
+msgstr "暂停运营"
 
 msgid "Bikes are allowed on all ferry boats"
-msgstr "所有渡轮都允许携带自行车。"
+msgstr "所有渡轮均可携带自行车"
 
 msgid "There are no scheduled %{direction} trips on %{date}."
-msgstr "%{date}上没有安排%{direction}行程。"
+msgstr "%{date} 当日没有排定的 %{direction} 班次。"
 
 msgid "Search results for"
-msgstr "搜索结果"
+msgstr "搜索结果："
 
 msgid "1 alert"
-msgstr "1 条警报"
+msgstr "1 条通知"
 
 msgid "More Guides"
 msgstr "更多指南"
 
 msgid "Monthly Pass on mTicket App"
-msgstr "mTicket App 上的月票 通票"
+msgstr "mTicket 应用月票"
 
 msgid "Stations and Parking"
-msgstr "车站和停车场"
+msgstr "车站与停车"
 
 msgid "Cost"
-msgstr "成本"
+msgstr "费用"
 
 msgid "Or, go to "
-msgstr "或者，前往 "
+msgstr "或者前往 "
 
 msgid "Visit the Mobility Center"
-msgstr "参观行动中心"
+msgstr "访问 Mobility Center"
 
 msgid "Event summary for "
-msgstr "事件概要 "
+msgstr "活动摘要 "
 
 msgid "from %{origin}"
-msgstr "来自%{origin}"
+msgstr "从 %{origin}"
 
 msgid "Something went wrong on our end."
-msgstr "我们这边出了点问题。"
+msgstr "我们的系统出现故障。"
 
 msgid "trips for today"
-msgstr "今日行程"
+msgstr "今日班次"
 
 msgid "Explore stations by mode"
-msgstr "按模式探索车站"
+msgstr "按交通方式浏览车站"
 
 msgid "Our user guides can help you learn how to navigate the system, get to local events, use accessibility features, and more."
-msgstr "我们的用户指南可以帮助您学习如何导航系统、参加本地活动、使用无障碍功能等等。"
+msgstr "用户指南可帮助您熟悉搭乘系统、前往本地活动场所、使用无障碍功能等。"
 
 msgid "Parking"
-msgstr "停車處"
+msgstr "停车"
 
 msgid "We had an issue submitting your feedback -- please call us at the Main Hotline below, or try again in a few minutes."
-msgstr "提交您的反馈时出现问题——请拨打下面的主要热线电话，或稍后再试。"
+msgstr "我们在提交您的反馈时遇到问题。请致电下方列出的主热线，或几分钟后重试。"
 
 msgid "Please enter your last name to continue."
-msgstr "请输入您的末班车名称以继续。"
+msgstr "请输入姓氏以继续操作。"
 
 msgid "East Boston Ferry"
 msgstr "East Boston Ferry"
 
 msgid "All Schedules & Maps"
-msgstr "所有时刻表和地图"
+msgstr "全部时刻表和地图"
 
 msgid "Bike Storage at %{name}"
-msgstr "自行车存放处%{name}"
+msgstr "%{name} 自行车停放点"
 
 msgid "Current Changes"
-msgstr "当前变化"
+msgstr "当前调整"
 
 msgid "Overview"
 msgstr "概述"
 
 msgid "Escalator Closure"
-msgstr "自动扶梯关闭"
+msgstr "自动扶梯停用"
 
 msgid "On Time"
-msgstr "准时"
+msgstr "准点"
 
 msgid "Current"
-msgstr "当前的"
+msgstr "当前"
 
 msgid "Modes of Transit"
 msgstr "交通方式"
 
 msgid "Typically more than 33% of seats remain available and distancing may be possible (~2-3 people per row)"
-msgstr "通常情况下，超过 33% 的座位仍然空着，可以保持社交距离（每排约 2-3 人）。"
+msgstr "通常剩余座位占比超 33%，可保持间距（每排约 2–3 人）"
 
 msgid "Media Relations"
 msgstr "媒体关系"
 
 msgid "to plan your trip"
-msgstr "计划您的行程"
+msgstr "规划您的行程"
 
 msgid "Temporarily closed"
 msgstr "暂时已关闭"
 
 msgid "Learn more about bike storage at this station."
-msgstr "了解有关该车站自行车存放处的更多信息。"
+msgstr "了解有关此车站自行车存放设施的更多信息。"
 
 msgid "Projects"
 msgstr "项目"
@@ -562,94 +562,94 @@ msgid "%{place} Information"
 msgstr "%{place}信息"
 
 msgid "Is this helpful? Send us feedback"
-msgstr "这有帮助吗？请向我们发送反馈"
+msgstr "这有帮助吗？ 向我们发送反馈"
 
 msgid "TTY Phone"
-msgstr "TTY电话"
+msgstr "TTY 电话"
 
 msgid "Show"
-msgstr "展示"
+msgstr "显示"
 
 msgid " to stop."
-msgstr " 停止。"
+msgstr " 停靠。"
 
 msgid "Train %{trip_name}"
-msgstr "列车%{trip_name}"
+msgstr "列车 %{trip_name}"
 
 msgid "Google Pay"
 msgstr "Google Pay"
 
 msgid "Report an escalator issue"
-msgstr "报告自动扶梯故障"
+msgstr "报告自动扶梯问题"
 
 msgid "Military"
-msgstr "军队"
+msgstr "军事"
 
 msgid "1 Accessible Route"
-msgstr "1. 无障碍路线"
+msgstr "1 条无障碍路线"
 
 msgid "Access"
-msgstr "使用权"
+msgstr "通行"
 
 msgid "History"
 msgstr "历史"
 
 msgid "nearby retail location"
-msgstr "附近零售店"
+msgstr "附近的零售点"
 
 msgid "No service today"
-msgstr "今天暂停服务"
+msgstr "今日无服务"
 
 msgid "Friday schedules"
-msgstr "周五表时刻"
+msgstr "星期五时刻表"
 
 msgid "Rail"
 msgstr "铁路"
 
 msgid "Entrance to Orange and Red Lines outside Downtown Crossing"
-msgstr "Downtown Crossing外的Orange和Red入口"
+msgstr "Downtown Crossing 外的 Orange 和 Red 线入口"
 
 msgid "Stop Closure"
 msgstr "站点关闭"
 
 msgid "MBTA - Massachusetts Bay Transportation Authority"
-msgstr "MBTA - 麻省湾交通管理局"
+msgstr "MBTA - 马萨诸塞湾交通管理局"
 
 msgid "Question"
 msgstr "问题"
 
 msgid "Slightly left"
-msgstr "略微偏左"
+msgstr "稍向左转"
 
 msgid "Enter your registered address"
-msgstr "请输入您的注册地址"
+msgstr "输入您登记的地址"
 
 msgid "Elevator"
 msgstr "电梯"
 
 msgid "First %{vehicle}"
-msgstr "第一%{vehicle}"
+msgstr "第一个 %{vehicle}"
 
 msgid "Leave at"
-msgstr "离开"
+msgstr "出发时间"
 
 msgid "No upcoming holidays"
-msgstr "没有即将进行的假期"
+msgstr "暂无即将到来的节假日"
 
 msgid "Station serving MBTA %{lines} lines%{location}."
-msgstr "服务于 MBTA %{lines}条线路%{location}的车站。"
+msgstr "服务 MBTA %{lines} 条线路的车站%{location}。"
 
 msgid "Secured parking is available but requires Charlie Card registration in advance."
-msgstr "提供安全停车位，但需提前注册查理卡。"
+msgstr "提供安全停车设施，但需提前登记 Charlie Card。"
 
 msgid "Bringing your car or bike"
-msgstr "开车或骑自行车"
+msgstr "携带您的汽车或自行车"
 
 msgid "Commuter Ferry to Logan Airport"
-msgstr "通勤渡轮到洛根Airport"
+msgstr "前往 Logan Airport 的通勤渡轮"
 
 msgid "Not available"
-msgstr "无法使用"
+msgstr "不可用"
 
 msgid " alerts"
 msgstr " 警报"
@@ -661,61 +661,61 @@ msgid "Day Pass"
 msgstr "日通票"
 
 msgid "Transit"
-msgstr "交通"
+msgstr "公共交通"
 
 msgid "CharlieTicket"
 msgstr "CharlieTicket"
 
 msgid " on track "
-msgstr " 进展顺利 "
+msgstr " 在轨道上 "
 
 msgid "Shuttle"
 msgstr "摆渡巴士"
 
 msgid "for"
-msgstr "为了"
+msgstr "为"
 
 msgid "Calendar view"
 msgstr "日历视图"
 
 msgid "Retail Sales Locations"
-msgstr "零售销售地点"
+msgstr "零售销售点"
 
 msgid "Schedule information for MBTA bus routes in the Greater Boston region, including real-time updates and arrival predictions."
-msgstr "大波士顿地区 MBTA 公交线路时刻表信息，包括实时更新和到站预测。"
+msgstr "大波士顿地区 MBTA 巴士路线时刻表信息，包含实时更新与到站预判。"
 
 msgid "There is no planned work information at this time."
-msgstr "目前还没有计划工作信息。"
+msgstr "目前暂无计划施工信息。"
 
 msgid "Purchase CharlieTickets"
-msgstr "购买查理票"
+msgstr "购买 CharlieTickets"
 
 msgid "Paratransit (The RIDE)"
-msgstr "辅助客运系统 ( The RIDE )"
+msgstr "辅助客运系统 (The RIDE)"
 
 msgid "Transfer"
-msgstr "转移"
+msgstr "换乘"
 
 msgid "Let us know"
 msgstr "请告知我们"
 
 msgid " depend on the distance traveled (zones). Refer to the information below:"
-msgstr " 取决于行驶距离（区域）。请参考以下信息："
+msgstr " 取决于所行驶的距离（票价分区）。请参阅以下信息："
 
 msgid "Similar trips arrive at %{times}"
-msgstr "类似行程到达%{times}"
+msgstr "相近行程将于 %{times} 抵达"
 
 msgid "between %{first} and %{last}"
-msgstr "介于%{first}和%{last}之间"
+msgstr "在 %{first} 和 %{last} 之间"
 
 msgid "Leaving at %{time}"
-msgstr "出发时间为%{time}"
+msgstr "于 %{time} 出发"
 
 msgid "alerts"
 msgstr "警报"
 
 msgid "There are no scheduled trips."
-msgstr "没有预定的行程。"
+msgstr "暂无排定班次。"
 
 msgid "Parking Issue"
 msgstr "停车问题"
@@ -724,16 +724,16 @@ msgid "Hingham/Hull Ferry"
 msgstr "Hingham/Hull Ferry"
 
 msgid "Tell Us What You Think"
-msgstr "请告诉我们您的想法"
+msgstr "告诉我们您的想法"
 
 msgid "Approaching %{stop_name}"
-msgstr "即将进站%{stop_name}"
+msgstr "即将抵达 %{stop_name}"
 
 msgid "Patriots’ Day"
 msgstr "爱国者日"
 
 msgid "What's Happening at the MBTA"
-msgstr "MBTA 发生了什么？"
+msgstr "MBTA 最新动态"
 
 msgid "Fare Evasion"
 msgstr "逃票"
@@ -742,10 +742,10 @@ msgid "Lost and Found"
 msgstr "失物招领"
 
 msgid "Child"
-msgstr "孩子"
+msgstr "儿童"
 
 msgid "People walking by train departure board inside North Station"
-msgstr "人们在North Station内步行经过上车出发线。"
+msgstr "North Station 站内，乘客途经列车发车显示屏"
 
 msgid "Fare Vending Machine"
 msgstr "自动售票机"
@@ -754,22 +754,22 @@ msgid " has arrived at "
 msgstr " 已到达 "
 
 msgid "People waiting as orange line train arrives inside North Station"
-msgstr "人们在North Station内等候橙线列车进站。"
+msgstr "Orange Line 列车驶入 North Station，乘客等候上车"
 
 msgid "Stop %{id}"
-msgstr "停止%{id}"
+msgstr "停靠站 %{id}"
 
 msgid "Credit/Debit Card"
 msgstr "信用卡/借记卡"
 
 msgid "Find a Location"
-msgstr "查找位置"
+msgstr "查找地点"
 
 msgid "Transit Police"
 msgstr "交通警察"
 
 msgid "View on MBTA Trip Planner"
-msgstr "在 MBTA 行程规划器上查看"
+msgstr "在 MBTA Trip Planner 查看"
 
 msgid "stations"
 msgstr "车站"
@@ -778,40 +778,40 @@ msgid "Dock Issue"
 msgstr "码头问题"
 
 msgid "changes"
-msgstr "变化"
+msgstr "调整"
 
 msgid "View fares overview"
 msgstr "查看票价概览"
 
 msgid "Extra Service"
-msgstr "额外服务"
+msgstr "加开班次"
 
 msgid "Updated on"
 msgstr "更新于"
 
 msgid "There is no scheduled %{route} service at %{stop} for this time period."
-msgstr "此时间段内， %{stop}没有安排%{route}服务。"
+msgstr "该时段 %{stop} 无排定的 %{route} 班次。"
 
 msgid "Fares Info"
 msgstr "票价信息"
 
 msgid "Finishing another trip"
-msgstr "又一次旅行结束了"
+msgstr "正在执行其他行程"
 
 msgid "This list does not include current MBTA retailers. To see current retail locations, use our"
-msgstr "此列表不包含MBTA目前的零售商。要查看当前的零售店位置，请使用我们的"
+msgstr "此列表不含当前有效的 MBTA 零售网点。如需查看当前零售网点，请使用"
 
 msgid "Martin Luther King, Jr. Day"
 msgstr "马丁·路德·金纪念日"
 
 msgid "or pay with cash on any bus"
-msgstr "或在任何巴士上用现金支付"
+msgstr "或在任意巴士上使用现金支付"
 
 msgid "Intended Audience"
 msgstr "目标受众"
 
 msgid "Get an invoice in the mail for a $1 fee"
-msgstr "您将收到一张邮寄的发票，费用为 1 美元。"
+msgstr "支付 1 美元，可邮寄获取发票"
 
 msgid "Facility Issue"
 msgstr "设施问题"
@@ -820,19 +820,19 @@ msgid "Ongoing"
 msgstr "正在进行"
 
 msgid "Learn more about seat availability trends"
-msgstr "了解更多座位供应趋势"
+msgstr "了解座位余量变化趋势"
 
 msgid "Columbus Day"
 msgstr "哥伦布日"
 
 msgid "Parking available"
-msgstr "提供停车位"
+msgstr "设有停车位"
 
 msgid "Left"
-msgstr "左边"
+msgstr "左"
 
 msgid "Observed"
-msgstr "观察到"
+msgstr "按规定放假"
 
 msgid "Commuter Rail One-Way"
 msgstr "通勤铁路单程票"
@@ -844,7 +844,7 @@ msgid "Hide More Stops"
 msgstr "隐藏更多站点"
 
 msgid "Stop Skipped"
-msgstr "停止 绕行"
+msgstr "跳站不停"
 
 msgid "Date and Time"
 msgstr "日期和时间"
@@ -859,16 +859,16 @@ msgid "Blue Line"
 msgstr "Blue Line"
 
 msgid "Current seat availability thresholds are:"
-msgstr "当前座位可用阈值为："
+msgstr "当前座位余量判定标准："
 
 msgid "Work With Us"
 msgstr "加入我们"
 
 msgid "The Foxboro Special Events line is only for occasional service."
-msgstr "Foxboro特别活动专线仅用于偶尔服务。"
+msgstr "Foxboro 特别活动线路仅提供临时班次。"
 
 msgid "There are no alerts"
-msgstr "没有警报。"
+msgstr "暂无通知"
 
 msgid "with"
 msgstr "和"
@@ -880,28 +880,28 @@ msgid " schedule"
 msgstr " 时刻表"
 
 msgid "at this time"
-msgstr "此时"
+msgstr "目前"
 
 msgid "Schedules and Maps"
 msgstr "时刻表和地图"
 
 msgid "Student CharlieCard"
-msgstr "学生卡"
+msgstr "学生 CharlieCard"
 
 msgid "To submit an ADA/Accessibility complaint or feedback, please call"
-msgstr "如需提交 ADA/无障碍投诉或反馈，请致电"
+msgstr "如需提交 ADA/无障碍相关投诉或反馈，请致电"
 
 msgid "Report a Railroad Crossing Gate Issue"
-msgstr "报告铁路道口闸门问题"
+msgstr "上报铁路道口栏杆故障"
 
 msgid "At stations with multiple tracks outside of North, South, Back Bay, and Ruggles Stations, inbound trains board from Track 2, and outbound trains board from Track 1 unless otherwise specified. Scheduled track changes will be denoted by the "
-msgstr "在北行、南行、 Back Bay和Ruggles车站外有多条轨道的车站，进站列车从 2 号轨道上车，出站列车从 1 号轨道上车，除非另有说明。 计划中的轨道变更将以以下方式标示： "
+msgstr "在 North Station、South Station、Back Bay 和 Ruggles Station 以外的多轨道车站，进城列车在 2 号轨道上车，出城列车在 1 号轨道上车，另有说明除外。计划轨道变更将以 "
 
 msgid "All fields with an asterisk* are required."
-msgstr "标有星号*的字段均为必填项。"
+msgstr "所有带星号*的字段均为必填项。"
 
 msgid "Ride the %{route} %{vehicle}"
-msgstr "乘坐%{route} %{vehicle}"
+msgstr "搭乘 %{route} %{vehicle}"
 
 msgid "Close dialog"
 msgstr "关闭对话框"
@@ -910,43 +910,43 @@ msgid "More Information"
 msgstr "更多信息"
 
 msgid "People"
-msgstr "人们"
+msgstr "人员"
 
 msgid "Bicycles are allowed on trains with the bicycle symbol below the train number, subject to restrictions."
-msgstr "列车车次下方带有自行车标志的列车允许携带自行车上车，但需遵守相关限制。"
+msgstr "编号下方带有自行车标识的列车允许携带自行车，需遵守相关限制。"
 
 msgid "Add"
 msgstr "添加"
 
 msgid "There are no other subway alerts at this time."
-msgstr "目前没有其他地铁警报。"
+msgstr "目前暂无其他地铁通知。"
 
 msgid "Status"
-msgstr "地位"
+msgstr "状态"
 
 msgid "Request Public Records"
 msgstr "申请公开记录"
 
 msgid "Ferry Map"
-msgstr "渡轮地图"
+msgstr "渡轮线路图"
 
 msgid "Use"
 msgstr "使用"
 
 msgid "Ferry Monthly Pass"
-msgstr "渡轮 月票 通票"
+msgstr "渡轮月票"
 
 msgid "Now"
 msgstr "现在"
 
 msgid "Trip Planner"
-msgstr "Trip planner"
+msgstr "Trip Planner"
 
 msgid "Track TBA"
-msgstr "赛道待定"
+msgstr "轨道（待公布）"
 
 msgid "Submit a public records request to the MBTA"
-msgstr "向MBTA提交公共记录申请。"
+msgstr "向 MBTA 提交公开档案申请"
 
 msgid "No parking"
 msgstr "禁止停车"
@@ -964,10 +964,10 @@ msgid "New Year’s Day"
 msgstr "元旦"
 
 msgid "Memorial Day"
-msgstr "纪念日"
+msgstr "阵亡将士纪念日"
 
 msgid "Bicycles allowed"
-msgstr "允许骑自行车"
+msgstr "可携带自行车"
 
 msgid "Maps"
 msgstr "地图"
@@ -979,22 +979,22 @@ msgid " at "
 msgstr " 在 "
 
 msgid "Proposed Sales Locations"
-msgstr "拟定销售地点"
+msgstr "拟设销售网点"
 
 msgid "MBTA %{type} route %{name} stops and schedules, including maps, real-time updates, parking and accessibility information, and connections."
-msgstr "MBTA %{type}路线%{name}的站点和时刻表，包括地图、实时更新、停车和无障碍信息以及换乘信息。"
+msgstr "MBTA %{type} 路线 %{name} 的站点和时刻表，包含地图、实时更新、停车、无障碍及换乘信息。"
 
 msgid "Early Departure Stop"
-msgstr "提前出发停靠站"
+msgstr "提前发车站点"
 
 msgid "All MBTA Improvement Projects"
-msgstr "所有MBTA改进项目"
+msgstr "全部 MBTA 改善项目"
 
 msgid "Escalator (up only)"
-msgstr "扶梯（仅上行）"
+msgstr "自动扶梯（仅上行）"
 
 msgid "Learn more about bike parking at the T"
-msgstr "了解更多关于地铁站自行车停车的信息"
+msgstr "了解 T 站内自行车停放相关信息"
 
 msgid "service"
 msgstr "服务"
@@ -1003,76 +1003,76 @@ msgid "MBTA"
 msgstr "MBTA"
 
 msgid "Report suspected fraud, waste, or abuse"
-msgstr "举报任何涉嫌欺诈、浪费或滥用行为"
+msgstr "举报涉嫌欺诈、浪费或滥用行为"
 
 msgid "Weekend schedules"
 msgstr "周末时刻表"
 
 msgid "Entrance to Ruggles station"
-msgstr "进入Ruggles车站"
+msgstr "Ruggles 车站入口"
 
 msgid "Commuter Rail Zones Map"
-msgstr "通勤铁路区域地图"
+msgstr "通勤铁路票价分区图"
 
 msgid "departed"
-msgstr "已离开"
+msgstr "已发车"
 
 msgid "Service alert or delay"
-msgstr "服务警报或间歇"
+msgstr "服务通知或延误"
 
 msgid "New"
 msgstr "新"
 
 msgid "Depart at"
-msgstr "出发"
+msgstr "出发时间"
 
 msgid "Green Line"
 msgstr "Green Line"
 
 msgid " minute walk"
-msgstr " 步行几分钟"
+msgstr " 步行分钟"
 
 msgid " Lines"
-msgstr " 线条"
+msgstr " 线路"
 
 msgid "%{time} on %{date}"
-msgstr "%{time}在%{date}"
+msgstr "%{date} %{time}"
 
 msgid "Menu"
 msgstr "菜单"
 
 msgid "Portable boarding lift"
-msgstr "便携式登机升降机"
+msgstr "便携式登车升降设备"
 
 msgid "with your request."
-msgstr "满足您的要求。"
+msgstr "处理您的申请。"
 
 msgid "Current Alerts"
-msgstr "当前警报"
+msgstr "当前通知"
 
 msgid "MBTA LinkedIn"
 msgstr "MBTA LinkedIn"
 
 msgid " is arriving at "
-msgstr " 正在到达 "
+msgstr " 即将到达 "
 
 msgid "bus"
 msgstr "巴士"
 
 msgid "Typically fewer than 33% of seats available and distancing is unlikely (~3+ people per row)"
-msgstr "通常只有不到 33% 的座位可用，而且不太可能保持社交距离（每排约 3 人以上）。"
+msgstr "剩余座位通常不足 33%，难以保持间距（每排约 3 人及以上）"
 
 msgid "Facility Information"
 msgstr "设施信息"
 
 msgid "Entrance to Green and Red Lines outside Park Street"
-msgstr "Park Street外的Green和Red入口"
+msgstr "Park Street 外的 Green 和 Red 线入口"
 
 msgid "There are no scheduled %{direction} trips."
-msgstr "目前没有安排%{direction}次行程。"
+msgstr "暂无排定的 %{direction} 班次。"
 
 msgid "Main Hotline"
-msgstr "总热线"
+msgstr "主热线"
 
 msgid "Work with Us"
 msgstr "加入我们"
@@ -1081,73 +1081,73 @@ msgid "Contact Us"
 msgstr "联系我们"
 
 msgid "Page Not Found | MBTA - Massachusetts Bay Transportation Authority"
-msgstr "页面未找到 | MBTA - 麻省湾交通管理局"
+msgstr "未找到页面 | MBTA - 马萨诸塞湾交通管理局"
 
 msgid "There are no additional accessibility features, but buses are always accessible to board."
-msgstr "没有额外的无障碍功能，但巴士总是无障碍上车。"
+msgstr "无额外无障碍配套设施，但巴士均支持无障碍登车。"
 
 msgid " at %{address}"
-msgstr " 在%{address}"
+msgstr " 在 %{address}"
 
 msgid "Due to Single Tracking"
-msgstr "由于单轨"
+msgstr "由于单线运行"
 
 msgid "Invoice"
 msgstr "发票"
 
 msgid "Recently Visited Schedules"
-msgstr "最近访问时刻表"
+msgstr "最近查看的时刻表"
 
 msgid "MBTA %{route_name} %{station_name} and schedules, including timetables, maps, fares, real-time updates, parking and accessibility information, and connections."
-msgstr "MBTA %{route_name} %{station_name}和时刻表，包括时刻表、地图、票价、实时更新、停车和无障碍信息以及换乘信息。"
+msgstr "MBTA %{route_name} %{station_name} 及时刻表，包含时刻表、地图、票价、实时更新、停车、无障碍及换乘信息。"
 
 msgid "east"
-msgstr "东方"
+msgstr "东"
 
 msgid "Out of Order"
-msgstr "故障"
+msgstr "暂停使用"
 
 msgid "At fare vending machines, you can"
-msgstr "在自动售票机上，您可以"
+msgstr "在自动售票机，您可以"
 
 msgid "Buses that can be lowered for easier boarding and exiting"
-msgstr "可降低车身高度以便乘客上下车的巴士"
+msgstr "可降低车身，方便上下车的巴士"
 
 msgid "Location is not close enough to any transit stops"
-msgstr "位置距离任何公交站点都不够近。"
+msgstr "距离所有公交站点均较远"
 
 msgid "Today at"
 msgstr "今天"
 
 msgid "Access Issue"
-msgstr "访问问题"
+msgstr "通行问题"
 
 msgid "Temporarily Unavailable"
-msgstr "暂时不可使用"
+msgstr "暂时不可用"
 
 msgid "Exterior of Wonderland station"
-msgstr "Wonderland车站外观"
+msgstr "Wonderland 车站外景"
 
 msgid "MBTA Green Line trolley stations and schedules, including maps, real-time updates, parking and accessibility information, and connections."
-msgstr "MBTA Green Line电车车站和时刻表，包括地图、实时更新、停车和无障碍信息以及换乘。"
+msgstr "MBTA Green Line 有轨电车站点和时刻表，包含地图、实时更新、停车、无障碍及换乘信息。"
 
 msgid "Fares by Mode"
-msgstr "各交通方式票价"
+msgstr "按交通方式划分票价"
 
 msgid "Ferry "
 msgstr "渡轮 "
 
 msgid "Crowded"
-msgstr "挤"
+msgstr "拥挤"
 
 msgid "few"
-msgstr "很少"
+msgstr "少量"
 
 msgid "Get Involved"
-msgstr "介入"
+msgstr "参与"
 
 msgid "Tuesday, November 5 is the last day to vote in the 2024 general election. Use the T to get to your polling location."
-msgstr "周二，11月5日是2024年大选投票的末日。 乘坐地铁前往投票站。"
+msgstr "11 月 5 日星期二是 2024 年大选投票最后一日。乘坐 T 前往投票点。"
 
 msgid "Weekend Pass"
 msgstr "周末通票"
@@ -1159,67 +1159,67 @@ msgid "Commuter Rail Map"
 msgstr "通勤铁路地图"
 
 msgid "Summary"
-msgstr "概括"
+msgstr "摘要"
 
 msgid "View all projects"
-msgstr "查看所有项目"
+msgstr "查看全部项目"
 
 msgid "Learn more about bus accessibility"
-msgstr "了解有关巴士无障碍的更多信息"
+msgstr "了解巴士无障碍服务详情"
 
 msgid "Entrances to Red Line and Commuter Rail outside South Station"
-msgstr "South Station外进入Red Line并通勤铁路"
+msgstr "South Station 外的 Red Line 和通勤铁路入口"
 
 msgid "All proposed locations are subject to site suitability, permitting, and retail availability."
-msgstr "所有拟定地点均需视场地适宜性、许可证办理情况和零售供应情况而定。"
+msgstr "所有拟定网点均需视场地条件、审批许可及零售资源情况而定"
 
 msgid "Blue Line train departing Airport station"
-msgstr "Blue Line火车从Airport车站出发"
+msgstr "从 Airport 车站发车的 Blue Line 列车"
 
 msgid "Upcoming Public Meetings and Events"
-msgstr "即将进行公开会议和活动"
+msgstr "即将举办的公众会议与活动"
 
 msgid "Purchase a CharlieCard or reload an existing one"
-msgstr "购买查理卡或为现有查理卡充值"
+msgstr "购买 CharlieCard 或为现有卡充值"
 
 msgid "Find Proposed Locations Near You"
-msgstr "查找您附近的拟建地点"
+msgstr "查找您附近的拟设网点"
 
 msgid "Zones 1A-10"
-msgstr "1A-10区"
+msgstr "分区 1A–10"
 
 msgid "View more payment information"
-msgstr "查看更多付款信息"
+msgstr "查看更多支付方式"
 
 msgid "MBTA Instagram"
 msgstr "MBTA Instagram"
 
 msgid "Inbound Trains Cancelled"
-msgstr "进站列车取消"
+msgstr "进站列车已取消"
 
 msgid "Snow Route"
-msgstr "雪道"
+msgstr "雪天路线"
 
 msgid "There are no scheduled trips on %{date}."
-msgstr "%{date}上没有预定的行程。"
+msgstr "%{date} 当日暂无排定班次。"
 
 msgid "west"
-msgstr "西方"
+msgstr "西"
 
 msgid "MBTA Homepage"
-msgstr "MBTA主页"
+msgstr "MBTA 主页"
 
 msgid "See all service alerts"
-msgstr "查看所有服务警报"
+msgstr "查看全部服务通知"
 
 msgid "up to 15 min"
 msgstr "最多 15 分钟"
 
 msgid "planned"
-msgstr "计划"
+msgstr "计划中"
 
 msgid "MBTA Stations"
-msgstr "MBTA车站"
+msgstr "MBTA 车站"
 
 msgid "Learn more about fares"
 msgstr "了解更多票价信息"
@@ -1231,58 +1231,58 @@ msgid "bus stop"
 msgstr "巴士站"
 
 msgid "Family 4-pack (2 adults, 2 children)"
-msgstr "家庭四人套餐（2 位成人，2 位儿童）"
+msgstr "家庭4人套票（2名成人、2名儿童）"
 
 msgid "Modes"
-msgstr "模式"
+msgstr "交通方式"
 
 msgid "Boarding"
-msgstr "登机"
+msgstr "上车"
 
 msgid "Destinations"
 msgstr "目的地"
 
 msgid "Station Features"
-msgstr "车站特色"
+msgstr "车站设施"
 
 msgid "Please select a destination at a different location from the origin."
 msgstr "请选择与出发地不同的目的地。"
 
 msgid "Featured MBTA Updates and Projects"
-msgstr "MBTA 最新动态和项目"
+msgstr "MBTA 精选更新与项目"
 
 msgid "Free Pedal and Park secured parking"
-msgstr "免费踏板和停车安全停车场"
+msgstr "免费 Pedal and Park 安全自行车停放区"
 
 msgid "Some crowding"
-msgstr "有些拥挤"
+msgstr "较为拥挤"
 
 msgid "Schedule & Maps"
 msgstr "时刻表和地图"
 
 msgid "Tell us about your regular trips and receive text or email alerts that are relevant to you, at times when you want them."
-msgstr "告诉我们您的日常出行情况，我们会根据您的需要，在您需要的时间向您发送相关的短信或电子邮件提醒。"
+msgstr "请告知我们您的日常出行信息，即可按您设定的时间，通过短信或邮件接收相关服务通知。"
 
 msgid "Train"
-msgstr "火车"
+msgstr "列车"
 
 msgid "Note"
 msgstr "备注"
 
 msgid "Overnight"
-msgstr "过夜"
+msgstr "通宵班次"
 
 msgid "Innovation Proposals"
 msgstr "创新提案"
 
 msgid "This station does not have bike storage."
-msgstr "该车站没有自行车存放处。"
+msgstr "该车站未设置自行车停放区。"
 
 msgid "All ferry routes"
-msgstr "所有渡轮航线"
+msgstr "所有渡轮路线"
 
 msgid "Skipped"
-msgstr "绕行"
+msgstr "跳站"
 
 msgid "Independence Day"
 msgstr "独立日"
@@ -1291,16 +1291,16 @@ msgid "Capital Transformation"
 msgstr "资本转型"
 
 msgid "Delayed %{minutes}"
-msgstr "延迟%{minutes}"
+msgstr "延误 %{minutes}"
 
 msgid "One-Way"
 msgstr "单程票"
 
 msgid "Some Seats Available"
-msgstr "部分座位尚有空位"
+msgstr "尚有部分座位"
 
 msgid "Zone %{zone}"
-msgstr "区域%{zone}"
+msgstr "分区 %{zone}"
 
 msgid "contactless payment"
 msgstr "非接触式支付"
@@ -1309,64 +1309,64 @@ msgid "Labor Day"
 msgstr "劳动节"
 
 msgid "When"
-msgstr "什么时候"
+msgstr "时间"
 
 msgid "No transit connection was found between the origin and destination on this date and time"
-msgstr "在此日期和时间，始发地和目的地之间未找到换乘。"
+msgstr "在该日期与时段内，未查询到出发地至目的地的公共交通方案"
 
 msgid "All Outbound Trains"
 msgstr "所有出站列车"
 
 msgid "This train typically has<br /><strong>%{seats} seats available</strong>"
-msgstr "这趟列车通常有<br /> <strong>%{seats}座位可用</strong>"
+msgstr "该列车通常有<br /><strong>%{seats} 个空余座位</strong>"
 
 msgid "Entrance to Blue and Green Lines outside Government Center"
-msgstr "Government Center外的Blue和Green线入口"
+msgstr "Government Center 外的 Blue 和 Green 线入口"
 
 msgid "All Trains"
 msgstr "所有列车"
 
 msgid "Send Us Feedback"
-msgstr "请向我们发送反馈"
+msgstr "提交反馈"
 
 msgid "Trains depart every %{min} to %{max} minutes"
-msgstr "列车每隔%{min}至%{max}分钟发车。"
+msgstr "列车发车间隔 %{min}–%{max} 分钟"
 
 msgid "Full high level platform to provide level boarding to every car in a train set"
-msgstr "全高站台，为列车组中的每节车厢提供平缓的登车通道。"
+msgstr "全长高站台，支持列车编组全部车厢平层登车"
 
 msgid "To"
-msgstr "到"
+msgstr "前往"
 
 msgid "TTY"
 msgstr "TTY"
 
 msgid "MBTA Projects/Programs"
-msgstr "MBTA项目/计划"
+msgstr "MBTA 项目/计划"
 
 msgid "Purchase fares at fare vending machines."
-msgstr "在自动售票机购买车票。"
+msgstr "在自动售票机购票。"
 
 msgid "Sorry. Something went wrong. Please try again."
-msgstr "对不起。出问题了。请重试。"
+msgstr "抱歉。出问题了。请您重试。"
 
 msgid "Change"
-msgstr "改变"
+msgstr "更改"
 
 msgid "1 Inaccessible Route"
-msgstr "1. 无法通行的路线"
+msgstr "1 条不支持无障碍通行的路线"
 
 msgid "Add to Calendar"
 msgstr "添加到日历"
 
 msgid "CharlieCard"
-msgstr "查理卡"
+msgstr "CharlieCard"
 
 msgid "Pay Your Fare"
 msgstr "支付车费"
 
 msgid "1 Unavailable Route"
-msgstr "1条不可使用路线"
+msgstr "1 条不可用路线"
 
 msgid "Public Meetings"
 msgstr "公众会议"
@@ -1375,25 +1375,25 @@ msgid "Policy Change"
 msgstr "政策变更"
 
 msgid "Oh no! We're experiencing delays."
-msgstr "糟糕！我们这边出现延误了。"
+msgstr "提示！线路出现延误。"
 
 msgid "Next Week"
 msgstr "下周"
 
 msgid "The Internal Special Audit Unit within the Office of the Inspector General monitors the quality, efficiency, and integrity of MassDOT programs."
-msgstr "监察长办公室内部特别审计部门负责监督马萨诸塞州交通部各项计划的质量、效率和诚信。"
+msgstr "监察长办公室下属内部专项审计组负责监督 MassDOT 项目的质量、效率与合规性。"
 
 msgid " Routes"
 msgstr " 路线"
 
 msgid "Event Description"
-msgstr "活动描述"
+msgstr "活动说明"
 
 msgid "Hide Details"
 msgstr "隐藏详情"
 
 msgid "is temporarily unavailable due to a service change."
-msgstr "由于服务变更，暂时无法使用。"
+msgstr "因运营调整，暂时无法使用。"
 
 msgid "Weekday schedules"
 msgstr "工作日时刻表"
@@ -1405,28 +1405,28 @@ msgid "info"
 msgstr "信息"
 
 msgid "No transit routes found within 2 hours of %{time_on_date}. Routes may be available at other times."
-msgstr "在%{time_on_date}周围 2 小时内未找到任何交通路线。其他时间可能也有路线可供选择。"
+msgstr "%{time_on_date} 前后 2 小时内无可用交通路线。其他时段可能有路线可供选择。"
 
 msgid "Bike Storage"
-msgstr "自行车存放处"
+msgstr "自行车停放区"
 
 msgid "Call"
-msgstr "称呼"
+msgstr "致电"
 
 msgid "Premium Ride"
-msgstr "高级乘车"
+msgstr "Premium Ride"
 
 msgid "EZ Pass"
-msgstr "EZ 通票"
+msgstr "EZ通票"
 
 msgid "Earlier"
-msgstr "早些时候"
+msgstr "更早"
 
 msgid "Go"
-msgstr "去"
+msgstr "前往"
 
 msgid "Report an accessibility issue"
-msgstr "报告无障碍问题"
+msgstr "上报无障碍设施故障"
 
 msgid "Attendees"
 msgstr "与会者"
@@ -1441,25 +1441,25 @@ msgid "Shortest Trip"
 msgstr "最短行程"
 
 msgid "Working"
-msgstr "在职的"
+msgstr "正常运行"
 
 msgid "Maintenance"
 msgstr "维护"
 
 msgid "Zone"
-msgstr "区"
+msgstr "分区"
 
 msgid "Official website of the MBTA -- schedules, maps, and fare information for Greater Boston's public transportation system, including subway, commuter rail, bus routes, and boat lines."
-msgstr "MBTA 官方网站 -- 大波士顿公共交通系统的时刻表、地图和票价信息，包括地铁、通勤铁路、巴士路线和船线。"
+msgstr "MBTA 官方网站——大波士顿公共交通系统时刻表、地图与票价信息，覆盖地铁、通勤铁路、巴士路线及渡轮航线"
 
 msgid "This Week"
-msgstr "本星期"
+msgstr "本周"
 
 msgid "Outdoor bike racks are available"
-msgstr "户外自行车架可用"
+msgstr "设有露天自行车停放架"
 
 msgid "Bicycles not allowed"
-msgstr "禁止骑自行车"
+msgstr "不可携带自行车"
 
 msgid "Close"
 msgstr "关闭"
@@ -1468,7 +1468,7 @@ msgid "Escalators"
 msgstr "自动扶梯"
 
 msgid "Public transit in the Greater Boston region. Routes, schedules, trip planner, fares, service alerts, real-time updates, and general information."
-msgstr "大波士顿地区的公共交通。路线、时刻表、旅行计划、票价、服务警报、实时更新和一般信息。"
+msgstr "大波士顿地区公共交通。路线、时刻表、Trip Planner、票价、服务通知、实时更新以及各类资讯。"
 
 msgid "Filter by type"
 msgstr "按类型筛选"
@@ -1477,64 +1477,64 @@ msgid "MBTA.com Menu"
 msgstr "MBTA.com 菜单"
 
 msgid "MBTA Home Page"
-msgstr "MBTA主页"
+msgstr "MBTA 主页"
 
 msgid "Employee"
 msgstr "员工"
 
 msgid "Early Departure"
-msgstr "提前出发"
+msgstr "提前发车"
 
 msgid "Last %{vehicle}"
-msgstr "末班车%{vehicle}"
+msgstr "末班车 %{vehicle}"
 
 msgid "View on Google Maps"
-msgstr "在谷歌地图上查看"
+msgstr "在 Google 地图查看"
 
 msgid "Bus Fares"
 msgstr "巴士票价"
 
 msgid "View parking rates, facility information, and more."
-msgstr "查看停车费率、设施信息等。"
+msgstr "查看停车收费标准、设施信息等内容。"
 
 msgid "Schedules"
 msgstr "时刻表"
 
 msgid "Page not found"
-msgstr "找不到网页"
+msgstr "页面不存在"
 
 msgid "Delay"
 msgstr "延误"
 
 msgid "Covered bike racks are available"
-msgstr "有带顶棚的自行车架。"
+msgstr "设有带顶棚自行车停放架"
 
 msgid "Not crowded"
-msgstr "不拥挤。"
+msgstr "不拥挤"
 
 msgid "Elevator & Escalator"
-msgstr "电梯和自动扶梯"
+msgstr "电梯 & 自动扶梯"
 
 msgid "Senior ID Cards"
-msgstr "老年人身份证"
+msgstr "老年人身份卡"
 
 msgid "File a Discrimination Complaint"
 msgstr "提交歧视投诉"
 
 msgid "Receive notifications of MBTA service alerts by email or text."
-msgstr "通过电子邮件或短信接收 MBTA 服务警报通知。"
+msgstr "通过邮件或短信接收 MBTA 服务通知。"
 
 msgid "Cash"
 msgstr "现金"
 
 msgid "Walk"
-msgstr "走"
+msgstr "步行"
 
 msgid "We'll send you MBTA press releases and media advisories directly."
-msgstr "我们将直接向您发送 MBTA 的新闻稿和媒体通告。"
+msgstr "我们将直接向您推送 MBTA 新闻稿与媒体通告。"
 
 msgid "See Alerts"
-msgstr "查看警报"
+msgstr "查看通知"
 
 msgid "Tuesday"
 msgstr "星期二"
@@ -1543,223 +1543,223 @@ msgid "Hide"
 msgstr "隐藏"
 
 msgid "line"
-msgstr "线"
+msgstr "线路"
 
 msgid "Later"
-msgstr "之后"
+msgstr "稍后"
 
 msgid "Purchase fares at nearby retail sales locations."
-msgstr "请在附近的零售售票点购买车票。"
+msgstr "前往附近票务零售点购票。"
 
 msgid "Enter an origin location"
-msgstr "输入起始位置"
+msgstr "输入出发地点"
 
 msgid "For more information"
 msgstr "更多信息"
 
 msgid "Please enter a comment to continue."
-msgstr "请输入评论以继续。"
+msgstr "请填写留言内容后继续。"
 
 msgid "Official website of the MBTA — Plan a trip on public transit in the Greater Boston region"
-msgstr "MBTA官方网站——规划您在大波士顿地区的公共交通出行"
+msgstr "MBTA 官方网站——规划大波士顿地区公共交通出行"
 
 msgid "Showing all"
 msgstr "显示全部"
 
 msgid "stops"
-msgstr "停止"
+msgstr "停靠站"
 
 msgid "Cross Harbor Ferry"
 msgstr "跨港渡轮"
 
 msgid "%{date} at %{time}"
-msgstr "%{date}在%{time}"
+msgstr "%{date} %{time}"
 
 msgid "%{count} Stops"
-msgstr "%{count}停止"
+msgstr "%{count} 个停靠站"
 
 msgid "Commuter Rail Status"
-msgstr "通勤铁路状况"
+msgstr "通勤铁路运行状态"
 
 msgid "See all public meetings and events"
-msgstr "查看所有公开会议和活动"
+msgstr "查看全部公众会议与活动"
 
 msgid "View All Options"
-msgstr "查看所有选项"
+msgstr "查看全部选项"
 
 msgid "Station Closure"
-msgstr "车站关闭"
+msgstr "车站停用"
 
 msgid "Upcoming Holidays"
-msgstr "即将进行假期"
+msgstr "即将到来的节假日"
 
 msgid "Learn more about the accessibility features at this %{place}."
-msgstr "了解更多关于无障碍功能的信息，请访问%{place} 。"
+msgstr "详细了解该 %{place} 的无障碍设施。"
 
 msgid "Alerts for MBTA %{description}"
-msgstr "MBTA %{description}的警报"
+msgstr "MBTA %{description} 通知"
 
 msgid "Service Complaint"
 msgstr "服务投诉"
 
 msgid "Most Direct"
-msgstr "最直接"
+msgstr "最快路线"
 
 msgid "Schedule will be available soon on the MBTA website."
-msgstr "时刻表将很快在MBTA网站上公布。"
+msgstr "时刻表即将在 MBTA 官网上线。"
 
 msgid "Learn more about filing a complaint"
-msgstr "了解更多关于投诉流程的信息"
+msgstr "详细了解如何提交投诉"
 
 msgid "Swap origin and destination locations"
-msgstr "交换始发地和目的地"
+msgstr "互换出发地与目的地"
 
 msgid "Register your CharlieCard for bike parking"
-msgstr "注册您的查理卡（CharlieCard）即可享受自行车停车服务"
+msgstr "登记 CharlieCard 用于自行车停放"
 
 msgid "Round Trip"
 msgstr "往返"
 
 msgid "View all guides"
-msgstr "查看所有指南"
+msgstr "查看全部指南"
 
 msgid "Outbound Trains Cancelled"
-msgstr "出站列车取消"
+msgstr "出站列车已取消"
 
 msgid "Premium Ride Fare"
-msgstr "高级乘车费用"
+msgstr "Premium Ride 票价"
 
 msgid "alerts at this time"
-msgstr "此时发出警报"
+msgstr "当前通知"
 
 msgid "Get trip suggestions"
-msgstr "获取旅行建议"
+msgstr "获取行程方案"
 
 msgid "Massachusetts Bay Transportation Authority, all rights reserved."
-msgstr "麻省海湾交通管理局，版权所有。"
+msgstr "马萨诸塞湾交通管理局，保留所有权利。"
 
 msgid "to"
-msgstr "到"
+msgstr "至"
 
 msgid "Lynn Ferry"
 msgstr "Lynn Ferry"
 
 msgid "Daily"
-msgstr "日常的"
+msgstr "每日"
 
 msgid "Bikes"
 msgstr "自行车"
 
 msgid "Route %{name}"
-msgstr "路线%{name}"
+msgstr "%{name} 路线"
 
 msgid "Upcoming Departures"
-msgstr "即将进行 出发"
+msgstr "即将发车"
 
 msgid "Timetable"
-msgstr "时间表"
+msgstr "时刻表"
 
 msgid "Sustainability"
-msgstr "可持续性"
+msgstr "可持续发展"
 
 msgid "Fare Types"
-msgstr "票价类型"
+msgstr "票种"
 
 msgid "Monthly Local Bus Pass"
-msgstr "月票 本地巴士 通票"
+msgstr "本地巴士月票"
 
 msgid "Schedule Change"
 msgstr "时刻表变更"
 
 msgid "accessible spots"
-msgstr "无障碍设施"
+msgstr "无障碍泊位"
 
 msgid "Payment Methods"
 msgstr "支付方式"
 
 msgid "Get Service Updates"
-msgstr "获取服务更新"
+msgstr "获取服务通知"
 
 msgid "Interzone %{zone}"
-msgstr "区域间%{zone}"
+msgstr "跨区 %{zone}"
 
 msgid "Learn more about reduced fares and eligibility"
-msgstr "了解有关减价票和资格的更多信息"
+msgstr "详细了解优惠票价及申领资格"
 
 msgid "Safety"
 msgstr "安全"
 
 msgid "View"
-msgstr "看法"
+msgstr "查看"
 
 msgid "Arriving by %{time}"
-msgstr "到达时间： %{time}"
+msgstr "将在 %{time} 前抵达"
 
 msgid "This station does not have parking."
-msgstr "这家商店没有停车场。"
+msgstr "该车站未设停车场。"
 
 msgid "If you'd like us to give you a call, please give us the best number where we can reach you."
-msgstr "如果您希望我们给您打电话，请提供我们能联系到您的最佳电话号码。"
+msgstr "如果您希望我们致电回复，请提供便于联系您的号码。"
 
 msgid "Origin or destination location is outside of our service area"
-msgstr "出发地或目的地超出我们的服务区域。"
+msgstr "出发地或目的地超出服务范围"
 
 msgid "The Customer Engagement Coordinator in System-Wide Accessibility & Customer Liaison for The RIDE are responsible for coordinating the resolutions of ADA/Accessibility complaints once they are received."
-msgstr "The RIDE的全系统无障碍和无障碍联络中的无障碍参与协调员负责在收到 ADA/无障碍投诉后协调解决方案。"
+msgstr "The RIDE 全系统无障碍与客户联络组的客户协调专员，负责接收 ADA/无障碍投诉并跟进协调处置。"
 
 msgid "Thank you for submitting your feedback. Our Customer Support team will review your comments soon."
-msgstr "感谢您提交反馈意见。我们的客户支持团队将尽快查看您的评论。"
+msgstr "感谢您提交反馈。Customer Support 团队将尽快处理您的留言。"
 
 msgid "Similar trips depart at %{times}"
-msgstr "类似行程于%{times}出发"
+msgstr "相近行程于 %{times} 发车"
 
 msgid "Learn more about MBTA fares"
-msgstr "了解更多关于MBTA票价的信息"
+msgstr "详细了解 MBTA 票价"
 
 msgid "Similar trip arrives at %{time}"
-msgstr "类似行程到达%{time}"
+msgstr "相近行程于 %{time} 抵达"
 
 msgid "Digital displays and automated announcements that share key route and stop info"
-msgstr "共享主要线路和停靠信息的数字显示器和自动广播"
+msgstr "展示路线与站点核心信息的电子显示屏及自动播报系统"
 
 msgid "Snow Shoveling"
-msgstr "铲雪"
+msgstr "除雪作业"
 
 msgid "Monthly"
 msgstr "月票"
 
 msgid "PDF Schedules"
-msgstr "PDF表时刻"
+msgstr "PDF 时刻表"
 
 msgid "Upcoming Changes"
-msgstr "即将进行变更"
+msgstr "即将调整"
 
 msgid "%{sdate} %{stime} - %{edate} %{etime}"
 msgstr "%{sdate} %{stime} - %{edate} %{etime}"
 
 msgid "The interactive timetable for"
-msgstr "交互式时间表"
+msgstr "交互式时刻表适用于"
 
 msgid "Please enter an address that is within 100 miles of an MBTA service area."
-msgstr "请输入距离 MBTA 服务区域 100 英里以内的地址。"
+msgstr "请输入距离 MBTA 服务范围 100 英里以内的地址。"
 
 msgid "Bad grouped fare card data"
-msgstr "错误的团体票价卡数据"
+msgstr "分组票价卡数据异常"
 
 msgid "View all news"
-msgstr "查看所有新闻"
+msgstr "查看全部资讯"
 
 msgid "See Something, Say Something"
-msgstr "发现异常，立即报告"
+msgstr "发现异常，及时上报"
 
 msgid "About"
 msgstr "关于"
 
 msgid "Bus Stop Changes"
-msgstr "巴士站变更"
+msgstr "巴士站点调整"
 
 msgid "Financials"
-msgstr "财务"
+msgstr "财务信息"
 
 msgid "Complaint"
 msgstr "投诉"
@@ -1780,22 +1780,22 @@ msgid "Our Work"
 msgstr "我们的工作"
 
 msgid "Fill out the form"
-msgstr "填写表格"
+msgstr "填写表单"
 
 msgid "Normal Service"
-msgstr "正常服务"
+msgstr "运营正常"
 
 msgid " on the "
 msgstr " 在 "
 
 msgid "Lobby inside Back Bay station"
-msgstr "Back Bay车站内的大堂"
+msgstr "Back Bay 车站内大厅"
 
 msgid "Employee Complaint"
 msgstr "员工投诉"
 
 msgid "%{count} alerts"
-msgstr "%{count}警报"
+msgstr "%{count} 条通知"
 
 msgid "Both Directions"
 msgstr "双向"
@@ -1807,70 +1807,70 @@ msgid "Engineering Design Standards"
 msgstr "工程设计标准"
 
 msgid "Senior CharlieCard or TAP ID"
-msgstr "老年人查理卡或TAP ID"
+msgstr "老年人 CharlieCard 或 TAP ID"
 
 msgid "News"
-msgstr "消息"
+msgstr "新闻"
 
 msgid "Continue"
 msgstr "继续"
 
 msgid "timetable"
-msgstr "时间表"
+msgstr "时刻表"
 
 msgid "Invalid Fare"
-msgstr "无效票价"
+msgstr "票价无效"
 
 msgid "'Walking distance'"
-msgstr "步行距离"
+msgstr "“步行距离”"
 
 msgid "This page is no longer in service."
-msgstr "此页面已停止使用。"
+msgstr "该页面已停用。"
 
 msgid "Commuter Rail Monthly Pass"
-msgstr "通勤铁路月票 通票"
+msgstr "通勤铁路月票"
 
 msgid "%{rating} Schedules, ends %{date}"
-msgstr "%{rating}时刻表，结束%{date}"
+msgstr "%{rating} 时刻表，结束时间 %{date}"
 
 msgid "Minutes"
 msgstr "分钟"
 
 msgid "Sunday schedules"
-msgstr "周日表时刻"
+msgstr "周日时刻表"
 
 msgid "Loading schedules for selected service"
-msgstr "正在加载所选服务的时刻表"
+msgstr "正在加载所选线路时刻表"
 
 msgid "We can only provide trip data for the %{rating} schedule, valid until %{end_date}."
-msgstr "我们只能提供%{rating}时刻表的行程数据，有效期至%{end_date} 。"
+msgstr "我们仅可提供 %{rating} 班次行程数据，有效期至 %{end_date}。"
 
 msgid "Northbound"
 msgstr "北行"
 
 msgid "Via"
-msgstr "通过"
+msgstr "经由"
 
 msgid "Managed by"
-msgstr "由……管理"
+msgstr "管理方"
 
 msgid "Get a CharlieCard"
-msgstr "办一张查理卡"
+msgstr "申领 CharlieCard"
 
 msgid "Holiday Schedules"
-msgstr "假期表时刻"
+msgstr "节假日时刻表"
 
 msgid "Waiting for results"
-msgstr "等待结果"
+msgstr "等待查询结果"
 
 msgid "Clickable graphic for User Guides"
-msgstr "用户可点击的图形指南"
+msgstr "用户指南可点击图示"
 
 msgid "Check"
 msgstr "查看"
 
 msgid "Skip to main content"
-msgstr "转向主要内容"
+msgstr "跳转至主要内容"
 
 msgid "Customer Support"
 msgstr "客户支持"
@@ -1879,19 +1879,19 @@ msgid " schedule and map"
 msgstr " 时刻表和地图"
 
 msgid "Mini high level platform to provide level boarding to certain cars in a train set"
-msgstr "迷你高站台为列车组中的某些车厢提供平整的登车通道。"
+msgstr "小型高站台，支持列车指定车厢平层登车"
 
 msgid "Monday - Friday"
-msgstr "周一至周五"
+msgstr "星期一至星期五"
 
 msgid "a crew member"
-msgstr "一名船员"
+msgstr "工作人员"
 
 msgid "Christmas Day"
 msgstr "圣诞节"
 
 msgid "Contact the Transit Police"
-msgstr "请联系交通警察"
+msgstr "联系交通警察"
 
 msgid "Fares"
 msgstr "票价"
@@ -1903,28 +1903,28 @@ msgid "Admins Only"
 msgstr "仅限管理员"
 
 msgid "timetable for"
-msgstr "时间表"
+msgstr "时刻表"
 
 msgid "%{date} at %{start_time} - %{end_time}"
-msgstr "%{date}在%{start_time} - %{end_time}"
+msgstr "%{date} %{start_time} - %{end_time}"
 
 msgid "inbound"
 msgstr "进站"
 
 msgid "There are no high priority"
-msgstr "没有高优先级事项"
+msgstr "无高优先级"
 
 msgid "Learn more about parking at the T"
-msgstr "了解更多关于地铁站停车的信息"
+msgstr "了解 T 站内停车相关信息"
 
 msgid "Call Us"
 msgstr "致电我们"
 
 msgid "Most popular fares"
-msgstr "最受欢迎的票价"
+msgstr "热门票价"
 
 msgid "Schedule information for MBTA subway lines in Greater Boston, including real-time updates and arrival predictions."
-msgstr "大波士顿地区 MBTA 地铁线路时刻表信息，包括实时更新和到站预测。"
+msgstr "大波士顿地区 MBTA 地铁线路时刻表，包含实时更新与到站预判。"
 
 msgid "Subway Map"
 msgstr "地铁线路图"
@@ -1936,28 +1936,28 @@ msgid "boat"
 msgstr "船"
 
 msgid " at this time."
-msgstr " 此时。"
+msgstr " 目前。"
 
 msgid "Crosstown"
-msgstr "克罗斯敦"
+msgstr "跨城线路"
 
 msgid "Note:"
-msgstr "注意："
+msgstr "备注："
 
 msgid "Or,"
-msgstr "或者，"
+msgstr "或者"
 
 msgid "Pages"
-msgstr "页"
+msgstr "页面"
 
 msgid "Mobile Ticketing"
-msgstr "手机车票"
+msgstr "手机购票"
 
 msgid "MBTA YouTube"
 msgstr "MBTA YouTube"
 
 msgid "Stations and Stops"
-msgstr "车站和站点"
+msgstr "车站与站点"
 
 msgid "Monday"
 msgstr "星期一"
@@ -1966,28 +1966,28 @@ msgid "Contact numbers"
 msgstr "联系电话"
 
 msgid "%{min} – %{max} minutes"
-msgstr "%{min} – %{max}分钟"
+msgstr "%{min}–%{max} 分钟"
 
 msgid "There are no other"
 msgstr "没有其他"
 
 msgid "View available escalators."
-msgstr "查看可用的自动扶梯。"
+msgstr "查查看可用自动扶梯。"
 
 msgid " for the "
-msgstr " 为了 "
+msgstr " 为该 "
 
 msgid "%{rating} Schedules, starts %{date}"
-msgstr "%{rating}时刻表，开始于%{date}"
+msgstr "%{rating} 时刻表，开始时间 %{date}"
 
 msgid "More from "
-msgstr "更多内容 "
+msgstr "更多来自 "
 
 msgid "some"
-msgstr "一些"
+msgstr "部分"
 
 msgid "Learn more about accessibility on the T"
-msgstr "了解有关地铁方便的更多信息"
+msgstr "详细了解 T 的无障碍服务"
 
 msgid "Terms of Use"
 msgstr "使用条款"
@@ -1996,19 +1996,19 @@ msgid "Samsung Pay"
 msgstr "Samsung Pay"
 
 msgid "Create an Account"
-msgstr "创建一个帐户"
+msgstr "创建账户"
 
 msgid "Least Walking"
 msgstr "步行最少"
 
 msgid "Schedule information for MBTA ferry routes operating in Massachusetts Bay, including downloadable PDFs."
-msgstr "提供马萨诸塞湾地区 MBTA 渡轮航线的时刻表信息，包括可下载的 PDF 文件。"
+msgstr "马萨诸塞湾 MBTA 渡轮路线时刻表，提供可下载 PDF 文件。"
 
 msgid "Try searching for what you're looking for below."
-msgstr "请尝试在下方搜索您要查找的内容。"
+msgstr "可在下方搜索您需要的内容。"
 
 msgid "Suggest a Retailer"
-msgstr "推荐零售商"
+msgstr "推荐合作商户"
 
 msgid "Important Links"
 msgstr "重要链接"
@@ -2017,133 +2017,133 @@ msgid "Meeting Info"
 msgstr "会议信息"
 
 msgid "%{rating} Planned Work"
-msgstr "%{rating}计划工作"
+msgstr "%{rating} 计划施工"
 
 msgid "Typically more than 66% of seats are available and distancing is possible (~0-2 people per row)"
-msgstr "通常情况下，超过 66% 的座位可用，并且可以保持社交距离（每排约 0-2 人）。"
+msgstr "空余座位通常超过 66%，可保持间距（每排约 0–2 人）"
 
 msgid "Flag Stop"
-msgstr "旗停"
+msgstr "招手停靠站"
 
 msgid "Stops"
-msgstr "停止"
+msgstr "停靠站"
 
 msgid "requires"
 msgstr "需要"
 
 msgid "Route %{route}"
-msgstr "路线%{route}"
+msgstr "%{route} 路线"
 
 msgid "Recent News on the T"
-msgstr "地铁最新消息"
+msgstr "T 近期资讯"
 
 msgid "There is currently no scheduled %{route_name}."
-msgstr "目前没有已安排的%{route_name} 。"
+msgstr "当前暂无排定的 %{route_name} 班次。"
 
 msgid "Stops Skipped"
-msgstr "停止 绕行"
+msgstr "跳站不停"
 
 msgid "Unknown"
 msgstr "未知"
 
 msgid "Charlie Retailer"
-msgstr "查理零售商"
+msgstr "Charlie 零售网点"
 
 msgid "%{route_name} to %{headsign}"
-msgstr "%{route_name}到%{headsign}"
+msgstr "从%{route_name} 到 %{headsign}"
 
 msgid "Depart"
 msgstr "出发"
 
 msgid "Comment"
-msgstr "评论"
+msgstr "意见"
 
 msgid "Monday thru Friday"
-msgstr "周一至周五"
+msgstr "星期一至星期五"
 
 msgid "Routes With High Priority Alerts"
-msgstr "高优先级警报路线"
+msgstr "含高优先级通知的路线"
 
 msgid "Escalator (up and down)"
-msgstr "自动扶梯（上下）"
+msgstr "自动扶梯（上下行）"
 
 msgid "Elevator Closures"
 msgstr "电梯关闭"
 
 msgid "Please enter a valid vehicle number with numeric characters only."
-msgstr "请输入有效的车辆号码，仅限数字。"
+msgstr "请输入有效的车辆编号，仅可填写数字。"
 
 msgid "Adult"
 msgstr "成人"
 
 msgid "We're asking the public to help guide our decisions as we roll out the Fare Transformation project over the next several years."
-msgstr "在未来几年推行票价改革项目的过程中，我们希望公众能够帮助我们做出正确的决定。"
+msgstr "我们将在未来数年推进票价转型项目，现面向公众征集意见，辅助项目决策。"
 
 msgid "Learn what happens after you file a complaint"
-msgstr "了解提交投诉后会发生什么。"
+msgstr "了解投诉提交后的处理流程"
 
 msgid "Commuter Rail Positive Train Control"
-msgstr "通勤铁路正线控制系统"
+msgstr "通勤铁路列车主动控制系统"
 
 msgid "There are no updates at this time."
-msgstr "目前暂无更新信息。"
+msgstr "目前暂无更新。"
 
 msgid "Privacy Policy"
-msgstr "隐私权政策"
+msgstr "隐私政策"
 
 msgid "Business"
-msgstr "商业"
+msgstr "商务"
 
 msgid "Cancelled"
 msgstr "已取消"
 
 msgid "Changes"
-msgstr "变化"
+msgstr "调整"
 
 msgid "towards"
-msgstr "向"
+msgstr "往"
 
 msgid "Enter keyword(s)"
 msgstr "输入关键词"
 
 msgid "Learn more about fare prices, pass types, and how to pay your fare on the T."
-msgstr "了解更多关于地铁票价、通票类型以及如何支付车费的信息。"
+msgstr "详细了解 T 的票价、通票类型以及乘车付费方式。"
 
 msgid "Order Monthly Passes"
-msgstr "订购月票 通票"
+msgstr "订购月票"
 
 msgid "Expect Delays"
 msgstr "预计延误"
 
 msgid "to find your polling place, and then use the"
-msgstr "找到你的投票地点，然后使用"
+msgstr "查询投票地点，然后使用"
 
 msgid "We want to make sure we're building a retail network that works for you. You can share your feedback using the form below."
-msgstr "我们希望确保我们构建的零售网络能够为您服务。您可以使用下面的表格分享您的反馈意见。"
+msgstr "我们致力于打造贴合乘客需求的票务零售网络。您可以通过下方表单提交反馈。"
 
 msgid "Elevators at %{name}"
-msgstr "电梯位于%{name}"
+msgstr "%{name} 的电梯"
 
 msgid "Past Changes"
-msgstr "过去的变化"
+msgstr "历史变更"
 
 msgid "Origin location is not close enough to any transit stops"
-msgstr "出发地距离任何公交站点都太远。"
+msgstr "出发地距离所有公交站点均较远"
 
 msgid "View All Contact Numbers"
-msgstr "查看所有联系电话"
+msgstr "查看全部联系电话"
 
 msgid "No events"
-msgstr "无事件"
+msgstr "暂无活动"
 
 msgid "1-Day Pass"
-msgstr "1日通票"
+msgstr "1 日通票"
 
 msgid "north"
 msgstr "北"
 
 msgid "People walking towards Green Line train inside North Station"
-msgstr "在North Station内，人们正走向Green Line列车。"
+msgstr "North Station 站内，乘客走向 Green Line 列车"
 
 msgid "View available elevators."
 msgstr "查看可用电梯。"
@@ -2155,31 +2155,31 @@ msgid "Upcoming"
 msgstr "即将进行"
 
 msgid "Find Your Polling Place"
-msgstr "查找您的投票地点"
+msgstr "查询投票地点"
 
 msgid "Trip Type"
-msgstr "旅行类型"
+msgstr "行程类型"
 
 msgid "Service is running as expected"
-msgstr "服务运行正常"
+msgstr "运营正常"
 
 msgid "Live service alerts for all MBTA transportation modes, including subway, bus, Commuter Rail, and ferry. Updates on delays, construction, elevator outages, and more."
-msgstr "针对所有 MBTA 交通方式的实时服务警报，包括地铁、巴士、通勤铁路和渡轮。 睡眠、建筑施工、电梯停运等方面的最新情况。"
+msgstr "MBTA 全交通方式的实时服务通知，覆盖地铁、巴士、通勤铁路与渡轮。包含延误、施工、电梯停运等各类动态。"
 
 msgid "Suspension"
-msgstr "暂停"
+msgstr "暂停运营"
 
 msgid "Escalators at %{name}"
-msgstr "扶梯位于%{name}"
+msgstr "%{name} 的自动扶梯"
 
 msgid "Walking directions only"
-msgstr "仅步行路线"
+msgstr "仅提供步行线路"
 
 msgid ", cash, or "
-msgstr "现金，或 "
+msgstr "、现金，或 "
 
 msgid "Find out how to get involved"
-msgstr "了解如何参与"
+msgstr "了解参与方式"
 
 msgid "Long ramp"
 msgstr "长坡道"
@@ -2188,22 +2188,22 @@ msgid "Schedule for"
 msgstr "时刻表"
 
 msgid "Monday to Friday"
-msgstr "周一至周五"
+msgstr "星期一至星期五"
 
 msgid "Origin location is outside of our service area"
-msgstr "始发地位于我们的服务区域之外"
+msgstr "出发地超出服务范围"
 
 msgid "website"
 msgstr "网站"
 
 msgid "Emergency Contacts"
-msgstr "紧急情况 联系方式"
+msgstr "紧急联系方式"
 
 msgid "Planned Work"
-msgstr "计划工作"
+msgstr "计划施工"
 
 msgid "We're expanding our network of places where riders can get or load a CharlieCard and purchase passes."
-msgstr "我们正在扩大乘客可以办理或充值 CharlieCard 以及购买通票的地点网络。"
+msgstr "我们正在拓展网点，方便乘客申领、充值 CharlieCard 以及购买通票。"
 
 msgid "All Inbound Trains"
 msgstr "所有进站列车"
@@ -2212,28 +2212,28 @@ msgid "Station Issue"
 msgstr "车站问题"
 
 msgid "Plan Your Journey"
-msgstr "规划您的旅程"
+msgstr "规划行程"
 
 msgid "Stop Move"
 msgstr "站点迁移"
 
 msgid "View PDF Timetable"
-msgstr "查看PDF时间表"
+msgstr "查看 PDF 时刻表"
 
 msgid "report an issue"
 msgstr "报告问题"
 
 msgid "Commuter Rail "
-msgstr "通勤火车 "
+msgstr "Commuter Rail "
 
 msgid "Your Polling Place"
-msgstr "您的投票站"
+msgstr "您的投票地点"
 
 msgid "Get directions to this parking facility"
-msgstr "获取前往此停车场的路线"
+msgstr "获取前往该停车场的线路"
 
 msgid "%{date} is outside of our current schedule."
-msgstr "%{date}不在我们当前的时刻表之内。"
+msgstr "%{date} 不在当前时刻表范围内。"
 
 msgid "Error"
 msgstr "错误"
@@ -2257,22 +2257,22 @@ msgid "Silver Line"
 msgstr "Silver Line"
 
 msgid "%{date} until further notice"
-msgstr "%{date}直至另行通知"
+msgstr "%{date}，直至另行通知"
 
 msgid "Destination location is not close enough to any transit stops"
-msgstr "目的地距离任何公交站点都太远。"
+msgstr "目的地距离所有公交站点均较远"
 
 msgid "many"
 msgstr "许多"
 
 msgid "Search MBTA.com"
-msgstr "搜索 MBTA.com"
+msgstr "在 MBTA.com 搜索"
 
 msgid "Few Seats Available"
-msgstr "座位有限"
+msgstr "剩余座位不多"
 
 msgid "Know a local store owner who might be interested in joining our retail network? Suggest a retailer and we'll reach out to them on your behalf."
-msgstr "您认识有兴趣加入我们零售网络的本地店主吗？请推荐一家零售商，我们将代表您与他们联系。"
+msgstr "您是否认识有意加入我们零售网点合作的本地店主？欢迎您推荐商户，我们将代表您与其联系。"
 
 msgid "Enter a destination location"
 msgstr "输入目的地"
@@ -2281,52 +2281,52 @@ msgid "arrived at"
 msgstr "到达"
 
 msgid "Track Boarding Change"
-msgstr "轨道登机变更"
+msgstr "登车轨道调整"
 
 msgid "Destination location is outside of our service area"
-msgstr "目的地位于我们的服务区域之外"
+msgstr "目的地不在服务范围内"
 
 msgid "%{name} Commuter Rail"
-msgstr "%{name}通勤铁路"
+msgstr "%{name} 通勤铁路"
 
 msgid "Enter the station"
 msgstr "进入车站"
 
 msgid "Learn more about ferry accessibility"
-msgstr "了解更多关于渡轮无障碍设施的信息"
+msgstr "详细了解渡轮无障碍服务"
 
 msgid "Updates"
 msgstr "更新"
 
 msgid "Write to Us"
-msgstr "请写信给我们"
+msgstr "联系我们"
 
 msgid "Please select at least one mode of transit."
-msgstr "请至少选择一种出行方式。"
+msgstr "请至少选择一种交通方式。"
 
 msgid "Fares differ between Hingham/Hull Ferries & Charlestown Ferries. Refer to the information below:"
-msgstr "Hingham / Hull渡轮和Charlestown渡轮之间的票价有所不同。 请参考以下信息："
+msgstr "Hingham/Hull 渡轮与 Charlestown 渡轮票价不同。请参阅以下信息："
 
 msgid "Better Bus Project"
-msgstr "更好的巴士项目"
+msgstr "优化巴士项目"
 
 msgid "Hard right"
-msgstr "极右翼"
+msgstr "急右转"
 
 msgid "Find a Store Near You"
-msgstr "查找您附近的门店"
+msgstr "查找附近网点"
 
 msgid "%{avg} minutes"
-msgstr "%{avg}分钟"
+msgstr "%{avg} 分钟"
 
 msgid "Posted on"
 msgstr "发布于"
 
 msgid "This station does not have escalators."
-msgstr "这家商店没有自动扶梯。"
+msgstr "该车站未设置自动扶梯。"
 
 msgid "Please enter your first name to continue."
-msgstr "请输入您的名字以继续。"
+msgstr "请输入名字后继续。"
 
 msgid "Shuttles"
 msgstr "摆渡巴士"
@@ -2338,37 +2338,37 @@ msgid "Server issue"
 msgstr "服务器问题"
 
 msgid "This stop does not have fare vending machines, but you can purchase fares at a"
-msgstr "本站没有自动售票机，但您可以在车站购买车票。"
+msgstr "本站未设自动售票机，如需购票，您可以前往"
 
 msgid "See all press releases"
-msgstr "查看所有新闻稿"
+msgstr "查看全部新闻稿"
 
 msgid "onto"
-msgstr "到"
+msgstr "登上"
 
 msgid "Secretary of State's official site"
-msgstr "State官方网站"
+msgstr "州务卿官方网站"
 
 msgid "or complete the feedback form on this page."
-msgstr "或者填写此页面上的反馈表。"
+msgstr "或填写本页反馈表单。"
 
 msgid "Cancellations"
 msgstr "取消"
 
 msgid "There are no "
-msgstr "没有 "
+msgstr "无 "
 
 msgid " Trains depart from Foxboro 30 minutes after conclusion of events"
-msgstr " 活动结束后30分钟，列车将从Foxboro出发。"
+msgstr " 活动结束后 30 分钟，列车从 Foxboro 发车"
 
 msgid "Lost & Found"
 msgstr "失物招领"
 
 msgid "Seat Availability"
-msgstr "座位供应情况"
+msgstr "座位余量"
 
 msgid "the MBTA's home page"
-msgstr "MBTA主页"
+msgstr "MBTA 主页"
 
 msgid "Reduced Fares"
 msgstr "优惠票价"
@@ -2386,10 +2386,10 @@ msgid "Station Accessibility"
 msgstr "车站无障碍设施"
 
 msgid "Fare Transformation"
-msgstr "票价转换"
+msgstr "票价改革"
 
 msgid "Members of the press can request to join our media list by emailing "
-msgstr "媒体成员可以通过发送电子邮件申请加入我们的媒体名单。 "
+msgstr "媒体人员可发送邮件申请加入媒体通讯录 "
 
 msgid "MBTA Facebook"
 msgstr "MBTA Facebook"
@@ -2398,25 +2398,25 @@ msgid "Wednesday"
 msgstr "星期三"
 
 msgid "Service Continues Until %{end_of_service}"
-msgstr "服务持续至%{end_of_service}"
+msgstr "运营持续至 %{end_of_service}"
 
 msgid "There are no"
-msgstr "没有"
+msgstr "无"
 
 msgid "Most, but not all, MBTA docks are accessible to riders with disabilities. Based on the tide level and the type of vessel used for travel, you may encounter significant slopes and narrow walkways, even at accessible docks. At all docks, wait until a crew member tells you it is safe to proceed."
-msgstr "大多数（但不是全部）MBTA 码头都易于通过残障进行上升。 根据潮汐水位和航行所用船只的类型，即使在无障碍码头，您也可能会遇到较大的坡度和狭窄的通道。在所有码头，请等待船员告知您可以安全通行后再继续前进。"
+msgstr "MBTA 大部分码头支持残障乘客无障碍通行，并非全部码头均可。受潮位与船型影响，即便在无障碍码头，也可能遇到陡坡与狭窄通道。在所有码头，请等候工作人员告知安全后再通行。"
 
 msgid "ADA/Accessibility Complaints"
-msgstr "ADA/无障碍投诉"
+msgstr "ADA/无障碍相关投诉"
 
 msgid "2 areas where wheeled mobility devices can be secured"
-msgstr "2 个可以保护轮式助行设备的区域"
+msgstr "2 处可固定轮式助行设备的位置"
 
 msgid "Related Service Alerts"
-msgstr "相关服务警报"
+msgstr "相关服务通知"
 
 msgid "24 hours, 7 days a week"
-msgstr "每周 7 天，每天 24 小时"
+msgstr "全天 24 小时，每周 7 天"
 
 msgid "or "
 msgstr "或 "
@@ -2431,19 +2431,19 @@ msgid "School days only"
 msgstr "仅上学日运营"
 
 msgid "Fare Retail Locations"
-msgstr "票价零售地点"
+msgstr "票务零售点"
 
 msgid "There are no other commuter rail alerts at this time."
-msgstr "目前没有其他通勤铁路警报。"
+msgstr "目前暂无其他通勤铁路通知。"
 
 msgid "Service Alerts"
-msgstr "服务警报"
+msgstr "服务通知"
 
 msgid "south"
 msgstr "南"
 
 msgid "Careers"
-msgstr "职业生涯"
+msgstr "职业机会"
 
 msgid "total parking spots"
 msgstr "停车位总数"
@@ -2461,223 +2461,223 @@ msgid "Credit/debit cards"
 msgstr "信用卡/借记卡"
 
 msgid "View Bio"
-msgstr "查看个人简介"
+msgstr "查看简介"
 
 msgid "Plan an accessible trip"
-msgstr "计划一次无障碍旅行"
+msgstr "规划无障碍行程"
 
 msgid "Exit the station"
-msgstr "离开车站"
+msgstr "出站"
 
 msgid "Fare Policy"
 msgstr "票价政策"
 
 msgid "Parking Closure"
-msgstr "停车场关闭"
+msgstr "停车场停用"
 
 msgid "stop"
-msgstr "停止"
+msgstr "停靠站"
 
 msgid "Arriving"
-msgstr "到达"
+msgstr "即将抵达"
 
 msgid "ADA Ride Fare"
-msgstr "ADA乘车费用"
+msgstr "ADA Ride 票价"
 
 msgid "Change Date"
 msgstr "更改日期"
 
 msgid "Search the MBTA"
-msgstr "搜索 MBTA"
+msgstr "在 MBTA 站内搜索"
 
 msgid "Schedule information for MBTA subway, bus, Commuter Rail, and ferry in the Greater Boston region, including real-time updates and arrival predictions."
-msgstr "大波士顿地区 MBTA 地铁、巴士、通勤铁路 和 渡轮 的时刻表信息，包括实时更新和抵达预测。"
+msgstr "大波士顿地区 MBTA 地铁、巴士、通勤铁路、渡轮时刻表，包含实时更新与到站预判。"
 
 msgid "Updated: "
 msgstr "更新： "
 
 msgid "Add event to calendar"
-msgstr "将事件添加到日历"
+msgstr "将活动添加到日历"
 
 msgid "Covered bike racks"
-msgstr "带顶棚的自行车架"
+msgstr "带顶棚自行车停放架"
 
 msgid "Sorry! We missed your stop."
-msgstr "对不起！我们错过了您的站点。"
+msgstr "抱歉！车辆错过了您的下车站点。"
 
 msgid "Saturday"
-msgstr "周六"
+msgstr "星期六"
 
 msgid "All Trains Cancelled"
-msgstr "所有列车取消"
+msgstr "所有列车均已取消"
 
 msgid "Ended"
-msgstr "结束"
+msgstr "已结束"
 
 msgid "Commuter Rail Fares"
 msgstr "通勤铁路票价"
 
 msgid "%{mode1} and %{mode2}"
-msgstr "%{mode1}和%{mode2}"
+msgstr "%{mode1} 和 %{mode2}"
 
 msgid " symbol. Check "
-msgstr " 象征。查看 "
+msgstr " 标识。查看 "
 
 msgid "Travel anywhere on the Blue, Orange, Red, and Green lines for the same price."
-msgstr "乘坐Blue 、 Orange 、 Red和Green线，票价相同。"
+msgstr "Blue、Orange、Red、Green 线路统一票价，不限乘坐区间。"
 
 msgid "%{mode_label} Only"
-msgstr "%{mode_label}仅"
+msgstr "仅限 %{mode_label}"
 
 msgid "Accessible"
 msgstr "无障碍"
 
 msgid "711 for TTY callers;  VRS for ASL callers"
-msgstr "TTY用户请拨打711；ASL用户请拨打VRS。"
+msgstr "TTY 用户请拨打 711； ASL 用户请使用 VRS"
 
 msgid "Sign up for Auto-pay"
-msgstr "注册自动付款"
+msgstr "开通自动扣费"
 
 msgid "Commuter Rail seat availability is regularly updated to reflect a trip's typical ridership based on automated and conductor data from the past 14-30 days."
-msgstr "通勤铁路座位可用性会定期更新，以反映过去 14-30 天的自动和乘务员数据所显示的典型客流量。"
+msgstr "通勤铁路座位余量会定期更新，数据取自过去 14–30 天系统记录与乘务员上报信息，反映该班次常规客流水平。"
 
 msgid "Home"
-msgstr "家"
+msgstr "主页"
 
 msgid "There was a problem loading schedules"
 msgstr "加载时刻表时出现问题"
 
 msgid "Quality, Compliance & Oversight"
-msgstr "质量、合规与监管"
+msgstr "质量、合规与监督"
 
 msgid "reduced fare card"
-msgstr "减价票卡"
+msgstr "减价票乘车卡"
 
 msgid "of more than 30 min"
-msgstr "超过30分钟"
+msgstr "超过 30 分钟"
 
 msgid "Website"
 msgstr "网站"
 
 msgid "Bike Issue"
-msgstr "自行车问题"
+msgstr "自行车相关问题"
 
 msgid "CharlieCards & Tickets"
-msgstr "查理卡和车票"
+msgstr "CharlieCard 与车票"
 
 msgid "Access Issues"
-msgstr "访问问题"
+msgstr "通行问题"
 
 msgid "Service Inquiry"
-msgstr "服务查询"
+msgstr "服务咨询"
 
 msgid "has left"
-msgstr "已离开"
+msgstr "已驶离"
 
 msgid "Icon Key"
-msgstr "图标图例"
+msgstr "图标说明"
 
 msgid "For regular weekday service to Foxboro please visit: "
-msgstr "如需前往Foxboro定期工作日服务，请访问： "
+msgstr "如需查询前往 Foxboro 的常规工作日班次，请访问： "
 
 msgid "Right"
-msgstr "正确的"
+msgstr "右"
 
 msgid "Jump to"
-msgstr "跳转至"
+msgstr "跳至"
 
 msgid "Plan a trip"
-msgstr "计划一次旅行"
+msgstr "规划行程"
 
 msgid "Enter a location"
-msgstr "输入位置"
+msgstr "输入地点"
 
 msgid "and"
 msgstr "和"
 
 msgid "mTicket App"
-msgstr "mTicket App"
+msgstr "mTicket 应用"
 
 msgid "Foxboro Special Event"
-msgstr "Foxboro特别活动"
+msgstr "Foxboro 特别活动班次"
 
 msgid "Other Schedules"
-msgstr "其他时刻"
+msgstr "其他时刻表"
 
 msgid "Bikes Allowed"
-msgstr "允许骑自行车"
+msgstr "可携带自行车"
 
 msgid "All Updates"
-msgstr "所有更新"
+msgstr "全部更新"
 
 msgid "Bicycles Allowed?"
-msgstr "允许骑自行车吗？"
+msgstr "是否允许携带自行车？"
 
 msgid "Today"
-msgstr "今天"
+msgstr "今日"
 
 msgid "Sign Up for Service Alerts"
-msgstr "注册服务"
+msgstr "订阅服务通知"
 
 msgid "Previous"
-msgstr "以前的"
+msgstr "上一页"
 
 msgid "ADA Ride"
-msgstr "ADA乘车"
+msgstr "ADA Ride 无障碍乘车服务"
 
 msgid "Follow the link below to find the number associated with the mode or route where you lost your item."
-msgstr "请点击以下链接查找与您丢失物品的交通方式或路线相关的编号。"
+msgstr "点击下方链接，查询遗失物品所属路线/交通方式对应的联系电话。"
 
 msgid "Members of the public have the right to request copies of MBTA documents, with certain exceptions. Fees apply and may vary depending on the request."
-msgstr "除某些例外情况外，公众有权索取 MBTA 文件的副本。需支付费用，费用可能因具体申请而异。"
+msgstr "公众有权索取 MBTA 文件副本，特定情形除外。需要收取费用，金额视申请而定。"
 
 msgid "Weekends"
 msgstr "周末"
 
 msgid "You can expect a response to most tickets within 5 business days. Certain complaints may require longer investigations, up to 30 days."
-msgstr "大多数车票申请会在 5 个工作日内得到回复。 某些投诉可能需要更长时间的调查，最长可达 30 天。"
+msgstr "多数反馈工单将在 5 个工作日内回复。部分投诉核查周期较长，最长可达 30 天。"
 
 msgid "Fare Options at %{name}"
-msgstr "%{name}处的票价选项"
+msgstr "%{name} 的票价选项"
 
 msgid "Get to Know Us"
 msgstr "了解我们"
 
 msgid "Free Service"
-msgstr "免费服务"
+msgstr "免费班次"
 
 msgid "Loading arrivals..."
-msgstr "正在加载到货信息……"
+msgstr "正在加载到站信息..."
 
 msgid "Seniors"
 msgstr "老年人"
 
 msgid "Disability ID Cards"
-msgstr "残障身份证"
+msgstr "残障人士身份卡"
 
 msgid "No %{group} alerts"
-msgstr "没有%{group}警报"
+msgstr "暂无 %{group} 通知"
 
 msgid "Unscheduled Track"
-msgstr "非计划赛道"
+msgstr "非计划轨道"
 
 msgid "Events"
 msgstr "活动"
 
 msgid "Similar trip departs at %{time}"
-msgstr "类似行程于%{time}出发"
+msgstr "相近行程于 %{time} 发车"
 
 msgid "Logan Express"
-msgstr "洛根快线"
+msgstr "Logan Express"
 
 msgid "Follow @MBTA_CR on Twitter"
-msgstr "请在推特上关注@MBTA_CR"
+msgstr "在 Twitter 上关注 @MBTA_CR"
 
 msgid "MBTA Gift Shop"
-msgstr "MBTA礼品店"
+msgstr "MBTA 礼品店"
 
 msgid "Search for routes, places, information, and more"
-msgstr "搜索路线、地点、信息等"
+msgstr "搜索路线、地点、资讯等"
 
 msgid "MBTA User Guides"
 msgstr "MBTA 用户指南"
@@ -2686,37 +2686,37 @@ msgid "Accessibility Resources"
 msgstr "无障碍资源"
 
 msgid "Learn more about bikes on Commuter Rail"
-msgstr "了解更多关于通勤铁路自行车的信息"
+msgstr "了解更多携带自行车乘坐通勤铁路的规则"
 
 msgid "Transfers"
-msgstr "转会"
+msgstr "换乘"
 
 msgid "Follow @MBTA on Twitter"
-msgstr "请在 Twitter 上关注 @MBTA"
+msgstr "在 Twitter 关注 @MBTA"
 
 msgid "Report Fraud, Waste, or Abuse"
 msgstr "举报欺诈、浪费或滥用行为"
 
 msgid "current"
-msgstr "当前的"
+msgstr "当前"
 
 msgid "View PDF Timetable on the MBTA website."
-msgstr "请在MBTA网站上查看PDF格式的时刻表。"
+msgstr "在 MBTA 官网查看 PDF 时刻表。"
 
 msgid "Performance"
-msgstr "表现"
+msgstr "运营情况"
 
 msgid "see a map of all proposed sales locations"
-msgstr "查看所有拟定销售地点的地图"
+msgstr "查看全部拟设售票网点地图"
 
 msgid " or "
 msgstr " 或 "
 
 msgid "For questions or comments about this press release, please contact"
-msgstr "如有任何关于此新闻稿的问题或意见，请联系我们。"
+msgstr "如对本新闻稿有疑问或意见，请联系"
 
 msgid " It travels along limited stops between Foxboro and either Providence or Downtown Boston (South Station)"
-msgstr " 它沿途停靠站点有限，往返于Foxboro和Providence或波士顿Downtown （ South Station ）之间。"
+msgstr " 列车在 Foxboro 与 Providence 或 Downtown Boston (South Station) 之间运行，中途仅停靠少数车站"
 
 msgid "Earliest Arrival"
 msgstr "最早到达"
@@ -2725,13 +2725,13 @@ msgid "Get Directions"
 msgstr "获取路线"
 
 msgid "Green Line %{branch} Branch"
-msgstr "Green Line %{branch}支线"
+msgstr "Green Line %{branch} 支线"
 
 msgid "Press Releases"
 msgstr "新闻稿"
 
 msgid "Take the elevator"
-msgstr "乘电梯"
+msgstr "乘坐电梯"
 
 msgid "Ferry"
 msgstr "渡轮"
@@ -2743,13 +2743,13 @@ msgid "Cancel"
 msgstr "取消"
 
 msgid "paper ferry ticket"
-msgstr "纸质渡轮车票"
+msgstr "纸质渡轮票"
 
 msgid "Hard left"
-msgstr "极左"
+msgstr "急左转"
 
 msgid "PDF Upcoming"
-msgstr "PDF即将进行"
+msgstr "即将上线 PDF 文件"
 
 msgid "Search"
 msgstr "搜索"
@@ -2758,7 +2758,7 @@ msgid "View Previous"
 msgstr "查看上一页"
 
 msgid "If you provided your contact info, check your email for a confirmation with an incident number. If you don't receive a confirmation within 10 minutes, try submitting your feedback again or call us at"
-msgstr "如果您提供了联系方式，请查看您的电子邮件，您会收到一封包含事件编号的确认邮件。如果您在 10 分钟内没有收到确认信息，请尝试再次提交反馈或致电我们。"
+msgstr "如果您填写了联系方式，请查收邮件，内含带事件编号的确认回执。如果您在 10 分钟内未收到回执，请重新提交反馈或致电"
 
 msgid "Routes"
 msgstr "路线"
@@ -2767,133 +2767,133 @@ msgid "Related Files"
 msgstr "相关文件"
 
 msgid "Bus Beginner's Guide"
-msgstr "巴士初学者指南"
+msgstr "巴士搭乘新手指南"
 
 msgid "Bus"
 msgstr "巴士"
 
 msgid "MBTA Paratransit Program"
-msgstr "MBTA 辅助客运系统计划"
+msgstr "MBTA 辅助客运服务项目"
 
 msgid "Subway Beginner's Guide"
 msgstr "地铁新手指南"
 
 msgid "Follow signs"
-msgstr "遵循指示牌"
+msgstr "请沿指示牌前行"
 
 msgid "MBTA Transit Police"
-msgstr "MBTA交通警察"
+msgstr "MBTA 交通警察"
 
 msgid "MBTA.com Latest News"
-msgstr "MBTA.com 最新消息"
+msgstr "MBTA.com 最新资讯"
 
 msgid " is on the way to "
 msgstr " 正在前往 "
 
 msgid "Onboard ramps at the front door of each bus"
-msgstr "每辆巴士前门都设有登车坡道。"
+msgstr "每辆巴士前门配备车载登车坡道"
 
 msgid "Eastbound"
 msgstr "东行"
 
 msgid "We weren't able to find a polling place for your address. You can also visit the"
-msgstr "我们未能找到您所在地址的投票站。您也可以访问"
+msgstr "未能查询到您地址对应的投票站。您也可以访问"
 
 msgid "Subway One-Way"
-msgstr "单地铁程票"
+msgstr "地铁单程票"
 
 msgid "Systemwide"
 msgstr "全系统"
 
 msgid "Report an elevator issue"
-msgstr "报告电梯故障"
+msgstr "报告电梯问题"
 
 msgid "Not accessible"
-msgstr "不方便"
+msgstr "不支持无障碍通行"
 
 msgid "Subway Fares"
 msgstr "地铁票价"
 
 msgid "Track Change"
-msgstr "轨道变换"
+msgstr "轨道变更"
 
 msgid "View all events"
-msgstr "查看所有活动"
+msgstr "查看全部活动"
 
 msgid "Load more"
 msgstr "加载更多"
 
 msgid "View Alerts"
-msgstr "查看警报"
+msgstr "查看通知"
 
 msgid "Child under 3"
-msgstr "3岁以下儿童"
+msgstr "3 岁以下儿童"
 
 msgid "Train scheduled to board from %{platform} at %{station}"
-msgstr "计划从%{platform}开往上车的列车将于%{station}时刻从"
+msgstr "列车计划于 %{station} 在 %{platform} 轨道登车"
 
 msgid "MBTA Fares"
-msgstr "MBTA票价"
+msgstr "MBTA 票价"
 
 msgid "Agenda"
 msgstr "议程"
 
 msgid "Sorry. We had trouble uploading your image. Please try again."
-msgstr "对不起。上传您的图片时遇到问题。请重试。"
+msgstr "抱歉。我们在上传您的图片时遇到了问题。请您重试。"
 
 msgid "TAlerts/Countdowns/Apps"
-msgstr "提醒/倒计时/应用"
+msgstr "TAlerts/到站倒计时/应用"
 
 msgid "Notes"
-msgstr "笔记"
+msgstr "备注"
 
 msgid "The Ride"
-msgstr "旅程"
+msgstr "The Ride"
 
 msgid "Escalator (down only)"
-msgstr "扶梯（仅下行）"
+msgstr "自动扶梯（仅下行）"
 
 msgid "Search for a stop or station"
-msgstr "查找站点或车站"
+msgstr "搜索站点或车站"
 
 msgid "See all user guides"
-msgstr "查看所有用户指南"
+msgstr "查看全部用户指南"
 
 msgid "Change Direction of Trip."
-msgstr "改变行程方向。"
+msgstr "更改行程方向。"
 
 msgid "Massachusetts Bay Transportation Authority"
 msgstr "马萨诸塞湾交通管理局"
 
 msgid "The "
-msgstr "这 "
+msgstr "该 "
 
 msgid "MBTA fare vending machines"
 msgstr "MBTA 自动售票机"
 
 msgid "MBTA Twitter"
-msgstr "MBTA 推特"
+msgstr "MBTA Twitter"
 
 msgid "Learn more about this project"
-msgstr "了解更多关于此项目的信息"
+msgstr "了解有关此项目的更多信息"
 
 msgid "Thursday"
 msgstr "星期四"
 
 msgid "Now at %{stop_name}"
-msgstr "现在在%{stop_name}"
+msgstr "现在位于 %{stop_name}"
 
 msgid "Franklin Line"
-msgstr "Franklin线"
+msgstr "Franklin Line"
 
 msgid "cash"
 msgstr "现金"
 
 msgid "Parking Rates"
-msgstr "停车收费标准"
+msgstr "停车费率"
 
 msgid "You must complete the reCAPTCHA before submitting your feedback."
-msgstr "您必须先完成 reCAPTCHA 验证才能提交反馈。"
+msgstr "请先完成 reCAPTCHA 验证，再提交反馈。"
 
 msgid "Show Details"
 msgstr "显示详情"
@@ -2902,13 +2902,13 @@ msgid "Please select an origin location."
 msgstr "请选择出发地。"
 
 msgid " may leave ahead of schedule at these stops."
-msgstr " 可能会在这些站点的时刻表之前出发。"
+msgstr " 可能会在这些站点提前发车。"
 
 msgid "Other"
 msgstr "其他"
 
 msgid "Daily Schedules"
-msgstr "每日表时刻"
+msgstr "每日时刻表"
 
 msgid "Local Bus One-Way"
 msgstr "本地巴士单程票"
@@ -2920,40 +2920,40 @@ msgid "Fare Vending Machines"
 msgstr "自动售票机"
 
 msgid "change"
-msgstr "改变"
+msgstr "调整"
 
 msgid "Please specify a date and time in the future or select 'Now'."
-msgstr "请指定未来的日期和时间，或选择“立即”。"
+msgstr "请选择未来的日期和时间，或选择“现在”。"
 
 msgid "You must agree to our Privacy Policy before submitting your feedback."
-msgstr "您必须同意我们的隐私政策才能提交反馈。"
+msgstr "提交反馈前，请先同意隐私政策。"
 
 msgid "Monthly LinkPass"
-msgstr "月票LinkPass"
+msgstr "LinkPass 月票"
 
 msgid "You can also email"
-msgstr "您也可以通过电子邮件联系我。"
+msgstr "您也可以发送电子邮件"
 
 msgid "Holidays"
-msgstr "假期"
+msgstr "节假日"
 
 msgid "Elevators"
 msgstr "电梯"
 
 msgid "Service Change"
-msgstr "服务变更"
+msgstr "运营调整"
 
 msgid "Alert"
-msgstr "警报"
+msgstr "通知"
 
 msgid "Local Bus"
-msgstr "当地巴士"
+msgstr "本地巴士"
 
 msgid "No trips found"
-msgstr "未找到行程"
+msgstr "未查询到行程"
 
 msgid "7-Day Pass"
-msgstr "7天通票"
+msgstr "7 日通票"
 
 msgid "or"
 msgstr "或"
