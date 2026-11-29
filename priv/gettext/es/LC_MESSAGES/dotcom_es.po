@@ -4,40 +4,40 @@ msgid "Show More Stops"
 msgstr "Mostrar más paradas"
 
 msgid "Planned Service Alerts"
-msgstr "Alertas de Servicio Planificado"
+msgstr "Alertas de servicio planificadas"
 
 msgid "Ferry Fares"
-msgstr "Tarifas de ferry"
+msgstr "Tarifas del ferry"
 
 msgid "Select"
-msgstr "Seleccionar"
+msgstr "Seleccione"
 
 msgid "Business Opportunities"
-msgstr "Oportunidades de negocio"
+msgstr "Oportunidades comerciales"
 
 msgid "Slightly right"
-msgstr "Un poco a la derecha"
+msgstr "Ligeramente a la derecha"
 
 msgid "Choose a schedule type from the available options"
-msgstr "Elige un tipo de horario entre las opciones disponibles"
+msgstr "Seleccione un tipo de horario entre las opciones disponibles"
 
 msgid "Maintenance Complaint"
 msgstr "Queja de mantenimiento"
 
 msgid "up to 20 min"
-msgstr "hasta 20 minutos"
+msgstr "hasta 20 min"
 
 msgid "Bus Map"
 msgstr "Mapa de autobuses"
 
 msgid "MBTA Pedal and Park bike storage"
-msgstr "Almacenamiento de bicicletas de Pedal y Parque MBTA"
+msgstr "Estacionamiento de bicicletas Pedal and Park de la MBTA"
 
 msgid "Trip"
 msgstr "Viaje"
 
 msgid "Bus Other"
-msgstr "Autobús Otros"
+msgstr "Otros autobuses"
 
 msgid "Contact"
 msgstr "Contacto"
@@ -46,29 +46,29 @@ msgid "May not be accessible"
 msgstr "Puede que no sea accesible"
 
 msgid "Red Line"
-msgstr "Línea Roja"
+msgstr "Red Line"
 
 msgid "Sunday"
-msgstr "Domingo"
+msgstr "domingo"
 
 msgid "Toll Free"
 msgstr "Número gratuito"
 
 msgid "Blue Line subway platform inside State Street"
-msgstr "Andén del metro de la Línea Azul dentro de State Street"
+msgstr "Andén del Subterráneo de la Blue Line dentro de State Street"
 
 msgid "1 stop"
 msgstr "1 parada"
 
 msgid "MBTA riders can purchase CharlieTickets and reload and purchase CharlieCards for the bus, subway, Commuter Rail, and ferry in retailers throughout the Greater Boston and Providence areas."
-msgstr "Los pasajeros de MBTA pueden comprar CharlieTickets y recargar y adquirir CharlieCards para el autobús, metro, tren de cercanías y ferry en comercios de"
-" toda la zona metropolitana de Boston y Providence."
+msgstr "Los pasajeros de la MBTA pueden comprar CharlieTickets, así como comprar y recargar CharlieCards para el autobús, el Subterráneo, el Commuter Rail y el"
+" ferry en comercios de las áreas del Gran Boston y Providence."
 
 msgid "Please try again or send us feedback at mbta.com/customer-support"
-msgstr "Por favor, inténtalo de nuevo o envíenos su opinión en mbta.com/customer-support"
+msgstr "Vuelva a intentarlo o envíenos sus comentarios en mbta.com/customer-support"
 
 msgid "Subway Status"
-msgstr "Estado del metro"
+msgstr "Estado del Subterráneo"
 
 msgid "Stations"
 msgstr "Estaciones"
@@ -80,112 +80,112 @@ msgid "Friday"
 msgstr "Viernes"
 
 msgid "Prefer accessible routes"
-msgstr "Prefiere rutas accesibles"
+msgstr "Dar preferencia a rutas accesibles"
 
 msgid "Home Address"
-msgstr "Dirección de casa"
+msgstr "Dirección particular"
 
 msgid "Direction of your trip"
-msgstr "Dirección de tu viaje"
+msgstr "Sentido de su viaje"
 
 msgid "One-Day Pass"
-msgstr "Pase de un día"
+msgstr "Pase de 1 día"
 
 msgid "Sign up for alert notifications"
-msgstr "Regístrate para recibir notificaciones de alertas"
+msgstr "Regístrese para recibir notificaciones de alertas"
 
 msgid "If your civil rights have been violated, you can file a complaint with the MBTA Office of Diversity and Civil Rights."
-msgstr "Si se han vulnerado tus derechos civiles, puedes presentar una queja ante la Oficina de Diversidad y Derechos Civiles de la MBTA."
+msgstr "Si se han vulnerado sus derechos civiles, puede presentar una queja ante la Oficina de Diversidad y Derechos Civiles de la MBTA."
 
 msgid "Schedules & Maps"
 msgstr "Horarios y mapas"
 
 msgid "For Express Bus fares, read the complete %{link} page."
-msgstr "Para las tarifas del autobús exprés, lee la página completa de %{link} ."
+msgstr "Para consultar las tarifas del Autobús exprés, lea la página completa de %{link}."
 
 msgid "Next Stop: %{stop_name}"
 msgstr "Próxima parada: %{stop_name}"
 
 msgid "Scheduled"
-msgstr "Programados"
+msgstr "Programado"
 
 msgid "Enter project keywords"
-msgstr "Introduce las palabras clave del proyecto"
+msgstr "Ingrese palabras clave del proyecto"
 
 msgid "Washington’s Birthday"
-msgstr "El cumpleaños de Washington"
+msgstr "Día del natalicio de Washington"
 
 msgid "Take the T to Vote"
-msgstr "Toma la T para votar"
+msgstr "Tome la T para votar"
 
 msgid "%{y} of %{x} working"
-msgstr "%{y} de %{x} funcionando"
+msgstr "%{y} de %{x} en funcionamiento"
 
 msgid "View all bus routes"
-msgstr "Ver todas las rutas de autobús"
+msgstr "Ver todas las rutas de autobuses"
 
 msgid " for real-time track changes."
-msgstr " para cambios de seguimiento en tiempo real."
+msgstr " para ver cambios en las vías en tiempo real."
 
 msgid "All Alerts"
 msgstr "Todas las alertas"
 
 msgid "arriving"
-msgstr "Llegada"
+msgstr "llegando"
 
 msgid "retail sales location finder"
-msgstr "Localizador de ubicación de ventas al por menor"
+msgstr "buscador de puntos de venta minorista"
 
 msgid "Preview Version"
-msgstr "Versión previa"
+msgstr "Versión preliminar"
 
 msgid "Showing major stops."
-msgstr "Mostrando paradas importantes."
+msgstr "Se muestran las paradas principales."
 
 msgid "Elevator Closure"
 msgstr "Cierre de ascensor"
 
 msgid "There was a problem loading arrivals"
-msgstr "Hubo un problema para cargar las llegadas"
+msgstr "Hubo un problema al cargar las llegadas"
 
 msgid "Sign up for T-Alerts"
-msgstr "Apúntate a T-Alerts"
+msgstr "Regístrese para recibir T-Alerts"
 
 msgid "Orange Line"
-msgstr "Línea Naranja"
+msgstr "Orange Line"
 
 msgid "Saturday schedules"
-msgstr "Calendarios de los sábados"
+msgstr "Horarios del sábado"
 
 msgid "Boston Visitor's Guide to The T"
-msgstr "Guía del visitante de Boston para The T"
+msgstr "Guía de The T para visitantes de Boston"
 
 msgid "Delays"
-msgstr "Retrasos"
+msgstr "Demoras"
 
 msgid "Civil Rights"
 msgstr "Derechos civiles"
 
 msgid "No alerts here."
-msgstr "Aquí no hay alertas."
+msgstr "No hay alertas aquí."
 
 msgid " & Stops"
-msgstr " & Stops"
+msgstr " y paradas"
 
 msgid " that they wish to leave. Passengers waiting to board must be visible on the platform for the "
-msgstr " que desean marcharse. Los pasajeros que esperan para embarcar deben ser visibles en el andén para el "
+msgstr " que desean bajarse. Los pasajeros que esperan para abordar deben estar visibles en el andén para el "
 
 msgid "Main"
-msgstr "Principales"
+msgstr "Principal"
 
 msgid "View phone numbers"
 msgstr "Ver números de teléfono"
 
 msgid "outbound"
-msgstr "Salida"
+msgstr "salida de la ciudad"
 
 msgid "MBTA Trip Planner"
-msgstr "Planificador de viajes MBTA"
+msgstr "Planificador de viajes de la MBTA"
 
 msgid "View all"
 msgstr "Ver todo"
@@ -194,25 +194,25 @@ msgid "Bus Route"
 msgstr "Ruta de autobús"
 
 msgid "Massport Shuttle"
-msgstr "Transbordador de Massport"
+msgstr "Enlace de Massport"
 
 msgid "From"
 msgstr "De"
 
 msgid "Predicted departure times aren’t available yet, but they’ll appear here before the scheduled first trip."
-msgstr "Los horarios previstos de salida aún no están disponibles, pero aparecerán aquí antes del primer viaje programado."
+msgstr "Las horas de salida previstas aún no están disponibles, pero aparecerán aquí antes del primer viaje programado."
 
 msgid "Does not stop at"
 msgstr "No se detiene en"
 
 msgid "registration in advance"
-msgstr "Registro con antelación"
+msgstr "registro con anticipación"
 
 msgid "Details"
 msgstr "Detalles"
 
 msgid "EBT card"
-msgstr "Tarjeta EBT"
+msgstr "tarjeta EBT"
 
 msgid "Express Bus"
 msgstr "Autobús exprés"
@@ -221,14 +221,14 @@ msgid " on "
 msgstr " en "
 
 msgid "Schedule information for MBTA Commuter Rail lines in the Greater Boston region, including real-time updates and arrival predictions."
-msgstr "Información de horarios para las líneas de trenes de cercanías de la MBTA en la región del Gran Boston, incluyendo actualizaciones en tiempo real y predicciones"
+msgstr "Información sobre los horarios de las líneas del Commuter Rail de la MBTA en la región del Gran Boston, con actualizaciones en tiempo real y predicciones"
 " de llegada."
 
 msgid "up to 25 min"
-msgstr "hasta 25 minutos"
+msgstr "hasta 25 min"
 
 msgid "Special Event Ticket"
-msgstr "Entrada para eventos especiales"
+msgstr "Boleto para evento especial"
 
 msgid "Bus Stop"
 msgstr "Parada de autobús"
@@ -237,7 +237,7 @@ msgid "Outdoor bike racks"
 msgstr "Portabicicletas al aire libre"
 
 msgid "Get T-Alerts"
-msgstr "Recibe alertas T"
+msgstr "Reciba T-Alerts"
 
 msgid "Until %{date}"
 msgstr "Hasta %{date}"
@@ -249,19 +249,19 @@ msgid "This %{place} is not accessible."
 msgstr "Este %{place} no es accesible."
 
 msgid "MBTA %{name} %{type} stations and schedules, including maps, real-time updates, parking and accessibility information, and connections."
-msgstr "La MBTA %{name} %{type} estaciones y horarios, incluyendo mapas, actualizaciones en tiempo real, información de aparcamiento y accesibilidad, y conexiones."
+msgstr "Estaciones y horarios de MBTA %{name} %{type}, incluidos mapas, actualizaciones en tiempo real, información sobre estacionamiento y accesibilidad, y conexiones."
 
 msgid "Juneteenth Independence Day"
-msgstr "Día de la Independencia del Juneteenth"
+msgstr "Día de la Independencia de Juneteenth"
 
 msgid "train"
 msgstr "tren"
 
 msgid "Please select a destination location."
-msgstr "Por favor, seleccione un destino de destino."
+msgstr "Seleccione una ubicación de destino."
 
 msgid "the conductor"
-msgstr "El director"
+msgstr "el conductor"
 
 msgid "1 result"
 msgstr "1 resultado"
@@ -279,7 +279,7 @@ msgid "%{count} trips later today"
 msgstr "%{count} viajes más tarde hoy"
 
 msgid "Station & Service Alerts"
-msgstr "Alertas de estación y servicio"
+msgstr "Alertas de estaciones y de servicio"
 
 msgid "Alerts"
 msgstr "Alertas"
@@ -288,7 +288,7 @@ msgid "Lines and Routes"
 msgstr "Líneas y rutas"
 
 msgid "No Scheduled Service"
-msgstr "Sin servicio regular"
+msgstr "Sin servicio programado"
 
 msgid "Charlestown Ferry"
 msgstr "Charlestown Ferry"
@@ -297,74 +297,75 @@ msgid "Accessibility at %{name}"
 msgstr "Accesibilidad en %{name}"
 
 msgid "track "
-msgstr "Pista "
+msgstr "vía "
 
 msgid "Arrive by"
-msgstr "Llega por"
+msgstr "Llegar antes de"
 
 msgid "Parking at %{name}"
-msgstr "Aparcamiento en %{name}"
+msgstr "Estacionamiento en %{name}"
 
 msgid "Documents"
 msgstr "Documentos"
 
 msgid "MBTA Threads"
-msgstr "Hilos MBTA"
+msgstr "Threads de la MBTA"
 
 msgid "Commuter Rail"
-msgstr "Tren de cercanías"
+msgstr "Commuter Rail"
 
 msgid "station"
-msgstr "Estación"
+msgstr "estación"
 
 msgid "Make a U-turn"
-msgstr "Haz un giro de U"
+msgstr "Haga un giro en U"
 
 msgid "Contact the MBTA customer support team and view additional contact numbers for the Transit Police, lost and found, and accessibility."
-msgstr "Contacta con el equipo de atención al cliente de la MBTA y consulta números de contacto adicionales para la Policía de Tránsito, objetos perdidos y accesibilidad."
+msgstr "Comuníquese con el equipo de atención al cliente de la MBTA y consulte los números de contacto adicionales de la Policía de Tránsito, objetos extraviados"
+" y accesibilidad."
 
 msgid "route"
-msgstr "Ruta"
+msgstr "ruta"
 
 msgid "Invalid Duration"
-msgstr "Duración inválida"
+msgstr "Duración no válida"
 
 msgid "No transit modes selected"
-msgstr "No se seleccionaron modos de transporte"
+msgstr "No se seleccionaron medios de transporte"
 
 msgid "Compliment"
-msgstr "Cumplido"
+msgstr "Elogio"
 
 msgid "View common fare information for the MBTA bus, subway, Commuter Rail, ferry, and The RIDE. Find online CharlieCard services and learn about bulk ordering programs."
-msgstr "Consulta información general sobre tarifas para el autobús MBTA, metro, tren de cercanías, ferry y The RIDE. Encuentra servicios de CharlieCard online"
-" y infórmate sobre los programas de pedidos al por mayor."
+msgstr "Consulte información general sobre las tarifas de autobús, Subterráneo, Commuter Rail, ferry y The RIDE de la MBTA. Encuentre servicios de CharlieCard"
+" en línea y obtenga más información sobre los programas de pedidos al por mayor."
 
 msgid "User Guides"
-msgstr "Guías de usuario"
+msgstr "Guías del usuario"
 
 msgid "Flag the bus in any safe place along the route"
-msgstr "Marca el autobús en cualquier lugar seguro a lo largo de la ruta"
+msgstr "Haga señas para que el autobús se detenga en cualquier lugar seguro de la ruta"
 
 msgid "You can pay for your fare with"
-msgstr "Puedes pagar tu billete con"
+msgstr "Puede pagar la tarifa con"
 
 msgid "Free"
 msgstr "Gratis"
 
 msgid "Approaching"
-msgstr "Acercándose"
+msgstr "Próximo a llegar"
 
 msgid "to %{destination}"
-msgstr "para %{destination}"
+msgstr "a %{destination}"
 
 msgid "Before Today"
 msgstr "Antes de hoy"
 
 msgid "Policies & Civil Rights"
-msgstr "Políticas y Derechos Civiles"
+msgstr "Políticas y derechos civiles"
 
 msgid "Fares Overview"
-msgstr "Resumen de tarifas"
+msgstr "Descripción general de tarifas"
 
 msgid "This station does not have elevators."
 msgstr "Esta estación no tiene ascensores."
@@ -373,43 +374,43 @@ msgid "Sign in"
 msgstr "Iniciar sesión"
 
 msgid "The RIDE"
-msgstr "La RUTA"
+msgstr "The RIDE"
 
 msgid "All modes"
-msgstr "Todos los modos"
+msgstr "Todos los medios de transporte"
 
 msgid "Accessibility"
 msgstr "Accesibilidad"
 
 msgid "Information & Support"
-msgstr "Información y soporte"
+msgstr "Información y asistencia"
 
 msgid "up to 10 min"
-msgstr "hasta 10 minutos"
+msgstr "hasta 10 min"
 
 msgid ", "
 msgstr ", "
 
 msgid "Bus Features"
-msgstr "Características del autobús"
+msgstr "Características de los autobuses"
 
 msgid "Plan your trip"
-msgstr "Planifica tu viaje"
+msgstr "Planifique su viaje"
 
 msgid "To report a problem or emergency with a railroad crossing, call"
-msgstr "Para informar de un problema o emergencia en un paso a nivel, llame"
+msgstr "Para reportar un problema o una situación de emergencia en un cruce ferroviario, llame"
 
 msgid "of more than an hour"
 msgstr "de más de una hora"
 
 msgid "Enter the traffic circle"
-msgstr "Entra en la rotonda"
+msgstr "Ingrese a la rotonda"
 
 msgid "Leadership"
 msgstr "Liderazgo"
 
 msgid "Please select the type of concern."
-msgstr "Por favor, seleccione el tipo de preocupación."
+msgstr "Seleccione el tipo de problema."
 
 msgid "Dock Closure"
 msgstr "Cierre del muelle"
@@ -418,41 +419,41 @@ msgid "Detour"
 msgstr "Desvío"
 
 msgid "An exterior shot of the Downtown Crossing Station entrance. US Flags line the street, and skyscrapers are visible in the background. Many pedestrians are walking by."
-msgstr "Una toma exterior de la entrada de la estación Downtown Cross. Banderas estadounidenses bordean la calle y rascacielos son visibles al fondo. Muchos peatones"
-" pasan por allí."
+msgstr "Vista exterior de la entrada de la estación Downtown Crossing. Banderas de EE. UU. bordean la calle y se ven rascacielos al fondo. Muchos peatones pasan"
+" caminando."
 
 msgid "Amber Alert"
-msgstr "Alerta Ámbar"
+msgstr "Amber Alert"
 
 msgid "Date"
 msgstr "Fecha"
 
 msgid "MBTA %{text} stops and schedules, including maps, parking and accessibility information, and fares."
-msgstr "La MBTA %{text} paradas y horarios, incluyendo mapas, información de aparcamiento y accesibilidad, y tarifas."
+msgstr "Paradas y horarios de %{text} de la MBTA, incluidos mapas, información sobre estacionamiento y accesibilidad, y tarifas."
 
 msgid "Please enter a valid email."
-msgstr "Por favor, introduce un correo electrónico válido."
+msgstr "Ingrese un correo electrónico válido."
 
 msgid "Massport Shuttle %{route_number}"
-msgstr "%{route_number}lanzadera de Massport"
+msgstr "Enlace de Massport %{route_number}"
 
 msgid "Trips from %{from} to %{to}"
 msgstr "Viajes de %{from} a %{to}"
 
 msgid "up to 30 min"
-msgstr "hasta 30 minutos"
+msgstr "hasta 30 min"
 
 msgid "Monday - Thursday schedules"
 msgstr "Horarios de lunes a jueves"
 
 msgid "Single Tracking"
-msgstr "Seguimiento único"
+msgstr "Circulación por una sola vía"
 
 msgid "Ride the %{route} Train %{train}"
-msgstr "Viaja en el tren %{route} %{train}"
+msgstr "Viaje en el tren %{route} %{train}"
 
 msgid "If applicable, please make sure to include the time and date of the incident, the route, and the vehicle number."
-msgstr "Si procede, por favor asegúrate de incluir la hora y la fecha del incidente, la ruta y el número del vehículo."
+msgstr "Si corresponde, asegúrese de incluir la hora y la fecha del incidente, la ruta y el número del vehículo."
 
 msgid "Monthly Pass"
 msgstr "Pase mensual"
@@ -461,10 +462,10 @@ msgid "No Service"
 msgstr "Sin servicio"
 
 msgid "Bikes are allowed on all ferry boats"
-msgstr "Se permiten bicicletas en todos los transbordadores"
+msgstr "Se permiten bicicletas en todos los ferries"
 
 msgid "There are no scheduled %{direction} trips on %{date}."
-msgstr "No hay viajes %{direction} programados en %{date}."
+msgstr "No hay viajes programados de %{direction} el %{date}."
 
 msgid "Search results for"
 msgstr "Resultados de búsqueda para"
@@ -476,19 +477,19 @@ msgid "More Guides"
 msgstr "Más guías"
 
 msgid "Monthly Pass on mTicket App"
-msgstr "Pase mensual en la app mTicket"
+msgstr "Pase mensual en la aplicación mTicket"
 
 msgid "Stations and Parking"
-msgstr "Estaciones y aparcamiento"
+msgstr "Estaciones y estacionamiento"
 
 msgid "Cost"
-msgstr "Coste"
+msgstr "Costo"
 
 msgid "Or, go to "
-msgstr "O, ve a "
+msgstr "O bien, vaya a "
 
 msgid "Visit the Mobility Center"
-msgstr "Visita el Centro de Movilidad"
+msgstr "Visite el Centro de movilidad"
 
 msgid "Event summary for "
 msgstr "Resumen del evento para "
@@ -497,25 +498,25 @@ msgid "from %{origin}"
 msgstr "de %{origin}"
 
 msgid "Something went wrong on our end."
-msgstr "Algo salió mal por nuestra parte."
+msgstr "Se produjo un error en nuestro sistema."
 
 msgid "trips for today"
-msgstr "Viajes para hoy"
+msgstr "viajes de hoy"
 
 msgid "Explore stations by mode"
-msgstr "Explora estaciones por modo"
+msgstr "Explore las estaciones por medio de transporte"
 
 msgid "Our user guides can help you learn how to navigate the system, get to local events, use accessibility features, and more."
-msgstr "Nuestras guías de usuario pueden ayudarte a aprender a navegar por el sistema, acudir a eventos locales, utilizar funciones de accesibilidad y mucho más."
+msgstr "Nuestras guías del usuario pueden ayudarle a aprender a moverse por el sistema, llegar a eventos locales, usar las funciones de accesibilidad y mucho más."
 
 msgid "Parking"
-msgstr "Aparcamiento"
+msgstr "Estacionamiento"
 
 msgid "We had an issue submitting your feedback -- please call us at the Main Hotline below, or try again in a few minutes."
-msgstr "Tuvimos un problema para enviar tu opinión; por favor, llámanos a la línea principal de abajo, o inténtalo de nuevo en unos minutos."
+msgstr "Tuvimos un problema al enviar sus comentarios. Llame a la línea principal de atención que aparece abajo o vuelva a intentarlo en unos minutos."
 
 msgid "Please enter your last name to continue."
-msgstr "Por favor, introduzca su apellido para continuar."
+msgstr "Ingrese su apellido para continuar."
 
 msgid "East Boston Ferry"
 msgstr "East Boston Ferry"
@@ -524,7 +525,7 @@ msgid "All Schedules & Maps"
 msgstr "Todos los horarios y mapas"
 
 msgid "Bike Storage at %{name}"
-msgstr "Almacenamiento de bicicletas en %{name}"
+msgstr "Estacionamiento de bicicletas en %{name}"
 
 msgid "Current Changes"
 msgstr "Cambios actuales"
@@ -533,49 +534,49 @@ msgid "Overview"
 msgstr "Descripción general"
 
 msgid "Escalator Closure"
-msgstr "Cierre de escaleras mecánicas"
+msgstr "Cierre de escalera mecánica"
 
 msgid "On Time"
 msgstr "A tiempo"
 
 msgid "Current"
-msgstr "Actualidad"
+msgstr "Actual"
 
 msgid "Modes of Transit"
-msgstr "Modos de transporte"
+msgstr "Medios de transporte"
 
 msgid "Typically more than 33% of seats remain available and distancing may be possible (~2-3 people per row)"
-msgstr "Normalmente más del 33% de los asientos permanecen disponibles y puede ser posible distanciarse (~2-3 personas por fila)"
+msgstr "Por lo general, más del 33 % de los asientos siguen disponibles y podría ser posible mantener el distanciamiento (~2-3 personas por fila)"
 
 msgid "Media Relations"
 msgstr "Relaciones con los medios"
 
 msgid "to plan your trip"
-msgstr "para planificar tu viaje"
+msgstr "para planificar su viaje"
 
 msgid "Temporarily closed"
 msgstr "Cerrado temporalmente"
 
 msgid "Learn more about bike storage at this station."
-msgstr "Descubre más sobre el almacenamiento de bicicletas en esta estación."
+msgstr "Obtenga más información sobre el estacionamiento de bicicletas en esta estación."
 
 msgid "Projects"
 msgstr "Proyectos"
 
 msgid "%{place} Information"
-msgstr "%{place} Información"
+msgstr "Información de %{place}"
 
 msgid "Is this helpful? Send us feedback"
-msgstr "¿Esto es útil? Envíanos tus comentarios"
+msgstr "¿Esto le resulta útil? Envíenos sus comentarios"
 
 msgid "TTY Phone"
-msgstr "Teléfono TTY"
+msgstr "Línea de relé telefónico de texto (TTY)"
 
 msgid "Show"
-msgstr "Programa"
+msgstr "Mostrar"
 
 msgid " to stop."
-msgstr " parar."
+msgstr " detenerse."
 
 msgid "Train %{trip_name}"
 msgstr "Tren %{trip_name}"
@@ -584,37 +585,37 @@ msgid "Google Pay"
 msgstr "Google Pay"
 
 msgid "Report an escalator issue"
-msgstr "Reporta un problema con la escalera mecánica"
+msgstr "Informe un problema con la escalera mecánica"
 
 msgid "Military"
 msgstr "Militar"
 
 msgid "1 Accessible Route"
-msgstr "1 Ruta accesible"
+msgstr "1 ruta accesible"
 
 msgid "Access"
 msgstr "Acceso"
 
 msgid "History"
-msgstr "Historia"
+msgstr "Historial"
 
 msgid "nearby retail location"
-msgstr "Ubicación comercial cercana"
+msgstr "punto de venta cercano"
 
 msgid "No service today"
 msgstr "Hoy no hay servicio"
 
 msgid "Friday schedules"
-msgstr "Calendarios de los viernes"
+msgstr "Horarios de los viernes"
 
 msgid "Rail"
 msgstr "Ferrocarril"
 
 msgid "Entrance to Orange and Red Lines outside Downtown Crossing"
-msgstr "Entrada a las líneas Naranja y Roja fuera del cruce del centro"
+msgstr "Entrada a la Orange Line y la Red Line, afuera de Downtown Crossing"
 
 msgid "Stop Closure"
-msgstr "Stop Closure"
+msgstr "Cierre de parada"
 
 msgid "MBTA - Massachusetts Bay Transportation Authority"
 msgstr "MBTA - Autoridad de Transporte de la Bahía de Massachusetts"
@@ -626,31 +627,31 @@ msgid "Slightly left"
 msgstr "Ligeramente a la izquierda"
 
 msgid "Enter your registered address"
-msgstr "Introduce tu dirección registrada"
+msgstr "Ingrese su domicilio registrado"
 
 msgid "Elevator"
-msgstr "Elevador"
+msgstr "Ascensor"
 
 msgid "First %{vehicle}"
-msgstr "Primera %{vehicle}"
+msgstr "Primer %{vehicle}"
 
 msgid "Leave at"
-msgstr "Dejar en"
+msgstr "Salir a las"
 
 msgid "No upcoming holidays"
-msgstr "No hay próximas vacaciones"
+msgstr "No hay próximos días festivos"
 
 msgid "Station serving MBTA %{lines} lines%{location}."
-msgstr "Estación que sirve a las líneas MBTA %{lines} %{location}."
+msgstr "Estación que presta servicio a las líneas %{lines} de la MBTA%{location}."
 
 msgid "Secured parking is available but requires Charlie Card registration in advance."
-msgstr "Hay aparcamiento asegurado, pero se requiere registro previo de la Charlie Card."
+msgstr "Hay estacionamiento seguro disponible, pero es necesario registrar la CharlieCard con anticipación."
 
 msgid "Bringing your car or bike"
-msgstr "Llevar tu coche o bicicleta"
+msgstr "Traer su automóvil o bicicleta"
 
 msgid "Commuter Ferry to Logan Airport"
-msgstr "Ferry-de cercanías al aeropuerto de Logan"
+msgstr "Ferry de cercanías a Logan Airport"
 
 msgid "Not available"
 msgstr "No disponible"
@@ -671,49 +672,49 @@ msgid "CharlieTicket"
 msgstr "CharlieTicket"
 
 msgid " on track "
-msgstr " En pista "
+msgstr " en la vía "
 
 msgid "Shuttle"
-msgstr "Transbordador"
+msgstr "Servicio de enlace"
 
 msgid "for"
 msgstr "para"
 
 msgid "Calendar view"
-msgstr "Vista del calendario"
+msgstr "Vista de calendario"
 
 msgid "Retail Sales Locations"
-msgstr "Ubicaciones de venta minorista"
+msgstr "Puntos de venta minorista"
 
 msgid "Schedule information for MBTA bus routes in the Greater Boston region, including real-time updates and arrival predictions."
-msgstr "Información de programación para las rutas de autobús MBTA en la región del Gran Boston, incluyendo actualizaciones en tiempo real y predicciones de llegadas."
+msgstr "Información sobre los horarios de las rutas de autobús de la MBTA en la región del Gran Boston, con actualizaciones en tiempo real y predicciones de llegada."
 
 msgid "There is no planned work information at this time."
-msgstr "Por el momento no hay información sobre el trabajo planificado."
+msgstr "No hay información sobre trabajos planificados en este momento."
 
 msgid "Purchase CharlieTickets"
-msgstr "Compra entradas para Charlie"
+msgstr "Compre CharlieTickets"
 
 msgid "Paratransit (The RIDE)"
 msgstr "Paratránsito (The RIDE)"
 
 msgid "Transfer"
-msgstr "Transferencia"
+msgstr "Transbordo"
 
 msgid "Let us know"
-msgstr "Cuéntanoslo"
+msgstr "Infórmenos"
 
 msgid " depend on the distance traveled (zones). Refer to the information below:"
-msgstr " Dependen de la distancia recorrida (zonas). Consulte la información a continuación:"
+msgstr " dependen de la distancia recorrida (zonas). Consulte la información a continuación:"
 
 msgid "Similar trips arrive at %{times}"
-msgstr "Viajes similares llegan a %{times}"
+msgstr "Los viajes similares llegan a las %{times}"
 
 msgid "between %{first} and %{last}"
 msgstr "entre %{first} y %{last}"
 
 msgid "Leaving at %{time}"
-msgstr "Marchándose a %{time}"
+msgstr "Salida a las %{time}"
 
 msgid "alerts"
 msgstr "alertas"
@@ -722,115 +723,115 @@ msgid "There are no scheduled trips."
 msgstr "No hay viajes programados."
 
 msgid "Parking Issue"
-msgstr "Problema de aparcamiento"
+msgstr "Problema de estacionamiento"
 
 msgid "Hingham/Hull Ferry"
 msgstr "Hingham/Hull Ferry"
 
 msgid "Tell Us What You Think"
-msgstr "Dinos qué te parece"
+msgstr "Díganos qué piensa"
 
 msgid "Approaching %{stop_name}"
-msgstr "Acercándonos %{stop_name}"
+msgstr "Próximo a llegar a %{stop_name}"
 
 msgid "Patriots’ Day"
 msgstr "Día de los Patriotas"
 
 msgid "What's Happening at the MBTA"
-msgstr "Qué está pasando en la MBTA"
+msgstr "Novedades de la MBTA"
 
 msgid "Fare Evasion"
-msgstr "Evasión de tarifas"
+msgstr "Evasión del pago de la tarifa"
 
 msgid "Lost and Found"
-msgstr "Objetos perdidos"
+msgstr "Objetos extraviados"
 
 msgid "Child"
-msgstr "Niño"
+msgstr "Menor"
 
 msgid "People walking by train departure board inside North Station"
-msgstr "Personas que pasan junto a la mesa de salidas del tren dentro de la estación North"
+msgstr "Personas caminando junto al panel de salidas de trenes dentro de North Station"
 
 msgid "Fare Vending Machine"
-msgstr "Máquina expendedora de tarifas"
+msgstr "Máquina expendedora de boletos"
 
 msgid " has arrived at "
 msgstr " ha llegado a "
 
 msgid "People waiting as orange line train arrives inside North Station"
-msgstr "Gente esperando mientras el tren de la línea naranja llega a la estación Norte"
+msgstr "Personas esperando mientras llega un tren de la Orange Line dentro de North Station"
 
 msgid "Stop %{id}"
-msgstr "¡Para %{id}"
+msgstr "Parada %{id}"
 
 msgid "Credit/Debit Card"
 msgstr "Tarjeta de crédito/débito"
 
 msgid "Find a Location"
-msgstr "Encontrar una ubicación"
+msgstr "Buscar una ubicación"
 
 msgid "Transit Police"
 msgstr "Policía de Tránsito"
 
 msgid "View on MBTA Trip Planner"
-msgstr "Ver en el planificador de viajes MBTA"
+msgstr "Ver en el Planificador de viajes de la MBTA"
 
 msgid "stations"
-msgstr "Estaciones"
+msgstr "estaciones"
 
 msgid "Dock Issue"
 msgstr "Problema en el muelle"
 
 msgid "changes"
-msgstr "Cambios"
+msgstr "cambios"
 
 msgid "View fares overview"
-msgstr "Ver resumen de tarifas"
+msgstr "Ver descripción general de tarifas"
 
 msgid "Extra Service"
-msgstr "Servicio extra"
+msgstr "Servicio adicional"
 
 msgid "Updated on"
-msgstr "Actualizado"
+msgstr "Actualizado el"
 
 msgid "There is no scheduled %{route} service at %{stop} for this time period."
-msgstr "No hay servicio de %{route} programado en %{stop} durante este periodo."
+msgstr "No hay servicio programado de %{route} en %{stop} durante este período."
 
 msgid "Fares Info"
-msgstr "Información de tarifas"
+msgstr "Información sobre tarifas"
 
 msgid "Finishing another trip"
-msgstr "Terminando otro viaje"
+msgstr "Finalizando otro viaje"
 
 msgid "This list does not include current MBTA retailers. To see current retail locations, use our"
-msgstr "Esta lista no incluye a los minoristas actuales de la MBTA. Para ver las ubicaciones actuales, utiliza nuestro"
+msgstr "Esta lista no incluye los puntos de venta actuales de la MBTA. Para ver los puntos de venta actuales, utilice nuestro"
 
 msgid "Martin Luther King, Jr. Day"
-msgstr "Día de Martin Luther King, Jr."
+msgstr "Día de Martin Luther King Jr."
 
 msgid "or pay with cash on any bus"
-msgstr "O pagar en efectivo en cualquier autobús"
+msgstr "o pagar en efectivo en cualquier autobús"
 
 msgid "Intended Audience"
 msgstr "Público objetivo"
 
 msgid "Get an invoice in the mail for a $1 fee"
-msgstr "Recibe una factura por correo por una tarifa de 1 dólar"
+msgstr "Reciba una factura por correo por un cargo de $1"
 
 msgid "Facility Issue"
-msgstr "Problema de la instalación"
+msgstr "Problema con las instalaciones"
 
 msgid "Ongoing"
 msgstr "En curso"
 
 msgid "Learn more about seat availability trends"
-msgstr "Infezca más sobre las tendencias de disponibilidad de asientos"
+msgstr "Obtenga más información sobre las tendencias de disponibilidad de asientos"
 
 msgid "Columbus Day"
 msgstr "Día de Colón"
 
 msgid "Parking available"
-msgstr "Aparcamiento disponible"
+msgstr "Estacionamiento disponible"
 
 msgid "Left"
 msgstr "Izquierda"
@@ -839,16 +840,16 @@ msgid "Observed"
 msgstr "Observado"
 
 msgid "Commuter Rail One-Way"
-msgstr "Tren de cercanías de sentido único"
+msgstr "Commuter Rail, solo ida"
 
 msgid "Escalator Closures"
-msgstr "Cierre de escaleras mecánicas"
+msgstr "Cierres de escaleras mecánicas"
 
 msgid "Hide More Stops"
 msgstr "Ocultar más paradas"
 
 msgid "Stop Skipped"
-msgstr "Parada saltada"
+msgstr "Parada omitida"
 
 msgid "Date and Time"
 msgstr "Fecha y hora"
@@ -860,16 +861,16 @@ msgid "Student"
 msgstr "Estudiante"
 
 msgid "Blue Line"
-msgstr "Línea azul"
+msgstr "Blue Line"
 
 msgid "Current seat availability thresholds are:"
 msgstr "Los umbrales actuales de disponibilidad de asientos son:"
 
 msgid "Work With Us"
-msgstr "Trabaja con nosotros"
+msgstr "Trabaje con nosotros"
 
 msgid "The Foxboro Special Events line is only for occasional service."
-msgstr "La línea de Eventos Especiales de Foxboro es solo para servicios ocasionales."
+msgstr "La línea de eventos especiales de Foxboro solo presta servicio ocasional."
 
 msgid "There are no alerts"
 msgstr "No hay alertas"
@@ -881,35 +882,35 @@ msgid "Escalator"
 msgstr "Escalera mecánica"
 
 msgid " schedule"
-msgstr " Calendario"
+msgstr " horario"
 
 msgid "at this time"
-msgstr "En ese momento"
+msgstr "en este momento"
 
 msgid "Schedules and Maps"
 msgstr "Horarios y mapas"
 
 msgid "Student CharlieCard"
-msgstr "CharlieCard de estudiante"
+msgstr "CharlieCard para estudiantes"
 
 msgid "To submit an ADA/Accessibility complaint or feedback, please call"
-msgstr "Para presentar una queja o un comentario de ADA/Accesibilidad, por favor llame"
+msgstr "Para presentar una queja o enviar comentarios sobre la ADA/accesibilidad, llame al"
 
 msgid "Report a Railroad Crossing Gate Issue"
-msgstr "Reportar un problema en la puerta de un paso a nivel"
+msgstr "Informe un problema con la barrera de un cruce ferroviario"
 
 msgid "At stations with multiple tracks outside of North, South, Back Bay, and Ruggles Stations, inbound trains board from Track 2, and outbound trains board from Track 1 unless otherwise specified. Scheduled track changes will be denoted by the "
-msgstr "En las estaciones con múltiples vías fuera de las estaciones Norte, Sur, Back Bay y Ruggles, los trenes entrantes suben desde la vía 2 y los de salida"
-" desde la vía 1, salvo que se indique lo contrario. Los cambios programados de vía se indicarán con el "
+msgstr "En las estaciones con varias vías, excepto North Station, South Station, Back Bay y Ruggles, los trenes de entrada a la ciudad se abordan en la vía 2 y"
+" los trenes de salida de la ciudad, en la vía 1, a menos que se indique lo contrario. Los cambios de vía programados se indicarán mediante el "
 
 msgid "All fields with an asterisk* are required."
-msgstr "Todos los campos con asterisco* son obligatorios."
+msgstr "Los campos marcados con un asterisco* son obligatorios."
 
 msgid "Ride the %{route} %{vehicle}"
-msgstr "Súbete a la %{route} %{vehicle}"
+msgstr "Viaje en el %{route} %{vehicle}"
 
 msgid "Close dialog"
-msgstr "Diálogo cerrado"
+msgstr "Cerrar cuadro de diálogo"
 
 msgid "More Information"
 msgstr "Más información"
@@ -918,28 +919,28 @@ msgid "People"
 msgstr "Personas"
 
 msgid "Bicycles are allowed on trains with the bicycle symbol below the train number, subject to restrictions."
-msgstr "Se permiten bicicletas en trenes con el símbolo de bicicleta debajo del número del tren, sujeto a restricciones."
+msgstr "Se permiten bicicletas en los trenes que tienen el símbolo de bicicleta debajo del número del tren, con restricciones."
 
 msgid "Add"
-msgstr "Añadir"
+msgstr "Agregar"
 
 msgid "There are no other subway alerts at this time."
-msgstr "No hay otras alertas de metro en este momento."
+msgstr "No hay otras alertas del Subterráneo en este momento."
 
 msgid "Status"
 msgstr "Estado"
 
 msgid "Request Public Records"
-msgstr "Solicitar Registros Públicos"
+msgstr "Solicite registros públicos"
 
 msgid "Ferry Map"
-msgstr "Mapa de ferris"
+msgstr "Mapa del ferry"
 
 msgid "Use"
 msgstr "Uso"
 
 msgid "Ferry Monthly Pass"
-msgstr "Pase Mensual de Ferry"
+msgstr "Pase mensual del ferry"
 
 msgid "Now"
 msgstr "Ahora"
@@ -948,16 +949,16 @@ msgid "Trip Planner"
 msgstr "Planificador de viajes"
 
 msgid "Track TBA"
-msgstr "Canción por anunciar"
+msgstr "Vía por anunciar"
 
 msgid "Submit a public records request to the MBTA"
-msgstr "Presentar una solicitud de acceso a registros públicos a la MBTA"
+msgstr "Envíe una solicitud de registros públicos a la MBTA"
 
 msgid "No parking"
-msgstr "Prohibido aparcar"
+msgstr "Sin estacionamiento"
 
 msgid "Southbound"
-msgstr "Dirección sur"
+msgstr "Hacia el sur"
 
 msgid "Institutional Sales"
 msgstr "Ventas institucionales"
@@ -969,10 +970,10 @@ msgid "New Year’s Day"
 msgstr "Día de Año Nuevo"
 
 msgid "Memorial Day"
-msgstr "Día de los caídos"
+msgstr "Día de los Caídos"
 
 msgid "Bicycles allowed"
-msgstr "Bicicletas permitidas"
+msgstr "Se permiten bicicletas"
 
 msgid "Maps"
 msgstr "Mapas"
@@ -984,146 +985,147 @@ msgid " at "
 msgstr " en "
 
 msgid "Proposed Sales Locations"
-msgstr "Ubicaciones de venta propuestas"
+msgstr "Puntos de venta propuestos"
 
 msgid "MBTA %{type} route %{name} stops and schedules, including maps, real-time updates, parking and accessibility information, and connections."
-msgstr "La ruta %{type} MBTA %{name} paradas y horarios, incluyendo mapas, actualizaciones en tiempo real, información de aparcamiento y accesibilidad, y conexiones."
+msgstr "Paradas y horarios de la ruta %{type} %{name} de MBTA, incluidos mapas, actualizaciones en tiempo real, información sobre estacionamiento y accesibilidad,"
+" y conexiones."
 
 msgid "Early Departure Stop"
-msgstr "Parada de salida temprana"
+msgstr "Parada de salida anticipada"
 
 msgid "All MBTA Improvement Projects"
 msgstr "Todos los proyectos de mejora de la MBTA"
 
 msgid "Escalator (up only)"
-msgstr "Escalera mecánica (solo para subir)"
+msgstr "Escalera mecánica (solo de subida)"
 
 msgid "Learn more about bike parking at the T"
-msgstr "Descubre más sobre el aparcamiento para bicicletas en el T"
+msgstr "Obtenga más información sobre el estacionamiento de bicicletas en la T"
 
 msgid "service"
-msgstr "Servicio"
+msgstr "servicio"
 
 msgid "MBTA"
 msgstr "MBTA"
 
 msgid "Report suspected fraud, waste, or abuse"
-msgstr "Denuncia sospechas de fraude, desperdicio o abuso"
+msgstr "Denuncie sospechas de fraude, despilfarro o abuso"
 
 msgid "Weekend schedules"
-msgstr "Calendario de fin de semana"
+msgstr "Horarios de fin de semana"
 
 msgid "Entrance to Ruggles station"
-msgstr "Entrada a la estación de Ruggles"
+msgstr "Entrada a la estación Ruggles"
 
 msgid "Commuter Rail Zones Map"
-msgstr "Mapa de zonas de trenes de cercanías"
+msgstr "Mapa de zonas del Commuter Rail"
 
 msgid "departed"
-msgstr "Partida"
+msgstr "salió"
 
 msgid "Service alert or delay"
-msgstr "Alerta de servicio o retraso"
+msgstr "Alerta de servicio o demora"
 
 msgid "New"
 msgstr "Nuevo"
 
 msgid "Depart at"
-msgstr "Salida en"
+msgstr "Salir a las"
 
 msgid "Green Line"
-msgstr "Línea Verde"
+msgstr "Green Line"
 
 msgid " minute walk"
-msgstr " Un minuto andando"
+msgstr " minutos a pie"
 
 msgid " Lines"
 msgstr " Líneas"
 
 msgid "%{time} on %{date}"
-msgstr "%{time} en %{date}"
+msgstr "%{time} del %{date}"
 
 msgid "Menu"
 msgstr "Menú"
 
 msgid "Portable boarding lift"
-msgstr "Ascensor portátil de subida"
+msgstr "Plataforma elevadora portátil para abordar"
 
 msgid "with your request."
-msgstr "Con tu petición."
+msgstr "con su solicitud."
 
 msgid "Current Alerts"
 msgstr "Alertas actuales"
 
 msgid "MBTA LinkedIn"
-msgstr "MBTA LinkedIn"
+msgstr "LinkedIn de la MBTA"
 
 msgid " is arriving at "
 msgstr " está llegando a "
 
 msgid "bus"
-msgstr "Autobús"
+msgstr "autobús"
 
 msgid "Typically fewer than 33% of seats available and distancing is unlikely (~3+ people per row)"
-msgstr "Normalmente hay menos del 33% de los asientos disponibles y es poco probable que se mantenga el distanciamiento (~3+ personas por fila)"
+msgstr "Por lo general, menos del 33 % de los asientos están disponibles y es poco probable que se pueda mantener el distanciamiento (~3+ personas por fila)"
 
 msgid "Facility Information"
-msgstr "Información sobre la instalación"
+msgstr "Información de las instalaciones"
 
 msgid "Entrance to Green and Red Lines outside Park Street"
-msgstr "Entrada a las líneas Verde y Roja fuera de Park Street"
+msgstr "Entrada a la Green Line y la Red Line, afuera de Park Street"
 
 msgid "There are no scheduled %{direction} trips."
-msgstr "No hay viajes programados %{direction} ."
+msgstr "No hay viajes programados de %{direction}."
 
 msgid "Main Hotline"
-msgstr "Línea directa principal"
+msgstr "Línea telefónica principal"
 
 msgid "Work with Us"
-msgstr "Trabaja con nosotros"
+msgstr "Trabaje con nosotros"
 
 msgid "Contact Us"
-msgstr "Contáctanos"
+msgstr "Contáctenos"
 
 msgid "Page Not Found | MBTA - Massachusetts Bay Transportation Authority"
 msgstr "Página no encontrada | MBTA - Autoridad de Transporte de la Bahía de Massachusetts"
 
 msgid "There are no additional accessibility features, but buses are always accessible to board."
-msgstr "No hay funciones adicionales de accesibilidad, pero los autobuses siempre están accesibles para embarcar."
+msgstr "No hay funciones de accesibilidad adicionales, pero los autobuses siempre son accesibles para abordar."
 
 msgid " at %{address}"
 msgstr " en %{address}"
 
 msgid "Due to Single Tracking"
-msgstr "Debido al seguimiento único"
+msgstr "Debido a la circulación por una sola vía"
 
 msgid "Invoice"
 msgstr "Factura"
 
 msgid "Recently Visited Schedules"
-msgstr "Horarios de visitas recientes"
+msgstr "Horarios consultados recientemente"
 
 msgid "MBTA %{route_name} %{station_name} and schedules, including timetables, maps, fares, real-time updates, parking and accessibility information, and connections."
-msgstr "%{route_name} %{station_name} y horarios de la MBTA, incluyendo horarios, mapas, tarifas, actualizaciones en tiempo real, información de aparcamiento y"
-" accesibilidad, y conexiones."
+msgstr "MBTA %{route_name} %{station_name} y horarios, incluidas tablas de horarios, mapas, tarifas, actualizaciones en tiempo real, información sobre estacionamiento"
+" y accesibilidad, y conexiones."
 
 msgid "east"
-msgstr "Este"
+msgstr "este"
 
 msgid "Out of Order"
 msgstr "Fuera de servicio"
 
 msgid "At fare vending machines, you can"
-msgstr "En las máquinas expendedoras de tarifas puedes"
+msgstr "En las máquinas expendedoras de boletos, puede"
 
 msgid "Buses that can be lowered for easier boarding and exiting"
-msgstr "Autobuses que se pueden bajar para facilitar el subido y la bajada"
+msgstr "Autobuses que pueden bajar su altura para facilitar el ascenso y el descenso"
 
 msgid "Location is not close enough to any transit stops"
-msgstr "La ubicación no está lo suficientemente cerca de ninguna estación de transporte"
+msgstr "La ubicación no está lo suficientemente cerca de ninguna parada de transporte público"
 
 msgid "Today at"
-msgstr "Hoy en"
+msgstr "Hoy a las"
 
 msgid "Access Issue"
 msgstr "Problema de acceso"
@@ -1135,35 +1137,35 @@ msgid "Exterior of Wonderland station"
 msgstr "Exterior de la estación Wonderland"
 
 msgid "MBTA Green Line trolley stations and schedules, including maps, real-time updates, parking and accessibility information, and connections."
-msgstr "Las estaciones y horarios de la línea verde MBTA de tranvía, incluyendo mapas, actualizaciones en tiempo real, información de aparcamiento y accesibilidad,"
-" y conexiones."
+msgstr "Estaciones y horarios de los tranvías de la Green Line de la MBTA, incluidos mapas, actualizaciones en tiempo real, información sobre estacionamiento y"
+" accesibilidad, y conexiones."
 
 msgid "Fares by Mode"
-msgstr "Tarifas por modo"
+msgstr "Tarifas por medio de transporte"
 
 msgid "Ferry "
 msgstr "Ferry "
 
 msgid "Crowded"
-msgstr "Abarrotado"
+msgstr "Concurrido"
 
 msgid "few"
 msgstr "pocos"
 
 msgid "Get Involved"
-msgstr "Involúcrate"
+msgstr "Participe"
 
 msgid "Tuesday, November 5 is the last day to vote in the 2024 general election. Use the T to get to your polling location."
-msgstr "El martes 5 de noviembre es el último día para votar en las elecciones generales de 2024. Usa la T para llegar a tu colegio electoral."
+msgstr "El martes 5 de noviembre es el último día para votar en las elecciones generales de 2024. Use la T para llegar a su lugar de votación."
 
 msgid "Weekend Pass"
 msgstr "Pase de fin de semana"
 
 msgid "Fare Options"
-msgstr "Opciones tarifarias"
+msgstr "Opciones de tarifa"
 
 msgid "Commuter Rail Map"
-msgstr "Mapa de trenes de cercanías"
+msgstr "Mapa del Commuter Rail"
 
 msgid "Summary"
 msgstr "Resumen"
@@ -1172,79 +1174,79 @@ msgid "View all projects"
 msgstr "Ver todos los proyectos"
 
 msgid "Learn more about bus accessibility"
-msgstr "Infórmate sobre la accesibilidad a los autobuses"
+msgstr "Obtenga más información sobre la accesibilidad de los autobuses"
 
 msgid "Entrances to Red Line and Commuter Rail outside South Station"
-msgstr "Entradas a la línea roja y al tren de cercanías fuera de la estación Sur"
+msgstr "Entradas a la Red Line y al Commuter Rail, afuera de South Station"
 
 msgid "All proposed locations are subject to site suitability, permitting, and retail availability."
-msgstr "Todas las ubicaciones propuestas están sujetas a la idoneidad del sitio, permisos y disponibilidad de tiendas."
+msgstr "Todas las ubicaciones propuestas están sujetas a la idoneidad del sitio, la obtención de permisos y la disponibilidad de espacios comerciales."
 
 msgid "Blue Line train departing Airport station"
-msgstr "Tren de la Línea Azul saliendo de la estación Airport"
+msgstr "Tren de la Blue Line que sale de la estación Airport"
 
 msgid "Upcoming Public Meetings and Events"
 msgstr "Próximas reuniones y eventos públicos"
 
 msgid "Purchase a CharlieCard or reload an existing one"
-msgstr "Compra una CharlieCard o recarga una existente"
+msgstr "Compre una CharlieCard o recargue una existente"
 
 msgid "Find Proposed Locations Near You"
-msgstr "Encuentra ubicaciones propuestas cerca de ti"
+msgstr "Encuentre ubicaciones propuestas cerca de usted"
 
 msgid "Zones 1A-10"
 msgstr "Zonas 1A-10"
 
 msgid "View more payment information"
-msgstr "Ver más información sobre pagos"
+msgstr "Ver más información sobre el pago"
 
 msgid "MBTA Instagram"
-msgstr "MBTA Instagram"
+msgstr "Instagram de la MBTA"
 
 msgid "Inbound Trains Cancelled"
-msgstr "Trenes entrantes cancelados"
+msgstr "Trenes de entrada a la ciudad cancelados"
 
 msgid "Snow Route"
-msgstr "Ruta de la nieve"
+msgstr "Ruta en caso de nieve"
 
 msgid "There are no scheduled trips on %{date}."
-msgstr "No hay viajes programados en %{date}."
+msgstr "No hay viajes programados el %{date}."
 
 msgid "west"
-msgstr "Oeste"
+msgstr "oeste"
 
 msgid "MBTA Homepage"
-msgstr "Página principal de la MBTA"
+msgstr "Página de inicio de la MBTA"
 
 msgid "See all service alerts"
 msgstr "Ver todas las alertas de servicio"
 
 msgid "up to 15 min"
-msgstr "hasta 15 minutos"
+msgstr "hasta 15 min"
 
 msgid "planned"
-msgstr "Planificado"
+msgstr "planificado"
 
 msgid "MBTA Stations"
-msgstr "Emisoras MBTA"
+msgstr "Estaciones de la MBTA"
 
 msgid "Learn more about fares"
-msgstr "Infórmate sobre tarifas"
+msgstr "Obtenga más información sobre las tarifas"
 
 msgid "Main Menu"
 msgstr "Menú principal"
 
 msgid "bus stop"
-msgstr "Parada de autobús"
+msgstr "parada de autobús"
 
 msgid "Family 4-pack (2 adults, 2 children)"
-msgstr "Paquete familiar de 4 (2 adultos, 2 niños)"
+msgstr "Paquete familiar para 4 personas (2 adultos, 2 menores)"
 
 msgid "Modes"
-msgstr "Modos"
+msgstr "Medios de transporte"
 
 msgid "Boarding"
-msgstr "Internado"
+msgstr "Abordaje"
 
 msgid "Destinations"
 msgstr "Destinos"
@@ -1253,22 +1255,22 @@ msgid "Station Features"
 msgstr "Características de la estación"
 
 msgid "Please select a destination at a different location from the origin."
-msgstr "Por favor, selecciona un destino en una ubicación diferente a la de origen."
+msgstr "Seleccione un destino en una ubicación distinta de la del origen."
 
 msgid "Featured MBTA Updates and Projects"
 msgstr "Actualizaciones y proyectos destacados de la MBTA"
 
 msgid "Free Pedal and Park secured parking"
-msgstr "Aparcamiento seguro gratuito para pedales y aparcamiento"
+msgstr "Estacionamiento seguro gratuito de Pedal and Park"
 
 msgid "Some crowding"
-msgstr "Algo de hacinamiento"
+msgstr "Algo concurrido"
 
 msgid "Schedule & Maps"
 msgstr "Horario y mapas"
 
 msgid "Tell us about your regular trips and receive text or email alerts that are relevant to you, at times when you want them."
-msgstr "Cuéntanos tus viajes habituales y recibe alertas por SMS o correo electrónico que sean relevantes para ti, en los momentos en que las necesites."
+msgstr "Cuéntenos sobre sus viajes habituales y reciba alertas por mensaje de texto o correo electrónico que sean relevantes para usted, en los horarios que prefiera."
 
 msgid "Train"
 msgstr "Tren"
@@ -1277,31 +1279,31 @@ msgid "Note"
 msgstr "Nota"
 
 msgid "Overnight"
-msgstr "Durante la noche"
+msgstr "Nocturno"
 
 msgid "Innovation Proposals"
 msgstr "Propuestas de innovación"
 
 msgid "This station does not have bike storage."
-msgstr "Esta estación no dispone de almacén para bicicletas."
+msgstr "Esta estación no tiene estacionamiento para bicicletas."
 
 msgid "All ferry routes"
-msgstr "Todas las rutas de ferry"
+msgstr "Todas las rutas del ferry"
 
 msgid "Skipped"
-msgstr "Omitido"
+msgstr "Omitida"
 
 msgid "Independence Day"
 msgstr "Día de la Independencia"
 
 msgid "Capital Transformation"
-msgstr "Transformación de Capital"
+msgstr "Transformación de capital"
 
 msgid "Delayed %{minutes}"
-msgstr "Retrasado %{minutes}"
+msgstr "Con demora de %{minutes}"
 
 msgid "One-Way"
-msgstr "De sentido único"
+msgstr "Solo ida"
 
 msgid "Some Seats Available"
 msgstr "Algunos asientos disponibles"
@@ -1310,70 +1312,70 @@ msgid "Zone %{zone}"
 msgstr "Zona %{zone}"
 
 msgid "contactless payment"
-msgstr "Pago sin contacto"
+msgstr "pago sin contacto"
 
 msgid "Labor Day"
 msgstr "Día del Trabajo"
 
 msgid "When"
-msgstr "Cuando"
+msgstr "Cuándo"
 
 msgid "No transit connection was found between the origin and destination on this date and time"
-msgstr "No se encontró ninguna conexión de tránsito entre el origen y el destino en esa fecha y hora"
+msgstr "No se encontró ninguna conexión de transporte público entre el origen y el destino en esta fecha y hora"
 
 msgid "All Outbound Trains"
-msgstr "Todos los trenes de salida"
+msgstr "Todos los trenes de salida de la ciudad"
 
 msgid "This train typically has<br /><strong>%{seats} seats available</strong>"
-msgstr "Este tren suele tener<br /><strong>%{seats} asientos disponibles</strong>"
+msgstr "Por lo general, este tren tiene<br /><strong>%{seats} asientos disponibles</strong>"
 
 msgid "Entrance to Blue and Green Lines outside Government Center"
-msgstr "Entrada a las Líneas Azul y Verde frente al Centro de Gobierno"
+msgstr "Entrada a las líneas Blue y Green, fuera de Government Center"
 
 msgid "All Trains"
 msgstr "Todos los trenes"
 
 msgid "Send Us Feedback"
-msgstr "Envíanos tus comentarios"
+msgstr "Envíenos sus comentarios"
 
 msgid "Trains depart every %{min} to %{max} minutes"
 msgstr "Los trenes salen cada %{min} a %{max} minutos"
 
 msgid "Full high level platform to provide level boarding to every car in a train set"
-msgstr "Andén de nivel alto completo para proporcionar un abordaje nivelado a cada vagón de un tren"
+msgstr "Andén de nivel alto completo para permitir el abordaje a nivel en todos los vagones de una formación de tren"
 
 msgid "To"
 msgstr "A"
 
 msgid "TTY"
-msgstr "TTY"
+msgstr "Relé telefónico de texto (TTY)"
 
 msgid "MBTA Projects/Programs"
-msgstr "Proyectos/Programas MBTA"
+msgstr "Proyectos/programas de la MBTA"
 
 msgid "Purchase fares at fare vending machines."
-msgstr "Compra tarifas en las máquinas expendedoras de tarifas."
+msgstr "Pague su tarifa en las máquinas expendedoras de boletos."
 
 msgid "Sorry. Something went wrong. Please try again."
-msgstr "Perdona. Algo salió mal. Por favor, inténtalo de nuevo."
+msgstr "Lo sentimos. Algo salió mal. Vuelva a intentarlo."
 
 msgid "Change"
 msgstr "Cambio"
 
 msgid "1 Inaccessible Route"
-msgstr "1 Ruta inaccesible"
+msgstr "1 ruta no accesible"
 
 msgid "Add to Calendar"
-msgstr "Añadir al calendario"
+msgstr "Agregar al calendario"
 
 msgid "CharlieCard"
 msgstr "CharlieCard"
 
 msgid "Pay Your Fare"
-msgstr "Paga tu billete"
+msgstr "Pague su tarifa"
 
 msgid "1 Unavailable Route"
-msgstr "1 Ruta no disponible"
+msgstr "1 ruta no disponible"
 
 msgid "Public Meetings"
 msgstr "Reuniones públicas"
@@ -1382,13 +1384,13 @@ msgid "Policy Change"
 msgstr "Cambio de política"
 
 msgid "Oh no! We're experiencing delays."
-msgstr "¡Oh, no! Estamos sufriendo retrasos."
+msgstr "Lo sentimos. Estamos teniendo demoras."
 
 msgid "Next Week"
-msgstr "La semana que viene"
+msgstr "Próxima semana"
 
 msgid "The Internal Special Audit Unit within the Office of the Inspector General monitors the quality, efficiency, and integrity of MassDOT programs."
-msgstr "La Unidad Interna de Auditoría Especial dentro de la Oficina del Inspector General supervisa la calidad, eficiencia e integridad de los programas MassDOT."
+msgstr "La Unidad de Auditoría Especial Interna de la Oficina del Inspector General supervisa la calidad, la eficiencia y la integridad de los programas de MassDOT."
 
 msgid " Routes"
 msgstr " Rutas"
@@ -1400,55 +1402,55 @@ msgid "Hide Details"
 msgstr "Ocultar detalles"
 
 msgid "is temporarily unavailable due to a service change."
-msgstr "está temporalmente indisponible debido a un cambio de servicio."
+msgstr "no está disponible temporalmente debido a un cambio de servicio."
 
 msgid "Weekday schedules"
-msgstr "Horarios entre semana"
+msgstr "Horarios de días de semana"
 
 msgid "Express Bus One-Way"
-msgstr "Autobús exprés de sentido único"
+msgstr "Autobús exprés, solo ida"
 
 msgid "info"
-msgstr "Info"
+msgstr "información"
 
 msgid "No transit routes found within 2 hours of %{time_on_date}. Routes may be available at other times."
-msgstr "No se han encontrado rutas de transporte en menos de 2 horas desde %{time_on_date}. Las rutas pueden estar disponibles en otros horarios."
+msgstr "No se encontraron rutas de transporte en un margen de 2 horas respecto a %{time_on_date}. Es posible que haya rutas disponibles en otros horarios."
 
 msgid "Bike Storage"
-msgstr "Almacén de bicicletas"
+msgstr "Estacionamiento de bicicletas"
 
 msgid "Call"
-msgstr "Llamada"
+msgstr "Llame"
 
 msgid "Premium Ride"
-msgstr "Atracción Premium"
+msgstr "Viaje premium"
 
 msgid "EZ Pass"
 msgstr "EZ Pass"
 
 msgid "Earlier"
-msgstr "Antes"
+msgstr "Más temprano"
 
 msgid "Go"
-msgstr "Ve"
+msgstr "Ir"
 
 msgid "Report an accessibility issue"
-msgstr "Reporta un problema de accesibilidad"
+msgstr "Informe un problema de accesibilidad"
 
 msgid "Attendees"
 msgstr "Asistentes"
 
 msgid "Mattapan Trolley"
-msgstr "Tranvía de Mattapan"
+msgstr "Mattapan Trolley"
 
 msgid "Visit"
-msgstr "Visita"
+msgstr "Visite"
 
 msgid "Shortest Trip"
 msgstr "Viaje más corto"
 
 msgid "Working"
-msgstr "Funcionamiento"
+msgstr "En funcionamiento"
 
 msgid "Maintenance"
 msgstr "Mantenimiento"
@@ -1457,14 +1459,14 @@ msgid "Zone"
 msgstr "Zona"
 
 msgid "Official website of the MBTA -- schedules, maps, and fare information for Greater Boston's public transportation system, including subway, commuter rail, bus routes, and boat lines."
-msgstr "Página web oficial de la MBTA — horarios, mapas e información sobre tarifas del sistema de transporte público del Gran Boston, incluyendo metro, tren de"
-" cercanías, rutas de autobús y líneas de barcos."
+msgstr "Sitio web oficial de la MBTA: horarios, mapas e información sobre tarifas del sistema de transporte público del Gran Boston, que incluye el Subterráneo,"
+" el Commuter Rail, rutas de autobús y líneas de ferry."
 
 msgid "This Week"
-msgstr "Esta Semana"
+msgstr "Esta semana"
 
 msgid "Outdoor bike racks are available"
-msgstr "Hay aparcabicicletas al aire libre disponibles"
+msgstr "Hay portabicicletas al aire libre disponibles"
 
 msgid "Bicycles not allowed"
 msgstr "No se permiten bicicletas"
@@ -1476,17 +1478,17 @@ msgid "Escalators"
 msgstr "Escaleras mecánicas"
 
 msgid "Public transit in the Greater Boston region. Routes, schedules, trip planner, fares, service alerts, real-time updates, and general information."
-msgstr "Transporte público en la región del Gran Boston. Rutas, horarios, planificador de viajes, tarifas, alertas de servicio, actualizaciones en tiempo real"
+msgstr "Transporte público en la región del Gran Boston. Rutas, horarios, Planificador de viajes, tarifas, alertas de servicio, actualizaciones en tiempo real"
 " e información general."
 
 msgid "Filter by type"
 msgstr "Filtrar por tipo"
 
 msgid "MBTA.com Menu"
-msgstr "MBTA.com Menú"
+msgstr "Menú de MBTA.com"
 
 msgid "MBTA Home Page"
-msgstr "Página principal de la MBTA"
+msgstr "Página de inicio de la MBTA"
 
 msgid "Employee"
 msgstr "Empleado"
@@ -1495,7 +1497,7 @@ msgid "Early Departure"
 msgstr "Salida anticipada"
 
 msgid "Last %{vehicle}"
-msgstr "El último %{vehicle}"
+msgstr "Último %{vehicle}"
 
 msgid "View on Google Maps"
 msgstr "Ver en Google Maps"
@@ -1504,76 +1506,76 @@ msgid "Bus Fares"
 msgstr "Tarifas de autobús"
 
 msgid "View parking rates, facility information, and more."
-msgstr "Consulta tarifas de aparcamiento, información sobre las instalaciones y más."
+msgstr "Consulte las tarifas de estacionamiento, la información de las instalaciones y más."
 
 msgid "Schedules"
-msgstr "Calendarios"
+msgstr "Horarios"
 
 msgid "Page not found"
 msgstr "Página no encontrada"
 
 msgid "Delay"
-msgstr "Retraso"
+msgstr "Demora"
 
 msgid "Covered bike racks are available"
 msgstr "Hay portabicicletas cubiertos disponibles"
 
 msgid "Not crowded"
-msgstr "No está lleno"
+msgstr "Poco concurrido"
 
 msgid "Elevator & Escalator"
 msgstr "Ascensor y escalera mecánica"
 
 msgid "Senior ID Cards"
-msgstr "Tarjetas de Identificación para Mayores"
+msgstr "Tarjetas de identificación para adultos mayores"
 
 msgid "File a Discrimination Complaint"
-msgstr "Presenta una queja por discriminación"
+msgstr "Presente una queja por discriminación"
 
 msgid "Receive notifications of MBTA service alerts by email or text."
-msgstr "Recibe notificaciones de alertas de servicio MBTA por correo electrónico o mensaje de texto."
+msgstr "Reciba notificaciones de alertas de servicio de la MBTA por correo electrónico o mensaje de texto."
 
 msgid "Cash"
 msgstr "Efectivo"
 
 msgid "Walk"
-msgstr "Camina"
+msgstr "Caminar"
 
 msgid "We'll send you MBTA press releases and media advisories directly."
-msgstr "Te enviaremos directamente los comunicados de prensa y avisos de prensa de la MBTA."
+msgstr "Le enviaremos directamente los comunicados de prensa y avisos para medios de la MBTA."
 
 msgid "See Alerts"
-msgstr "Ver Alertas"
+msgstr "Ver alertas"
 
 msgid "Tuesday"
 msgstr "Martes"
 
 msgid "Hide"
-msgstr "Escóndete"
+msgstr "Ocultar"
 
 msgid "line"
-msgstr "Línea"
+msgstr "línea"
 
 msgid "Later"
 msgstr "Más tarde"
 
 msgid "Purchase fares at nearby retail sales locations."
-msgstr "Compra tarifas en los puntos de venta cercanos."
+msgstr "Pague su tarifa en puntos de venta minorista cercanos."
 
 msgid "Enter an origin location"
-msgstr "Introduce una ubicación de origen"
+msgstr "Ingrese una ubicación de origen"
 
 msgid "For more information"
-msgstr "Para más información"
+msgstr "Para obtener más información"
 
 msgid "Please enter a comment to continue."
-msgstr "Por favor, introduce un comentario para continuar."
+msgstr "Ingrese un comentario para continuar."
 
 msgid "Official website of the MBTA — Plan a trip on public transit in the Greater Boston region"
-msgstr "Página web oficial de la MBTA — Planifica un viaje en transporte público por la región del Gran Boston"
+msgstr "Sitio web oficial de la MBTA — Planifique un viaje en transporte público en la región del Gran Boston"
 
 msgid "Showing all"
-msgstr "Mostrando todo"
+msgstr "Se muestra todo"
 
 msgid "stops"
 msgstr "paradas"
@@ -1582,13 +1584,13 @@ msgid "Cross Harbor Ferry"
 msgstr "Cross Harbor Ferry"
 
 msgid "%{date} at %{time}"
-msgstr "%{date} a %{time}"
+msgstr "%{date} a las %{time}"
 
 msgid "%{count} Stops"
-msgstr "%{count} Paroas"
+msgstr "%{count} paradas"
 
 msgid "Commuter Rail Status"
-msgstr "Estado del tren de cercanías"
+msgstr "Estado del Commuter Rail"
 
 msgid "See all public meetings and events"
 msgstr "Ver todas las reuniones y eventos públicos"
@@ -1597,52 +1599,52 @@ msgid "View All Options"
 msgstr "Ver todas las opciones"
 
 msgid "Station Closure"
-msgstr "Cierre de la estación"
+msgstr "Cierre de estación"
 
 msgid "Upcoming Holidays"
-msgstr "Próximas fiestas"
+msgstr "Próximos días festivos"
 
 msgid "Learn more about the accessibility features at this %{place}."
-msgstr "Infórmate más sobre las funciones de accesibilidad en este %{place}."
+msgstr "Obtenga más información sobre las funciones de accesibilidad de este %{place}."
 
 msgid "Alerts for MBTA %{description}"
-msgstr "Alertas para %{description}MBTA"
+msgstr "Alertas de la MBTA para %{description}"
 
 msgid "Service Complaint"
-msgstr "Queja por Servicio"
+msgstr "Queja sobre el servicio"
 
 msgid "Most Direct"
 msgstr "Más directo"
 
 msgid "Schedule will be available soon on the MBTA website."
-msgstr "El calendario estará disponible pronto en la web de la MBTA."
+msgstr "El horario estará disponible pronto en el sitio web de la MBTA."
 
 msgid "Learn more about filing a complaint"
-msgstr "Infórmate más sobre cómo presentar una queja"
+msgstr "Obtenga más información sobre cómo presentar una queja"
 
 msgid "Swap origin and destination locations"
-msgstr "Ubicación de origen y destino del intercambio"
+msgstr "Intercambiar las ubicaciones de origen y destino"
 
 msgid "Register your CharlieCard for bike parking"
-msgstr "Regístrate tu CharlieCard para aparcamiento de bicicletas"
+msgstr "Registre su CharlieCard para el estacionamiento de bicicletas"
 
 msgid "Round Trip"
-msgstr "Viaje de ida y vuelta"
+msgstr "Ida y vuelta"
 
 msgid "View all guides"
 msgstr "Ver todas las guías"
 
 msgid "Outbound Trains Cancelled"
-msgstr "Trenes salientes cancelados"
+msgstr "Trenes de salida de la ciudad cancelados"
 
 msgid "Premium Ride Fare"
-msgstr "Tarifa Premium Ride"
+msgstr "Tarifa de viaje premium"
 
 msgid "alerts at this time"
 msgstr "alertas en este momento"
 
 msgid "Get trip suggestions"
-msgstr "Obtén sugerencias de viajes"
+msgstr "Obtener sugerencias de viaje"
 
 msgid "Massachusetts Bay Transportation Authority, all rights reserved."
 msgstr "Autoridad de Transporte de la Bahía de Massachusetts, todos los derechos reservados."
@@ -1666,7 +1668,7 @@ msgid "Upcoming Departures"
 msgstr "Próximas salidas"
 
 msgid "Timetable"
-msgstr "Horarios"
+msgstr "Horario"
 
 msgid "Sustainability"
 msgstr "Sostenibilidad"
@@ -1675,71 +1677,71 @@ msgid "Fare Types"
 msgstr "Tipos de tarifas"
 
 msgid "Monthly Local Bus Pass"
-msgstr "Abono mensual de autobús local"
+msgstr "Pase mensual de autobús local"
 
 msgid "Schedule Change"
 msgstr "Cambio de horario"
 
 msgid "accessible spots"
-msgstr "Lugares accesibles"
+msgstr "lugares accesibles"
 
 msgid "Payment Methods"
 msgstr "Métodos de pago"
 
 msgid "Get Service Updates"
-msgstr "Recibe actualizaciones del servicio"
+msgstr "Reciba actualizaciones del servicio"
 
 msgid "Interzone %{zone}"
-msgstr "%{zone}Interzona"
+msgstr "Interzona %{zone}"
 
 msgid "Learn more about reduced fares and eligibility"
-msgstr "Infórmate sobre tarifas reducidas y elegibilidad"
+msgstr "Obtenga más información sobre las tarifas reducidas y los requisitos de elegibilidad"
 
 msgid "Safety"
 msgstr "Seguridad"
 
 msgid "View"
-msgstr "Vista"
+msgstr "Ver"
 
 msgid "Arriving by %{time}"
-msgstr "Llegando por %{time}"
+msgstr "Llegada antes de las %{time}"
 
 msgid "This station does not have parking."
-msgstr "Esta estación no tiene aparcamiento."
+msgstr "Esta estación no tiene estacionamiento."
 
 msgid "If you'd like us to give you a call, please give us the best number where we can reach you."
-msgstr "Si desea que le llamemos, por favor díganos el mejor número donde podamos localizarle."
+msgstr "Si desea que le llamemos, indíquenos el mejor número para comunicarnos con usted."
 
 msgid "Origin or destination location is outside of our service area"
-msgstr "El origen o destino está fuera de nuestra área de servicio"
+msgstr "La ubicación de origen o destino está fuera de nuestra área de servicio"
 
 msgid "The Customer Engagement Coordinator in System-Wide Accessibility & Customer Liaison for The RIDE are responsible for coordinating the resolutions of ADA/Accessibility complaints once they are received."
-msgstr "El Coordinador de Interacción con el Cliente en Accesibilidad a Nivel de Sistema y Enlace con el Cliente de The RIDE son responsables de coordinar las"
-" resoluciones de las quejas de ADA/Accesibilidad una vez que se reciben."
+msgstr "El coordinador de participación de clientes de la oficina de Accesibilidad en Todo el Sistema y Enlace con los Clientes de The RIDE es responsable de coordinar"
+" la resolución de las quejas relacionadas con la ADA/accesibilidad una vez que se reciben."
 
 msgid "Thank you for submitting your feedback. Our Customer Support team will review your comments soon."
-msgstr "Gracias por enviar tu comentario. Nuestro equipo de atención al cliente revisará pronto tus comentarios."
+msgstr "Gracias por enviar sus comentarios. Nuestro equipo de Atención al cliente revisará sus comentarios pronto."
 
 msgid "Similar trips depart at %{times}"
-msgstr "Viajes similares salen en %{times}"
+msgstr "Los viajes similares salen a las %{times}"
 
 msgid "Learn more about MBTA fares"
 msgstr "Obtenga más información sobre las tarifas de la MBTA"
 
 msgid "Similar trip arrives at %{time}"
-msgstr "Un viaje similar llega a %{time}"
+msgstr "Un viaje similar llega a las %{time}"
 
 msgid "Digital displays and automated announcements that share key route and stop info"
-msgstr "Pantallas digitales y anuncios automáticos que comparten información clave sobre rutas y paradas"
+msgstr "Pantallas digitales y anuncios automatizados que proporcionan información clave sobre rutas y paradas"
 
 msgid "Snow Shoveling"
-msgstr "Palear la nieve"
+msgstr "Retiro de nieve con pala"
 
 msgid "Monthly"
 msgstr "Mensual"
 
 msgid "PDF Schedules"
-msgstr "Calendarios PDF"
+msgstr "Horarios en PDF"
 
 msgid "Upcoming Changes"
 msgstr "Próximos cambios"
@@ -1751,16 +1753,16 @@ msgid "The interactive timetable for"
 msgstr "El horario interactivo para"
 
 msgid "Please enter an address that is within 100 miles of an MBTA service area."
-msgstr "Por favor, introduzca una dirección que esté a menos de 100 millas de un área de servicio de la MBTA."
+msgstr "Ingrese una dirección que se encuentre a menos de 100 millas de un área de servicio de la MBTA."
 
 msgid "Bad grouped fare card data"
-msgstr "Datos malos agrupados de tarjetas de tarifa"
+msgstr "Datos incorrectos de la tarjeta de tarifa grupal"
 
 msgid "View all news"
 msgstr "Ver todas las noticias"
 
 msgid "See Something, Say Something"
-msgstr "Ves algo, di algo"
+msgstr "Si ve algo, diga algo"
 
 msgid "About"
 msgstr "Acerca de"
@@ -1775,13 +1777,13 @@ msgid "Complaint"
 msgstr "Queja"
 
 msgid "MBTA TikTok"
-msgstr "MBTA TikTok"
+msgstr "TikTok de la MBTA"
 
 msgid "Elevator/Escalator Hotline"
-msgstr "Línea directa de ascensores/escaleras mecánicas"
+msgstr "Línea de atención de ascensores/escaleras mecánicas"
 
 msgid "Language Services"
-msgstr "Servicios de Idiomas"
+msgstr "Servicios de idiomas"
 
 msgid "Smart Card"
 msgstr "Tarjeta inteligente"
@@ -1790,7 +1792,7 @@ msgid "Our Work"
 msgstr "Nuestro trabajo"
 
 msgid "Fill out the form"
-msgstr "Rellena el formulario"
+msgstr "Complete el formulario"
 
 msgid "Normal Service"
 msgstr "Servicio normal"
@@ -1802,22 +1804,22 @@ msgid "Lobby inside Back Bay station"
 msgstr "Vestíbulo dentro de la estación Back Bay"
 
 msgid "Employee Complaint"
-msgstr "Queja de empleados"
+msgstr "Queja sobre un empleado"
 
 msgid "%{count} alerts"
 msgstr "%{count} alertas"
 
 msgid "Both Directions"
-msgstr "Ambas direcciones"
+msgstr "Ambos sentidos"
 
 msgid "Veterans Day"
 msgstr "Día de los Veteranos"
 
 msgid "Engineering Design Standards"
-msgstr "Normas de Diseño de Ingeniería"
+msgstr "Normas de diseño de ingeniería"
 
 msgid "Senior CharlieCard or TAP ID"
-msgstr "Senior CharlieCard o ID TAP"
+msgstr "CharlieCard para adultos mayores o TAP ID"
 
 msgid "News"
 msgstr "Noticias"
@@ -1826,58 +1828,58 @@ msgid "Continue"
 msgstr "Continuar"
 
 msgid "timetable"
-msgstr "Horario"
+msgstr "horario"
 
 msgid "Invalid Fare"
-msgstr "Tarifa inválida"
+msgstr "Tarifa no válida"
 
 msgid "'Walking distance'"
-msgstr "'A distancia a pie'"
+msgstr "“Distancia a pie”"
 
 msgid "This page is no longer in service."
-msgstr "Esta página ya no está en servicio."
+msgstr "Esta página ya no está disponible."
 
 msgid "Commuter Rail Monthly Pass"
-msgstr "Abono Mensual de Trenes de Cercanías"
+msgstr "Pase mensual del Commuter Rail"
 
 msgid "%{rating} Schedules, ends %{date}"
-msgstr "%{rating} Horarios, termina %{date}"
+msgstr "Horarios de %{rating}, termina el %{date}"
 
 msgid "Minutes"
-msgstr "Actas"
+msgstr "Minutos"
 
 msgid "Sunday schedules"
-msgstr "Calendarios dominicales"
+msgstr "Horarios de los domingos"
 
 msgid "Loading schedules for selected service"
-msgstr "Horarios de carga para servicios seleccionados"
+msgstr "Cargando los horarios para el servicio seleccionado"
 
 msgid "We can only provide trip data for the %{rating} schedule, valid until %{end_date}."
-msgstr "Solo podemos proporcionar datos de viaje para el horario de %{rating} , válido hasta %{end_date}."
+msgstr "Solo podemos proporcionar datos de viajes para el horario %{rating}, válido hasta %{end_date}."
 
 msgid "Northbound"
-msgstr "Dirección norte"
+msgstr "Hacia el norte"
 
 msgid "Via"
-msgstr "Vía"
+msgstr "Por"
 
 msgid "Managed by"
-msgstr "Gestionado por"
+msgstr "Administrado por"
 
 msgid "Get a CharlieCard"
-msgstr "Consigue una CharlieCard"
+msgstr "Obtenga una CharlieCard"
 
 msgid "Holiday Schedules"
-msgstr "Horarios de festivos"
+msgstr "Horarios de días festivos"
 
 msgid "Waiting for results"
 msgstr "Esperando resultados"
 
 msgid "Clickable graphic for User Guides"
-msgstr "Gráfico clicable para las Guías de Usuario"
+msgstr "Gráfico con enlace a las guías del usuario"
 
 msgid "Check"
-msgstr "Comprobado"
+msgstr "Verificar"
 
 msgid "Skip to main content"
 msgstr "Saltar al contenido principal"
@@ -1886,71 +1888,70 @@ msgid "Customer Support"
 msgstr "Atención al cliente"
 
 msgid " schedule and map"
-msgstr " Calendario y mapa"
+msgstr " horario y mapa"
 
 msgid "Mini high level platform to provide level boarding to certain cars in a train set"
-msgstr "Mini andén de nivel alto para proporcionar subidón a nivel a ciertos vagones de un tren"
+msgstr "Miniandén elevado para permitir el abordaje a nivel en determinados vagones de una formación de tren"
 
 msgid "Monday - Friday"
-msgstr "Lunes - viernes"
+msgstr "Lunes a viernes"
 
 msgid "a crew member"
-msgstr "Miembro de la tripulación"
+msgstr "un miembro de la tripulación"
 
 msgid "Christmas Day"
 msgstr "Día de Navidad"
 
 msgid "Contact the Transit Police"
-msgstr "Contacta con la Policía de Tránsito"
+msgstr "Comuníquese con la Policía de Tránsito"
 
 msgid "Fares"
 msgstr "Tarifas"
 
 msgid "Westbound"
-msgstr "Dirección oeste"
+msgstr "Hacia el oeste"
 
 msgid "Admins Only"
 msgstr "Solo para administradores"
 
 msgid "timetable for"
-msgstr "Calendario para"
+msgstr "horario para"
 
 msgid "%{date} at %{start_time} - %{end_time}"
-msgstr "%{date} a %{start_time} - %{end_time}"
+msgstr "%{date}, de %{start_time} a %{end_time}"
 
 msgid "inbound"
-msgstr "Entrada"
+msgstr "entrada a la ciudad"
 
 msgid "There are no high priority"
-msgstr "No hay prioridad alta"
+msgstr "No hay elementos de alta prioridad"
 
 msgid "Learn more about parking at the T"
-msgstr "Infórmate más sobre el aparcamiento en el T"
+msgstr "Obtenga más información sobre el estacionamiento en la T"
 
 msgid "Call Us"
-msgstr "Llámanos"
+msgstr "Llámenos"
 
 msgid "Most popular fares"
 msgstr "Tarifas más populares"
 
 msgid "Schedule information for MBTA subway lines in Greater Boston, including real-time updates and arrival predictions."
-msgstr "Información de horarios para las líneas de metro de la MBTA en el área metropolitana de Boston, incluyendo actualizaciones en tiempo real y predicciones"
-" de llegadas."
+msgstr "Información sobre los horarios de las líneas del Subterráneo de la MBTA en el Gran Boston, con actualizaciones en tiempo real y predicciones de llegada."
 
 msgid "Subway Map"
-msgstr "Mapa del metro"
+msgstr "Mapa del Subterráneo"
 
 msgid "Apple Pay"
 msgstr "Apple Pay"
 
 msgid "boat"
-msgstr "Barco"
+msgstr "barco"
 
 msgid " at this time."
-msgstr " En este momento."
+msgstr " en este momento."
 
 msgid "Crosstown"
-msgstr "Crosstown"
+msgstr "Transversal"
 
 msgid "Note:"
 msgstr "Nota:"
@@ -1962,10 +1963,10 @@ msgid "Pages"
 msgstr "Páginas"
 
 msgid "Mobile Ticketing"
-msgstr "Venta de billetes móviles"
+msgstr "Boletos móviles"
 
 msgid "MBTA YouTube"
-msgstr "MBTA YouTube"
+msgstr "YouTube de la MBTA"
 
 msgid "Stations and Stops"
 msgstr "Estaciones y paradas"
@@ -1983,13 +1984,13 @@ msgid "There are no other"
 msgstr "No hay otros"
 
 msgid "View available escalators."
-msgstr "Consulta las escaleras mecánicas disponibles."
+msgstr "Consulte las escaleras mecánicas disponibles."
 
 msgid " for the "
-msgstr " para la "
+msgstr " para el "
 
 msgid "%{rating} Schedules, starts %{date}"
-msgstr "%{rating} Horarios, empiezas %{date}"
+msgstr "Horarios de %{rating}, comienza el %{date}"
 
 msgid "More from "
 msgstr "Más de "
@@ -1998,7 +1999,7 @@ msgid "some"
 msgstr "algunos"
 
 msgid "Learn more about accessibility on the T"
-msgstr "Descubre más sobre accesibilidad en la T"
+msgstr "Obtenga más información sobre la accesibilidad en la T"
 
 msgid "Terms of Use"
 msgstr "Términos de uso"
@@ -2010,31 +2011,31 @@ msgid "Create an Account"
 msgstr "Crear una cuenta"
 
 msgid "Least Walking"
-msgstr "Caminar menos"
+msgstr "Caminar lo menos posible"
 
 msgid "Schedule information for MBTA ferry routes operating in Massachusetts Bay, including downloadable PDFs."
-msgstr "Información de horarios para rutas de ferry de la MBTA que operan en la bahía de Massachusetts, incluyendo PDFs descargables."
+msgstr "Información sobre los horarios de las rutas de ferry de la MBTA que operan en la bahía de Massachusetts, con archivos PDF descargables."
 
 msgid "Try searching for what you're looking for below."
-msgstr "Prueba a buscar lo que buscas abajo."
+msgstr "Intente buscar más abajo lo que está buscando."
 
 msgid "Suggest a Retailer"
-msgstr "Sugiere un minorista"
+msgstr "Sugiera un punto de venta"
 
 msgid "Important Links"
 msgstr "Enlaces importantes"
 
 msgid "Meeting Info"
-msgstr "Información de la reunión"
+msgstr "Información de reuniones"
 
 msgid "%{rating} Planned Work"
 msgstr "%{rating} Trabajo planificado"
 
 msgid "Typically more than 66% of seats are available and distancing is possible (~0-2 people per row)"
-msgstr "Normalmente hay más del 66% de los asientos disponibles y es posible mantener el distanciamiento (~0-2 personas por fila)"
+msgstr "Por lo general, más del 66 % de los asientos están disponibles y es posible mantener el distanciamiento (~0-2 personas por fila)"
 
 msgid "Flag Stop"
-msgstr "Parada de bandera"
+msgstr "Parada a solicitud"
 
 msgid "Stops"
 msgstr "Paradas"
@@ -2046,25 +2047,25 @@ msgid "Route %{route}"
 msgstr "Ruta %{route}"
 
 msgid "Recent News on the T"
-msgstr "Noticias recientes en la T"
+msgstr "Noticias recientes sobre la T"
 
 msgid "There is currently no scheduled %{route_name}."
-msgstr "Actualmente no hay %{route_name}programadas."
+msgstr "Actualmente no hay ningún %{route_name} programado."
 
 msgid "Stops Skipped"
-msgstr "Paradas saltadas"
+msgstr "Paradas omitidas"
 
 msgid "Unknown"
 msgstr "Desconocido"
 
 msgid "Charlie Retailer"
-msgstr "Charlie Retailer"
+msgstr "Punto de venta Charlie"
 
 msgid "%{route_name} to %{headsign}"
-msgstr "%{route_name} %{headsign}"
+msgstr "%{route_name} hacia %{headsign}"
 
 msgid "Depart"
-msgstr "Salida"
+msgstr "Salir"
 
 msgid "Comment"
 msgstr "Comentario"
@@ -2076,34 +2077,35 @@ msgid "Routes With High Priority Alerts"
 msgstr "Rutas con alertas de alta prioridad"
 
 msgid "Escalator (up and down)"
-msgstr "Escalera mecánica (subiendo y bajando)"
+msgstr "Escalera mecánica (de subida y bajada)"
 
 msgid "Elevator Closures"
 msgstr "Cierres de ascensores"
 
 msgid "Please enter a valid vehicle number with numeric characters only."
-msgstr "Por favor, introduzca un número de vehículo válido solo con caracteres numéricos."
+msgstr "Ingrese un número de vehículo válido que contenga solo caracteres numéricos."
 
 msgid "Adult"
 msgstr "Adulto"
 
 msgid "We're asking the public to help guide our decisions as we roll out the Fare Transformation project over the next several years."
-msgstr "Pedimos al público que nos ayude a tomar decisiones mientras implementamos el proyecto de Transformación Tarifaria en los próximos años."
+msgstr "Le pedimos al público que nos ayude a orientar nuestras decisiones a medida que implementamos el proyecto de transformación de tarifas en los próximos"
+" años."
 
 msgid "Learn what happens after you file a complaint"
-msgstr "Descubre qué ocurre después de presentar una queja"
+msgstr "Conozca qué sucede después de presentar una queja"
 
 msgid "Commuter Rail Positive Train Control"
-msgstr "Control positivo de trenes de cercanías"
+msgstr "Control positivo de trenes del Commuter Rail"
 
 msgid "There are no updates at this time."
-msgstr "Por el momento no hay actualizaciones."
+msgstr "No hay actualizaciones en este momento."
 
 msgid "Privacy Policy"
 msgstr "Política de privacidad"
 
 msgid "Business"
-msgstr "Negocios"
+msgstr "Empresas"
 
 msgid "Cancelled"
 msgstr "Cancelado"
@@ -2115,69 +2117,68 @@ msgid "towards"
 msgstr "hacia"
 
 msgid "Enter keyword(s)"
-msgstr "Introduzca palabra(s) clave(s)"
+msgstr "Ingrese una o más palabras clave"
 
 msgid "Learn more about fare prices, pass types, and how to pay your fare on the T."
-msgstr "Infólvete más sobre los precios de las tarifas, los tipos de pases y cómo pagar la tarifa en la T."
+msgstr "Obtenga más información sobre los precios de las tarifas, los tipos de pase y cómo pagar la tarifa en la T."
 
 msgid "Order Monthly Passes"
-msgstr "Pide pases mensuales"
+msgstr "Solicite pases mensuales"
 
 msgid "Expect Delays"
-msgstr "Espera retrasos"
+msgstr "Se esperan demoras"
 
 msgid "to find your polling place, and then use the"
-msgstr "para encontrar tu colegio electoral y luego usar el"
+msgstr "para encontrar su lugar de votación y luego usar la"
 
 msgid "We want to make sure we're building a retail network that works for you. You can share your feedback using the form below."
-msgstr "Queremos asegurarnos de que estamos construyendo una red de retail que funcione para ti. Puedes compartir tus comentarios usando el formulario que aparece"
-" a continuación."
+msgstr "Queremos asegurarnos de crear una red de puntos de venta que le resulte útil. Puede compartir sus comentarios mediante el siguiente formulario."
 
 msgid "Elevators at %{name}"
 msgstr "Ascensores en %{name}"
 
 msgid "Past Changes"
-msgstr "Cambios pasados"
+msgstr "Cambios anteriores"
 
 msgid "Origin location is not close enough to any transit stops"
-msgstr "La ubicación de origen no está lo suficientemente cerca de ninguna parada de tránsito"
+msgstr "La ubicación de origen no está lo suficientemente cerca de ninguna parada de transporte público"
 
 msgid "View All Contact Numbers"
 msgstr "Ver todos los números de contacto"
 
 msgid "No events"
-msgstr "Sin eventos"
+msgstr "No hay eventos"
 
 msgid "1-Day Pass"
 msgstr "Pase de 1 día"
 
 msgid "north"
-msgstr "Norte"
+msgstr "norte"
 
 msgid "People walking towards Green Line train inside North Station"
-msgstr "La gente caminando hacia la línea verde entra en tren dentro de la estación Norte"
+msgstr "Personas caminando hacia un tren de la Green Line dentro de North Station"
 
 msgid "View available elevators."
-msgstr "Consulta los ascensores disponibles."
+msgstr "Consulte los ascensores disponibles."
 
 msgid "Passengers must tell "
-msgstr "Los pasajeros deben informar "
+msgstr "Los pasajeros deben avisar "
 
 msgid "Upcoming"
-msgstr "Próximas"
+msgstr "Próximo"
 
 msgid "Find Your Polling Place"
-msgstr "Encuentra tu colegio electoral"
+msgstr "Encuentre su lugar de votación"
 
 msgid "Trip Type"
 msgstr "Tipo de viaje"
 
 msgid "Service is running as expected"
-msgstr "El servicio funciona según lo esperado"
+msgstr "El servicio funciona según lo previsto"
 
 msgid "Live service alerts for all MBTA transportation modes, including subway, bus, Commuter Rail, and ferry. Updates on delays, construction, elevator outages, and more."
-msgstr "Alertas de servicio en directo para todos los modos de transporte de la MBTA, incluyendo metro, autobús, tren de cercanías y ferry. Actualizaciones sobre"
-" retrasos, obras, interrupciones de ascensores y más."
+msgstr "Alertas de servicio en tiempo real para todos los medios de transporte de la MBTA, incluidos el Subterráneo, el autobús, el Commuter Rail y el ferry. Actualizaciones"
+" sobre demoras, construcción, ascensores fuera de servicio y más."
 
 msgid "Suspension"
 msgstr "Suspensión"
@@ -2189,16 +2190,16 @@ msgid "Walking directions only"
 msgstr "Solo indicaciones a pie"
 
 msgid ", cash, or "
-msgstr ", efectivo, o "
+msgstr ", efectivo o "
 
 msgid "Find out how to get involved"
-msgstr "Descubre cómo involucrarte"
+msgstr "Descubra cómo participar"
 
 msgid "Long ramp"
 msgstr "Rampa larga"
 
 msgid "Schedule for"
-msgstr "Calendario para"
+msgstr "Horario para"
 
 msgid "Monday to Friday"
 msgstr "De lunes a viernes"
@@ -2207,7 +2208,7 @@ msgid "Origin location is outside of our service area"
 msgstr "La ubicación de origen está fuera de nuestra área de servicio"
 
 msgid "website"
-msgstr "Sitio web"
+msgstr "sitio web"
 
 msgid "Emergency Contacts"
 msgstr "Contactos de emergencia"
@@ -2216,34 +2217,34 @@ msgid "Planned Work"
 msgstr "Trabajo planificado"
 
 msgid "We're expanding our network of places where riders can get or load a CharlieCard and purchase passes."
-msgstr "Estamos ampliando nuestra red de lugares donde los pasajeros pueden conseguir o cargar una CharlieCard y comprar pases."
+msgstr "Estamos ampliando nuestra red de lugares donde los pasajeros pueden obtener o recargar una CharlieCard y comprar pases."
 
 msgid "All Inbound Trains"
-msgstr "Todos los trenes de entrada"
+msgstr "Todos los trenes de entrada a la ciudad"
 
 msgid "Station Issue"
-msgstr "Problema de la emisora"
+msgstr "Problema en la estación"
 
 msgid "Plan Your Journey"
-msgstr "Planifica tu viaje"
+msgstr "Planifique su viaje"
 
 msgid "Stop Move"
-msgstr "¡Stop Move"
+msgstr "Parada modificada"
 
 msgid "View PDF Timetable"
 msgstr "Ver horario en PDF"
 
 msgid "report an issue"
-msgstr "Reporta un problema"
+msgstr "informar un problema"
 
 msgid "Commuter Rail "
-msgstr "Tren de cercanías "
+msgstr "Commuter Rail "
 
 msgid "Your Polling Place"
-msgstr "Tu colegio electoral"
+msgstr "Su lugar de votación"
 
 msgid "Get directions to this parking facility"
-msgstr "Obtén indicaciones para este aparcamiento"
+msgstr "Cómo llegar a este estacionamiento"
 
 msgid "%{date} is outside of our current schedule."
 msgstr "%{date} está fuera de nuestro horario actual."
@@ -2252,10 +2253,10 @@ msgid "Error"
 msgstr "Error"
 
 msgid "Georges Island"
-msgstr "Isla Georges"
+msgstr "Georges Island"
 
 msgid "Media Contact Information"
-msgstr "Información de contacto de medios"
+msgstr "Información de contacto para medios"
 
 msgid "Coin"
 msgstr "Moneda"
@@ -2267,104 +2268,104 @@ msgid "Navigation Menu"
 msgstr "Menú de navegación"
 
 msgid "Silver Line"
-msgstr "Línea Plateada"
+msgstr "Silver Line"
 
 msgid "%{date} until further notice"
 msgstr "%{date} hasta nuevo aviso"
 
 msgid "Destination location is not close enough to any transit stops"
-msgstr "La ubicación del destino no está lo suficientemente cerca de ninguna parada de tránsito"
+msgstr "La ubicación de destino no está lo suficientemente cerca de ninguna parada de transporte público"
 
 msgid "many"
 msgstr "muchos"
 
 msgid "Search MBTA.com"
-msgstr "Buscar MBTA.com"
+msgstr "Busque en MBTA.com"
 
 msgid "Few Seats Available"
 msgstr "Pocos asientos disponibles"
 
 msgid "Know a local store owner who might be interested in joining our retail network? Suggest a retailer and we'll reach out to them on your behalf."
-msgstr "¿Conoces a algún dueño de tienda local que pueda estar interesado en unirse a nuestra red de tiendas minoristas? Sugiere un minorista y nosotros nos pondremos"
-" en contacto con ellos en tu nombre."
+msgstr "¿Conoce a algún propietario de un comercio local que podría estar interesado en incorporarse a nuestra red de comercios? Recomiende a un comerciante y"
+" nos pondremos en contacto con esa persona en su nombre."
 
 msgid "Enter a destination location"
-msgstr "Introducir una ubicación de destino"
+msgstr "Ingrese una ubicación de destino"
 
 msgid "arrived at"
-msgstr "llegado a"
+msgstr "llegó a"
 
 msgid "Track Boarding Change"
-msgstr "Cambio en el Track Board"
+msgstr "Cambio de vía de abordaje"
 
 msgid "Destination location is outside of our service area"
 msgstr "La ubicación de destino está fuera de nuestra área de servicio"
 
 msgid "%{name} Commuter Rail"
-msgstr "%{name} Tren de cercanías"
+msgstr "%{name} Commuter Rail"
 
 msgid "Enter the station"
-msgstr "Entrada en la estación"
+msgstr "Ingrese a la estación"
 
 msgid "Learn more about ferry accessibility"
-msgstr "Más información sobre la accesibilidad de los transbordadores"
+msgstr "Obtenga más información sobre la accesibilidad del ferry"
 
 msgid "Updates"
 msgstr "Actualizaciones"
 
 msgid "Write to Us"
-msgstr "Escríbenos"
+msgstr "Escríbanos"
 
 msgid "Please select at least one mode of transit."
-msgstr "Por favor, seleccione al menos un modo de transporte."
+msgstr "Seleccione al menos un medio de transporte."
 
 msgid "Fares differ between Hingham/Hull Ferries & Charlestown Ferries. Refer to the information below:"
-msgstr "Las tarifas varían entre Hingham/Hull Ferries y Charlestown Ferries. Consulte la información a continuación:"
+msgstr "Las tarifas varían entre los ferries de Hingham/Hull y los ferries de Charlestown. Consulte la información a continuación:"
 
 msgid "Better Bus Project"
-msgstr "Proyecto Better Bus"
+msgstr "Better Bus Project"
 
 msgid "Hard right"
-msgstr "Gira a la derecha"
+msgstr "Giro cerrado a la derecha"
 
 msgid "Find a Store Near You"
-msgstr "Encuentra una tienda cerca de ti"
+msgstr "Encuentre una tienda cerca de usted"
 
 msgid "%{avg} minutes"
 msgstr "%{avg} minutos"
 
 msgid "Posted on"
-msgstr "Publicado en"
+msgstr "Publicado el"
 
 msgid "This station does not have escalators."
 msgstr "Esta estación no tiene escaleras mecánicas."
 
 msgid "Please enter your first name to continue."
-msgstr "Por favor, introduce tu nombre de pila para continuar."
+msgstr "Ingrese su nombre para continuar."
 
 msgid "Shuttles"
-msgstr "Transbordadores"
+msgstr "Servicios de enlace"
 
 msgid "Subway"
-msgstr "Metro"
+msgstr "Subterráneo"
 
 msgid "Server issue"
-msgstr "Problema con el servidor"
+msgstr "Problema del servidor"
 
 msgid "This stop does not have fare vending machines, but you can purchase fares at a"
-msgstr "Esta parada no tiene máquinas expendedoras de tarifas, pero puedes comprar tarifas en un"
+msgstr "Esta parada no tiene máquinas expendedoras de boletos, pero puede pagar su tarifa en un"
 
 msgid "See all press releases"
-msgstr "Ver todas las notas de prensa"
+msgstr "Ver todos los comunicados de prensa"
 
 msgid "onto"
-msgstr "A"
+msgstr "a"
 
 msgid "Secretary of State's official site"
-msgstr "Sitio oficial del Secretario de Estado"
+msgstr "Sitio oficial del secretario de Estado"
 
 msgid "or complete the feedback form on this page."
-msgstr "O completa el formulario de comentarios en esta página."
+msgstr "o complete el formulario de comentarios en esta página."
 
 msgid "Cancellations"
 msgstr "Cancelaciones"
@@ -2373,22 +2374,22 @@ msgid "There are no "
 msgstr "No hay "
 
 msgid " Trains depart from Foxboro 30 minutes after conclusion of events"
-msgstr " Los trenes salen de Foxboro 30 minutos después de la conclusión de los eventos"
+msgstr " Los trenes salen de Foxboro 30 minutos después de que terminan los eventos"
 
 msgid "Lost & Found"
-msgstr "Objetos Perdidos y Objetos"
+msgstr "Objetos perdidos"
 
 msgid "Seat Availability"
 msgstr "Disponibilidad de asientos"
 
 msgid "the MBTA's home page"
-msgstr "la página principal de la MBTA"
+msgstr "la página de inicio de la MBTA"
 
 msgid "Reduced Fares"
 msgstr "Tarifas reducidas"
 
 msgid "location"
-msgstr "Ubicación"
+msgstr "ubicación"
 
 msgid "Many Seats Available"
 msgstr "Muchos asientos disponibles"
@@ -2397,16 +2398,16 @@ msgid "Cancellation"
 msgstr "Cancelación"
 
 msgid "Station Accessibility"
-msgstr "Accesibilidad de la estación"
+msgstr "Accesibilidad de las estaciones"
 
 msgid "Fare Transformation"
-msgstr "Transformación tarifaria"
+msgstr "Transformación de tarifas"
 
 msgid "Members of the press can request to join our media list by emailing "
-msgstr "Los miembros de la prensa pueden solicitar unirse a nuestra lista de medios enviando un correo electrónico "
+msgstr "Los miembros de la prensa pueden solicitar unirse a nuestra lista de medios enviando un correo electrónico a "
 
 msgid "MBTA Facebook"
-msgstr "MBTA Facebook"
+msgstr "Facebook de la MBTA"
 
 msgid "Wednesday"
 msgstr "Miércoles"
@@ -2418,21 +2419,21 @@ msgid "There are no"
 msgstr "No hay"
 
 msgid "Most, but not all, MBTA docks are accessible to riders with disabilities. Based on the tide level and the type of vessel used for travel, you may encounter significant slopes and narrow walkways, even at accessible docks. At all docks, wait until a crew member tells you it is safe to proceed."
-msgstr "La mayoría, pero no todos, los muelles de la MBTA son accesibles para ciclistas con discapacidad. Según el nivel de la marea y el tipo de embarcación utilizada"
-" para viajar, puedes encontrar pendientes significativas y pasillos estrechos, incluso en muelles accesibles. En todos los muelles, espera hasta que un"
-" miembro de la tripulación te diga que es seguro continuar."
+msgstr "La mayoría de los muelles de la MBTA, aunque no todos, son accesibles para pasajeros con discapacidad. Según el nivel de la marea y el tipo de embarcación"
+" utilizada para el viaje, puede encontrar pendientes pronunciadas y pasarelas estrechas, incluso en muelles accesibles. En todos los muelles, espere hasta"
+" que un miembro de la tripulación le indique que es seguro continuar."
 
 msgid "ADA/Accessibility Complaints"
-msgstr "Quejas bajo la ADA/Accesibilidad"
+msgstr "Quejas sobre la ADA/accesibilidad"
 
 msgid "2 areas where wheeled mobility devices can be secured"
-msgstr "2 zonas donde se pueden asegurar dispositivos de movilidad con ruedas"
+msgstr "2 áreas donde se pueden asegurar dispositivos de movilidad con ruedas"
 
 msgid "Related Service Alerts"
-msgstr "Alertas de servicios relacionados"
+msgstr "Alertas de servicio relacionadas"
 
 msgid "24 hours, 7 days a week"
-msgstr "24 horas, 7 días a la semana"
+msgstr "24 horas, los 7 días de la semana"
 
 msgid "or "
 msgstr "o "
@@ -2441,28 +2442,28 @@ msgid "Service"
 msgstr "Servicio"
 
 msgid "docks"
-msgstr "Muelles"
+msgstr "muelles"
 
 msgid "School days only"
-msgstr "Solo días escolares"
+msgstr "Solo en días escolares"
 
 msgid "Fare Retail Locations"
-msgstr "Ubicaciones de venta de tarifas"
+msgstr "Puntos de venta de tarifas"
 
 msgid "There are no other commuter rail alerts at this time."
-msgstr "No hay otras alertas de trenes de cercanías en este momento."
+msgstr "No hay otras alertas del Commuter Rail en este momento."
 
 msgid "Service Alerts"
 msgstr "Alertas de servicio"
 
 msgid "south"
-msgstr "Sur"
+msgstr "sur"
 
 msgid "Careers"
-msgstr "Carreras"
+msgstr "Empleos"
 
 msgid "total parking spots"
-msgstr "Total de plazas de aparcamiento"
+msgstr "total de espacios de estacionamiento"
 
 msgid "Location"
 msgstr "Ubicación"
@@ -2480,19 +2481,19 @@ msgid "View Bio"
 msgstr "Ver biografía"
 
 msgid "Plan an accessible trip"
-msgstr "Planifica un viaje accesible"
+msgstr "Planifique un viaje accesible"
 
 msgid "Exit the station"
-msgstr "Salida de la estación"
+msgstr "Salga de la estación"
 
 msgid "Fare Policy"
-msgstr "Política tarifaria"
+msgstr "Política de tarifas"
 
 msgid "Parking Closure"
-msgstr "Cierre de aparcamiento"
+msgstr "Cierre de estacionamiento"
 
 msgid "stop"
-msgstr "¡Para"
+msgstr "parada"
 
 msgid "Arriving"
 msgstr "Llegando"
@@ -2501,26 +2502,26 @@ msgid "ADA Ride Fare"
 msgstr "Tarifa de viaje ADA"
 
 msgid "Change Date"
-msgstr "Fecha de cambio"
+msgstr "Cambiar fecha"
 
 msgid "Search the MBTA"
-msgstr "Buscar en el MBTA"
+msgstr "Busque en la MBTA"
 
 msgid "Schedule information for MBTA subway, bus, Commuter Rail, and ferry in the Greater Boston region, including real-time updates and arrival predictions."
-msgstr "Información de horarios para metro, autobús, tren de cercanías y ferris MBTA en la región del Gran Boston, incluyendo actualizaciones en tiempo real y"
-" predicciones de llegadas."
+msgstr "Información sobre los horarios del Subterráneo, los autobuses, el Commuter Rail y el ferry de la MBTA en la región del Gran Boston, con actualizaciones"
+" en tiempo real y predicciones de llegada."
 
 msgid "Updated: "
 msgstr "Actualizado: "
 
 msgid "Add event to calendar"
-msgstr "Añadir evento al calendario"
+msgstr "Agregar evento al calendario"
 
 msgid "Covered bike racks"
-msgstr "Portabicicletas cubiertas"
+msgstr "Portabicicletas cubiertos"
 
 msgid "Sorry! We missed your stop."
-msgstr "¡Perdón! Nos perdimos tu parada."
+msgstr "Lo sentimos. Nos pasamos de su parada."
 
 msgid "Saturday"
 msgstr "Sábado"
@@ -2529,86 +2530,86 @@ msgid "All Trains Cancelled"
 msgstr "Todos los trenes cancelados"
 
 msgid "Ended"
-msgstr "Terminado"
+msgstr "Finalizado"
 
 msgid "Commuter Rail Fares"
-msgstr "Tarifas de trenes de cercanías"
+msgstr "Tarifas del Commuter Rail"
 
 msgid "%{mode1} and %{mode2}"
 msgstr "%{mode1} y %{mode2}"
 
 msgid " symbol. Check "
-msgstr " símbolo. Comprobado "
+msgstr " símbolo. Verificar "
 
 msgid "Travel anywhere on the Blue, Orange, Red, and Green lines for the same price."
-msgstr "Viaja a cualquier lugar en las líneas Azul, Naranja, Roja y Verde por el mismo precio."
+msgstr "Viaje a cualquier lugar en las líneas Blue, Orange, Red y Green por el mismo precio."
 
 msgid "%{mode_label} Only"
-msgstr "%{mode_label} Solo"
+msgstr "Solo %{mode_label}"
 
 msgid "Accessible"
 msgstr "Accesible"
 
 msgid "711 for TTY callers;  VRS for ASL callers"
-msgstr "711 para los oyentes TTY;  VRS para llamadores ASL"
+msgstr "711 para usuarios de relé telefónico de texto (TTY) y servicio de retransmisión por video (VRS) para usuarios de lengua de señas americana (ASL)"
 
 msgid "Sign up for Auto-pay"
-msgstr "Apúntate a pago automático"
+msgstr "Regístrese para el pago automático"
 
 msgid "Commuter Rail seat availability is regularly updated to reflect a trip's typical ridership based on automated and conductor data from the past 14-30 days."
-msgstr "La disponibilidad de asientos en el tren de cercanías se actualiza regularmente para reflejar la afluencia típica de pasajeros de un viaje basada en datos"
-" automatizados y de conductores de los últimos 14-30 días."
+msgstr "La disponibilidad de asientos del Commuter Rail se actualiza periódicamente para reflejar la cantidad habitual de pasajeros de cada viaje, según datos"
+" automatizados y de los conductores de los últimos 14 a 30 días."
 
 msgid "Home"
 msgstr "Inicio"
 
 msgid "There was a problem loading schedules"
-msgstr "Hubo un problema con los horarios de carga"
+msgstr "Hubo un problema al cargar los horarios"
 
 msgid "Quality, Compliance & Oversight"
-msgstr "Calidad, Cumplimiento y Supervisión"
+msgstr "Calidad, cumplimiento y supervisión"
 
 msgid "reduced fare card"
-msgstr "Tarjeta de tarifa reducida"
+msgstr "tarjeta de tarifa reducida"
 
 msgid "of more than 30 min"
-msgstr "de más de 30 minutos"
+msgstr "de más de 30 min"
 
 msgid "Website"
 msgstr "Sitio web"
 
 msgid "Bike Issue"
-msgstr "Problema con la bicicleta"
+msgstr "Problema con bicicletas"
 
 msgid "CharlieCards & Tickets"
-msgstr "CharlieCards y Entradas"
+msgstr "CharlieCards y boletos"
 
 msgid "Access Issues"
 msgstr "Problemas de acceso"
 
 msgid "Service Inquiry"
-msgstr "Consulta de servicio"
+msgstr "Consulta sobre el servicio"
 
 msgid "has left"
-msgstr "se ha ido"
+msgstr "ha salido"
 
 msgid "Icon Key"
-msgstr "Clave de iconos"
+msgstr "Leyenda de iconos"
 
 msgid "For regular weekday service to Foxboro please visit: "
-msgstr "Para el servicio regular entre semana a Foxboro, por favor visite: "
+msgstr "Para el servicio regular de días de semana a Foxboro, visite: "
 
 msgid "Right"
-msgstr "Derecha"
+msgstr "A la derecha"
 
 msgid "Jump to"
 msgstr "Saltar a"
 
 msgid "Plan a trip"
-msgstr "Planifica un viaje"
+msgstr "Planifique un viaje"
 
 msgid "Enter a location"
-msgstr "Entra una ubicación"
+msgstr "Ingrese una ubicación"
 
 msgid "and"
 msgstr "y"
@@ -2617,13 +2618,13 @@ msgid "mTicket App"
 msgstr "Aplicación mTicket"
 
 msgid "Foxboro Special Event"
-msgstr "Evento Especial de Foxboro"
+msgstr "Evento especial de Foxboro"
 
 msgid "Other Schedules"
-msgstr "Otros calendarios"
+msgstr "Otros horarios"
 
 msgid "Bikes Allowed"
-msgstr "Bicicletas permitidas"
+msgstr "Se permiten bicicletas"
 
 msgid "All Updates"
 msgstr "Todas las actualizaciones"
@@ -2635,33 +2636,33 @@ msgid "Today"
 msgstr "Hoy"
 
 msgid "Sign Up for Service Alerts"
-msgstr "Regístrate para recibir alertas de servicio"
+msgstr "Regístrese para recibir alertas de servicio"
 
 msgid "Previous"
 msgstr "Anterior"
 
 msgid "ADA Ride"
-msgstr "Atracción ADA"
+msgstr "Viaje ADA"
 
 msgid "Follow the link below to find the number associated with the mode or route where you lost your item."
-msgstr "Sigue el enlace de abajo para encontrar el número asociado al modo o ruta donde perdiste tu artículo."
+msgstr "Siga el enlace que aparece a continuación para encontrar el número correspondiente al medio de transporte o a la ruta en la que perdió su artículo."
 
 msgid "Members of the public have the right to request copies of MBTA documents, with certain exceptions. Fees apply and may vary depending on the request."
-msgstr "Los miembros del público tienen derecho a solicitar copias de documentos de la MBTA, con ciertas excepciones. Las tasas se aplican y pueden variar según"
+msgstr "Los miembros del público tienen derecho a solicitar copias de documentos de la MBTA, con ciertas excepciones. Se aplican cargos, que pueden variar según"
 " la solicitud."
 
 msgid "Weekends"
 msgstr "Fines de semana"
 
 msgid "You can expect a response to most tickets within 5 business days. Certain complaints may require longer investigations, up to 30 days."
-msgstr "Puedes esperar una respuesta a la mayoría de las incidencias en un plazo de 5 días laborables. Ciertas quejas pueden requerir investigaciones más largas,"
-" hasta 30 días."
+msgstr "Puede esperar una respuesta a la mayoría de las solicitudes en un plazo de cinco días hábiles. Ciertas quejas pueden requerir investigaciones más prolongadas,"
+" de hasta 30 días."
 
 msgid "Fare Options at %{name}"
-msgstr "Opciones de tarifas en %{name}"
+msgstr "Opciones de tarifa en %{name}"
 
 msgid "Get to Know Us"
-msgstr "Conócenos"
+msgstr "Conózcanos"
 
 msgid "Free Service"
 msgstr "Servicio gratuito"
@@ -2673,85 +2674,85 @@ msgid "Seniors"
 msgstr "Adultos mayores"
 
 msgid "Disability ID Cards"
-msgstr "Tarjetas de identificación de discapacidad"
+msgstr "Tarjetas de identificación para personas con discapacidad"
 
 msgid "No %{group} alerts"
 msgstr "No hay alertas de %{group}"
 
 msgid "Unscheduled Track"
-msgstr "Pista no programada"
+msgstr "Vía no programada"
 
 msgid "Events"
 msgstr "Eventos"
 
 msgid "Similar trip departs at %{time}"
-msgstr "Un viaje similar sale a %{time}"
+msgstr "Un viaje similar sale a las %{time}"
 
 msgid "Logan Express"
 msgstr "Logan Express"
 
 msgid "Follow @MBTA_CR on Twitter"
-msgstr "Sígue@MBTA_CR en Twitter"
+msgstr "Siga a @MBTA_CR en Twitter"
 
 msgid "MBTA Gift Shop"
-msgstr "Tienda de Regalos de la MBTA"
+msgstr "Tienda de regalos de la MBTA"
 
 msgid "Search for routes, places, information, and more"
-msgstr "Busca rutas, lugares, información y mucho más"
+msgstr "Busque rutas, lugares, información y más"
 
 msgid "MBTA User Guides"
-msgstr "Guías de usuario de la MBTA"
+msgstr "Guías del usuario de la MBTA"
 
 msgid "Accessibility Resources"
 msgstr "Recursos de accesibilidad"
 
 msgid "Learn more about bikes on Commuter Rail"
-msgstr "Aprende más sobre bicicletas en el tren de cercanías"
+msgstr "Obtenga más información sobre las bicicletas en el Commuter Rail"
 
 msgid "Transfers"
-msgstr "Traspasos"
+msgstr "Transbordos"
 
 msgid "Follow @MBTA on Twitter"
-msgstr "Sígue@MBTA en Twitter"
+msgstr "Siga a @MBTA en Twitter"
 
 msgid "Report Fraud, Waste, or Abuse"
-msgstr "Denuncia fraude, desperdicio o abuso"
+msgstr "Denuncie fraude, despilfarro o abuso"
 
 msgid "current"
-msgstr "Actualidad"
+msgstr "actual"
 
 msgid "View PDF Timetable on the MBTA website."
-msgstr "Consulta el horario en PDF en la web de la MBTA."
+msgstr "Consulte el horario en PDF en el sitio web de la MBTA."
 
 msgid "Performance"
-msgstr "Rendimiento"
+msgstr "Desempeño"
 
 msgid "see a map of all proposed sales locations"
-msgstr "Consulta un mapa de todas las ubicaciones de venta propuestas"
+msgstr "consulte un mapa de todos los puntos de venta propuestos"
 
 msgid " or "
 msgstr " o "
 
 msgid "For questions or comments about this press release, please contact"
-msgstr "Para preguntas o comentarios sobre este comunicado de prensa, por favor contacte"
+msgstr "Para preguntas o comentarios sobre este comunicado de prensa, comuníquese con"
 
 msgid " It travels along limited stops between Foxboro and either Providence or Downtown Boston (South Station)"
-msgstr " Circula por paradas limitadas entre Foxboro y Providence o Downtown Boston (South Station)"
+msgstr " Hace un número limitado de paradas entre Foxboro y Providence o Downtown Boston (South Station)"
 
 msgid "Earliest Arrival"
 msgstr "Llegada más temprana"
 
 msgid "Get Directions"
-msgstr "Obtén indicaciones"
+msgstr "Cómo llegar"
 
 msgid "Green Line %{branch} Branch"
-msgstr "Ramal %{branch} Línea Verde"
+msgstr "Ramal %{branch} de la Green Line"
 
 msgid "Press Releases"
-msgstr "Notas de prensa"
+msgstr "Comunicados de prensa"
 
 msgid "Take the elevator"
-msgstr "Toma el ascensor"
+msgstr "Tome el ascensor"
 
 msgid "Ferry"
 msgstr "Ferry"
@@ -2763,13 +2764,13 @@ msgid "Cancel"
 msgstr "Cancelar"
 
 msgid "paper ferry ticket"
-msgstr "Billete de ferry de papel"
+msgstr "boleto de papel para el ferry"
 
 msgid "Hard left"
-msgstr "Viraje a la izquierda"
+msgstr "Giro cerrado a la izquierda"
 
 msgid "PDF Upcoming"
-msgstr "PDF próximamente"
+msgstr "PDF próximo"
 
 msgid "Search"
 msgstr "Buscar"
@@ -2778,8 +2779,8 @@ msgid "View Previous"
 msgstr "Ver anterior"
 
 msgid "If you provided your contact info, check your email for a confirmation with an incident number. If you don't receive a confirmation within 10 minutes, try submitting your feedback again or call us at"
-msgstr "Si proporcionaste tu información de contacto, revisa tu correo electrónico para ver si hay una confirmación con un número de incidente. Si no recibes confirmación"
-" en 10 minutos, intenta enviar tu feedback de nuevo o llámanos a"
+msgstr "Si proporcionó su información de contacto, revise su correo electrónico para ver si recibió una confirmación con un número de incidente. Si no recibe una"
+" confirmación en un plazo de 10 minutos, intente enviar sus comentarios nuevamente o llámenos al"
 
 msgid "Routes"
 msgstr "Rutas"
@@ -2788,52 +2789,52 @@ msgid "Related Files"
 msgstr "Archivos relacionados"
 
 msgid "Bus Beginner's Guide"
-msgstr "Guía para principiantes en autobuses"
+msgstr "Guía de autobuses para principiantes"
 
 msgid "Bus"
 msgstr "Autobús"
 
 msgid "MBTA Paratransit Program"
-msgstr "Programa de Paratransporte de la MBTA"
+msgstr "Programa de Paratránsito de la MBTA"
 
 msgid "Subway Beginner's Guide"
-msgstr "Guía para principiantes en el metro"
+msgstr "Guía del Subterráneo para principiantes"
 
 msgid "Follow signs"
-msgstr "Sigue las señales"
+msgstr "Siga las señales"
 
 msgid "MBTA Transit Police"
 msgstr "Policía de Tránsito de la MBTA"
 
 msgid "MBTA.com Latest News"
-msgstr "MBTA.com Últimas noticias"
+msgstr "Últimas noticias de MBTA.com"
 
 msgid " is on the way to "
-msgstr " está de camino a "
+msgstr " está en camino a "
 
 msgid "Onboard ramps at the front door of each bus"
-msgstr "Rampas a bordo en la puerta principal de cada autobús"
+msgstr "Rampas a bordo en la puerta delantera de cada autobús"
 
 msgid "Eastbound"
-msgstr "Dirección este"
+msgstr "Hacia el este"
 
 msgid "We weren't able to find a polling place for your address. You can also visit the"
-msgstr "No pudimos encontrar un colegio electoral para tu dirección. También puedes visitar el"
+msgstr "No pudimos encontrar un lugar de votación para su domicilio. También puede visitar el"
 
 msgid "Subway One-Way"
-msgstr "Metro de sentido único"
+msgstr "Subterráneo, solo ida"
 
 msgid "Systemwide"
-msgstr "A nivel de sistema"
+msgstr "En todo el sistema"
 
 msgid "Report an elevator issue"
-msgstr "Reporta un problema con el ascensor"
+msgstr "Informe un problema con el ascensor"
 
 msgid "Not accessible"
 msgstr "No accesible"
 
 msgid "Subway Fares"
-msgstr "Tarifas del metro"
+msgstr "Tarifas del Subterráneo"
 
 msgid "Track Change"
 msgstr "Cambio de vía"
@@ -2842,46 +2843,46 @@ msgid "View all events"
 msgstr "Ver todos los eventos"
 
 msgid "Load more"
-msgstr "Carga más"
+msgstr "Cargar más"
 
 msgid "View Alerts"
 msgstr "Ver alertas"
 
 msgid "Child under 3"
-msgstr "Menores de 3 años"
+msgstr "Menor de 3 años"
 
 msgid "Train scheduled to board from %{platform} at %{station}"
-msgstr "Tren programado para embarcar desde %{platform} a las %{station}"
+msgstr "Tren programado para abordar desde %{platform} en %{station}"
 
 msgid "MBTA Fares"
-msgstr "Tarifas MBTA"
+msgstr "Tarifas de la MBTA"
 
 msgid "Agenda"
 msgstr "Agenda"
 
 msgid "Sorry. We had trouble uploading your image. Please try again."
-msgstr "Perdona. Tuvimos problemas para subir tu imagen. Por favor, inténtalo de nuevo."
+msgstr "Lo sentimos. Tuvimos problemas para cargar la imagen. Vuelva a intentarlo."
 
 msgid "TAlerts/Countdowns/Apps"
-msgstr "TAlerts/Cuentasatrás/Apps"
+msgstr "TAlerts/Cuentas regresivas/Aplicaciones"
 
 msgid "Notes"
 msgstr "Notas"
 
 msgid "The Ride"
-msgstr "El Viaje"
+msgstr "The Ride"
 
 msgid "Escalator (down only)"
-msgstr "Escalera mecánica (solo para bajar)"
+msgstr "Escalera mecánica (solo de bajada)"
 
 msgid "Search for a stop or station"
-msgstr "Busca una parada o estación"
+msgstr "Busque una parada o estación"
 
 msgid "See all user guides"
-msgstr "Consulta todas las guías de usuario"
+msgstr "Ver todas las guías del usuario"
 
 msgid "Change Direction of Trip."
-msgstr "Cambia de dirección del viaje."
+msgstr "Cambiar el sentido del viaje."
 
 msgid "Massachusetts Bay Transportation Authority"
 msgstr "Autoridad de Transporte de la Bahía de Massachusetts"
@@ -2890,13 +2891,13 @@ msgid "The "
 msgstr "El "
 
 msgid "MBTA fare vending machines"
-msgstr "Máquinas expendedoras de tarifas de la MBTA"
+msgstr "Máquinas expendedoras de boletos de la MBTA"
 
 msgid "MBTA Twitter"
-msgstr "MBTA Twitter"
+msgstr "Twitter de la MBTA"
 
 msgid "Learn more about this project"
-msgstr "Descubre más sobre este proyecto"
+msgstr "Obtenga más información sobre este proyecto"
 
 msgid "Thursday"
 msgstr "Jueves"
@@ -2905,58 +2906,58 @@ msgid "Now at %{stop_name}"
 msgstr "Ahora en %{stop_name}"
 
 msgid "Franklin Line"
-msgstr "Línea Franklin"
+msgstr "Franklin Line"
 
 msgid "cash"
-msgstr "Efectivo"
+msgstr "efectivo"
 
 msgid "Parking Rates"
-msgstr "Tarifas de aparcamiento"
+msgstr "Tarifas de estacionamiento"
 
 msgid "You must complete the reCAPTCHA before submitting your feedback."
-msgstr "Debes completar el reCAPTCHA antes de enviar tu feedback."
+msgstr "Debe completar el reCAPTCHA antes de enviar sus comentarios."
 
 msgid "Show Details"
-msgstr "Detalles del programa"
+msgstr "Mostrar detalles"
 
 msgid "Please select an origin location."
-msgstr "Por favor, selecciona una ubicación de origen."
+msgstr "Seleccione una ubicación de origen."
 
 msgid " may leave ahead of schedule at these stops."
-msgstr " puede salir antes de lo previsto en estas paradas."
+msgstr " pueden salir antes de lo previsto en estas paradas."
 
 msgid "Other"
-msgstr "Otro"
+msgstr "Otros"
 
 msgid "Daily Schedules"
-msgstr "Calendarios diarios"
+msgstr "Horarios diarios"
 
 msgid "Local Bus One-Way"
-msgstr "Autobús local de sentido único"
+msgstr "Autobús local, solo ida"
 
 msgid "."
 msgstr "."
 
 msgid "Fare Vending Machines"
-msgstr "Máquinas expendedoras de tarifas"
+msgstr "Máquinas expendedoras de boletos"
 
 msgid "change"
-msgstr "Cambio"
+msgstr "cambio"
 
 msgid "Please specify a date and time in the future or select 'Now'."
-msgstr "Por favor, especifica una fecha y hora en el futuro o selecciona 'Ahora'."
+msgstr "Especifique una fecha y hora futuras o seleccione “Ahora”."
 
 msgid "You must agree to our Privacy Policy before submitting your feedback."
-msgstr "Debes aceptar nuestra Política de Privacidad antes de enviar tus comentarios."
+msgstr "Debe aceptar nuestra Política de privacidad antes de enviar sus comentarios."
 
 msgid "Monthly LinkPass"
 msgstr "LinkPass mensual"
 
 msgid "You can also email"
-msgstr "También puedes enviar un correo electrónico"
+msgstr "También puede enviar un correo electrónico"
 
 msgid "Holidays"
-msgstr "Fiestas"
+msgstr "Días festivos"
 
 msgid "Elevators"
 msgstr "Ascensores"
@@ -2971,7 +2972,7 @@ msgid "Local Bus"
 msgstr "Autobús local"
 
 msgid "No trips found"
-msgstr "No se han encontrado salidas"
+msgstr "No se encontraron viajes"
 
 msgid "7-Day Pass"
 msgstr "Pase de 7 días"
