@@ -4399,12 +4399,12 @@ msgstr "Actualmente no hay salidas en tiempo real disponibles. Las salidas progr
 #: lib/dotcom_web/templates/page/_alerts.html.heex
 #, elixir-autogen, elixir-format
 msgid "There are no %{alert_type} at this time"
-msgstr ""
+msgstr "No hay %{alert_type} en este momento"
 
 #: lib/dotcom_web/templates/alert/show.html.heex
 #, elixir-autogen, elixir-format
 msgid "There are no %{mode} alerts at this time."
-msgstr ""
+msgstr "En este momento no hay alertas de %{mode}."
 
 #: lib/dotcom_web/components/stops/accessibility_amenity.html.heex
 #, elixir-autogen, elixir-format
@@ -4419,7 +4419,7 @@ msgstr "No hay alertas en %{route_name} en este momento."
 #: lib/dotcom_web/templates/page/_alerts.html.heex
 #, elixir-autogen, elixir-format
 msgid "There are no high priority %{mode} alerts at this time"
-msgstr ""
+msgstr "No hay alertas %{mode} de alta prioridad en este momento"
 
 #: lib/dotcom_web/live/commuter_rail_alerts_live.ex
 #, elixir-autogen, elixir-format
@@ -4504,7 +4504,8 @@ msgstr "Esta semana"
 #: lib/dotcom_web/templates/fare/proposed_sales_locations.html.heex
 #, elixir-autogen, elixir-format
 msgid "This list does not include current MBTA retailers. To see current retail locations, use our %{location_finder_link}. All proposed locations are subject to site suitability, permitting, and retail availability."
-msgstr ""
+msgstr "En esta lista no figuran los puntos de venta minorista actuales de la MBTA. Para consultar los puntos de venta minorista actuales, use nuestro %{location_finder_link}."
+" Todas las ubicaciones propuestas están sujetas a que el sitio sea adecuado, a la obtención de permisos y a la disponibilidad de comercios."
 
 #: lib/dotcom_web/templates/news_entry/show.html.heex
 #, elixir-autogen, elixir-format
