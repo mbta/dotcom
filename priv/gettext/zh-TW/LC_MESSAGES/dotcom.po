@@ -4468,7 +4468,7 @@ msgstr "本週"
 #: lib/dotcom_web/templates/fare/proposed_sales_locations.html.heex
 #, elixir-autogen, elixir-format
 msgid "This list does not include current MBTA retailers. To see current retail locations, use our %{location_finder_link}. All proposed locations are subject to site suitability, permitting, and retail availability."
-msgstr ""
+msgstr "此清單未包含目前的 MBTA 銷售據點。如需查看目前的銷售據點位置，請使用 %{location_finder_link}。所有建議的銷售據點仍須視場地條件、許可核准及業者的意願而定。"
 
 #: lib/dotcom_web/templates/news_entry/show.html.heex
 #, elixir-autogen, elixir-format
@@ -5080,7 +5080,7 @@ msgstr "全年"
 #: lib/dotcom_web/templates/customer_support/_request_public_records.html.heex
 #, elixir-autogen, elixir-format
 msgid "You can also email %{email_address} with your request"
-msgstr ""
+msgstr "您也可以傳送電子郵件至 %{email_address}，提出您的需求"
 
 #: lib/dotcom_web/views/customer_support_view.ex
 #, elixir-autogen, elixir-format
