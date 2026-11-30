@@ -86,6 +86,7 @@ test.describe(`${baseURL} passes smoke test`, () => {
   test("projects page, filter, selected project", async ({ page }) => {
     await ok(page, "/projects");
     await page.getByRole("button", { name: "Bus", exact: true }).click();
+    await syncLiveView(page, expect);
     await expect(
       page.getByRole("heading", { name: "All Bus Projects" }),
     ).toBeVisible();
