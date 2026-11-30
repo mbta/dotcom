@@ -50,7 +50,7 @@ defmodule Dotcom.ServicePatterns do
     served_dates = Stream.flat_map(services, & &1.all_active_dates)
 
     holiday_entries = upcoming_holiday_entries(current_date, served_dates)
-    extra_service_entries = upcoming_extra_service_entries(services, current_date)
+    extra_service_entries = upcoming_special_service_entries(services, current_date)
 
     (extra_service_entries ++ holiday_entries)
     |> Enum.group_by(&elem(&1, 0))
@@ -75,7 +75,7 @@ defmodule Dotcom.ServicePatterns do
     end)
   end
 
-  defp upcoming_extra_service_entries(services, current_date) do
+  defp upcoming_special_service_entries(services, current_date) do
     services
     |> Enum.filter(&(&1.typicality in [:extra_service, :holiday_service]))
     |> Enum.reject(&service_ended_before?(&1, current_date))
