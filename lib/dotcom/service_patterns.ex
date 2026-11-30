@@ -47,7 +47,7 @@ defmodule Dotcom.ServicePatterns do
         current_date \\ ServiceDateTime.service_date()
       ) do
     services = @services_repo.by_route_id(route_id)
-    served_dates = Stream.flat_map(services, & &1.all_active_dates)
+    served_dates = Enum.flat_map(services, & &1.all_active_dates)
 
     holiday_entries = upcoming_holiday_entries(current_date, served_dates)
     extra_service_entries = upcoming_special_service_entries(services, current_date)
@@ -64,6 +64,8 @@ defmodule Dotcom.ServicePatterns do
     |> Enum.sort_by(&elem(&1, 0), Date)
   end
 
+  @typep holiday_tuple :: {Date.t(), Holiday.t(), boolean()}
+  @spec upcoming_holiday_entries(Date.t(), [Date.t()]) :: [holiday_tuple()]
   defp upcoming_holiday_entries(current_date, served_dates) do
     rating_end = @schedules_repo.end_of_rating()
 
@@ -75,6 +77,8 @@ defmodule Dotcom.ServicePatterns do
     end)
   end
 
+  @typep service_tuple :: {Date.t(), Service.t(), boolean()}
+  @spec upcoming_special_service_entries([Service.t()], Date.t()) :: [service_tuple()]
   defp upcoming_special_service_entries(services, current_date) do
     services
     |> Enum.filter(&(&1.typicality in [:extra_service, :holiday_service]))
@@ -86,12 +90,14 @@ defmodule Dotcom.ServicePatterns do
     end)
   end
 
-  defp service_ended_before?(%{all_active_dates: dates}, current_date) do
+  @spec service_ended_before?(Service.t(), Date.t()) :: boolean()
+  defp service_ended_before?(%Service{all_active_dates: dates}, current_date) do
     last_served_date = Enum.max(dates, Date)
     Date.after?(current_date, last_served_date)
   end
 
   # Prefer the service added date name, then the holiday name
+  @spec pick_name([holiday_tuple() | service_tuple()], Date.t()) :: {String.t(), boolean()} | nil
   defp pick_name(entries, date) do
     service =
       Enum.find_value(entries, fn
