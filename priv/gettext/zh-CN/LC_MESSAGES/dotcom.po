@@ -4367,12 +4367,12 @@ msgstr "目前暂无实时发车信息。下方显示的是计划发车时间。
 #: lib/dotcom_web/templates/page/_alerts.html.heex
 #, elixir-autogen, elixir-format
 msgid "There are no %{alert_type} at this time"
-msgstr ""
+msgstr "目前暂无 %{alert_type}"
 
 #: lib/dotcom_web/templates/alert/show.html.heex
 #, elixir-autogen, elixir-format
 msgid "There are no %{mode} alerts at this time."
-msgstr ""
+msgstr "目前暂无 %{mode} 通知。"
 
 #: lib/dotcom_web/components/stops/accessibility_amenity.html.heex
 #, elixir-autogen, elixir-format
@@ -4387,7 +4387,7 @@ msgstr "目前，%{route_name}暂无服务提醒。"
 #: lib/dotcom_web/templates/page/_alerts.html.heex
 #, elixir-autogen, elixir-format
 msgid "There are no high priority %{mode} alerts at this time"
-msgstr ""
+msgstr "目前暂无高优先级 %{mode} 警报"
 
 #: lib/dotcom_web/live/commuter_rail_alerts_live.ex
 #, elixir-autogen, elixir-format
@@ -4472,7 +4472,7 @@ msgstr "本周"
 #: lib/dotcom_web/templates/fare/proposed_sales_locations.html.heex
 #, elixir-autogen, elixir-format
 msgid "This list does not include current MBTA retailers. To see current retail locations, use our %{location_finder_link}. All proposed locations are subject to site suitability, permitting, and retail availability."
-msgstr ""
+msgstr "此列表不含当前有效的 MBTA 零售网点。如需查看当前零售网点，请使用我们的 %{location_finder_link}。所有拟定网点均需视场地条件、审批许可及零售资源情况而定。"
 
 #: lib/dotcom_web/templates/news_entry/show.html.heex
 #, elixir-autogen, elixir-format
