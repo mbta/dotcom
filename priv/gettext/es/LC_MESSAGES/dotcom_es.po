@@ -1,12 +1,12 @@
 #: lib/dotcom_web/views/page_view.ex:182
 #, elixir-autogen, elixir-format
 msgid " & Stops"
-msgstr " & Stops"
+msgstr " y paradas"
 
 #: lib/dotcom/schedule_note.ex:100
 #, elixir-autogen, elixir-format
 msgid " It travels along limited stops between Foxboro and either Providence or Downtown Boston (South Station)"
-msgstr " Circula por paradas limitadas entre Foxboro y Providence o Downtown Boston (South Station)"
+msgstr " Hace un número limitado de paradas entre Foxboro y Providence o Downtown Boston (South Station)"
 
 #: lib/dotcom_web/views/page_view.ex:197
 #, elixir-autogen, elixir-format
@@ -21,7 +21,7 @@ msgstr " Rutas"
 #: lib/dotcom_web/views/schedule_view.ex:404
 #, elixir-autogen, elixir-format
 msgid " Trains depart from Foxboro 30 minutes after conclusion of events"
-msgstr " Los trenes salen de Foxboro 30 minutos después de la conclusión de los eventos"
+msgstr " Los trenes salen de Foxboro 30 minutos después de que terminan los eventos"
 
 #: lib/dotcom_web/views/alert_view.ex:101
 #: lib/dotcom_web/views/alert_view.ex:110
@@ -43,22 +43,22 @@ msgstr " en %{address}"
 #: lib/dotcom_web/views/alert_view.ex:112
 #, elixir-autogen, elixir-format
 msgid " at this time."
-msgstr " En este momento."
+msgstr " en este momento."
 
 #: lib/dotcom_web/controllers/mode/commuter.ex:20
 #, elixir-autogen, elixir-format
 msgid " depend on the distance traveled (zones). Refer to the information below:"
-msgstr " Dependen de la distancia recorrida (zonas). Consulte la información a continuación:"
+msgstr " dependen de la distancia recorrida (zonas). Consulte la información a continuación:"
 
 #: lib/dotcom_web/templates/schedule/_timetable_icon_key.html.heex:129
 #, elixir-autogen, elixir-format
 msgid " for real-time track changes."
-msgstr " para cambios de seguimiento en tiempo real."
+msgstr " para ver cambios en las vías en tiempo real."
 
 #: lib/dotcom_web/views/alert_view.ex:70
 #, elixir-autogen, elixir-format
 msgid " for the "
-msgstr " para la "
+msgstr " para el "
 
 #: lib/vehicle_helpers.ex:143
 #, elixir-autogen, elixir-format
@@ -73,17 +73,17 @@ msgstr " está llegando a "
 #: lib/vehicle_helpers.ex:144
 #, elixir-autogen, elixir-format
 msgid " is on the way to "
-msgstr " está de camino a "
+msgstr " está en camino a "
 
 #: lib/dotcom_web/templates/schedule/_timetable_icon_key.html.heex:17
 #, elixir-autogen, elixir-format
 msgid " may leave ahead of schedule at these stops."
-msgstr " puede salir antes de lo previsto en estas paradas."
+msgstr " pueden salir antes de lo previsto en estas paradas."
 
 #: lib/dotcom_web/components/trip_planner/itinerary_summary.ex:107
 #, elixir-autogen, elixir-format
 msgid " minute walk"
-msgstr " Un minuto andando"
+msgstr " minutos a pie"
 
 #: lib/journey.ex:233
 #, elixir-autogen, elixir-format
@@ -98,7 +98,7 @@ msgstr " en el "
 #: lib/vehicle_helpers.ex:107
 #, elixir-autogen, elixir-format
 msgid " on track "
-msgstr " En pista "
+msgstr " en la vía "
 
 #: lib/dotcom_web/templates/cms/paragraph/_fare_card.html.heex:47
 #: lib/dotcom_web/templates/error/error_layout.html.heex:26
@@ -109,32 +109,32 @@ msgstr " o "
 #: lib/dotcom_web/views/schedule_view.ex:179
 #, elixir-autogen, elixir-format
 msgid " schedule"
-msgstr " Calendario"
+msgstr " horario"
 
 #: lib/dotcom_web/views/schedule_view.ex:180
 #, elixir-autogen, elixir-format
 msgid " schedule and map"
-msgstr " Calendario y mapa"
+msgstr " horario y mapa"
 
 #: lib/dotcom_web/templates/schedule/_timetable_icon_key.html.heex:127
 #, elixir-autogen, elixir-format
 msgid " symbol. Check "
-msgstr " símbolo. Comprobado "
+msgstr " símbolo. Verificar "
 
 #: lib/dotcom_web/templates/schedule/_timetable_icon_key.html.heex:22
 #, elixir-autogen, elixir-format
 msgid " that they wish to leave. Passengers waiting to board must be visible on the platform for the "
-msgstr " que desean marcharse. Los pasajeros que esperan para embarcar deben ser visibles en el andén para el "
+msgstr " que desean bajarse. Los pasajeros que esperan para abordar deben estar visibles en el andén para el "
 
 #: lib/dotcom_web/templates/schedule/_timetable_icon_key.html.heex:23
 #, elixir-autogen, elixir-format
 msgid " to stop."
-msgstr " parar."
+msgstr " detenerse."
 
 #: lib/dotcom_web/components/trip_planner/itinerary_summary.ex:86
 #, elixir-autogen, elixir-format, fuzzy
 msgid "\"Walking distance\""
-msgstr "\"A distancia andando\""
+msgstr "\"Distancia a pie\""
 
 #: lib/dotcom/schedule_note.ex:130
 #, elixir-autogen, elixir-format
@@ -145,7 +145,7 @@ msgstr "%{avg} minutos"
 #: lib/dotcom_web/components/system_status/status_row_heading.ex:220
 #, elixir-autogen, elixir-format
 msgid "%{count} Stops"
-msgstr "%{count} Paroas"
+msgstr "%{count} paradas"
 
 #: lib/dotcom_web/views/helpers/alert_helpers.ex:28
 #, elixir-autogen, elixir-format
@@ -155,13 +155,13 @@ msgstr "%{count} alertas"
 #: lib/dotcom_web/views/cms_view.ex:57
 #, elixir-autogen, elixir-format
 msgid "%{date} at %{start_time} - %{end_time}"
-msgstr "%{date} a %{start_time} - %{end_time}"
+msgstr "%{date}, de %{start_time} a %{end_time}"
 
 #: lib/dotcom_web/components/world_cup_timetable/match_link.ex:56
 #: lib/dotcom_web/views/cms_view.ex:50
 #, elixir-autogen, elixir-format
 msgid "%{date} at %{time}"
-msgstr "%{date} a %{time}"
+msgstr "%{date} a las %{time}"
 
 #: lib/dotcom_web/views/schedule_view.ex:73
 #, elixir-autogen, elixir-format
@@ -186,17 +186,17 @@ msgstr "%{mode1} y %{mode2}"
 #: lib/dotcom/trip_plan/input_form.ex:232
 #, elixir-autogen, elixir-format
 msgid "%{mode_label} Only"
-msgstr "%{mode_label} Solo"
+msgstr "Solo %{mode_label}"
 
 #: lib/dotcom_web/controllers/schedule/timetable_controller.ex:62
 #, elixir-autogen, elixir-format
 msgid "%{name} Commuter Rail"
-msgstr "%{name} Tren de cercanías"
+msgstr "%{name} Commuter Rail"
 
 #: lib/dotcom_web/components/trip_planner/transit_leg.ex:237
 #, elixir-autogen, elixir-format
 msgid "%{route_name} to %{headsign}"
-msgstr "%{route_name} %{headsign}"
+msgstr "%{route_name} hacia %{headsign}"
 
 #: lib/dotcom_web/views/cms_view.ex:65
 #, elixir-autogen, elixir-format
@@ -206,7 +206,7 @@ msgstr "%{sdate} %{stime} - %{edate} %{etime}"
 #: lib/dotcom_web/components/trip_planner/helpers.ex:163
 #, elixir-autogen, elixir-format
 msgid "%{time} on %{date}"
-msgstr "%{time} en %{date}"
+msgstr "%{time} del %{date}"
 
 #: lib/dotcom_web/templates/cms/paragraph/_fare_card.html.heex:39
 #: lib/dotcom_web/templates/cms/paragraph/_fare_card.html.heex:41
@@ -218,7 +218,7 @@ msgstr ", "
 #: lib/dotcom_web/templates/cms/paragraph/_fare_card.html.heex:34
 #, elixir-autogen, elixir-format
 msgid ", cash, or "
-msgstr ", efectivo, o "
+msgstr ", efectivo o "
 
 #: lib/dotcom_web/views/alert_view.ex:101
 #, elixir-autogen, elixir-format
@@ -229,22 +229,22 @@ msgstr "."
 #, elixir-autogen, elixir-format
 msgid "1 Accessible Route"
 msgid_plural "%{count} Accessible Routes"
-msgstr[0] "1 Ruta accesible"
-msgstr[1] "%{count} Rutas Accesibles"
+msgstr[0] "1 ruta accesible"
+msgstr[1] "%{count} rutas accesibles"
 
 #: lib/dotcom_web/components/trip_planner/results.ex:136
 #, elixir-autogen, elixir-format
 msgid "1 Inaccessible Route"
 msgid_plural "%{count} Inaccessible Routes"
-msgstr[0] "1 Ruta inaccesible"
-msgstr[1] "%{count} Rutas inaccesibles"
+msgstr[0] "1 ruta no accesible"
+msgstr[1] "%{count} rutas inaccesibles"
 
 #: lib/dotcom_web/components/trip_planner/results.ex:119
 #, elixir-autogen, elixir-format
 msgid "1 Unavailable Route"
 msgid_plural "%{count} Unavailable Routes"
-msgstr[0] "1 Ruta no disponible"
-msgstr[1] "%{count} Rutas no disponibles"
+msgstr[0] "1 ruta no disponible"
+msgstr[1] "%{count} rutas no disponibles"
 
 #: lib/dotcom_web/views/helpers/alert_helpers.ex:27
 #, elixir-autogen, elixir-format
@@ -274,7 +274,7 @@ msgstr "Pase de 1 día"
 #: lib/dotcom_web/templates/layout/_new_nav_desktop.html.heex:31
 #, elixir-autogen, elixir-format
 msgid "24 hours, 7 days a week"
-msgstr "24 horas, 7 días a la semana"
+msgstr "24 horas, los 7 días de la semana"
 
 #: lib/dotcom_web/views/fare_view.ex:50
 #: lib/dotcom_web/views/fare_view.ex:73
@@ -288,12 +288,12 @@ msgstr "Pase de 7 días"
 #: lib/dotcom_web/templates/layout/_new_nav_contact_numbers.html.heex:8
 #, elixir-autogen, elixir-format
 msgid "711 for TTY callers;  VRS for ASL callers"
-msgstr "711 para los oyentes TTY;  VRS para llamadores ASL"
+msgstr "711 para usuarios de relé telefónico de texto (TTY) y servicio de retransmisión por video (VRS) para usuarios de lengua de señas americana (ASL)"
 
 #: lib/fares/format.ex:104
 #, elixir-autogen, elixir-format
 msgid "ADA Ride"
-msgstr "Atracción ADA"
+msgstr "Viaje ADA"
 
 #: lib/fares/format.ex:118
 #, elixir-autogen, elixir-format
@@ -303,7 +303,7 @@ msgstr "Tarifa de viaje ADA"
 #: lib/dotcom_web/controllers/customer_support_controller.ex:23
 #, elixir-autogen, elixir-format
 msgid "ADA/Accessibility Complaints"
-msgstr "Quejas bajo la ADA/Accesibilidad"
+msgstr "Quejas sobre la ADA/accesibilidad"
 
 #: lib/dotcom_web/views/layout_view.ex:188
 #, elixir-autogen, elixir-format
@@ -342,18 +342,18 @@ msgstr "Accesible"
 #: lib/dotcom_web/templates/event/_add_button.html.heex:6
 #, elixir-autogen, elixir-format
 msgid "Add"
-msgstr "Añadir"
+msgstr "Agregar"
 
 #: lib/dotcom_web/templates/event/_add_button.html.heex:3
 #, elixir-autogen, elixir-format
 msgid "Add event to calendar"
-msgstr "Añadir evento al calendario"
+msgstr "Agregar evento al calendario"
 
 #: lib/dotcom_web/templates/event/_meeting_info.html.heex:14
 #: lib/dotcom_web/templates/event/show.html.heex:114
 #, elixir-autogen, elixir-format
 msgid "Add to Calendar"
-msgstr "Añadir al calendario"
+msgstr "Agregar al calendario"
 
 #: lib/dotcom_web/templates/layout/admin.html.heex:6
 #, elixir-autogen, elixir-format
@@ -391,7 +391,7 @@ msgstr "Alertas"
 #: lib/dotcom_web/controllers/schedule/alerts_controller.ex:42
 #, elixir-autogen, elixir-format
 msgid "Alerts for MBTA %{description}"
-msgstr "Alertas para %{description}MBTA"
+msgstr "Alertas de la MBTA para %{description}"
 
 #: lib/dotcom_web/templates/alert/show.html.heex:12
 #: lib/dotcom_web/views/partial_view.ex:191
@@ -402,7 +402,7 @@ msgstr "Todas las alertas"
 #: lib/dotcom_web/components/system_status/commuter_rail_route_status.ex:160
 #, elixir-autogen, elixir-format
 msgid "All Inbound Trains"
-msgstr "Todos los trenes de entrada"
+msgstr "Todos los trenes de entrada a la ciudad"
 
 #: lib/dotcom_web/templates/fare/proposed_sales_locations.html.heex:1
 #, elixir-autogen, elixir-format
@@ -417,7 +417,7 @@ msgstr "Todos los proyectos de mejora de la MBTA"
 #: lib/dotcom_web/components/system_status/commuter_rail_route_status.ex:154
 #, elixir-autogen, elixir-format
 msgid "All Outbound Trains"
-msgstr "Todos los trenes de salida"
+msgstr "Todos los trenes de salida de la ciudad"
 
 #: lib/dotcom_web/views/layout_view.ex:94
 #, elixir-autogen, elixir-format
@@ -442,51 +442,51 @@ msgstr "Todas las actualizaciones"
 #: lib/fares/format.ex:187
 #, elixir-autogen, elixir-format
 msgid "All ferry routes"
-msgstr "Todas las rutas de ferry"
+msgstr "Todas las rutas del ferry"
 
 #: lib/dotcom_web/views/customer_support_view.ex:46
 #, elixir-autogen, elixir-format
 msgid "All fields with an asterisk* are required."
-msgstr "Todos los campos con asterisco* son obligatorios."
+msgstr "Los campos marcados con un asterisco* son obligatorios."
 
 #: lib/dotcom/trip_plan/input_form.ex:229
 #: lib/dotcom/trip_plan/input_form.ex:238
 #, elixir-autogen, elixir-format
 msgid "All modes"
-msgstr "Todos los modos"
+msgstr "Todos los medios de transporte"
 
 #: lib/dotcom_web/templates/fare/proposed_sales_locations.html.heex:21
 #, elixir-autogen, elixir-format
 msgid "All proposed locations are subject to site suitability, permitting, and retail availability."
-msgstr "Todas las ubicaciones propuestas están sujetas a la idoneidad del sitio, permisos y disponibilidad de tiendas."
+msgstr "Todas las ubicaciones propuestas están sujetas a la idoneidad del sitio, la obtención de permisos y la disponibilidad de espacios comerciales."
 
 #: lib/alerts/alert.ex:228
 #, elixir-autogen, elixir-format
 msgid "Amber Alert"
-msgstr "Alerta Ámbar"
+msgstr "Amber Alert"
 
 #: lib/dotcom_web/templates/vote/show.html.heex:9
 #, elixir-autogen, elixir-format
 msgid "An exterior shot of the Downtown Crossing Station entrance. US Flags line the street, and skyscrapers are visible in the background. Many pedestrians are walking by."
-msgstr "Una toma exterior de la entrada de la estación Downtown Cross. Banderas estadounidenses bordean la calle y rascacielos son visibles al fondo. Muchos peatones"
-" pasan por allí."
+msgstr "Vista exterior de la entrada de la estación Downtown Crossing. Banderas de EE. UU. bordean la calle y se ven rascacielos al fondo. Muchos peatones pasan"
+" caminando."
 
 #: lib/dotcom_web/components/trip_planner/input_form.ex:75
 #: lib/dotcom_web/components/trip_planner/results.ex:157
 #, elixir-autogen, elixir-format
 msgid "Arrive by"
-msgstr "Llega por"
+msgstr "Llegar antes de"
 
 #: lib/dotcom_web/components/trip_planner/results_summary.ex:77
 #, elixir-autogen, elixir-format
 msgid "Arriving by %{time}"
-msgstr "Llegando por %{time}"
+msgstr "Llegada antes de las %{time}"
 
 #: lib/dotcom_web/templates/schedule/_timetable_icon_key.html.heex:122
 #, elixir-autogen, elixir-format
 msgid "At stations with multiple tracks outside of North, South, Back Bay, and Ruggles Stations, inbound trains board from Track 2, and outbound trains board from Track 1 unless otherwise specified. Scheduled track changes will be denoted by the "
-msgstr "En las estaciones con múltiples vías fuera de las estaciones Norte, Sur, Back Bay y Ruggles, los trenes entrantes suben desde la vía 2 y los de salida"
-" desde la vía 1, salvo que se indique lo contrario. Los cambios programados de vía se indicarán con el "
+msgstr "En las estaciones con varias vías, excepto North Station, South Station, Back Bay y Ruggles, los trenes de entrada a la ciudad se abordan en la vía 2 y"
+" los trenes de salida de la ciudad, en la vía 1, a menos que se indique lo contrario. Los cambios de vía programados se indicarán mediante el "
 
 #: lib/dotcom_web/templates/event/show.html.heex:118
 #, elixir-autogen, elixir-format
@@ -496,7 +496,7 @@ msgstr "Asistentes"
 #: lib/dotcom_web/templates/cms/paragraph/_grouped_fare_card.html.heex:72
 #, elixir-autogen, elixir-format
 msgid "Bad grouped fare card data"
-msgstr "Datos malos agrupados de tarjetas de tarifa"
+msgstr "Datos incorrectos de la tarjeta de tarifa grupal"
 
 #: lib/dotcom/utils/service_date_time.ex:85
 #, elixir-autogen, elixir-format
@@ -506,7 +506,7 @@ msgstr "Antes de hoy"
 #: lib/dotcom_web/views/layout_view.ex:225
 #, elixir-autogen, elixir-format
 msgid "Better Bus Project"
-msgstr "Proyecto Better Bus"
+msgstr "Better Bus Project"
 
 #: lib/dotcom_web/components/timetable.ex:82
 #, elixir-autogen, elixir-format
@@ -517,12 +517,12 @@ msgstr "¿Se permiten bicicletas?"
 #: lib/dotcom_web/components/timetable.ex:105
 #, elixir-autogen, elixir-format
 msgid "Bicycles allowed"
-msgstr "Bicicletas permitidas"
+msgstr "Se permiten bicicletas"
 
 #: lib/dotcom_web/templates/schedule/_timetable_icon_key.html.heex:4
 #, elixir-autogen, elixir-format
 msgid "Bicycles are allowed on trains with the bicycle symbol below the train number, subject to restrictions."
-msgstr "Se permiten bicicletas en trenes con el símbolo de bicicleta debajo del número del tren, sujeto a restricciones."
+msgstr "Se permiten bicicletas en los trenes que tienen el símbolo de bicicleta debajo del número del tren, con restricciones."
 
 #: lib/dotcom_web/components/timetable.ex:107
 #, elixir-autogen, elixir-format
@@ -538,7 +538,7 @@ msgstr "Bicicleta"
 #: lib/alerts/alert.ex:229
 #, elixir-autogen, elixir-format
 msgid "Bike Issue"
-msgstr "Problema con la bicicleta"
+msgstr "Problema con bicicletas"
 
 #: lib/dotcom_web/views/layout_view.ex:105
 #, elixir-autogen, elixir-format
@@ -548,32 +548,32 @@ msgstr "Bicicletas"
 #: lib/dotcom_web/templates/schedule/_timetable_icon_key.html.heex:94
 #, elixir-autogen, elixir-format
 msgid "Bikes Allowed"
-msgstr "Bicicletas permitidas"
+msgstr "Se permiten bicicletas"
 
 #: lib/dotcom_web/templates/schedule/_timetable_icon_key.html.heex:160
 #, elixir-autogen, elixir-format
 msgid "Bikes are allowed on all ferry boats"
-msgstr "Se permiten bicicletas en todos los transbordadores"
+msgstr "Se permiten bicicletas en todos los ferries"
 
 #: lib/dotcom_web/views/helpers.ex:250
 #, elixir-autogen, elixir-format
 msgid "Blue Line"
-msgstr "Línea azul"
+msgstr "Blue Line"
 
 #: lib/hub_stops.ex:41
 #, elixir-autogen, elixir-format
 msgid "Blue Line subway platform inside State Street"
-msgstr "Andén del metro de la Línea Azul dentro de State Street"
+msgstr "Andén del Subterráneo de la Blue Line dentro de State Street"
 
 #: lib/hub_stops.ex:43
 #, elixir-autogen, elixir-format
 msgid "Blue Line train departing Airport station"
-msgstr "Tren de la Línea Azul saliendo de la estación Airport"
+msgstr "Tren de la Blue Line que sale de la estación Airport"
 
 #: lib/dotcom_web/templates/page/_user_guides.html.heex:10
 #, elixir-autogen, elixir-format
 msgid "Boston Visitor's Guide to The T"
-msgstr "Guía del visitante de Boston para The T"
+msgstr "Guía de The T para visitantes de Boston"
 
 #: lib/dotcom/trip_plan/input_form.ex:201
 #: lib/dotcom_web/controllers/mode/bus.ex:14
@@ -587,7 +587,7 @@ msgstr "Autobús"
 #: lib/dotcom_web/templates/page/_user_guides.html.heex:20
 #, elixir-autogen, elixir-format
 msgid "Bus Beginner's Guide"
-msgstr "Guía para principiantes en autobuses"
+msgstr "Guía de autobuses para principiantes"
 
 #: lib/dotcom_web/controllers/mode/bus.ex:28
 #: lib/dotcom_web/views/layout_view.ex:138
@@ -619,24 +619,24 @@ msgstr "Cambios en las paradas de autobús"
 #: lib/dotcom_web/templates/page/_important_links.html.heex:55
 #, elixir-autogen, elixir-format
 msgid "Business"
-msgstr "Negocios"
+msgstr "Empresas"
 
 #: lib/dotcom_web/templates/layout/_footer.html.heex:83
 #: lib/dotcom_web/views/layout_view.ex:212
 #, elixir-autogen, elixir-format
 msgid "Business Opportunities"
-msgstr "Oportunidades de negocio"
+msgstr "Oportunidades comerciales"
 
 #: lib/dotcom_web/templates/event/index.html.heex:17
 #, elixir-autogen, elixir-format
 msgid "Calendar view"
-msgstr "Vista del calendario"
+msgstr "Vista de calendario"
 
 #: lib/dotcom_web/controllers/customer_support_controller.ex:18
 #: lib/dotcom_web/templates/layout/_footer.html.heex:6
 #, elixir-autogen, elixir-format
 msgid "Call Us"
-msgstr "Llámanos"
+msgstr "Llámenos"
 
 #: lib/dotcom_web/templates/schedule/_date_picker.html.heex:95
 #, elixir-autogen, elixir-format
@@ -658,14 +658,14 @@ msgstr "Cancelaciones"
 #: lib/dotcom_web/views/layout_view.ex:221
 #, elixir-autogen, elixir-format
 msgid "Capital Transformation"
-msgstr "Transformación de Capital"
+msgstr "Transformación de capital"
 
 #: lib/dotcom_web/templates/layout/_footer.html.heex:74
 #: lib/dotcom_web/templates/page/_important_links.html.heex:31
 #: lib/dotcom_web/views/layout_view.ex:210
 #, elixir-autogen, elixir-format
 msgid "Careers"
-msgstr "Carreras"
+msgstr "Empleos"
 
 #: lib/dotcom_web/components/stops/fare_amenity.html.heex:45
 #: lib/dotcom_web/components/stops/parking_amenity.html.heex:56
@@ -682,12 +682,12 @@ msgstr "Cambio"
 #: lib/dotcom_web/templates/schedule/_trip_view_filters.html.heex:9
 #, elixir-autogen, elixir-format
 msgid "Change Date"
-msgstr "Fecha de cambio"
+msgstr "Cambiar fecha"
 
 #: lib/dotcom_web/templates/schedule/_direction_select.html.heex:17
 #, elixir-autogen, elixir-format
 msgid "Change Direction of Trip."
-msgstr "Cambia de dirección del viaje."
+msgstr "Cambiar el sentido del viaje."
 
 #: lib/dotcom_web/views/schedule_view.ex:561
 #, elixir-autogen, elixir-format
@@ -702,7 +702,7 @@ msgstr "Charlestown Ferry"
 #: lib/dotcom_web/templates/fare/proposed_sales_locations.html.heex:1
 #, elixir-autogen, elixir-format
 msgid "Charlie Retailer"
-msgstr "Charlie Retailer"
+msgstr "Punto de venta Charlie"
 
 #: lib/dotcom_web/views/layout_view.ex:146
 #, elixir-autogen, elixir-format
@@ -720,7 +720,7 @@ msgstr "CharlieCard"
 #: lib/feedback/message.ex:45
 #, elixir-autogen, elixir-format
 msgid "CharlieCards & Tickets"
-msgstr "CharlieCards y Entradas"
+msgstr "CharlieCards y boletos"
 
 #: lib/fares/format.ex:36
 #: lib/fares/format.ex:37
@@ -731,17 +731,17 @@ msgstr "CharlieTicket"
 #: lib/fares/retail_locations_data.ex:92
 #, elixir-autogen, elixir-format
 msgid "Check"
-msgstr "Comprobado"
+msgstr "Verificar"
 
 #: lib/fares/fare_info.ex:846
 #, elixir-autogen, elixir-format
 msgid "Child"
-msgstr "Niño"
+msgstr "Menor"
 
 #: lib/fares/fare_info.ex:847
 #, elixir-autogen, elixir-format
 msgid "Child under 3"
-msgstr "Menores de 3 años"
+msgstr "Menor de 3 años"
 
 #: lib/dotcom_web/templates/page/_important_links.html.heex:39
 #, elixir-autogen, elixir-format
@@ -751,7 +751,7 @@ msgstr "Derechos civiles"
 #: lib/dotcom_web/templates/vote/show.html.heex:76
 #, elixir-autogen, elixir-format
 msgid "Clickable graphic for User Guides"
-msgstr "Gráfico clicable para las Guías de Usuario"
+msgstr "Gráfico con enlace a las guías del usuario"
 
 #: lib/dotcom_web/components/components.ex:309
 #: lib/dotcom_web/live/search_page_live.html.heex:43
@@ -762,7 +762,7 @@ msgstr "Cerrar"
 #: lib/dotcom_web/templates/event/_popup.html.heex:18
 #, elixir-autogen, elixir-format
 msgid "Close dialog"
-msgstr "Diálogo cerrado"
+msgstr "Cerrar cuadro de diálogo"
 
 #: lib/fares/retail_locations_data.ex:93
 #, elixir-autogen, elixir-format
@@ -777,7 +777,7 @@ msgstr "Comentario"
 #: lib/fares/format.ex:97
 #, elixir-autogen, elixir-format
 msgid "Commuter Ferry to Logan Airport"
-msgstr "Ferry-de cercanías al aeropuerto de Logan"
+msgstr "Ferry de cercanías a Logan Airport"
 
 #: lib/dotcom/trip_plan/input_form.ex:198
 #: lib/dotcom_web/components/route_symbols.ex:248
@@ -790,54 +790,54 @@ msgstr "Ferry-de cercanías al aeropuerto de Logan"
 #: lib/dotcom_web/views/page_view.ex:191
 #, elixir-autogen, elixir-format
 msgid "Commuter Rail"
-msgstr "Tren de cercanías"
+msgstr "Commuter Rail"
 
 #: lib/fares/format.ex:189
 #, elixir-autogen, elixir-format
 msgid "Commuter Rail "
-msgstr "Tren de cercanías "
+msgstr "Commuter Rail "
 
 #: lib/dotcom_web/controllers/mode/commuter.ex:31
 #: lib/dotcom_web/views/layout_view.ex:139
 #, elixir-autogen, elixir-format
 msgid "Commuter Rail Fares"
-msgstr "Tarifas de trenes de cercanías"
+msgstr "Tarifas del Commuter Rail"
 
 #: lib/dotcom_web/views/mode_view.ex:189
 #, elixir-autogen, elixir-format
 msgid "Commuter Rail Map"
-msgstr "Mapa de trenes de cercanías"
+msgstr "Mapa del Commuter Rail"
 
 #: lib/dotcom_web/views/fare_view.ex:84
 #, elixir-autogen, elixir-format
 msgid "Commuter Rail Monthly Pass"
-msgstr "Abono Mensual de Trenes de Cercanías"
+msgstr "Pase mensual del Commuter Rail"
 
 #: lib/dotcom_web/templates/layout/_new_nav_popular_fares.html.heex:11
 #, elixir-autogen, elixir-format
 msgid "Commuter Rail One-Way"
-msgstr "Tren de cercanías de sentido único"
+msgstr "Commuter Rail, solo ida"
 
 #: lib/dotcom_web/views/layout_view.ex:223
 #, elixir-autogen, elixir-format
 msgid "Commuter Rail Positive Train Control"
-msgstr "Control positivo de trenes de cercanías"
+msgstr "Control positivo de trenes del Commuter Rail"
 
 #: lib/dotcom_web/components/system_status/commuter_rail_status.ex:38
 #, elixir-autogen, elixir-format
 msgid "Commuter Rail Status"
-msgstr "Estado del tren de cercanías"
+msgstr "Estado del Commuter Rail"
 
 #: lib/dotcom_web/views/mode_view.ex:188
 #, elixir-autogen, elixir-format
 msgid "Commuter Rail Zones Map"
-msgstr "Mapa de zonas de trenes de cercanías"
+msgstr "Mapa de zonas del Commuter Rail"
 
 #: lib/dotcom_web/templates/schedule/_timetable_icon_key.html.heex:26
 #, elixir-autogen, elixir-format
 msgid "Commuter Rail seat availability is regularly updated to reflect a trip's typical ridership based on automated and conductor data from the past 14-30 days."
-msgstr "La disponibilidad de asientos en el tren de cercanías se actualiza regularmente para reflejar la afluencia típica de pasajeros de un viaje basada en datos"
-" automatizados y de conductores de los últimos 14-30 días."
+msgstr "La disponibilidad de asientos del Commuter Rail se actualiza periódicamente para reflejar la cantidad habitual de pasajeros de cada viaje, según datos"
+" automatizados y de los conductores de los últimos 14 a 30 días."
 
 #: lib/feedback/message.ex:17
 #, elixir-autogen, elixir-format
@@ -847,7 +847,7 @@ msgstr "Queja"
 #: lib/feedback/message.ex:58
 #, elixir-autogen, elixir-format
 msgid "Compliment"
-msgstr "Cumplido"
+msgstr "Elogio"
 
 #: lib/dotcom_web/views/layout_view.ex:158
 #, elixir-autogen, elixir-format
@@ -857,7 +857,7 @@ msgstr "Contacto"
 #: lib/dotcom_web/templates/page/_contact_us.html.heex:4
 #, elixir-autogen, elixir-format
 msgid "Contact Us"
-msgstr "Contáctanos"
+msgstr "Contáctenos"
 
 #: lib/dotcom_web/views/layout_view.ex:184
 #, elixir-autogen, elixir-format
@@ -867,12 +867,13 @@ msgstr "Números de contacto"
 #: lib/dotcom_web/controllers/customer_support_controller.ex:500
 #, elixir-autogen, elixir-format
 msgid "Contact the MBTA customer support team and view additional contact numbers for the Transit Police, lost and found, and accessibility."
-msgstr "Contacta con el equipo de atención al cliente de la MBTA y consulta números de contacto adicionales para la Policía de Tránsito, objetos perdidos y accesibilidad."
+msgstr "Comuníquese con el equipo de atención al cliente de la MBTA y consulte los números de contacto adicionales de la Policía de Tránsito, objetos extraviados"
+" y accesibilidad."
 
 #: lib/dotcom_web/templates/customer_support/_transit_police.html.heex:7
 #, elixir-autogen, elixir-format
 msgid "Contact the Transit Police"
-msgstr "Contacta con la Policía de Tránsito"
+msgstr "Comuníquese con la Policía de Tránsito"
 
 #: lib/dotcom_web/components/trip_planner/helpers.ex:204
 #, elixir-autogen, elixir-format
@@ -898,12 +899,12 @@ msgstr "Cross Harbor Ferry"
 #: lib/dotcom_web/templates/mode/_grid_buttons_bus.html.heex:9
 #, elixir-autogen, elixir-format
 msgid "Crosstown"
-msgstr "Crosstown"
+msgstr "Transversal"
 
 #: lib/dotcom_web/views/schedule_view.ex:172
 #, elixir-autogen, elixir-format
 msgid "Current"
-msgstr "Actualidad"
+msgstr "Actual"
 
 #: lib/dotcom_web/views/partial_view.ex:192
 #, elixir-autogen, elixir-format
@@ -950,12 +951,12 @@ msgstr "Pase de un día"
 #: lib/dotcom_web/components/system_status/commuter_rail_status.ex:130
 #, elixir-autogen, elixir-format
 msgid "Delay"
-msgstr "Retraso"
+msgstr "Demora"
 
 #: lib/journey.ex:251
 #, elixir-autogen, elixir-format
 msgid "Delayed %{minutes}"
-msgstr "Retrasado %{minutes}"
+msgstr "Con demora de %{minutes}"
 
 #: lib/dotcom_web/components/system_status/commuter_rail_status.ex:133
 #: lib/dotcom_web/components/system_status/commuter_rail_status.ex:136
@@ -963,22 +964,22 @@ msgstr "Retrasado %{minutes}"
 #: lib/dotcom_web/components/system_status/status_row_heading.ex:154
 #, elixir-autogen, elixir-format
 msgid "Delays"
-msgstr "Retrasos"
+msgstr "Demoras"
 
 #: lib/dotcom_web/components/trip_planner/helpers.ex:197
 #, elixir-autogen, elixir-format
 msgid "Depart"
-msgstr "Salida"
+msgstr "Salir"
 
 #: lib/dotcom_web/components/trip_planner/results.ex:157
 #, elixir-autogen, elixir-format
 msgid "Depart at"
-msgstr "Salida en"
+msgstr "Salir a las"
 
 #: lib/dotcom_web/components/trip_planner/helpers.ex:73
 #, elixir-autogen, elixir-format
 msgid "Destination location is not close enough to any transit stops"
-msgstr "La ubicación del destino no está lo suficientemente cerca de ninguna parada de tránsito"
+msgstr "La ubicación de destino no está lo suficientemente cerca de ninguna parada de transporte público"
 
 #: lib/dotcom_web/components/trip_planner/helpers.ex:59
 #, elixir-autogen, elixir-format
@@ -1008,12 +1009,12 @@ msgstr "Desarrolladores"
 #: lib/dotcom_web/templates/schedule/_direction_select.html.heex:19
 #, elixir-autogen, elixir-format
 msgid "Direction of your trip"
-msgstr "Dirección de tu viaje"
+msgstr "Sentido de su viaje"
 
 #: lib/feedback/message.ex:46
 #, elixir-autogen, elixir-format
 msgid "Disability ID Cards"
-msgstr "Tarjetas de identificación de discapacidad"
+msgstr "Tarjetas de identificación para personas con discapacidad"
 
 #: lib/alerts/alert.ex:233
 #, elixir-autogen, elixir-format
@@ -1038,7 +1039,7 @@ msgstr "No se detiene en"
 #: lib/dotcom_web/components/system_status/status_row_heading.ex:127
 #, elixir-autogen, elixir-format
 msgid "Due to Single Tracking"
-msgstr "Debido al seguimiento único"
+msgstr "Debido a la circulación por una sola vía"
 
 #: lib/fares/retail_locations_data.ex:95
 #, elixir-autogen, elixir-format
@@ -1049,7 +1050,7 @@ msgstr "EZ Pass"
 #: lib/dotcom_web/components/timetable.ex:179
 #, elixir-autogen, elixir-format
 msgid "Earlier"
-msgstr "Antes"
+msgstr "Más temprano"
 
 #: lib/dotcom_web/components/trip_planner/helpers.ex:241
 #, elixir-autogen, elixir-format
@@ -1065,7 +1066,7 @@ msgstr "Salida anticipada"
 #: lib/dotcom_web/views/schedule/timetable.ex:46
 #, elixir-autogen, elixir-format
 msgid "Early Departure Stop"
-msgstr "Parada de salida temprana"
+msgstr "Parada de salida anticipada"
 
 #: lib/fares/format.ex:92
 #, elixir-autogen, elixir-format
@@ -1076,14 +1077,14 @@ msgstr "East Boston Ferry"
 #: lib/routes/repo.ex:193
 #, elixir-autogen, elixir-format
 msgid "Eastbound"
-msgstr "Dirección este"
+msgstr "Hacia el este"
 
 #: lib/alerts/alert.ex:215
 #: lib/dotcom_web/components/stops/accessibility_amenity.html.heex:52
 #: lib/dotcom_web/components/stops/elevator_amenity.html.heex:32
 #, elixir-autogen, elixir-format
 msgid "Elevator"
-msgstr "Elevador"
+msgstr "Ascensor"
 
 #: lib/dotcom/alerts/commuter_rail.ex:16
 #: lib/dotcom/alerts/subway.ex:15
@@ -1104,7 +1105,7 @@ msgstr "Cierres de ascensores"
 #: lib/dotcom_web/templates/customer_support/_call_us.html.heex:12
 #, elixir-autogen, elixir-format
 msgid "Elevator/Escalator Hotline"
-msgstr "Línea directa de ascensores/escaleras mecánicas"
+msgstr "Línea de atención de ascensores/escaleras mecánicas"
 
 #: lib/dotcom_web/templates/customer_support/_transit_police.html.heex:2
 #, elixir-autogen, elixir-format
@@ -1126,90 +1127,90 @@ msgstr "Empleado"
 #: lib/feedback/message.ex:21
 #, elixir-autogen, elixir-format
 msgid "Employee Complaint"
-msgstr "Queja de empleados"
+msgstr "Queja sobre un empleado"
 
 #: lib/dotcom_web/templates/event/_add_button.html.heex:12
 #, elixir-autogen, elixir-format
 msgid "Ended"
-msgstr "Terminado"
+msgstr "Finalizado"
 
 #: lib/dotcom_web/templates/layout/_footer.html.heex:87
 #: lib/dotcom_web/views/layout_view.ex:213
 #, elixir-autogen, elixir-format
 msgid "Engineering Design Standards"
-msgstr "Normas de Diseño de Ingeniería"
+msgstr "Normas de diseño de ingeniería"
 
 #: lib/dotcom_web/components/trip_planner/input_form.ex:62
 #: lib/dotcom_web/templates/partial/_trip_planner_widget.html.heex:22
 #, elixir-autogen, elixir-format
 msgid "Enter a destination location"
-msgstr "Introducir una ubicación de destino"
+msgstr "Ingrese una ubicación de destino"
 
 #: lib/dotcom_web/components/trip_planner/input_form.ex:139
 #: lib/dotcom_web/templates/fare/proposed_sales_locations.html.heex:29
 #: lib/dotcom_web/templates/fare/retail_sales_locations.html.heex:26
 #, elixir-autogen, elixir-format
 msgid "Enter a location"
-msgstr "Entra una ubicación"
+msgstr "Ingrese una ubicación"
 
 #: lib/dotcom_web/components/trip_planner/input_form.ex:43
 #: lib/dotcom_web/templates/partial/_trip_planner_widget.html.heex:17
 #, elixir-autogen, elixir-format
 msgid "Enter an origin location"
-msgstr "Introduce una ubicación de origen"
+msgstr "Ingrese una ubicación de origen"
 
 #: lib/dotcom_web/templates/project/index.html.heex:26
 #, elixir-autogen, elixir-format
 msgid "Enter keyword(s)"
-msgstr "Introduzca palabra(s) clave(s)"
+msgstr "Ingrese una o más palabras clave"
 
 #: lib/dotcom_web/templates/project/index.html.heex:27
 #, elixir-autogen, elixir-format
 msgid "Enter project keywords"
-msgstr "Introduce las palabras clave del proyecto"
+msgstr "Ingrese palabras clave del proyecto"
 
 #: lib/dotcom_web/components/trip_planner/helpers.ex:210
 #, elixir-autogen, elixir-format
 msgid "Enter the station"
-msgstr "Entrada en la estación"
+msgstr "Ingrese a la estación"
 
 #: lib/dotcom_web/components/trip_planner/helpers.ex:205
 #: lib/dotcom_web/components/trip_planner/helpers.ex:206
 #, elixir-autogen, elixir-format
 msgid "Enter the traffic circle"
-msgstr "Entra en la rotonda"
+msgstr "Ingrese a la rotonda"
 
 #: lib/dotcom_web/templates/vote/show.html.heex:29
 #, elixir-autogen, elixir-format
 msgid "Enter your registered address"
-msgstr "Introduce tu dirección registrada"
+msgstr "Ingrese su domicilio registrado"
 
 #: lib/hub_stops.ex:31
 #, elixir-autogen, elixir-format
 msgid "Entrance to Blue and Green Lines outside Government Center"
-msgstr "Entrada a las Líneas Azul y Verde frente al Centro de Gobierno"
+msgstr "Entrada a las líneas Blue y Green, fuera de Government Center"
 
 #: lib/hub_stops.ex:21
 #: lib/hub_stops.ex:29
 #, elixir-autogen, elixir-format
 msgid "Entrance to Green and Red Lines outside Park Street"
-msgstr "Entrada a las líneas Verde y Roja fuera de Park Street"
+msgstr "Entrada a la Green Line y la Red Line, afuera de Park Street"
 
 #: lib/hub_stops.ex:23
 #, elixir-autogen, elixir-format
 msgid "Entrance to Orange and Red Lines outside Downtown Crossing"
-msgstr "Entrada a las líneas Naranja y Roja fuera del cruce del centro"
+msgstr "Entrada a la Orange Line y la Red Line, afuera de Downtown Crossing"
 
 #: lib/hub_stops.ex:37
 #, elixir-autogen, elixir-format
 msgid "Entrance to Ruggles station"
-msgstr "Entrada a la estación de Ruggles"
+msgstr "Entrada a la estación Ruggles"
 
 #: lib/hub_stops.ex:12
 #: lib/hub_stops.ex:19
 #, elixir-autogen, elixir-format
 msgid "Entrances to Red Line and Commuter Rail outside South Station"
-msgstr "Entradas a la línea roja y al tren de cercanías fuera de la estación Sur"
+msgstr "Entradas a la Red Line y al Commuter Rail, afuera de South Station"
 
 #: lib/dotcom_web/templates/error/error_layout.html.heex:3
 #, elixir-autogen, elixir-format
@@ -1225,12 +1226,12 @@ msgstr "Escalera mecánica"
 #: lib/alerts/alert.ex:236
 #, elixir-autogen, elixir-format
 msgid "Escalator Closure"
-msgstr "Cierre de escaleras mecánicas"
+msgstr "Cierre de escalera mecánica"
 
 #: lib/alerts/accessibility.ex:18
 #, elixir-autogen, elixir-format
 msgid "Escalator Closures"
-msgstr "Cierre de escaleras mecánicas"
+msgstr "Cierres de escaleras mecánicas"
 
 #: lib/dotcom_web/templates/event/show.html.heex:27
 #: lib/dotcom_web/templates/event/show.html.heex:123
@@ -1255,17 +1256,17 @@ msgstr "Eventos"
 #: lib/dotcom_web/components/trip_planner/helpers.ex:211
 #, elixir-autogen, elixir-format
 msgid "Exit the station"
-msgstr "Salida de la estación"
+msgstr "Salga de la estación"
 
 #: lib/dotcom_web/components/system_status/status_row_heading.ex:153
 #, elixir-autogen, elixir-format
 msgid "Expect Delays"
-msgstr "Espera retrasos"
+msgstr "Se esperan demoras"
 
 #: lib/dotcom_web/templates/stop/index.html.heex:13
 #, elixir-autogen, elixir-format
 msgid "Explore stations by mode"
-msgstr "Explora estaciones por modo"
+msgstr "Explore las estaciones por medio de transporte"
 
 #: lib/fares/format.ex:88
 #, elixir-autogen, elixir-format
@@ -1275,7 +1276,7 @@ msgstr "Autobús exprés"
 #: lib/dotcom_web/views/fare_view.ex:65
 #, elixir-autogen, elixir-format
 msgid "Express Bus One-Way"
-msgstr "Autobús exprés de sentido único"
+msgstr "Autobús exprés, solo ida"
 
 #: lib/hub_stops.ex:42
 #, elixir-autogen, elixir-format
@@ -1286,39 +1287,39 @@ msgstr "Exterior de la estación Wonderland"
 #: lib/dotcom/service_patterns.ex:212
 #, elixir-autogen, elixir-format
 msgid "Extra Service"
-msgstr "Servicio extra"
+msgstr "Servicio adicional"
 
 #: lib/alerts/alert.ex:238
 #, elixir-autogen, elixir-format
 msgid "Facility Issue"
-msgstr "Problema de la instalación"
+msgstr "Problema con las instalaciones"
 
 #: lib/fares/fare_info.ex:851
 #, elixir-autogen, elixir-format
 msgid "Family 4-pack (2 adults, 2 children)"
-msgstr "Paquete familiar de 4 (2 adultos, 2 niños)"
+msgstr "Paquete familiar para 4 personas (2 adultos, 2 menores)"
 
 #: lib/feedback/message.ex:22
 #, elixir-autogen, elixir-format
 msgid "Fare Evasion"
-msgstr "Evasión de tarifas"
+msgstr "Evasión del pago de la tarifa"
 
 #: lib/feedback/message.ex:34
 #: lib/feedback/message.ex:47
 #, elixir-autogen, elixir-format
 msgid "Fare Policy"
-msgstr "Política tarifaria"
+msgstr "Política de tarifas"
 
 #: lib/dotcom_web/controllers/fare_controller.ex:106
 #: lib/dotcom_web/views/layout_view.ex:131
 #, elixir-autogen, elixir-format
 msgid "Fare Transformation"
-msgstr "Transformación tarifaria"
+msgstr "Transformación de tarifas"
 
 #: lib/dotcom_web/templates/fare/proposed_sales_locations.html.heex:1
 #, elixir-autogen, elixir-format
 msgid "Fare Vending Machine"
-msgstr "Máquina expendedora de tarifas"
+msgstr "Máquina expendedora de boletos"
 
 #: lib/dotcom_web/controllers/fare_controller.ex:117
 #: lib/dotcom_web/templates/mode/hub.html.heex:35
@@ -1332,23 +1333,23 @@ msgstr "Tarifas"
 #: lib/dotcom_web/views/layout_view.ex:126
 #, elixir-autogen, elixir-format
 msgid "Fares Info"
-msgstr "Información de tarifas"
+msgstr "Información sobre tarifas"
 
 #: lib/dotcom_web/templates/page/_fares_passes.html.heex:14
 #: lib/dotcom_web/views/layout_view.ex:128
 #, elixir-autogen, elixir-format
 msgid "Fares Overview"
-msgstr "Resumen de tarifas"
+msgstr "Descripción general de tarifas"
 
 #: lib/dotcom_web/views/layout_view.ex:135
 #, elixir-autogen, elixir-format
 msgid "Fares by Mode"
-msgstr "Tarifas por modo"
+msgstr "Tarifas por medio de transporte"
 
 #: lib/dotcom_web/controllers/mode/ferry.ex:15
 #, elixir-autogen, elixir-format
 msgid "Fares differ between Hingham/Hull Ferries & Charlestown Ferries. Refer to the information below:"
-msgstr "Las tarifas varían entre Hingham/Hull Ferries y Charlestown Ferries. Consulte la información a continuación:"
+msgstr "Las tarifas varían entre los ferries de Hingham/Hull y los ferries de Charlestown. Consulte la información a continuación:"
 
 #: lib/dotcom_web/templates/page/_whats_happening.html.heex:11
 #, elixir-autogen, elixir-format
@@ -1374,17 +1375,17 @@ msgstr "Ferry "
 #: lib/dotcom_web/views/layout_view.ex:140
 #, elixir-autogen, elixir-format
 msgid "Ferry Fares"
-msgstr "Tarifas de ferry"
+msgstr "Tarifas del ferry"
 
 #: lib/dotcom_web/views/mode_view.ex:192
 #, elixir-autogen, elixir-format
 msgid "Ferry Map"
-msgstr "Mapa de ferris"
+msgstr "Mapa del ferry"
 
 #: lib/dotcom_web/views/fare_view.ex:95
 #, elixir-autogen, elixir-format
 msgid "Ferry Monthly Pass"
-msgstr "Pase Mensual de Ferry"
+msgstr "Pase mensual del ferry"
 
 #: lib/dotcom_web/templates/schedule/_timetable_icon_key.html.heex:72
 #, elixir-autogen, elixir-format
@@ -1394,13 +1395,13 @@ msgstr "Pocos asientos disponibles"
 #: lib/dotcom_web/controllers/customer_support_controller.ex:28
 #, elixir-autogen, elixir-format
 msgid "File a Discrimination Complaint"
-msgstr "Presenta una queja por discriminación"
+msgstr "Presente una queja por discriminación"
 
 #: lib/dotcom_web/templates/fare/proposed_sales_locations.html.heex:81
 #: lib/dotcom_web/templates/fare/retail_sales_locations.html.heex:62
 #, elixir-autogen, elixir-format
 msgid "Fill out the form"
-msgstr "Rellena el formulario"
+msgstr "Complete el formulario"
 
 #: lib/dotcom_web/live/search_page_live.html.heex:37
 #: lib/dotcom_web/live/search_page_live.html.heex:41
@@ -1419,90 +1420,90 @@ msgstr "Finanzas"
 #: lib/dotcom_web/templates/fare/proposed_sales_locations.html.heex:24
 #, elixir-autogen, elixir-format
 msgid "Find Proposed Locations Near You"
-msgstr "Encuentra ubicaciones propuestas cerca de ti"
+msgstr "Encuentre ubicaciones propuestas cerca de usted"
 
 #: lib/dotcom_web/templates/vote/show.html.heex:23
 #, elixir-autogen, elixir-format
 msgid "Find Your Polling Place"
-msgstr "Encuentra tu colegio electoral"
+msgstr "Encuentre su lugar de votación"
 
 #: lib/dotcom_web/templates/page/_find_a_location.html.heex:4
 #: lib/dotcom_web/views/layout_view.ex:112
 #, elixir-autogen, elixir-format
 msgid "Find a Location"
-msgstr "Encontrar una ubicación"
+msgstr "Buscar una ubicación"
 
 #: lib/dotcom_web/templates/fare/retail_sales_locations.html.heex:21
 #, elixir-autogen, elixir-format
 msgid "Find a Store Near You"
-msgstr "Encuentra una tienda cerca de ti"
+msgstr "Encuentre una tienda cerca de usted"
 
 #: lib/dotcom_web/templates/fare/proposed_sales_locations.html.heex:70
 #, elixir-autogen, elixir-format
 msgid "Find out how to get involved"
-msgstr "Descubre cómo involucrarte"
+msgstr "Descubra cómo participar"
 
 #: lib/dotcom_web/components/timetable.ex:354
 #: lib/dotcom_web/templates/schedule/_timetable_icon_key.html.heex:101
 #: lib/dotcom_web/views/schedule/timetable.ex:50
 #, elixir-autogen, elixir-format
 msgid "Flag Stop"
-msgstr "Parada de bandera"
+msgstr "Parada a solicitud"
 
 #: lib/dotcom_web/views/schedule_view.ex:500
 #, elixir-autogen, elixir-format
 msgid "Flag the bus in any safe place along the route"
-msgstr "Marca el autobús en cualquier lugar seguro a lo largo de la ruta"
+msgstr "Haga señas para que el autobús se detenga en cualquier lugar seguro de la ruta"
 
 #: lib/dotcom_web/templates/customer_support/_service_updates.html.heex:9
 #, elixir-autogen, elixir-format
 msgid "Follow @MBTA on Twitter"
-msgstr "Sígue@MBTA en Twitter"
+msgstr "Siga a @MBTA en Twitter"
 
 #: lib/dotcom_web/templates/customer_support/_service_updates.html.heex:14
 #, elixir-autogen, elixir-format
 msgid "Follow @MBTA_CR on Twitter"
-msgstr "Sígue@MBTA_CR en Twitter"
+msgstr "Siga a @MBTA_CR en Twitter"
 
 #: lib/dotcom_web/components/trip_planner/helpers.ex:212
 #, elixir-autogen, elixir-format
 msgid "Follow signs"
-msgstr "Sigue las señales"
+msgstr "Siga las señales"
 
 #: lib/dotcom_web/templates/customer_support/_lost_and_found.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "Follow the link below to find the number associated with the mode or route where you lost your item."
-msgstr "Sigue el enlace de abajo para encontrar el número asociado al modo o ruta donde perdiste tu artículo."
+msgstr "Siga el enlace que aparece a continuación para encontrar el número correspondiente al medio de transporte o a la ruta en la que perdió su artículo."
 
 #: lib/dotcom_web/controllers/mode/bus.ex:19
 #, elixir-autogen, elixir-format
 msgid "For Express Bus fares, read the complete %{link} page."
-msgstr "Para las tarifas del autobús exprés, lee la página completa de %{link} ."
+msgstr "Para consultar las tarifas del Autobús exprés, lea la página completa de %{link}."
 
 #: lib/dotcom_web/components/alerts.ex:48
 #, elixir-autogen, elixir-format
 msgid "For more information"
-msgstr "Para más información"
+msgstr "Para obtener más información"
 
 #: lib/dotcom_web/templates/news_entry/show.html.heex:27
 #, elixir-autogen, elixir-format
 msgid "For questions or comments about this press release, please contact"
-msgstr "Para preguntas o comentarios sobre este comunicado de prensa, por favor contacte"
+msgstr "Para preguntas o comentarios sobre este comunicado de prensa, comuníquese con"
 
 #: lib/dotcom/schedule_note.ex:109
 #, elixir-autogen, elixir-format
 msgid "For regular weekday service to Foxboro please visit: "
-msgstr "Para el servicio regular entre semana a Foxboro, por favor visite: "
+msgstr "Para el servicio regular de días de semana a Foxboro, visite: "
 
 #: lib/fares/format.ex:100
 #, elixir-autogen, elixir-format
 msgid "Foxboro Special Event"
-msgstr "Evento Especial de Foxboro"
+msgstr "Evento especial de Foxboro"
 
 #: lib/dotcom/schedule_note.ex:112
 #, elixir-autogen, elixir-format
 msgid "Franklin Line"
-msgstr "Línea Franklin"
+msgstr "Franklin Line"
 
 #: lib/dotcom_web/views/schedule_view.ex:360
 #: lib/fares/format.ex:17
@@ -1530,74 +1531,74 @@ msgstr "De"
 #: lib/fares/format.ex:95
 #, elixir-autogen, elixir-format
 msgid "Georges Island"
-msgstr "Isla Georges"
+msgstr "Georges Island"
 
 #: lib/dotcom_web/templates/fare/_nearby_locations.html.heex:40
 #, elixir-autogen, elixir-format
 msgid "Get Directions"
-msgstr "Obtén indicaciones"
+msgstr "Cómo llegar"
 
 #: lib/dotcom_web/templates/fare/proposed_sales_locations.html.heex:66
 #, elixir-autogen, elixir-format
 msgid "Get Involved"
-msgstr "Involúcrate"
+msgstr "Participe"
 
 #: lib/dotcom_web/controllers/customer_support_controller.ex:38
 #, elixir-autogen, elixir-format
 msgid "Get Service Updates"
-msgstr "Recibe actualizaciones del servicio"
+msgstr "Reciba actualizaciones del servicio"
 
 #: lib/dotcom_web/templates/alert/_t-alerts.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "Get T-Alerts"
-msgstr "Recibe alertas T"
+msgstr "Reciba T-Alerts"
 
 #: lib/dotcom_web/views/layout_view.ex:149
 #, elixir-autogen, elixir-format
 msgid "Get a CharlieCard"
-msgstr "Consigue una CharlieCard"
+msgstr "Obtenga una CharlieCard"
 
 #: lib/dotcom_web/templates/layout/_footer.html.heex:38
 #: lib/dotcom_web/views/layout_view.ex:192
 #, elixir-autogen, elixir-format
 msgid "Get to Know Us"
-msgstr "Conócenos"
+msgstr "Conózcanos"
 
 #: lib/dotcom_web/templates/partial/_trip_planner_widget.html.heex:26
 #, elixir-autogen, elixir-format
 msgid "Get trip suggestions"
-msgstr "Obtén sugerencias de viajes"
+msgstr "Obtener sugerencias de viaje"
 
 #: lib/dotcom_web/components/trip_planner/helpers.ex:213
 #, elixir-autogen, elixir-format
 msgid "Go"
-msgstr "Ve"
+msgstr "Ir"
 
 #: lib/dotcom_web/views/helpers.ex:252
 #, elixir-autogen, elixir-format
 msgid "Green Line"
-msgstr "Línea Verde"
+msgstr "Green Line"
 
 #: lib/dotcom_web/components/route_symbols.ex:253
 #, elixir-autogen, elixir-format
 msgid "Green Line %{branch} Branch"
-msgstr "Ramal %{branch} Línea Verde"
+msgstr "Ramal %{branch} de la Green Line"
 
 #: lib/dotcom_web/components/trip_planner/helpers.ex:200
 #, elixir-autogen, elixir-format
 msgid "Hard left"
-msgstr "Viraje a la izquierda"
+msgstr "Giro cerrado a la izquierda"
 
 #: lib/dotcom_web/components/trip_planner/helpers.ex:203
 #, elixir-autogen, elixir-format
 msgid "Hard right"
-msgstr "Gira a la derecha"
+msgstr "Giro cerrado a la derecha"
 
 #: lib/dotcom_web/live/upcoming_departures_live.ex:856
 #: lib/dotcom_web/templates/stop/index.html.heex:75
 #, elixir-autogen, elixir-format
 msgid "Hide"
-msgstr "Escóndete"
+msgstr "Ocultar"
 
 #: lib/dotcom_web/components/trip_planner/transit_leg.ex:193
 #, elixir-autogen, elixir-format
@@ -1613,14 +1614,14 @@ msgstr "Hingham/Hull Ferry"
 #: lib/dotcom_web/views/layout_view.ex:196
 #, elixir-autogen, elixir-format
 msgid "History"
-msgstr "Historia"
+msgstr "Historial"
 
 #: lib/dotcom_web/templates/schedule/_date_picker.html.heex:29
 #: lib/dotcom_web/templates/schedule/_date_picker.html.heex:89
 #: lib/dotcom_web/views/layout_view.ex:107
 #, elixir-autogen, elixir-format
 msgid "Holidays"
-msgstr "Fiestas"
+msgstr "Días festivos"
 
 #: lib/cms/breadcrumbs.ex:19
 #: lib/util/breadcrumb_html.ex:74
@@ -1632,33 +1633,33 @@ msgstr "Inicio"
 #: lib/dotcom_web/templates/vote/show.html.heex:25
 #, elixir-autogen, elixir-format
 msgid "Home Address"
-msgstr "Dirección de casa"
+msgstr "Dirección particular"
 
 #: lib/dotcom_web/templates/schedule/_timetable_icon_key.html.heex:135
 #, elixir-autogen, elixir-format
 msgid "Icon Key"
-msgstr "Clave de iconos"
+msgstr "Leyenda de iconos"
 
 #: lib/dotcom_web/views/customer_support_view.ex:61
 #, elixir-autogen, elixir-format
 msgid "If applicable, please make sure to include the time and date of the incident, the route, and the vehicle number."
-msgstr "Si procede, por favor asegúrate de incluir la hora y la fecha del incidente, la ruta y el número del vehículo."
+msgstr "Si corresponde, asegúrese de incluir la hora y la fecha del incidente, la ruta y el número del vehículo."
 
 #: lib/dotcom_web/templates/customer_support/index.html.heex:15
 #, elixir-autogen, elixir-format
 msgid "If you provided your contact info, check your email for a confirmation with an incident number. If you don't receive a confirmation within 10 minutes, try submitting your feedback again or call us at"
-msgstr "Si proporcionaste tu información de contacto, revisa tu correo electrónico para ver si hay una confirmación con un número de incidente. Si no recibes confirmación"
-" en 10 minutos, intenta enviar tu feedback de nuevo o llámanos a"
+msgstr "Si proporcionó su información de contacto, revise su correo electrónico para ver si recibió una confirmación con un número de incidente. Si no recibe una"
+" confirmación en un plazo de 10 minutos, intente enviar sus comentarios nuevamente o llámenos al"
 
 #: lib/dotcom_web/views/customer_support_view.ex:74
 #, elixir-autogen, elixir-format
 msgid "If you'd like us to give you a call, please give us the best number where we can reach you."
-msgstr "Si desea que le llamemos, por favor díganos el mejor número donde podamos localizarle."
+msgstr "Si desea que le llamemos, indíquenos el mejor número para comunicarnos con usted."
 
 #: lib/dotcom_web/templates/customer_support/_discrimination_complaint.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "If your civil rights have been violated, you can file a complaint with the MBTA Office of Diversity and Civil Rights."
-msgstr "Si se han vulnerado tus derechos civiles, puedes presentar una queja ante la Oficina de Diversidad y Derechos Civiles de la MBTA."
+msgstr "Si se han vulnerado sus derechos civiles, puede presentar una queja ante la Oficina de Diversidad y Derechos Civiles de la MBTA."
 
 #: lib/dotcom_web/templates/page/_important_links.html.heex:3
 #, elixir-autogen, elixir-format
@@ -1668,12 +1669,12 @@ msgstr "Enlaces importantes"
 #: lib/dotcom_web/components/system_status/commuter_rail_status.ex:148
 #, elixir-autogen, elixir-format
 msgid "Inbound Trains Cancelled"
-msgstr "Trenes entrantes cancelados"
+msgstr "Trenes de entrada a la ciudad cancelados"
 
 #: lib/dotcom_web/templates/layout/_new_nav_contact_numbers.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "Information & Support"
-msgstr "Información y soporte"
+msgstr "Información y asistencia"
 
 #: lib/dotcom_web/templates/layout/_footer.html.heex:79
 #: lib/dotcom_web/views/layout_view.ex:211
@@ -1689,17 +1690,17 @@ msgstr "Público objetivo"
 #: lib/fares/format.ex:99
 #, elixir-autogen, elixir-format
 msgid "Interzone %{zone}"
-msgstr "%{zone}Interzona"
+msgstr "Interzona %{zone}"
 
 #: lib/fares/format.ex:80
 #, elixir-autogen, elixir-format
 msgid "Invalid Duration"
-msgstr "Duración inválida"
+msgstr "Duración no válida"
 
 #: lib/fares/format.ex:106
 #, elixir-autogen, elixir-format
 msgid "Invalid Fare"
-msgstr "Tarifa inválida"
+msgstr "Tarifa no válida"
 
 #: lib/fares/retail_locations_data.ex:96
 #, elixir-autogen, elixir-format
@@ -1709,7 +1710,7 @@ msgstr "Factura"
 #: lib/dotcom_web/components/trip_planner/results.ex:252
 #, elixir-autogen, elixir-format
 msgid "Is this helpful? Send us feedback"
-msgstr "¿Esto es útil? Envíanos tus comentarios"
+msgstr "¿Esto le resulta útil? Envíenos sus comentarios"
 
 #: lib/dotcom_web/templates/event/_month_select.html.heex:2
 #: lib/dotcom_web/templates/event/_year_select.html.heex:2
@@ -1723,14 +1724,14 @@ msgstr "Saltar a"
 #: lib/dotcom_web/templates/fare/retail_sales_locations.html.heex:60
 #, elixir-autogen, elixir-format
 msgid "Know a local store owner who might be interested in joining our retail network? Suggest a retailer and we'll reach out to them on your behalf."
-msgstr "¿Conoces a algún dueño de tienda local que pueda estar interesado en unirse a nuestra red de tiendas minoristas? Sugiere un minorista y nosotros nos pondremos"
-" en contacto con ellos en tu nombre."
+msgstr "¿Conoce a algún propietario de un comercio local que podría estar interesado en incorporarse a nuestra red de comercios? Recomiende a un comerciante y"
+" nos pondremos en contacto con esa persona en su nombre."
 
 #: lib/dotcom_web/templates/layout/_footer.html.heex:32
 #: lib/dotcom_web/views/layout_view.ex:171
 #, elixir-autogen, elixir-format
 msgid "Language Services"
-msgstr "Servicios de Idiomas"
+msgstr "Servicios de idiomas"
 
 #: lib/dotcom/utils/service_date_time.ex:89
 #: lib/dotcom_web/components/timetable.ex:41
@@ -1754,47 +1755,47 @@ msgstr "Obtenga más información sobre las tarifas de la MBTA"
 #: lib/dotcom_web/templates/schedule/_timetable_icon_key.html.heex:8
 #, elixir-autogen, elixir-format
 msgid "Learn more about bikes on Commuter Rail"
-msgstr "Aprende más sobre bicicletas en el tren de cercanías"
+msgstr "Obtenga más información sobre las bicicletas en el Commuter Rail"
 
 #: lib/dotcom_web/templates/fare/retail_sales_locations.html.heex:49
 #, elixir-autogen, elixir-format
 msgid "Learn more about fare prices, pass types, and how to pay your fare on the T."
-msgstr "Infólvete más sobre los precios de las tarifas, los tipos de pases y cómo pagar la tarifa en la T."
+msgstr "Obtenga más información sobre los precios de las tarifas, los tipos de pase y cómo pagar la tarifa en la T."
 
 #: lib/dotcom_web/templates/customer_support/_discrimination_complaint.html.heex:6
 #, elixir-autogen, elixir-format
 msgid "Learn more about filing a complaint"
-msgstr "Infórmate más sobre cómo presentar una queja"
+msgstr "Obtenga más información sobre cómo presentar una queja"
 
 #: lib/dotcom_web/templates/schedule/_timetable_icon_key.html.heex:84
 #, elixir-autogen, elixir-format
 msgid "Learn more about seat availability trends"
-msgstr "Infezca más sobre las tendencias de disponibilidad de asientos"
+msgstr "Obtenga más información sobre las tendencias de disponibilidad de asientos"
 
 #: lib/dotcom_web/templates/project/updates.html.heex:50
 #, elixir-autogen, elixir-format
 msgid "Learn more about this project"
-msgstr "Descubre más sobre este proyecto"
+msgstr "Obtenga más información sobre este proyecto"
 
 #: lib/dotcom_web/templates/customer_support/_accessibility.html.heex:9
 #, elixir-autogen, elixir-format
 msgid "Learn what happens after you file a complaint"
-msgstr "Descubre qué ocurre después de presentar una queja"
+msgstr "Conozca qué sucede después de presentar una queja"
 
 #: lib/dotcom_web/components/trip_planner/helpers.ex:242
 #, elixir-autogen, elixir-format
 msgid "Least Walking"
-msgstr "Caminar menos"
+msgstr "Caminar lo menos posible"
 
 #: lib/dotcom_web/components/trip_planner/input_form.ex:74
 #, elixir-autogen, elixir-format
 msgid "Leave at"
-msgstr "Dejar en"
+msgstr "Salir a las"
 
 #: lib/dotcom_web/components/trip_planner/results_summary.ex:79
 #, elixir-autogen, elixir-format
 msgid "Leaving at %{time}"
-msgstr "Marchándose a %{time}"
+msgstr "Salida a las %{time}"
 
 #: lib/dotcom_web/components/trip_planner/helpers.ex:199
 #, elixir-autogen, elixir-format
@@ -1804,7 +1805,7 @@ msgstr "Izquierda"
 #: lib/dotcom_web/templates/fare/proposed_sales_locations.html.heex:57
 #, elixir-autogen, elixir-format
 msgid "Let us know"
-msgstr "Cuéntanoslo"
+msgstr "Infórmenos"
 
 #: lib/dotcom_web/live/search_page_live.ex:84
 #, elixir-autogen, elixir-format
@@ -1821,13 +1822,13 @@ msgstr "Vista de lista"
 #: lib/dotcom_web/live/subway_alerts_live.ex:29
 #, elixir-autogen, elixir-format
 msgid "Live service alerts for all MBTA transportation modes, including subway, bus, Commuter Rail, and ferry. Updates on delays, construction, elevator outages, and more."
-msgstr "Alertas de servicio en directo para todos los modos de transporte de la MBTA, incluyendo metro, autobús, tren de cercanías y ferry. Actualizaciones sobre"
-" retrasos, obras, interrupciones de ascensores y más."
+msgstr "Alertas de servicio en tiempo real para todos los medios de transporte de la MBTA, incluidos el Subterráneo, el autobús, el Commuter Rail y el ferry. Actualizaciones"
+" sobre demoras, construcción, ascensores fuera de servicio y más."
 
 #: lib/dotcom_web/components/search_results_live.ex:113
 #, elixir-autogen, elixir-format
 msgid "Load more"
-msgstr "Carga más"
+msgstr "Cargar más"
 
 #: lib/hub_stops.ex:15
 #: lib/hub_stops.ex:36
@@ -1843,7 +1844,7 @@ msgstr "Autobús local"
 #: lib/dotcom_web/templates/layout/_new_nav_popular_fares.html.heex:6
 #, elixir-autogen, elixir-format
 msgid "Local Bus One-Way"
-msgstr "Autobús local de sentido único"
+msgstr "Autobús local, solo ida"
 
 #: lib/dotcom_web/templates/event/_address.html.heex:2
 #: lib/dotcom_web/templates/event/_meeting_info.html.heex:17
@@ -1854,7 +1855,7 @@ msgstr "Ubicación"
 #: lib/dotcom_web/components/trip_planner/helpers.ex:76
 #, elixir-autogen, elixir-format
 msgid "Location is not close enough to any transit stops"
-msgstr "La ubicación no está lo suficientemente cerca de ninguna estación de transporte"
+msgstr "La ubicación no está lo suficientemente cerca de ninguna parada de transporte público"
 
 #: lib/dotcom_web/components/route_symbols.ex:250
 #: lib/dotcom_web/views/helpers.ex:242
@@ -1867,12 +1868,12 @@ msgstr "Logan Express"
 #: lib/dotcom_web/views/layout_view.ex:170
 #, elixir-autogen, elixir-format
 msgid "Lost & Found"
-msgstr "Objetos Perdidos y Objetos"
+msgstr "Objetos perdidos"
 
 #: lib/dotcom_web/controllers/customer_support_controller.ex:33
 #, elixir-autogen, elixir-format
 msgid "Lost and Found"
-msgstr "Objetos perdidos"
+msgstr "Objetos extraviados"
 
 #: lib/fares/format.ex:93
 #, elixir-autogen, elixir-format
@@ -1888,23 +1889,24 @@ msgstr "MBTA"
 #: lib/dotcom_web/controllers/schedule/line_controller.ex:266
 #, elixir-autogen, elixir-format
 msgid "MBTA %{name} %{type} stations and schedules, including maps, real-time updates, parking and accessibility information, and connections."
-msgstr "La MBTA %{name} %{type} estaciones y horarios, incluyendo mapas, actualizaciones en tiempo real, información de aparcamiento y accesibilidad, y conexiones."
+msgstr "Estaciones y horarios de MBTA %{name} %{type}, incluidos mapas, actualizaciones en tiempo real, información sobre estacionamiento y accesibilidad, y conexiones."
 
 #: lib/dotcom_web/controllers/schedule/timetable_controller.ex:45
 #, elixir-autogen, elixir-format
 msgid "MBTA %{route_name} %{station_name} and schedules, including timetables, maps, fares, real-time updates, parking and accessibility information, and connections."
-msgstr "%{route_name} %{station_name} y horarios de la MBTA, incluyendo horarios, mapas, tarifas, actualizaciones en tiempo real, información de aparcamiento y"
-" accesibilidad, y conexiones."
+msgstr "MBTA %{route_name} %{station_name} y horarios, incluidas tablas de horarios, mapas, tarifas, actualizaciones en tiempo real, información sobre estacionamiento"
+" y accesibilidad, y conexiones."
 
 #: lib/dotcom_web/controllers/schedule/line_controller.ex:250
 #, elixir-autogen, elixir-format
 msgid "MBTA %{text} stops and schedules, including maps, parking and accessibility information, and fares."
-msgstr "La MBTA %{text} paradas y horarios, incluyendo mapas, información de aparcamiento y accesibilidad, y tarifas."
+msgstr "Paradas y horarios de %{text} de la MBTA, incluidos mapas, información sobre estacionamiento y accesibilidad, y tarifas."
 
 #: lib/dotcom_web/controllers/schedule/line_controller.ex:258
 #, elixir-autogen, elixir-format
 msgid "MBTA %{type} route %{name} stops and schedules, including maps, real-time updates, parking and accessibility information, and connections."
-msgstr "La ruta %{type} MBTA %{name} paradas y horarios, incluyendo mapas, actualizaciones en tiempo real, información de aparcamiento y accesibilidad, y conexiones."
+msgstr "Paradas y horarios de la ruta %{type} %{name} de MBTA, incluidos mapas, actualizaciones en tiempo real, información sobre estacionamiento y accesibilidad,"
+" y conexiones."
 
 #: lib/util/breadcrumb_html.ex:82
 #, elixir-autogen, elixir-format
@@ -1914,71 +1916,71 @@ msgstr "MBTA - Autoridad de Transporte de la Bahía de Massachusetts"
 #: lib/dotcom_web/templates/layout/_footer.html.heex:124
 #, elixir-autogen, elixir-format
 msgid "MBTA Facebook"
-msgstr "MBTA Facebook"
+msgstr "Facebook de la MBTA"
 
 #: lib/dotcom_web/templates/fare/retail_sales_locations.html.heex:47
 #, elixir-autogen, elixir-format
 msgid "MBTA Fares"
-msgstr "Tarifas MBTA"
+msgstr "Tarifas de la MBTA"
 
 #: lib/dotcom_web/views/layout_view.ex:200
 #, elixir-autogen, elixir-format
 msgid "MBTA Gift Shop"
-msgstr "Tienda de Regalos de la MBTA"
+msgstr "Tienda de regalos de la MBTA"
 
 #: lib/dotcom_web/controllers/schedule/green.ex:59
 #, elixir-autogen, elixir-format
 msgid "MBTA Green Line trolley stations and schedules, including maps, real-time updates, parking and accessibility information, and connections."
-msgstr "Las estaciones y horarios de la línea verde MBTA de tranvía, incluyendo mapas, actualizaciones en tiempo real, información de aparcamiento y accesibilidad,"
-" y conexiones."
+msgstr "Estaciones y horarios de los tranvías de la Green Line de la MBTA, incluidos mapas, actualizaciones en tiempo real, información sobre estacionamiento y"
+" accesibilidad, y conexiones."
 
 #: lib/dotcom_web/templates/layout/_new_header.html.heex:22
 #, elixir-autogen, elixir-format
 msgid "MBTA Home Page"
-msgstr "Página principal de la MBTA"
+msgstr "Página de inicio de la MBTA"
 
 #: lib/dotcom_web/templates/page/index.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "MBTA Homepage"
-msgstr "Página principal de la MBTA"
+msgstr "Página de inicio de la MBTA"
 
 #: lib/dotcom_web/templates/layout/_footer.html.heex:131
 #, elixir-autogen, elixir-format
 msgid "MBTA Instagram"
-msgstr "MBTA Instagram"
+msgstr "Instagram de la MBTA"
 
 #: lib/dotcom_web/templates/layout/_footer.html.heex:145
 #, elixir-autogen, elixir-format
 msgid "MBTA LinkedIn"
-msgstr "MBTA LinkedIn"
+msgstr "LinkedIn de la MBTA"
 
 #: lib/dotcom_web/views/mode_view.ex:22
 #: lib/dotcom_web/views/mode_view.ex:132
 #, elixir-autogen, elixir-format
 msgid "MBTA Paratransit Program"
-msgstr "Programa de Paratransporte de la MBTA"
+msgstr "Programa de Paratránsito de la MBTA"
 
 #: lib/feedback/message.ex:36
 #: lib/feedback/message.ex:62
 #, elixir-autogen, elixir-format
 msgid "MBTA Projects/Programs"
-msgstr "Proyectos/Programas MBTA"
+msgstr "Proyectos/programas de la MBTA"
 
 #: lib/dotcom_web/templates/stop/index.html.heex:5
 #: lib/dotcom_web/views/layout_view.ex:114
 #, elixir-autogen, elixir-format
 msgid "MBTA Stations"
-msgstr "Emisoras MBTA"
+msgstr "Estaciones de la MBTA"
 
 #: lib/dotcom_web/templates/layout/_footer.html.heex:138
 #, elixir-autogen, elixir-format
 msgid "MBTA Threads"
-msgstr "Hilos MBTA"
+msgstr "Threads de la MBTA"
 
 #: lib/dotcom_web/templates/layout/_footer.html.heex:162
 #, elixir-autogen, elixir-format
 msgid "MBTA TikTok"
-msgstr "MBTA TikTok"
+msgstr "TikTok de la MBTA"
 
 #: lib/dotcom_web/templates/page/_contact_us.html.heex:24
 #: lib/dotcom_web/views/layout_view.ex:177
@@ -1989,42 +1991,42 @@ msgstr "Policía de Tránsito de la MBTA"
 #: lib/dotcom_web/templates/vote/show.html.heex:60
 #, elixir-autogen, elixir-format
 msgid "MBTA Trip Planner"
-msgstr "Planificador de viajes MBTA"
+msgstr "Planificador de viajes de la MBTA"
 
 #: lib/dotcom_web/templates/layout/_footer.html.heex:156
 #, elixir-autogen, elixir-format
 msgid "MBTA Twitter"
-msgstr "MBTA Twitter"
+msgstr "Twitter de la MBTA"
 
 #: lib/dotcom_web/templates/page/_user_guides.html.heex:4
 #, elixir-autogen, elixir-format
 msgid "MBTA User Guides"
-msgstr "Guías de usuario de la MBTA"
+msgstr "Guías del usuario de la MBTA"
 
 #: lib/dotcom_web/templates/layout/_footer.html.heex:152
 #, elixir-autogen, elixir-format
 msgid "MBTA YouTube"
-msgstr "MBTA YouTube"
+msgstr "YouTube de la MBTA"
 
 #: lib/dotcom_web/templates/layout/root.html.heex:57
 #, elixir-autogen, elixir-format
 msgid "MBTA.com Latest News"
-msgstr "MBTA.com Últimas noticias"
+msgstr "Últimas noticias de MBTA.com"
 
 #: lib/dotcom_web/templates/page/menu.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "MBTA.com Menu"
-msgstr "MBTA.com Menú"
+msgstr "Menú de MBTA.com"
 
 #: lib/dotcom_web/templates/layout/_new_nav_contact_numbers.html.heex:5
 #, elixir-autogen, elixir-format
 msgid "Main"
-msgstr "Principales"
+msgstr "Principal"
 
 #: lib/dotcom_web/templates/customer_support/_call_us.html.heex:6
 #, elixir-autogen, elixir-format
 msgid "Main Hotline"
-msgstr "Línea directa principal"
+msgstr "Línea telefónica principal"
 
 #: lib/dotcom_web/templates/layout/_new_nav_mobile.html.heex:3
 #, elixir-autogen, elixir-format
@@ -2047,7 +2049,7 @@ msgstr "Queja de mantenimiento"
 #: lib/dotcom_web/components/trip_planner/helpers.ex:209
 #, elixir-autogen, elixir-format
 msgid "Make a U-turn"
-msgstr "Haz un giro de U"
+msgstr "Haga un giro en U"
 
 #: lib/dotcom_web/templates/schedule/_timetable_icon_key.html.heex:36
 #, elixir-autogen, elixir-format
@@ -2078,19 +2080,19 @@ msgstr "Autoridad de Transporte de la Bahía de Massachusetts, todos los derecho
 #: lib/fares/format.ex:109
 #, elixir-autogen, elixir-format
 msgid "Massport Shuttle"
-msgstr "Transbordador de Massport"
+msgstr "Enlace de Massport"
 
 #: lib/dotcom_web/components/route_symbols.ex:261
 #, elixir-autogen, elixir-format
 msgid "Massport Shuttle %{route_number}"
-msgstr "%{route_number}lanzadera de Massport"
+msgstr "Enlace de Massport %{route_number}"
 
 #: lib/dotcom_web/components/route_symbols.ex:255
 #: lib/dotcom_web/views/helpers.ex:253
 #: lib/dotcom_web/views/helpers.ex:254
 #, elixir-autogen, elixir-format
 msgid "Mattapan Trolley"
-msgstr "Tranvía de Mattapan"
+msgstr "Mattapan Trolley"
 
 #: lib/dotcom_web/components/timetable.ex:293
 #, elixir-autogen, elixir-format
@@ -2100,7 +2102,7 @@ msgstr "Puede que no sea accesible"
 #: lib/dotcom_web/templates/news_entry/show.html.heex:26
 #, elixir-autogen, elixir-format
 msgid "Media Contact Information"
-msgstr "Información de contacto de medios"
+msgstr "Información de contacto para medios"
 
 #: lib/dotcom_web/templates/layout/_footer.html.heex:59
 #: lib/dotcom_web/views/layout_view.ex:199
@@ -2112,17 +2114,17 @@ msgstr "Relaciones con los medios"
 #: lib/dotcom_web/templates/event/show.html.heex:105
 #, elixir-autogen, elixir-format
 msgid "Meeting Info"
-msgstr "Información de la reunión"
+msgstr "Información de reuniones"
 
 #: lib/dotcom_web/templates/news_entry/show.html.heex:43
 #, elixir-autogen, elixir-format
 msgid "Members of the press can request to join our media list by emailing "
-msgstr "Los miembros de la prensa pueden solicitar unirse a nuestra lista de medios enviando un correo electrónico "
+msgstr "Los miembros de la prensa pueden solicitar unirse a nuestra lista de medios enviando un correo electrónico a "
 
 #: lib/dotcom_web/templates/customer_support/_request_public_records.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "Members of the public have the right to request copies of MBTA documents, with certain exceptions. Fees apply and may vary depending on the request."
-msgstr "Los miembros del público tienen derecho a solicitar copias de documentos de la MBTA, con ciertas excepciones. Las tasas se aplican y pueden variar según"
+msgstr "Los miembros del público tienen derecho a solicitar copias de documentos de la MBTA, con ciertas excepciones. Se aplican cargos, que pueden variar según"
 " la solicitud."
 
 #: lib/dotcom_web/templates/layout/_new_header.html.heex:10
@@ -2139,7 +2141,7 @@ msgstr "Militar"
 #: lib/dotcom_web/templates/event/show.html.heex:165
 #, elixir-autogen, elixir-format
 msgid "Minutes"
-msgstr "Actas"
+msgstr "Minutos"
 
 #: lib/fares/retail_locations_data.ex:97
 #, elixir-autogen, elixir-format
@@ -2150,17 +2152,17 @@ msgstr "Aplicación móvil"
 #: lib/feedback/message.ex:49
 #, elixir-autogen, elixir-format
 msgid "Mobile Ticketing"
-msgstr "Venta de billetes móviles"
+msgstr "Boletos móviles"
 
 #: lib/dotcom_web/components/trip_planner/input_form.ex:96
 #, elixir-autogen, elixir-format
 msgid "Modes"
-msgstr "Modos"
+msgstr "Medios de transporte"
 
 #: lib/dotcom_web/views/layout_view.ex:87
 #, elixir-autogen, elixir-format
 msgid "Modes of Transit"
-msgstr "Modos de transporte"
+msgstr "Medios de transporte"
 
 #: lib/dotcom_web/templates/schedule/_date_picker.html.heex:65
 #, elixir-autogen, elixir-format
@@ -2170,7 +2172,7 @@ msgstr "Lunes"
 #: lib/dotcom_web/templates/customer_support/_call_us.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "Monday - Friday"
-msgstr "Lunes - viernes"
+msgstr "Lunes a viernes"
 
 #: lib/dotcom_web/templates/layout/_new_nav_contact_numbers.html.heex:3
 #, elixir-autogen, elixir-format
@@ -2193,7 +2195,7 @@ msgstr "LinkPass mensual"
 #: lib/fares/format.ex:114
 #, elixir-autogen, elixir-format
 msgid "Monthly Local Bus Pass"
-msgstr "Abono mensual de autobús local"
+msgstr "Pase mensual de autobús local"
 
 #: lib/fares/format.ex:75
 #, elixir-autogen, elixir-format
@@ -2203,7 +2205,7 @@ msgstr "Pase mensual"
 #: lib/fares/format.ex:73
 #, elixir-autogen, elixir-format
 msgid "Monthly Pass on mTicket App"
-msgstr "Pase mensual en la app mTicket"
+msgstr "Pase mensual en la aplicación mTicket"
 
 #: lib/dotcom_web/templates/vote/show.html.heex:69
 #, elixir-autogen, elixir-format
@@ -2260,7 +2262,7 @@ msgstr "Siguiente"
 #: lib/dotcom/utils/service_date_time.ex:88
 #, elixir-autogen, elixir-format
 msgid "Next Week"
-msgstr "La semana que viene"
+msgstr "Próxima semana"
 
 #: lib/dotcom_web/components/alerts/grouped.ex:40
 #, elixir-autogen, elixir-format
@@ -2272,7 +2274,7 @@ msgstr "No hay alertas de %{group}"
 #: lib/dotcom_web/components/system_status/commuter_rail_status.ex:239
 #, elixir-autogen, elixir-format
 msgid "No Scheduled Service"
-msgstr "Sin servicio regular"
+msgstr "Sin servicio programado"
 
 #: lib/dotcom_web/views/schedule/stop_list.ex:15
 #: lib/dotcom_web/views/schedule/stop_list.ex:19
@@ -2283,42 +2285,42 @@ msgstr "Sin servicio"
 #: lib/dotcom_web/templates/bus_stop_change/index.html.heex:24
 #, elixir-autogen, elixir-format
 msgid "No alerts here."
-msgstr "Aquí no hay alertas."
+msgstr "No hay alertas aquí."
 
 #: lib/dotcom_web/templates/event/_event_list.html.heex:35
 #, elixir-autogen, elixir-format
 msgid "No events"
-msgstr "Sin eventos"
+msgstr "No hay eventos"
 
 #: lib/dotcom_web/components/timetable.ex:277
 #, elixir-autogen, elixir-format
 msgid "No parking"
-msgstr "Prohibido aparcar"
+msgstr "Sin estacionamiento"
 
 #: lib/dotcom_web/components/trip_planner/helpers.ex:34
 #, elixir-autogen, elixir-format
 msgid "No transit connection was found between the origin and destination on this date and time"
-msgstr "No se encontró ninguna conexión de tránsito entre el origen y el destino en esa fecha y hora"
+msgstr "No se encontró ninguna conexión de transporte público entre el origen y el destino en esta fecha y hora"
 
 #: lib/dotcom/trip_plan/input_form.ex:246
 #, elixir-autogen, elixir-format
 msgid "No transit modes selected"
-msgstr "No se seleccionaron modos de transporte"
+msgstr "No se seleccionaron medios de transporte"
 
 #: lib/dotcom_web/components/trip_planner/helpers.ex:44
 #, elixir-autogen, elixir-format
 msgid "No transit routes found within 2 hours of %{time_on_date}. Routes may be available at other times."
-msgstr "No se han encontrado rutas de transporte en menos de 2 horas desde %{time_on_date}. Las rutas pueden estar disponibles en otros horarios."
+msgstr "No se encontraron rutas de transporte en un margen de 2 horas respecto a %{time_on_date}. Es posible que haya rutas disponibles en otros horarios."
 
 #: lib/dotcom_web/components/trip_planner/results_summary.ex:57
 #, elixir-autogen, elixir-format
 msgid "No trips found"
-msgstr "No se han encontrado salidas"
+msgstr "No se encontraron viajes"
 
 #: lib/dotcom_web/templates/schedule/_date_picker.html.heex:5
 #, elixir-autogen, elixir-format
 msgid "No upcoming holidays"
-msgstr "No hay próximas vacaciones"
+msgstr "No hay próximos días festivos"
 
 #: lib/dotcom_web/components/system_status/commuter_rail_route_status.ex:32
 #: lib/dotcom_web/components/system_status/commuter_rail_status.ex:48
@@ -2331,7 +2333,7 @@ msgstr "Servicio normal"
 #: lib/routes/parser.ex:67
 #, elixir-autogen, elixir-format
 msgid "Northbound"
-msgstr "Dirección norte"
+msgstr "Hacia el norte"
 
 #: lib/dotcom_web/components/stops/accessibility_amenity.html.heex:10
 #: lib/dotcom_web/components/timetable.ex:291
@@ -2370,28 +2372,28 @@ msgstr "Ahora"
 #: lib/dotcom_web/views/layout_view.ex:316
 #, elixir-autogen, elixir-format
 msgid "Official website of the MBTA -- schedules, maps, and fare information for Greater Boston's public transportation system, including subway, commuter rail, bus routes, and boat lines."
-msgstr "Página web oficial de la MBTA — horarios, mapas e información sobre tarifas del sistema de transporte público del Gran Boston, incluyendo metro, tren de"
-" cercanías, rutas de autobús y líneas de barcos."
+msgstr "Sitio web oficial de la MBTA: horarios, mapas e información sobre tarifas del sistema de transporte público del Gran Boston, que incluye el Subterráneo,"
+" el Commuter Rail, rutas de autobús y líneas de ferry."
 
 #: lib/dotcom_web/live/trip_planner_live.ex:21
 #, elixir-autogen, elixir-format
 msgid "Official website of the MBTA — Plan a trip on public transit in the Greater Boston region"
-msgstr "Página web oficial de la MBTA — Planifica un viaje en transporte público por la región del Gran Boston"
+msgstr "Sitio web oficial de la MBTA — Planifique un viaje en transporte público en la región del Gran Boston"
 
 #: lib/dotcom_web/views/error_view.ex:25
 #, elixir-autogen, elixir-format
 msgid "Oh no! We're experiencing delays."
-msgstr "¡Oh, no! Estamos sufriendo retrasos."
+msgstr "Lo sentimos. Estamos teniendo demoras."
 
 #: lib/fares/format.ex:56
 #, elixir-autogen, elixir-format
 msgid "One-Day Pass"
-msgstr "Pase de un día"
+msgstr "Pase de 1 día"
 
 #: lib/fares/format.ex:48
 #, elixir-autogen, elixir-format
 msgid "One-Way"
-msgstr "De sentido único"
+msgstr "Solo ida"
 
 #: lib/alerts/alert.ex:268
 #, elixir-autogen, elixir-format
@@ -2406,22 +2408,22 @@ msgstr "O,"
 #: lib/dotcom_web/templates/error/error_layout.html.heex:26
 #, elixir-autogen, elixir-format
 msgid "Or, go to "
-msgstr "O, ve a "
+msgstr "O bien, vaya a "
 
 #: lib/dotcom_web/views/helpers.ex:255
 #, elixir-autogen, elixir-format
 msgid "Orange Line"
-msgstr "Línea Naranja"
+msgstr "Orange Line"
 
 #: lib/dotcom_web/views/layout_view.ex:148
 #, elixir-autogen, elixir-format
 msgid "Order Monthly Passes"
-msgstr "Pide pases mensuales"
+msgstr "Solicite pases mensuales"
 
 #: lib/dotcom_web/components/trip_planner/helpers.ex:70
 #, elixir-autogen, elixir-format
 msgid "Origin location is not close enough to any transit stops"
-msgstr "La ubicación de origen no está lo suficientemente cerca de ninguna parada de tránsito"
+msgstr "La ubicación de origen no está lo suficientemente cerca de ninguna parada de transporte público"
 
 #: lib/dotcom_web/components/trip_planner/helpers.ex:56
 #, elixir-autogen, elixir-format
@@ -2431,7 +2433,7 @@ msgstr "La ubicación de origen está fuera de nuestra área de servicio"
 #: lib/dotcom_web/components/trip_planner/helpers.ex:62
 #, elixir-autogen, elixir-format
 msgid "Origin or destination location is outside of our service area"
-msgstr "El origen o destino está fuera de nuestra área de servicio"
+msgstr "La ubicación de origen o destino está fuera de nuestra área de servicio"
 
 #: lib/alerts/alert.ex:215
 #: lib/dotcom/alerts/commuter_rail.ex:19
@@ -2442,7 +2444,7 @@ msgstr "El origen o destino está fuera de nuestra área de servicio"
 #: lib/feedback/message.ex:64
 #, elixir-autogen, elixir-format
 msgid "Other"
-msgstr "Otro"
+msgstr "Otros"
 
 #: lib/dotcom_web/views/layout_view.ex:218
 #, elixir-autogen, elixir-format
@@ -2452,12 +2454,12 @@ msgstr "Nuestro trabajo"
 #: lib/dotcom_web/templates/vote/show.html.heex:83
 #, elixir-autogen, elixir-format
 msgid "Our user guides can help you learn how to navigate the system, get to local events, use accessibility features, and more."
-msgstr "Nuestras guías de usuario pueden ayudarte a aprender a navegar por el sistema, acudir a eventos locales, utilizar funciones de accesibilidad y mucho más."
+msgstr "Nuestras guías del usuario pueden ayudarle a aprender a moverse por el sistema, llegar a eventos locales, usar las funciones de accesibilidad y mucho más."
 
 #: lib/dotcom_web/components/system_status/commuter_rail_status.ex:145
 #, elixir-autogen, elixir-format
 msgid "Outbound Trains Cancelled"
-msgstr "Trenes salientes cancelados"
+msgstr "Trenes de salida de la ciudad cancelados"
 
 #: lib/dotcom_web/views/layout_view.ex:194
 #, elixir-autogen, elixir-format
@@ -2467,12 +2469,12 @@ msgstr "Descripción general"
 #: lib/dotcom_web/templates/schedule/_pdf_schedules.html.heex:8
 #, elixir-autogen, elixir-format
 msgid "PDF Schedules"
-msgstr "Calendarios PDF"
+msgstr "Horarios en PDF"
 
 #: lib/dotcom_web/templates/schedule/_timetable_blocked.html.heex:7
 #, elixir-autogen, elixir-format
 msgid "PDF Upcoming"
-msgstr "PDF próximamente"
+msgstr "PDF próximo"
 
 #: lib/dotcom_web/views/layout_view.ex:333
 #, elixir-autogen, elixir-format
@@ -2505,37 +2507,37 @@ msgstr "Paratránsito (The RIDE)"
 #: lib/feedback/message.ex:50
 #, elixir-autogen, elixir-format
 msgid "Parking"
-msgstr "Aparcamiento"
+msgstr "Estacionamiento"
 
 #: lib/alerts/alert.ex:240
 #, elixir-autogen, elixir-format
 msgid "Parking Closure"
-msgstr "Cierre de aparcamiento"
+msgstr "Cierre de estacionamiento"
 
 #: lib/alerts/alert.ex:241
 #, elixir-autogen, elixir-format
 msgid "Parking Issue"
-msgstr "Problema de aparcamiento"
+msgstr "Problema de estacionamiento"
 
 #: lib/dotcom_web/components/timetable.ex:269
 #, elixir-autogen, elixir-format
 msgid "Parking available"
-msgstr "Aparcamiento disponible"
+msgstr "Estacionamiento disponible"
 
 #: lib/dotcom_web/templates/schedule/_timetable_icon_key.html.heex:20
 #, elixir-autogen, elixir-format
 msgid "Passengers must tell "
-msgstr "Los pasajeros deben informar "
+msgstr "Los pasajeros deben avisar "
 
 #: lib/dotcom_web/views/bus_stop_change_view.ex:74
 #, elixir-autogen, elixir-format
 msgid "Past Changes"
-msgstr "Cambios pasados"
+msgstr "Cambios anteriores"
 
 #: lib/dotcom_web/views/layout_view.ex:144
 #, elixir-autogen, elixir-format
 msgid "Pay Your Fare"
-msgstr "Paga tu billete"
+msgstr "Pague su tarifa"
 
 #: lib/dotcom_web/controllers/cms_controller.ex:169
 #, elixir-autogen, elixir-format
@@ -2545,43 +2547,43 @@ msgstr "Personas"
 #: lib/hub_stops.ex:35
 #, elixir-autogen, elixir-format
 msgid "People waiting as orange line train arrives inside North Station"
-msgstr "Gente esperando mientras el tren de la línea naranja llega a la estación Norte"
+msgstr "Personas esperando mientras llega un tren de la Orange Line dentro de North Station"
 
 #: lib/hub_stops.ex:14
 #, elixir-autogen, elixir-format
 msgid "People walking by train departure board inside North Station"
-msgstr "Personas que pasan junto a la mesa de salidas del tren dentro de la estación North"
+msgstr "Personas caminando junto al panel de salidas de trenes dentro de North Station"
 
 #: lib/hub_stops.ex:27
 #, elixir-autogen, elixir-format
 msgid "People walking towards Green Line train inside North Station"
-msgstr "La gente caminando hacia la línea verde entra en tren dentro de la estación Norte"
+msgstr "Personas caminando hacia un tren de la Green Line dentro de North Station"
 
 #: lib/dotcom_web/templates/layout/_footer.html.heex:70
 #: lib/dotcom_web/templates/page/_important_links.html.heex:23
 #, elixir-autogen, elixir-format
 msgid "Performance"
-msgstr "Rendimiento"
+msgstr "Desempeño"
 
 #: lib/dotcom_web/views/layout_view.ex:98
 #, elixir-autogen, elixir-format
 msgid "Plan Your Journey"
-msgstr "Planifica tu viaje"
+msgstr "Planifique su viaje"
 
 #: lib/dotcom_web/templates/partial/_trip_planner_widget.html.heex:4
 #, elixir-autogen, elixir-format
 msgid "Plan a trip"
-msgstr "Planifica un viaje"
+msgstr "Planifique un viaje"
 
 #: lib/dotcom_web/templates/vote/show.html.heex:47
 #, elixir-autogen, elixir-format
 msgid "Plan your trip"
-msgstr "Planifica tu viaje"
+msgstr "Planifique su viaje"
 
 #: lib/dotcom_web/views/partial_view.ex:193
 #, elixir-autogen, elixir-format
 msgid "Planned Service Alerts"
-msgstr "Alertas de Servicio Planificado"
+msgstr "Alertas de servicio planificadas"
 
 #: lib/dotcom_web/components/planned_disruptions.ex:39
 #, elixir-autogen, elixir-format
@@ -2591,74 +2593,74 @@ msgstr "Trabajo planificado"
 #: lib/dotcom_web/views/customer_support_view.ex:127
 #, elixir-autogen, elixir-format
 msgid "Please enter a comment to continue."
-msgstr "Por favor, introduce un comentario para continuar."
+msgstr "Ingrese un comentario para continuar."
 
 #: lib/dotcom_web/views/customer_support_view.ex:133
 #, elixir-autogen, elixir-format
 msgid "Please enter a valid email."
-msgstr "Por favor, introduce un correo electrónico válido."
+msgstr "Ingrese un correo electrónico válido."
 
 #: lib/dotcom_web/views/customer_support_view.ex:131
 #, elixir-autogen, elixir-format
 msgid "Please enter a valid vehicle number with numeric characters only."
-msgstr "Por favor, introduzca un número de vehículo válido solo con caracteres numéricos."
+msgstr "Ingrese un número de vehículo válido que contenga solo caracteres numéricos."
 
 #: lib/dotcom_web/templates/fare/proposed_sales_locations.html.heex:36
 #: lib/dotcom_web/templates/fare/retail_sales_locations.html.heex:33
 #, elixir-autogen, elixir-format
 msgid "Please enter an address that is within 100 miles of an MBTA service area."
-msgstr "Por favor, introduzca una dirección que esté a menos de 100 millas de un área de servicio de la MBTA."
+msgstr "Ingrese una dirección que se encuentre a menos de 100 millas de un área de servicio de la MBTA."
 
 #: lib/dotcom_web/views/customer_support_view.ex:134
 #, elixir-autogen, elixir-format
 msgid "Please enter your first name to continue."
-msgstr "Por favor, introduce tu nombre de pila para continuar."
+msgstr "Ingrese su nombre para continuar."
 
 #: lib/dotcom_web/views/customer_support_view.ex:135
 #, elixir-autogen, elixir-format
 msgid "Please enter your last name to continue."
-msgstr "Por favor, introduzca su apellido para continuar."
+msgstr "Ingrese su apellido para continuar."
 
 #: lib/dotcom/trip_plan/input_form.ex:103
 #, elixir-autogen, elixir-format
 msgid "Please select a destination at a different location from the origin."
-msgstr "Por favor, selecciona un destino en una ubicación diferente a la de origen."
+msgstr "Seleccione un destino en una ubicación distinta de la del origen."
 
 #: lib/dotcom/trip_plan/input_form.ex:110
 #, elixir-autogen, elixir-format
 msgid "Please select a destination location."
-msgstr "Por favor, seleccione un destino de destino."
+msgstr "Seleccione una ubicación de destino."
 
 #: lib/dotcom/trip_plan/input_form.ex:100
 #, elixir-autogen, elixir-format
 msgid "Please select an origin location."
-msgstr "Por favor, selecciona una ubicación de origen."
+msgstr "Seleccione una ubicación de origen."
 
 #: lib/dotcom/trip_plan/input_form.ex:105
 #, elixir-autogen, elixir-format
 msgid "Please select at least one mode of transit."
-msgstr "Por favor, seleccione al menos un modo de transporte."
+msgstr "Seleccione al menos un medio de transporte."
 
 #: lib/dotcom_web/views/customer_support_view.ex:126
 #, elixir-autogen, elixir-format
 msgid "Please select the type of concern."
-msgstr "Por favor, seleccione el tipo de preocupación."
+msgstr "Seleccione el tipo de problema."
 
 #: lib/dotcom/trip_plan/input_form.ex:108
 #, elixir-autogen, elixir-format
 msgid "Please specify a date and time in the future or select 'Now'."
-msgstr "Por favor, especifica una fecha y hora en el futuro o selecciona 'Ahora'."
+msgstr "Especifique una fecha y hora futuras o seleccione “Ahora”."
 
 #: lib/dotcom_web/components/trip_planner/helpers.ex:85
 #, elixir-autogen, elixir-format
 msgid "Please try again or send us feedback at mbta.com/customer-support"
-msgstr "Por favor, inténtalo de nuevo o envíenos su opinión en mbta.com/customer-support"
+msgstr "Vuelva a intentarlo o envíenos sus comentarios en mbta.com/customer-support"
 
 #: lib/dotcom_web/templates/layout/_footer.html.heex:64
 #: lib/dotcom_web/views/layout_view.ex:201
 #, elixir-autogen, elixir-format
 msgid "Policies & Civil Rights"
-msgstr "Políticas y Derechos Civiles"
+msgstr "Políticas y derechos civiles"
 
 #: lib/alerts/alert.ex:242
 #, elixir-autogen, elixir-format
@@ -2668,33 +2670,33 @@ msgstr "Cambio de política"
 #: lib/dotcom_web/templates/news_entry/show.html.heex:6
 #, elixir-autogen, elixir-format
 msgid "Posted on"
-msgstr "Publicado en"
+msgstr "Publicado el"
 
 #: lib/dotcom_web/components/trip_planner/input_form.ex:121
 #, elixir-autogen, elixir-format
 msgid "Prefer accessible routes"
-msgstr "Prefiere rutas accesibles"
+msgstr "Dar preferencia a rutas accesibles"
 
 #: lib/fares/format.ex:105
 #, elixir-autogen, elixir-format
 msgid "Premium Ride"
-msgstr "Atracción Premium"
+msgstr "Viaje premium"
 
 #: lib/fares/format.ex:119
 #, elixir-autogen, elixir-format
 msgid "Premium Ride Fare"
-msgstr "Tarifa Premium Ride"
+msgstr "Tarifa de viaje premium"
 
 #: lib/dotcom_web/templates/page/_news_and_updates.html.heex:5
 #, elixir-autogen, elixir-format
 msgid "Press Releases"
-msgstr "Notas de prensa"
+msgstr "Comunicados de prensa"
 
 #: lib/dotcom_web/templates/layout/preview.html.heex:2
 #: lib/dotcom_web/templates/layout/preview.html.heex:6
 #, elixir-autogen, elixir-format
 msgid "Preview Version"
-msgstr "Versión previa"
+msgstr "Versión preliminar"
 
 #: lib/dotcom_web/templates/news_entry/index.html.heex:20
 #, elixir-autogen, elixir-format
@@ -2716,7 +2718,7 @@ msgstr "Proyectos"
 #: lib/dotcom_web/templates/fare/proposed_sales_locations.html.heex:6
 #, elixir-autogen, elixir-format
 msgid "Proposed Sales Locations"
-msgstr "Ubicaciones de venta propuestas"
+msgstr "Puntos de venta propuestos"
 
 #: lib/dotcom_web/templates/layout/_footer.html.heex:54
 #: lib/dotcom_web/views/layout_view.ex:198
@@ -2727,13 +2729,13 @@ msgstr "Reuniones públicas"
 #: lib/dotcom_web/controllers/page_controller.ex:35
 #, elixir-autogen, elixir-format
 msgid "Public transit in the Greater Boston region. Routes, schedules, trip planner, fares, service alerts, real-time updates, and general information."
-msgstr "Transporte público en la región del Gran Boston. Rutas, horarios, planificador de viajes, tarifas, alertas de servicio, actualizaciones en tiempo real"
+msgstr "Transporte público en la región del Gran Boston. Rutas, horarios, Planificador de viajes, tarifas, alertas de servicio, actualizaciones en tiempo real"
 " e información general."
 
 #: lib/dotcom_web/views/layout_view.ex:203
 #, elixir-autogen, elixir-format
 msgid "Quality, Compliance & Oversight"
-msgstr "Calidad, Cumplimiento y Supervisión"
+msgstr "Calidad, cumplimiento y supervisión"
 
 #: lib/feedback/message.ex:43
 #, elixir-autogen, elixir-format
@@ -2748,22 +2750,22 @@ msgstr "Ferrocarril"
 #: lib/dotcom_web/templates/customer_support/_service_updates.html.heex:1
 #, elixir-autogen, elixir-format
 msgid "Receive notifications of MBTA service alerts by email or text."
-msgstr "Recibe notificaciones de alertas de servicio MBTA por correo electrónico o mensaje de texto."
+msgstr "Reciba notificaciones de alertas de servicio de la MBTA por correo electrónico o mensaje de texto."
 
 #: lib/dotcom_web/templates/news_entry/_recent_news.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "Recent News on the T"
-msgstr "Noticias recientes en la T"
+msgstr "Noticias recientes sobre la T"
 
 #: lib/dotcom_web/templates/partial/_recently_visited.html.heex:3
 #, elixir-autogen, elixir-format
 msgid "Recently Visited Schedules"
-msgstr "Horarios de visitas recientes"
+msgstr "Horarios consultados recientemente"
 
 #: lib/dotcom_web/views/helpers.ex:256
 #, elixir-autogen, elixir-format
 msgid "Red Line"
-msgstr "Línea Roja"
+msgstr "Red Line"
 
 #: lib/dotcom_web/templates/page/_fares_passes.html.heex:24
 #: lib/dotcom_web/views/layout_view.ex:129
@@ -2780,57 +2782,57 @@ msgstr "Archivos relacionados"
 #: lib/dotcom_web/templates/cms/page/_alerts.html.heex:4
 #, elixir-autogen, elixir-format
 msgid "Related Service Alerts"
-msgstr "Alertas de servicios relacionados"
+msgstr "Alertas de servicio relacionadas"
 
 #: lib/dotcom_web/controllers/customer_support_controller.ex:58
 #, elixir-autogen, elixir-format
 msgid "Report Fraud, Waste, or Abuse"
-msgstr "Denuncia fraude, desperdicio o abuso"
+msgstr "Denuncie fraude, despilfarro o abuso"
 
 #: lib/dotcom_web/controllers/customer_support_controller.ex:63
 #: lib/dotcom_web/templates/layout/_new_nav_contact_numbers.html.heex:22
 #, elixir-autogen, elixir-format
 msgid "Report a Railroad Crossing Gate Issue"
-msgstr "Reportar un problema en la puerta de un paso a nivel"
+msgstr "Informe un problema con la barrera de un cruce ferroviario"
 
 #: lib/dotcom_web/templates/customer_support/_report.html.heex:7
 #, elixir-autogen, elixir-format
 msgid "Report suspected fraud, waste, or abuse"
-msgstr "Denuncia sospechas de fraude, desperdicio o abuso"
+msgstr "Denuncie sospechas de fraude, despilfarro o abuso"
 
 #: lib/dotcom_web/controllers/customer_support_controller.ex:48
 #: lib/dotcom_web/templates/layout/_footer.html.heex:26
 #: lib/dotcom_web/views/layout_view.ex:167
 #, elixir-autogen, elixir-format
 msgid "Request Public Records"
-msgstr "Solicitar Registros Públicos"
+msgstr "Solicite registros públicos"
 
 #: lib/dotcom_web/controllers/fare_controller.ex:118
 #: lib/dotcom_web/templates/fare/retail_sales_locations.html.heex:4
 #: lib/dotcom_web/views/layout_view.ex:150
 #, elixir-autogen, elixir-format
 msgid "Retail Sales Locations"
-msgstr "Ubicaciones de venta minorista"
+msgstr "Puntos de venta minorista"
 
 #: lib/dotcom_web/components/trip_planner/transit_leg.ex:258
 #, elixir-autogen, elixir-format
 msgid "Ride the %{route} %{vehicle}"
-msgstr "Súbete a la %{route} %{vehicle}"
+msgstr "Viaje en el %{route} %{vehicle}"
 
 #: lib/dotcom_web/components/trip_planner/transit_leg.ex:256
 #, elixir-autogen, elixir-format
 msgid "Ride the %{route} Train %{train}"
-msgstr "Viaja en el tren %{route} %{train}"
+msgstr "Viaje en el tren %{route} %{train}"
 
 #: lib/dotcom_web/components/trip_planner/helpers.ex:202
 #, elixir-autogen, elixir-format
 msgid "Right"
-msgstr "Derecha"
+msgstr "A la derecha"
 
 #: lib/fares/format.ex:52
 #, elixir-autogen, elixir-format
 msgid "Round Trip"
-msgstr "Viaje de ida y vuelta"
+msgstr "Ida y vuelta"
 
 #: lib/dotcom_web/components/route_symbols.ex:270
 #, elixir-autogen, elixir-format
@@ -2871,47 +2873,46 @@ msgstr "Cambio de horario"
 #: lib/dotcom_web/templates/schedule/_trip_view_filters.html.heex:9
 #, elixir-autogen, elixir-format
 msgid "Schedule for"
-msgstr "Calendario para"
+msgstr "Horario para"
 
 #: lib/dotcom_web/controllers/mode/commuter.ex:9
 #, elixir-autogen, elixir-format
 msgid "Schedule information for MBTA Commuter Rail lines in the Greater Boston region, including real-time updates and arrival predictions."
-msgstr "Información de horarios para las líneas de trenes de cercanías de la MBTA en la región del Gran Boston, incluyendo actualizaciones en tiempo real y predicciones"
+msgstr "Información sobre los horarios de las líneas del Commuter Rail de la MBTA en la región del Gran Boston, con actualizaciones en tiempo real y predicciones"
 " de llegada."
 
 #: lib/dotcom_web/controllers/mode/bus.ex:10
 #, elixir-autogen, elixir-format
 msgid "Schedule information for MBTA bus routes in the Greater Boston region, including real-time updates and arrival predictions."
-msgstr "Información de programación para las rutas de autobús MBTA en la región del Gran Boston, incluyendo actualizaciones en tiempo real y predicciones de llegadas."
+msgstr "Información sobre los horarios de las rutas de autobús de la MBTA en la región del Gran Boston, con actualizaciones en tiempo real y predicciones de llegada."
 
 #: lib/dotcom_web/controllers/mode/ferry.ex:6
 #, elixir-autogen, elixir-format
 msgid "Schedule information for MBTA ferry routes operating in Massachusetts Bay, including downloadable PDFs."
-msgstr "Información de horarios para rutas de ferry de la MBTA que operan en la bahía de Massachusetts, incluyendo PDFs descargables."
+msgstr "Información sobre los horarios de las rutas de ferry de la MBTA que operan en la bahía de Massachusetts, con archivos PDF descargables."
 
 #: lib/dotcom_web/controllers/mode/subway.ex:8
 #, elixir-autogen, elixir-format
 msgid "Schedule information for MBTA subway lines in Greater Boston, including real-time updates and arrival predictions."
-msgstr "Información de horarios para las líneas de metro de la MBTA en el área metropolitana de Boston, incluyendo actualizaciones en tiempo real y predicciones"
-" de llegadas."
+msgstr "Información sobre los horarios de las líneas del Subterráneo de la MBTA en el Gran Boston, con actualizaciones en tiempo real y predicciones de llegada."
 
 #: lib/dotcom_web/controllers/mode_controller.ex:34
 #, elixir-autogen, elixir-format
 msgid "Schedule information for MBTA subway, bus, Commuter Rail, and ferry in the Greater Boston region, including real-time updates and arrival predictions."
-msgstr "Información de horarios para metro, autobús, tren de cercanías y ferris MBTA en la región del Gran Boston, incluyendo actualizaciones en tiempo real y"
-" predicciones de llegadas."
+msgstr "Información sobre los horarios del Subterráneo, los autobuses, el Commuter Rail y el ferry de la MBTA en la región del Gran Boston, con actualizaciones"
+" en tiempo real y predicciones de llegada."
 
 #: lib/dotcom/timetable_blocking.ex:12
 #, elixir-autogen, elixir-format
 msgid "Schedule will be available soon on the MBTA website."
-msgstr "El calendario estará disponible pronto en la web de la MBTA."
+msgstr "El horario estará disponible pronto en el sitio web de la MBTA."
 
 #: lib/dotcom_web/templates/mode/hub.html.heex:21
 #: lib/feedback/message.ex:38
 #: lib/feedback/message.ex:51
 #, elixir-autogen, elixir-format
 msgid "Schedules"
-msgstr "Calendarios"
+msgstr "Horarios"
 
 #: lib/dotcom_web/controllers/mode/hub.ex:51
 #: lib/dotcom_web/controllers/mode_controller.ex:29
@@ -2936,17 +2937,17 @@ msgstr "Buscar"
 #: lib/dotcom_web/templates/layout/_new_header.html.heex:42
 #, elixir-autogen, elixir-format
 msgid "Search MBTA.com"
-msgstr "Buscar MBTA.com"
+msgstr "Busque en MBTA.com"
 
 #: lib/dotcom_web/templates/stop/_search_bar.html.heex:5
 #, elixir-autogen, elixir-format
 msgid "Search for a stop or station"
-msgstr "Busca una parada o estación"
+msgstr "Busque una parada o estación"
 
 #: lib/dotcom_web/live/search_page_live.html.heex:19
 #, elixir-autogen, elixir-format
 msgid "Search for routes, places, information, and more"
-msgstr "Busca rutas, lugares, información y mucho más"
+msgstr "Busque rutas, lugares, información y más"
 
 #: lib/dotcom_web/components/search_results_live.ex:86
 #, elixir-autogen, elixir-format
@@ -2956,7 +2957,7 @@ msgstr "Resultados de búsqueda para"
 #: lib/dotcom_web/templates/error/error_layout.html.heex:23
 #, elixir-autogen, elixir-format
 msgid "Search the MBTA"
-msgstr "Buscar en el MBTA"
+msgstr "Busque en la MBTA"
 
 #: lib/dotcom_web/templates/schedule/_timetable_icon_key.html.heex:116
 #, elixir-autogen, elixir-format
@@ -2966,24 +2967,24 @@ msgstr "Disponibilidad de asientos"
 #: lib/dotcom_web/templates/vote/show.html.heex:56
 #, elixir-autogen, elixir-format
 msgid "Secretary of State's official site"
-msgstr "Sitio oficial del Secretario de Estado"
+msgstr "Sitio oficial del secretario de Estado"
 
 #: lib/dotcom_web/components/system_status/commuter_rail_status.ex:154
 #: lib/dotcom_web/components/system_status/status_row_heading.ex:147
 #, elixir-autogen, elixir-format
 msgid "See Alerts"
-msgstr "Ver Alertas"
+msgstr "Ver alertas"
 
 #: lib/dotcom_web/templates/customer_support/_transit_police.html.heex:12
 #: lib/dotcom_web/views/layout_view.ex:178
 #, elixir-autogen, elixir-format
 msgid "See Something, Say Something"
-msgstr "Ves algo, di algo"
+msgstr "Si ve algo, diga algo"
 
 #: lib/dotcom_web/templates/page/_news_and_updates.html.heex:6
 #, elixir-autogen, elixir-format
 msgid "See all press releases"
-msgstr "Ver todas las notas de prensa"
+msgstr "Ver todos los comunicados de prensa"
 
 #: lib/dotcom_web/templates/page/_homepage-events.html.heex:10
 #, elixir-autogen, elixir-format
@@ -2998,29 +2999,29 @@ msgstr "Ver todas las alertas de servicio"
 #: lib/dotcom_web/templates/page/_user_guides.html.heex:5
 #, elixir-autogen, elixir-format
 msgid "See all user guides"
-msgstr "Consulta todas las guías de usuario"
+msgstr "Ver todas las guías del usuario"
 
 #: lib/dotcom_web/views/customer_support_view.ex:114
 #, elixir-autogen, elixir-format
 msgid "Select"
-msgstr "Seleccionar"
+msgstr "Seleccione"
 
 #: lib/dotcom_web/templates/layout/_footer.html.heex:16
 #: lib/dotcom_web/templates/page/_contact_us.html.heex:14
 #: lib/dotcom_web/views/layout_view.ex:164
 #, elixir-autogen, elixir-format
 msgid "Send Us Feedback"
-msgstr "Envíanos tus comentarios"
+msgstr "Envíenos sus comentarios"
 
 #: lib/fares/format.ex:41
 #, elixir-autogen, elixir-format
 msgid "Senior CharlieCard or TAP ID"
-msgstr "Senior CharlieCard o ID TAP"
+msgstr "CharlieCard para adultos mayores o TAP ID"
 
 #: lib/feedback/message.ex:52
 #, elixir-autogen, elixir-format
 msgid "Senior ID Cards"
-msgstr "Tarjetas de Identificación para Mayores"
+msgstr "Tarjetas de identificación para adultos mayores"
 
 #: lib/fares/fare_info.ex:863
 #, elixir-autogen, elixir-format
@@ -3030,7 +3031,7 @@ msgstr "Adultos mayores"
 #: lib/dotcom_web/views/error_view.ex:24
 #, elixir-autogen, elixir-format
 msgid "Server issue"
-msgstr "Problema con el servidor"
+msgstr "Problema del servidor"
 
 #: lib/dotcom/alerts/commuter_rail.ex:14
 #: lib/dotcom/alerts/subway.ex:14
@@ -3053,23 +3054,23 @@ msgstr "Cambio de servicio"
 #: lib/feedback/message.ex:26
 #, elixir-autogen, elixir-format
 msgid "Service Complaint"
-msgstr "Queja por Servicio"
+msgstr "Queja sobre el servicio"
 
 #: lib/feedback/message.ex:39
 #: lib/feedback/message.ex:53
 #, elixir-autogen, elixir-format
 msgid "Service Inquiry"
-msgstr "Consulta de servicio"
+msgstr "Consulta sobre el servicio"
 
 #: lib/dotcom_web/components/timetable.ex:299
 #, elixir-autogen, elixir-format
 msgid "Service alert or delay"
-msgstr "Alerta de servicio o retraso"
+msgstr "Alerta de servicio o demora"
 
 #: lib/dotcom_web/views/alert_view.ex:62
 #, elixir-autogen, elixir-format
 msgid "Service is running as expected"
-msgstr "El servicio funciona según lo esperado"
+msgstr "El servicio funciona según lo previsto"
 
 #: lib/dotcom_web/components/trip_planner/helpers.ex:244
 #, elixir-autogen, elixir-format
@@ -3079,34 +3080,34 @@ msgstr "Viaje más corto"
 #: lib/dotcom_web/components/trip_planner/transit_leg.ex:190
 #, elixir-autogen, elixir-format
 msgid "Show Details"
-msgstr "Detalles del programa"
+msgstr "Mostrar detalles"
 
 #: lib/dotcom_web/templates/stop/index.html.heex:73
 #, elixir-autogen, elixir-format
 msgid "Showing all"
-msgstr "Mostrando todo"
+msgstr "Se muestra todo"
 
 #: lib/dotcom_web/templates/stop/index.html.heex:64
 #, elixir-autogen, elixir-format
 msgid "Showing major stops."
-msgstr "Mostrando paradas importantes."
+msgstr "Se muestran las paradas principales."
 
 #: lib/alerts/alert.ex:245
 #: lib/fares/format.ex:103
 #: lib/fares/format.ex:112
 #, elixir-autogen, elixir-format
 msgid "Shuttle"
-msgstr "Transbordador"
+msgstr "Servicio de enlace"
 
 #: lib/dotcom_web/components/system_status/status_row_heading.ex:155
 #, elixir-autogen, elixir-format
 msgid "Shuttles"
-msgstr "Transbordadores"
+msgstr "Servicios de enlace"
 
 #: lib/dotcom_web/views/layout_view.ex:103
 #, elixir-autogen, elixir-format
 msgid "Sign Up for Service Alerts"
-msgstr "Regístrate para recibir alertas de servicio"
+msgstr "Regístrese para recibir alertas de servicio"
 
 #: lib/dotcom_web/templates/alert/_t-alerts.html.heex:18
 #, elixir-autogen, elixir-format
@@ -3116,48 +3117,48 @@ msgstr "Iniciar sesión"
 #: lib/dotcom_web/views/layout_view.ex:147
 #, elixir-autogen, elixir-format
 msgid "Sign up for Auto-pay"
-msgstr "Apúntate a pago automático"
+msgstr "Regístrese para el pago automático"
 
 #: lib/dotcom_web/templates/customer_support/_service_updates.html.heex:4
 #, elixir-autogen, elixir-format
 msgid "Sign up for T-Alerts"
-msgstr "Apúntate a T-Alerts"
+msgstr "Regístrese para recibir T-Alerts"
 
 #: lib/dotcom_web/templates/page/_alerts.html.heex:65
 #, elixir-autogen, elixir-format
 msgid "Sign up for alert notifications"
-msgstr "Regístrate para recibir notificaciones de alertas"
+msgstr "Regístrese para recibir notificaciones de alertas"
 
 #: lib/dotcom_web/templates/mode/_grid_buttons_bus.html.heex:2
 #: lib/dotcom_web/views/helpers.ex:257
 #, elixir-autogen, elixir-format
 msgid "Silver Line"
-msgstr "Línea Plateada"
+msgstr "Silver Line"
 
 #: lib/dotcom_web/components/trip_planner/helpers.ex:113
 #, elixir-autogen, elixir-format
 msgid "Similar trip arrives at %{time}"
-msgstr "Un viaje similar llega a %{time}"
+msgstr "Un viaje similar llega a las %{time}"
 
 #: lib/dotcom_web/components/trip_planner/helpers.ex:110
 #, elixir-autogen, elixir-format
 msgid "Similar trip departs at %{time}"
-msgstr "Un viaje similar sale a %{time}"
+msgstr "Un viaje similar sale a las %{time}"
 
 #: lib/dotcom_web/components/trip_planner/helpers.ex:119
 #, elixir-autogen, elixir-format
 msgid "Similar trips arrive at %{times}"
-msgstr "Viajes similares llegan a %{times}"
+msgstr "Los viajes similares llegan a las %{times}"
 
 #: lib/dotcom_web/components/trip_planner/helpers.ex:116
 #, elixir-autogen, elixir-format
 msgid "Similar trips depart at %{times}"
-msgstr "Viajes similares salen en %{times}"
+msgstr "Los viajes similares salen a las %{times}"
 
 #: lib/alerts/alert.ex:246
 #, elixir-autogen, elixir-format
 msgid "Single Tracking"
-msgstr "Seguimiento único"
+msgstr "Circulación por una sola vía"
 
 #: lib/dotcom_web/templates/layout/root.html.heex:118
 #, elixir-autogen, elixir-format
@@ -3172,7 +3173,7 @@ msgstr "Ligeramente a la izquierda"
 #: lib/dotcom_web/components/trip_planner/helpers.ex:201
 #, elixir-autogen, elixir-format
 msgid "Slightly right"
-msgstr "Un poco a la derecha"
+msgstr "Ligeramente a la derecha"
 
 #: lib/fares/retail_locations_data.ex:98
 #, elixir-autogen, elixir-format
@@ -3182,12 +3183,12 @@ msgstr "Tarjeta inteligente"
 #: lib/alerts/alert.ex:247
 #, elixir-autogen, elixir-format
 msgid "Snow Route"
-msgstr "Ruta de la nieve"
+msgstr "Ruta en caso de nieve"
 
 #: lib/alerts/alert.ex:252
 #, elixir-autogen, elixir-format
 msgid "Snow Shoveling"
-msgstr "Palear la nieve"
+msgstr "Retiro de nieve con pala"
 
 #: lib/dotcom_web/templates/schedule/_timetable_icon_key.html.heex:54
 #, elixir-autogen, elixir-format
@@ -3197,57 +3198,57 @@ msgstr "Algunos asientos disponibles"
 #: lib/dotcom_web/views/error_view.ex:26
 #, elixir-autogen, elixir-format
 msgid "Something went wrong on our end."
-msgstr "Algo salió mal por nuestra parte."
+msgstr "Se produjo un error en nuestro sistema."
 
 #: lib/dotcom_web/views/error_view.ex:11
 #, elixir-autogen, elixir-format
 msgid "Sorry! We missed your stop."
-msgstr "¡Perdón! Nos perdimos tu parada."
+msgstr "Lo sentimos. Nos pasamos de su parada."
 
 #: lib/dotcom_web/views/customer_support_view.ex:143
 #, elixir-autogen, elixir-format
 msgid "Sorry. Something went wrong. Please try again."
-msgstr "Perdona. Algo salió mal. Por favor, inténtalo de nuevo."
+msgstr "Lo sentimos. Algo salió mal. Vuelva a intentarlo."
 
 #: lib/dotcom_web/views/customer_support_view.ex:128
 #, elixir-autogen, elixir-format
 msgid "Sorry. We had trouble uploading your image. Please try again."
-msgstr "Perdona. Tuvimos problemas para subir tu imagen. Por favor, inténtalo de nuevo."
+msgstr "Lo sentimos. Tuvimos problemas para cargar la imagen. Vuelva a intentarlo."
 
 #: lib/routes/parser.ex:68
 #, elixir-autogen, elixir-format
 msgid "Southbound"
-msgstr "Dirección sur"
+msgstr "Hacia el sur"
 
 #: lib/fares/format.ex:42
 #, elixir-autogen, elixir-format
 msgid "Special Event Ticket"
-msgstr "Entrada para eventos especiales"
+msgstr "Boleto para evento especial"
 
 #: lib/dotcom_web/live/subway_alerts_live.ex:81
 #, elixir-autogen, elixir-format
 msgid "Station & Service Alerts"
-msgstr "Alertas de estación y servicio"
+msgstr "Alertas de estaciones y de servicio"
 
 #: lib/dotcom_web/templates/page/_alerts.html.heex:38
 #, elixir-autogen, elixir-format
 msgid "Station Accessibility"
-msgstr "Accesibilidad de la estación"
+msgstr "Accesibilidad de las estaciones"
 
 #: lib/alerts/alert.ex:248
 #, elixir-autogen, elixir-format
 msgid "Station Closure"
-msgstr "Cierre de la estación"
+msgstr "Cierre de estación"
 
 #: lib/alerts/alert.ex:249
 #, elixir-autogen, elixir-format
 msgid "Station Issue"
-msgstr "Problema de la emisora"
+msgstr "Problema en la estación"
 
 #: lib/dotcom_web/controllers/stop_controller.ex:429
 #, elixir-autogen, elixir-format
 msgid "Station serving MBTA %{lines} lines%{location}."
-msgstr "Estación que sirve a las líneas MBTA %{lines} %{location}."
+msgstr "Estación que presta servicio a las líneas %{lines} de la MBTA%{location}."
 
 #: lib/dotcom_web/controllers/stop_controller.ex:52
 #: lib/dotcom_web/controllers/stop_controller.ex:414
@@ -3261,7 +3262,7 @@ msgstr "Estaciones"
 #: lib/dotcom_web/templates/page/_find_a_location.html.heex:14
 #, elixir-autogen, elixir-format
 msgid "Stations and Parking"
-msgstr "Estaciones y aparcamiento"
+msgstr "Estaciones y estacionamiento"
 
 #: lib/dotcom_web/live/search_page_live.ex:83
 #, elixir-autogen, elixir-format
@@ -3271,17 +3272,17 @@ msgstr "Estaciones y paradas"
 #: lib/dotcom_web/components/stops/header.ex:39
 #, elixir-autogen, elixir-format
 msgid "Stop %{id}"
-msgstr "¡Para %{id}"
+msgstr "Parada %{id}"
 
 #: lib/alerts/alert.ex:250
 #, elixir-autogen, elixir-format
 msgid "Stop Closure"
-msgstr "Stop Closure"
+msgstr "Cierre de parada"
 
 #: lib/alerts/alert.ex:251
 #, elixir-autogen, elixir-format
 msgid "Stop Move"
-msgstr "¡Stop Move"
+msgstr "Parada modificada"
 
 #: lib/dotcom/alerts/endpoint_stops.ex:107
 #: lib/dotcom/alerts/endpoint_stops.ex:110
@@ -3301,7 +3302,7 @@ msgstr "Estudiante"
 #: lib/fares/format.ex:43
 #, elixir-autogen, elixir-format
 msgid "Student CharlieCard"
-msgstr "CharlieCard de estudiante"
+msgstr "CharlieCard para estudiantes"
 
 #: lib/dotcom_web/live/search_page_live.html.heex:26
 #, elixir-autogen, elixir-format
@@ -3311,7 +3312,7 @@ msgstr "Enviar"
 #: lib/dotcom_web/templates/customer_support/_request_public_records.html.heex:6
 #, elixir-autogen, elixir-format
 msgid "Submit a public records request to the MBTA"
-msgstr "Presentar una solicitud de acceso a registros públicos a la MBTA"
+msgstr "Envíe una solicitud de registros públicos a la MBTA"
 
 #: lib/dotcom/trip_plan/input_form.ex:199
 #: lib/dotcom/trip_plan/input_form.ex:200
@@ -3324,39 +3325,39 @@ msgstr "Presentar una solicitud de acceso a registros públicos a la MBTA"
 #: lib/fares/format.ex:86
 #, elixir-autogen, elixir-format
 msgid "Subway"
-msgstr "Metro"
+msgstr "Subterráneo"
 
 #: lib/dotcom_web/templates/page/_user_guides.html.heex:15
 #, elixir-autogen, elixir-format
 msgid "Subway Beginner's Guide"
-msgstr "Guía para principiantes en el metro"
+msgstr "Guía del Subterráneo para principiantes"
 
 #: lib/dotcom_web/views/layout_view.ex:137
 #, elixir-autogen, elixir-format
 msgid "Subway Fares"
-msgstr "Tarifas del metro"
+msgstr "Tarifas del Subterráneo"
 
 #: lib/dotcom_web/views/mode_view.ex:190
 #, elixir-autogen, elixir-format
 msgid "Subway Map"
-msgstr "Mapa del metro"
+msgstr "Mapa del Subterráneo"
 
 #: lib/dotcom_web/templates/layout/_new_nav_popular_fares.html.heex:4
 #, elixir-autogen, elixir-format
 msgid "Subway One-Way"
-msgstr "Metro de sentido único"
+msgstr "Subterráneo, solo ida"
 
 #: lib/dotcom_web/components/system_status/subway_status.ex:28
 #: lib/dotcom_web/components/system_status/subway_status.ex:59
 #, elixir-autogen, elixir-format
 msgid "Subway Status"
-msgstr "Estado del metro"
+msgstr "Estado del Subterráneo"
 
 #: lib/dotcom_web/templates/fare/proposed_sales_locations.html.heex:77
 #: lib/dotcom_web/templates/fare/retail_sales_locations.html.heex:58
 #, elixir-autogen, elixir-format
 msgid "Suggest a Retailer"
-msgstr "Sugiere un minorista"
+msgstr "Sugiera un punto de venta"
 
 #: lib/alerts/alert.ex:253
 #, elixir-autogen, elixir-format
@@ -3366,7 +3367,7 @@ msgstr "Resumen"
 #: lib/dotcom_web/templates/schedule/_date_picker.html.heex:64
 #, elixir-autogen, elixir-format
 msgid "Sunday"
-msgstr "Domingo"
+msgstr "domingo"
 
 #: lib/alerts/alert.ex:254
 #, elixir-autogen, elixir-format
@@ -3382,43 +3383,43 @@ msgstr "Sostenibilidad"
 #: lib/dotcom_web/components/trip_planner/input_form.ex:55
 #, elixir-autogen, elixir-format
 msgid "Swap origin and destination locations"
-msgstr "Ubicación de origen y destino del intercambio"
+msgstr "Intercambiar las ubicaciones de origen y destino"
 
 #: lib/dotcom_web/components/layouts/alerts_page_content_layout.html.heex:7
 #, elixir-autogen, elixir-format
 msgid "Systemwide"
-msgstr "A nivel de sistema"
+msgstr "En todo el sistema"
 
 #: lib/feedback/message.ex:27
 #, elixir-autogen, elixir-format
 msgid "TAlerts/Countdowns/Apps"
-msgstr "TAlerts/Cuentasatrás/Apps"
+msgstr "TAlerts/Cuentas regresivas/Aplicaciones"
 
 #: lib/dotcom_web/templates/customer_support/_transit_police.html.heex:3
 #, elixir-autogen, elixir-format
 msgid "TTY"
-msgstr "TTY"
+msgstr "Relé telefónico de texto (TTY)"
 
 #: lib/dotcom_web/controllers/vote_controller.ex:56
 #: lib/dotcom_web/templates/vote/show.html.heex:4
 #, elixir-autogen, elixir-format
 msgid "Take the T to Vote"
-msgstr "Toma la T para votar"
+msgstr "Tome la T para votar"
 
 #: lib/dotcom_web/components/trip_planner/helpers.ex:207
 #, elixir-autogen, elixir-format
 msgid "Take the elevator"
-msgstr "Toma el ascensor"
+msgstr "Tome el ascensor"
 
 #: lib/dotcom_web/templates/fare/proposed_sales_locations.html.heex:53
 #, elixir-autogen, elixir-format
 msgid "Tell Us What You Think"
-msgstr "Dinos qué te parece"
+msgstr "Díganos qué piensa"
 
 #: lib/dotcom_web/templates/alert/_t-alerts.html.heex:6
 #, elixir-autogen, elixir-format
 msgid "Tell us about your regular trips and receive text or email alerts that are relevant to you, at times when you want them."
-msgstr "Cuéntanos tus viajes habituales y recibe alertas por SMS o correo electrónico que sean relevantes para ti, en los momentos en que las necesites."
+msgstr "Cuéntenos sobre sus viajes habituales y reciba alertas por mensaje de texto o correo electrónico que sean relevantes para usted, en los horarios que prefiera."
 
 #: lib/dotcom_web/components/trip_planner/results.ex:233
 #, elixir-autogen, elixir-format
@@ -3433,7 +3434,7 @@ msgstr "Términos de uso"
 #: lib/dotcom_web/templates/customer_support/index.html.heex:12
 #, elixir-autogen, elixir-format
 msgid "Thank you for submitting your feedback. Our Customer Support team will review your comments soon."
-msgstr "Gracias por enviar tu comentario. Nuestro equipo de atención al cliente revisará pronto tus comentarios."
+msgstr "Gracias por enviar sus comentarios. Nuestro equipo de Atención al cliente revisará sus comentarios pronto."
 
 #: lib/dotcom_web/templates/schedule/_timetable_icon_key.html.heex:17
 #, elixir-autogen, elixir-format
@@ -3443,28 +3444,28 @@ msgstr "El "
 #: lib/dotcom_web/templates/customer_support/_accessibility.html.heex:5
 #, elixir-autogen, elixir-format
 msgid "The Customer Engagement Coordinator in System-Wide Accessibility & Customer Liaison for The RIDE are responsible for coordinating the resolutions of ADA/Accessibility complaints once they are received."
-msgstr "El Coordinador de Interacción con el Cliente en Accesibilidad a Nivel de Sistema y Enlace con el Cliente de The RIDE son responsables de coordinar las"
-" resoluciones de las quejas de ADA/Accesibilidad una vez que se reciben."
+msgstr "El coordinador de participación de clientes de la oficina de Accesibilidad en Todo el Sistema y Enlace con los Clientes de The RIDE es responsable de coordinar"
+" la resolución de las quejas relacionadas con la ADA/accesibilidad una vez que se reciben."
 
 #: lib/dotcom/schedule_note.ex:98
 #, elixir-autogen, elixir-format
 msgid "The Foxboro Special Events line is only for occasional service."
-msgstr "La línea de Eventos Especiales de Foxboro es solo para servicios ocasionales."
+msgstr "La línea de eventos especiales de Foxboro solo presta servicio ocasional."
 
 #: lib/dotcom_web/templates/customer_support/_report.html.heex:3
 #, elixir-autogen, elixir-format
 msgid "The Internal Special Audit Unit within the Office of the Inspector General monitors the quality, efficiency, and integrity of MassDOT programs."
-msgstr "La Unidad Interna de Auditoría Especial dentro de la Oficina del Inspector General supervisa la calidad, eficiencia e integridad de los programas MassDOT."
+msgstr "La Unidad de Auditoría Especial Interna de la Oficina del Inspector General supervisa la calidad, la eficiencia y la integridad de los programas de MassDOT."
 
 #: lib/dotcom_web/views/page_view.ex:187
 #, elixir-autogen, elixir-format
 msgid "The RIDE"
-msgstr "La RUTA"
+msgstr "The RIDE"
 
 #: lib/dotcom_web/views/helpers.ex:258
 #, elixir-autogen, elixir-format
 msgid "The Ride"
-msgstr "El Viaje"
+msgstr "The Ride"
 
 #: lib/dotcom_web/templates/schedule/_timetable_blocked.html.heex:2
 #, elixir-autogen, elixir-format
@@ -3491,32 +3492,32 @@ msgstr "No hay alertas"
 #: lib/dotcom_web/templates/page/_alerts.html.heex:17
 #, elixir-autogen, elixir-format
 msgid "There are no high priority"
-msgstr "No hay prioridad alta"
+msgstr "No hay elementos de alta prioridad"
 
 #: lib/dotcom_web/live/commuter_rail_alerts_live.ex:79
 #, elixir-autogen, elixir-format
 msgid "There are no other commuter rail alerts at this time."
-msgstr "No hay otras alertas de trenes de cercanías en este momento."
+msgstr "No hay otras alertas del Commuter Rail en este momento."
 
 #: lib/dotcom_web/live/subway_alerts_live.ex:78
 #, elixir-autogen, elixir-format
 msgid "There are no other subway alerts at this time."
-msgstr "No hay otras alertas de metro en este momento."
+msgstr "No hay otras alertas del Subterráneo en este momento."
 
 #: lib/dotcom_web/views/schedule_view.ex:87
 #, elixir-autogen, elixir-format
 msgid "There are no scheduled %{direction} trips on %{date}."
-msgstr "No hay viajes %{direction} programados en %{date}."
+msgstr "No hay viajes programados de %{direction} el %{date}."
 
 #: lib/dotcom_web/views/schedule_view.ex:94
 #, elixir-autogen, elixir-format
 msgid "There are no scheduled %{direction} trips."
-msgstr "No hay viajes programados %{direction} ."
+msgstr "No hay viajes programados de %{direction}."
 
 #: lib/dotcom_web/views/schedule_view.ex:105
 #, elixir-autogen, elixir-format
 msgid "There are no scheduled trips on %{date}."
-msgstr "No hay viajes programados en %{date}."
+msgstr "No hay viajes programados el %{date}."
 
 #: lib/dotcom_web/views/schedule_view.ex:108
 #, elixir-autogen, elixir-format
@@ -3526,32 +3527,32 @@ msgstr "No hay viajes programados."
 #: lib/dotcom_web/templates/project/updates.html.heex:44
 #, elixir-autogen, elixir-format
 msgid "There are no updates at this time."
-msgstr "Por el momento no hay actualizaciones."
+msgstr "No hay actualizaciones en este momento."
 
 #: lib/dotcom_web/components/planned_disruptions.ex:43
 #, elixir-autogen, elixir-format
 msgid "There is no planned work information at this time."
-msgstr "Por el momento no hay información sobre el trabajo planificado."
+msgstr "No hay información sobre trabajos planificados en este momento."
 
 #: lib/dotcom/utils/service_date_time.ex:87
 #, elixir-autogen, elixir-format
 msgid "This Week"
-msgstr "Esta Semana"
+msgstr "Esta semana"
 
 #: lib/dotcom_web/templates/fare/proposed_sales_locations.html.heex:18
 #, elixir-autogen, elixir-format
 msgid "This list does not include current MBTA retailers. To see current retail locations, use our"
-msgstr "Esta lista no incluye a los minoristas actuales de la MBTA. Para ver las ubicaciones actuales, utiliza nuestro"
+msgstr "Esta lista no incluye los puntos de venta actuales de la MBTA. Para ver los puntos de venta actuales, utilice nuestro"
 
 #: lib/dotcom_web/views/error_view.ex:12
 #, elixir-autogen, elixir-format
 msgid "This page is no longer in service."
-msgstr "Esta página ya no está en servicio."
+msgstr "Esta página ya no está disponible."
 
 #: lib/dotcom_web/views/schedule_view.ex:548
 #, elixir-autogen, elixir-format
 msgid "This train typically has<br /><strong>%{seats} seats available</strong>"
-msgstr "Este tren suele tener<br /><strong>%{seats} asientos disponibles</strong>"
+msgstr "Por lo general, este tren tiene<br /><strong>%{seats} asientos disponibles</strong>"
 
 #: lib/dotcom_web/templates/schedule/_date_picker.html.heex:68
 #, elixir-autogen, elixir-format
@@ -3561,7 +3562,7 @@ msgstr "Jueves"
 #: lib/dotcom_web/views/schedule_view.ex:310
 #, elixir-autogen, elixir-format
 msgid "Timetable"
-msgstr "Horarios"
+msgstr "Horario"
 
 #: lib/dotcom_web/components/trip_planner/input_form.ex:145
 #, elixir-autogen, elixir-format
@@ -3572,12 +3573,12 @@ msgstr "A"
 #: lib/dotcom_web/templates/layout/_new_nav_contact_numbers.html.heex:25
 #, elixir-autogen, elixir-format
 msgid "To report a problem or emergency with a railroad crossing, call"
-msgstr "Para informar de un problema o emergencia en un paso a nivel, llame"
+msgstr "Para reportar un problema o una situación de emergencia en un cruce ferroviario, llame"
 
 #: lib/dotcom_web/templates/customer_support/_accessibility.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "To submit an ADA/Accessibility complaint or feedback, please call"
-msgstr "Para presentar una queja o un comentario de ADA/Accesibilidad, por favor llame"
+msgstr "Para presentar una queja o enviar comentarios sobre la ADA/accesibilidad, llame al"
 
 #: lib/dotcom/utils/service_date_time.ex:86
 #: lib/dotcom_web/components/planned_disruptions.ex:158
@@ -3591,7 +3592,7 @@ msgstr "Hoy"
 #: lib/dotcom_web/views/alert_view.ex:163
 #, elixir-autogen, elixir-format
 msgid "Today at"
-msgstr "Hoy en"
+msgstr "Hoy a las"
 
 #: lib/dotcom_web/templates/customer_support/_call_us.html.heex:7
 #, elixir-autogen, elixir-format
@@ -3601,7 +3602,7 @@ msgstr "Número gratuito"
 #: lib/dotcom_web/templates/schedule/_timetable_icon_key.html.heex:131
 #, elixir-autogen, elixir-format
 msgid "Track Boarding Change"
-msgstr "Cambio en el Track Board"
+msgstr "Cambio de vía de abordaje"
 
 #: lib/alerts/alert.ex:255
 #: lib/dotcom/alerts/commuter_rail.ex:15
@@ -3613,17 +3614,17 @@ msgstr "Cambio de vía"
 #: lib/dotcom_web/views/schedule/timetable.ex:59
 #, elixir-autogen, elixir-format
 msgid "Train scheduled to board from %{platform} at %{station}"
-msgstr "Tren programado para embarcar desde %{platform} a las %{station}"
+msgstr "Tren programado para abordar desde %{platform} en %{station}"
 
 #: lib/dotcom_web/components/trip_planner/helpers.ex:184
 #, elixir-autogen, elixir-format
 msgid "Transfer"
-msgstr "Transferencia"
+msgstr "Transbordo"
 
 #: lib/dotcom_web/views/layout_view.ex:130
 #, elixir-autogen, elixir-format
 msgid "Transfers"
-msgstr "Traspasos"
+msgstr "Transbordos"
 
 #: lib/dotcom_web/views/layout_view.ex:83
 #, elixir-autogen, elixir-format
@@ -3641,7 +3642,7 @@ msgstr "Policía de Tránsito"
 #: lib/dotcom_web/controllers/mode/subway.ex:27
 #, elixir-autogen, elixir-format
 msgid "Travel anywhere on the Blue, Orange, Red, and Green lines for the same price."
-msgstr "Viaja a cualquier lugar en las líneas Azul, Naranja, Roja y Verde por el mismo precio."
+msgstr "Viaje a cualquier lugar en las líneas Blue, Orange, Red y Green por el mismo precio."
 
 #: lib/dotcom_web/components/timetable.ex:70
 #: lib/dotcom_web/components/timetable.ex:216
@@ -3667,7 +3668,7 @@ msgstr "Viajes de %{from} a %{to}"
 #: lib/dotcom_web/views/error_view.ex:27
 #, elixir-autogen, elixir-format
 msgid "Try searching for what you're looking for below."
-msgstr "Prueba a buscar lo que buscas abajo."
+msgstr "Intente buscar más abajo lo que está buscando."
 
 #: lib/dotcom_web/templates/schedule/_date_picker.html.heex:66
 #, elixir-autogen, elixir-format
@@ -3678,22 +3679,22 @@ msgstr "Martes"
 #: lib/dotcom_web/templates/vote/show.html.heex:14
 #, elixir-autogen, elixir-format
 msgid "Tuesday, November 5 is the last day to vote in the 2024 general election. Use the T to get to your polling location."
-msgstr "El martes 5 de noviembre es el último día para votar en las elecciones generales de 2024. Usa la T para llegar a tu colegio electoral."
+msgstr "El martes 5 de noviembre es el último día para votar en las elecciones generales de 2024. Use la T para llegar a su lugar de votación."
 
 #: lib/dotcom_web/templates/schedule/_timetable_icon_key.html.heex:76
 #, elixir-autogen, elixir-format
 msgid "Typically fewer than 33% of seats available and distancing is unlikely (~3+ people per row)"
-msgstr "Normalmente hay menos del 33% de los asientos disponibles y es poco probable que se mantenga el distanciamiento (~3+ personas por fila)"
+msgstr "Por lo general, menos del 33 % de los asientos están disponibles y es poco probable que se pueda mantener el distanciamiento (~3+ personas por fila)"
 
 #: lib/dotcom_web/templates/schedule/_timetable_icon_key.html.heex:58
 #, elixir-autogen, elixir-format
 msgid "Typically more than 33% of seats remain available and distancing may be possible (~2-3 people per row)"
-msgstr "Normalmente más del 33% de los asientos permanecen disponibles y puede ser posible distanciarse (~2-3 personas por fila)"
+msgstr "Por lo general, más del 33 % de los asientos siguen disponibles y podría ser posible mantener el distanciamiento (~2-3 personas por fila)"
 
 #: lib/dotcom_web/templates/schedule/_timetable_icon_key.html.heex:40
 #, elixir-autogen, elixir-format
 msgid "Typically more than 66% of seats are available and distancing is possible (~0-2 people per row)"
-msgstr "Normalmente hay más del 66% de los asientos disponibles y es posible mantener el distanciamiento (~0-2 personas por fila)"
+msgstr "Por lo general, más del 66 % de los asientos están disponibles y es posible mantener el distanciamiento (~0-2 personas por fila)"
 
 #: lib/alerts/alert.ex:256
 #: lib/alerts/alert.ex:269
@@ -3704,7 +3705,7 @@ msgstr "Desconocido"
 #: lib/dotcom_web/views/schedule_view.ex:573
 #, elixir-autogen, elixir-format
 msgid "Unscheduled Track"
-msgstr "Pista no programada"
+msgstr "Vía no programada"
 
 #: lib/dotcom_web/components/planned_disruptions.ex:114
 #, elixir-autogen, elixir-format
@@ -3716,7 +3717,7 @@ msgstr "Hasta %{date}"
 #: lib/dotcom_web/views/schedule_view.ex:173
 #, elixir-autogen, elixir-format
 msgid "Upcoming"
-msgstr "Próximas"
+msgstr "Próximo"
 
 #: lib/dotcom_web/components/system_status/commuter_rail_upcoming_changes.ex:36
 #: lib/dotcom_web/views/bus_stop_change_view.ex:76
@@ -3727,7 +3728,7 @@ msgstr "Próximos cambios"
 #: lib/dotcom_web/templates/schedule/_date_picker.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "Upcoming Holidays"
-msgstr "Próximas fiestas"
+msgstr "Próximos días festivos"
 
 #: lib/dotcom_web/templates/page/_homepage-events.html.heex:5
 #, elixir-autogen, elixir-format
@@ -3738,7 +3739,7 @@ msgstr "Próximas reuniones y eventos públicos"
 #: lib/dotcom_web/templates/project/update.html.heex:6
 #, elixir-autogen, elixir-format
 msgid "Updated on"
-msgstr "Actualizado"
+msgstr "Actualizado el"
 
 #: lib/dotcom_web/views/alert_view.ex:170
 #, elixir-autogen, elixir-format
@@ -3755,20 +3756,20 @@ msgstr "Actualizaciones"
 #: lib/dotcom_web/views/layout_view.ex:106
 #, elixir-autogen, elixir-format
 msgid "User Guides"
-msgstr "Guías de usuario"
+msgstr "Guías del usuario"
 
 #: lib/dotcom_web/controllers/schedule/timetable_controller.ex:517
 #: lib/dotcom_web/controllers/schedule/timetable_controller.ex:520
 #, elixir-autogen, elixir-format
 msgid "Via"
-msgstr "Vía"
+msgstr "Por"
 
 #: lib/dotcom_web/templates/schedule/_empty.html.heex:5
 #: lib/dotcom_web/templates/stop/index.html.heex:46
 #: lib/dotcom_web/templates/stop/index.html.heex:56
 #, elixir-autogen, elixir-format
 msgid "View"
-msgstr "Vista"
+msgstr "Ver"
 
 #: lib/dotcom_web/components/trip_planner/results.ex:237
 #, elixir-autogen, elixir-format
@@ -3800,7 +3801,7 @@ msgstr "Ver horario en PDF"
 #: lib/dotcom/timetable_blocking.ex:11
 #, elixir-autogen, elixir-format
 msgid "View PDF Timetable on the MBTA website."
-msgstr "Consulta el horario en PDF en la web de la MBTA."
+msgstr "Consulte el horario en PDF en el sitio web de la MBTA."
 
 #: lib/dotcom_web/templates/event/_month.html.heex:13
 #, elixir-autogen, elixir-format
@@ -3815,7 +3816,7 @@ msgstr "Ver todo"
 #: lib/dotcom_web/views/mode_view.ex:83
 #, elixir-autogen, elixir-format
 msgid "View all bus routes"
-msgstr "Ver todas las rutas de autobús"
+msgstr "Ver todas las rutas de autobuses"
 
 #: lib/dotcom_web/views/paragraph_view.ex:206
 #, elixir-autogen, elixir-format
@@ -3845,14 +3846,14 @@ msgstr "Ver todos los proyectos"
 #: lib/dotcom_web/controllers/fare_controller.ex:127
 #, elixir-autogen, elixir-format
 msgid "View common fare information for the MBTA bus, subway, Commuter Rail, ferry, and The RIDE. Find online CharlieCard services and learn about bulk ordering programs."
-msgstr "Consulta información general sobre tarifas para el autobús MBTA, metro, tren de cercanías, ferry y The RIDE. Encuentra servicios de CharlieCard online"
-" y infórmate sobre los programas de pedidos al por mayor."
+msgstr "Consulte información general sobre las tarifas de autobús, Subterráneo, Commuter Rail, ferry y The RIDE de la MBTA. Encuentre servicios de CharlieCard"
+" en línea y obtenga más información sobre los programas de pedidos al por mayor."
 
 #: lib/dotcom_web/templates/mode/index.html.heex:43
 #: lib/dotcom_web/views/fare_view.ex:112
 #, elixir-autogen, elixir-format
 msgid "View fares overview"
-msgstr "Ver resumen de tarifas"
+msgstr "Ver descripción general de tarifas"
 
 #: lib/dotcom_web/templates/fare/_nearby_locations.html.heex:51
 #, elixir-autogen, elixir-format
@@ -3862,7 +3863,7 @@ msgstr "Ver en Google Maps"
 #: lib/dotcom_web/templates/fare/_nearby_locations.html.heex:44
 #, elixir-autogen, elixir-format
 msgid "View on MBTA Trip Planner"
-msgstr "Ver en el planificador de viajes MBTA"
+msgstr "Ver en el Planificador de viajes de la MBTA"
 
 #: lib/dotcom_web/templates/customer_support/_lost_and_found.html.heex:6
 #, elixir-autogen, elixir-format
@@ -3882,7 +3883,7 @@ msgstr "Esperando resultados"
 #: lib/dotcom_web/components/trip_planner/walking_leg.ex:34
 #, elixir-autogen, elixir-format
 msgid "Walk"
-msgstr "Camina"
+msgstr "Caminar"
 
 #: lib/dotcom/trip_plan/input_form.ex:231
 #: lib/dotcom/trip_plan/input_form.ex:234
@@ -3893,38 +3894,38 @@ msgstr "Solo indicaciones a pie"
 #: lib/dotcom_web/views/schedule_view.ex:77
 #, elixir-autogen, elixir-format
 msgid "We can only provide trip data for the %{rating} schedule, valid until %{end_date}."
-msgstr "Solo podemos proporcionar datos de viaje para el horario de %{rating} , válido hasta %{end_date}."
+msgstr "Solo podemos proporcionar datos de viajes para el horario %{rating}, válido hasta %{end_date}."
 
 #: lib/dotcom_web/templates/customer_support/index.html.heex:23
 #, elixir-autogen, elixir-format
 msgid "We had an issue submitting your feedback -- please call us at the Main Hotline below, or try again in a few minutes."
-msgstr "Tuvimos un problema para enviar tu opinión; por favor, llámanos a la línea principal de abajo, o inténtalo de nuevo en unos minutos."
+msgstr "Tuvimos un problema al enviar sus comentarios. Llame a la línea principal de atención que aparece abajo o vuelva a intentarlo en unos minutos."
 
 #: lib/dotcom_web/templates/fare/proposed_sales_locations.html.heex:55
 #, elixir-autogen, elixir-format
 msgid "We want to make sure we're building a retail network that works for you. You can share your feedback using the form below."
-msgstr "Queremos asegurarnos de que estamos construyendo una red de retail que funcione para ti. Puedes compartir tus comentarios usando el formulario que aparece"
-" a continuación."
+msgstr "Queremos asegurarnos de crear una red de puntos de venta que le resulte útil. Puede compartir sus comentarios mediante el siguiente formulario."
 
 #: lib/dotcom_web/templates/vote/show.html.heex:54
 #, elixir-autogen, elixir-format
 msgid "We weren't able to find a polling place for your address. You can also visit the"
-msgstr "No pudimos encontrar un colegio electoral para tu dirección. También puedes visitar el"
+msgstr "No pudimos encontrar un lugar de votación para su domicilio. También puede visitar el"
 
 #: lib/dotcom_web/templates/news_entry/show.html.heex:43
 #, elixir-autogen, elixir-format
 msgid "We'll send you MBTA press releases and media advisories directly."
-msgstr "Te enviaremos directamente los comunicados de prensa y avisos de prensa de la MBTA."
+msgstr "Le enviaremos directamente los comunicados de prensa y avisos para medios de la MBTA."
 
 #: lib/dotcom_web/templates/fare/proposed_sales_locations.html.heex:68
 #, elixir-autogen, elixir-format
 msgid "We're asking the public to help guide our decisions as we roll out the Fare Transformation project over the next several years."
-msgstr "Pedimos al público que nos ayude a tomar decisiones mientras implementamos el proyecto de Transformación Tarifaria en los próximos años."
+msgstr "Le pedimos al público que nos ayude a orientar nuestras decisiones a medida que implementamos el proyecto de transformación de tarifas en los próximos"
+" años."
 
 #: lib/dotcom_web/templates/fare/proposed_sales_locations.html.heex:8
 #, elixir-autogen, elixir-format
 msgid "We're expanding our network of places where riders can get or load a CharlieCard and purchase passes."
-msgstr "Estamos ampliando nuestra red de lugares donde los pasajeros pueden conseguir o cargar una CharlieCard y comprar pases."
+msgstr "Estamos ampliando nuestra red de lugares donde los pasajeros pueden obtener o recargar una CharlieCard y comprar pases."
 
 #: lib/feedback/message.ex:40
 #: lib/feedback/message.ex:55
@@ -3953,17 +3954,17 @@ msgstr "Fines de semana"
 #: lib/routes/repo.ex:193
 #, elixir-autogen, elixir-format
 msgid "Westbound"
-msgstr "Dirección oeste"
+msgstr "Hacia el oeste"
 
 #: lib/dotcom_web/templates/page/_whats_happening.html.heex:14
 #, elixir-autogen, elixir-format
 msgid "What's Happening at the MBTA"
-msgstr "Qué está pasando en la MBTA"
+msgstr "Novedades de la MBTA"
 
 #: lib/dotcom_web/components/trip_planner/input_form.ex:69
 #, elixir-autogen, elixir-format
 msgid "When"
-msgstr "Cuando"
+msgstr "Cuándo"
 
 #: lib/fares/format.ex:94
 #, elixir-autogen, elixir-format
@@ -3973,43 +3974,43 @@ msgstr "Winthrop/Quincy Ferry"
 #: lib/dotcom_web/templates/layout/_footer.html.heex:73
 #, elixir-autogen, elixir-format
 msgid "Work With Us"
-msgstr "Trabaja con nosotros"
+msgstr "Trabaje con nosotros"
 
 #: lib/dotcom_web/views/layout_view.ex:208
 #, elixir-autogen, elixir-format
 msgid "Work with Us"
-msgstr "Trabaja con nosotros"
+msgstr "Trabaje con nosotros"
 
 #: lib/dotcom_web/controllers/customer_support_controller.ex:53
 #, elixir-autogen, elixir-format
 msgid "Write to Us"
-msgstr "Escríbenos"
+msgstr "Escríbanos"
 
 #: lib/dotcom_web/templates/customer_support/_request_public_records.html.heex:10
 #, elixir-autogen, elixir-format
 msgid "You can also email"
-msgstr "También puedes enviar un correo electrónico"
+msgstr "También puede enviar un correo electrónico"
 
 #: lib/dotcom_web/views/customer_support_view.ex:44
 #, elixir-autogen, elixir-format
 msgid "You can expect a response to most tickets within 5 business days. Certain complaints may require longer investigations, up to 30 days."
-msgstr "Puedes esperar una respuesta a la mayoría de las incidencias en un plazo de 5 días laborables. Ciertas quejas pueden requerir investigaciones más largas,"
-" hasta 30 días."
+msgstr "Puede esperar una respuesta a la mayoría de las solicitudes en un plazo de cinco días hábiles. Ciertas quejas pueden requerir investigaciones más prolongadas,"
+" de hasta 30 días."
 
 #: lib/dotcom_web/views/customer_support_view.ex:138
 #, elixir-autogen, elixir-format
 msgid "You must agree to our Privacy Policy before submitting your feedback."
-msgstr "Debes aceptar nuestra Política de Privacidad antes de enviar tus comentarios."
+msgstr "Debe aceptar nuestra Política de privacidad antes de enviar sus comentarios."
 
 #: lib/dotcom_web/views/customer_support_view.ex:141
 #, elixir-autogen, elixir-format
 msgid "You must complete the reCAPTCHA before submitting your feedback."
-msgstr "Debes completar el reCAPTCHA antes de enviar tu feedback."
+msgstr "Debe completar el reCAPTCHA antes de enviar sus comentarios."
 
 #: lib/dotcom_web/templates/vote/show.html.heex:34
 #, elixir-autogen, elixir-format
 msgid "Your Polling Place"
-msgstr "Tu colegio electoral"
+msgstr "Su lugar de votación"
 
 #: lib/dotcom_web/templates/layout/_new_nav_popular_fares.html.heex:12
 #, elixir-autogen, elixir-format
@@ -4030,7 +4031,7 @@ msgstr "Zonas 1A-10"
 #: lib/dotcom_web/templates/schedule/_timetable_icon_key.html.heex:21
 #, elixir-autogen, elixir-format
 msgid "a crew member"
-msgstr "Miembro de la tripulación"
+msgstr "un miembro de la tripulación"
 
 #: lib/dotcom_web/templates/alert/show.html.heex:9
 #: lib/dotcom_web/templates/page/_alerts.html.heex:17
@@ -4047,18 +4048,18 @@ msgstr "y"
 #: lib/vehicle_helpers.ex:160
 #, elixir-autogen, elixir-format
 msgid "arrived at"
-msgstr "llegado a"
+msgstr "llegó a"
 
 #: lib/dotcom/transit_near_me.ex:109
 #: lib/dotcom/transit_near_me.ex:115
 #, elixir-autogen, elixir-format
 msgid "arriving"
-msgstr "Llegada"
+msgstr "llegando"
 
 #: lib/dotcom_web/templates/page/_alerts.html.heex:48
 #, elixir-autogen, elixir-format
 msgid "at this time"
-msgstr "En ese momento"
+msgstr "en este momento"
 
 #: lib/dotcom_web/components/system_status/status_row_heading.ex:181
 #, elixir-autogen, elixir-format
@@ -4068,59 +4069,59 @@ msgstr "entre %{first} y %{last}"
 #: lib/dotcom_web/components/trip_planner/transit_leg.ex:265
 #, elixir-autogen, elixir-format
 msgid "boat"
-msgstr "Barco"
+msgstr "barco"
 
 #: lib/dotcom_web/components/trip_planner/transit_leg.ex:266
 #: lib/dotcom_web/controllers/schedule/alerts_controller.ex:61
 #: lib/dotcom_web/controllers/schedule/line_controller.ex:274
 #, elixir-autogen, elixir-format
 msgid "bus"
-msgstr "Autobús"
+msgstr "autobús"
 
 #: lib/dotcom_web/components/trip_planner/transit_leg.ex:163
 #, elixir-autogen, elixir-format
 msgid "bus stop"
-msgstr "Parada de autobús"
+msgstr "parada de autobús"
 
 #: lib/fares/format.ex:34
 #, elixir-autogen, elixir-format
 msgid "cash"
-msgstr "Efectivo"
+msgstr "efectivo"
 
 #: lib/dotcom_web/templates/cms/page/_alerts.html.heex:12
 #, elixir-autogen, elixir-format
 msgid "change"
-msgstr "Cambio"
+msgstr "cambio"
 
 #: lib/dotcom_web/templates/cms/page/_alerts.html.heex:12
 #, elixir-autogen, elixir-format
 msgid "changes"
-msgstr "Cambios"
+msgstr "cambios"
 
 #: lib/fares/format.ex:38
 #, elixir-autogen, elixir-format
 msgid "contactless payment"
-msgstr "Pago sin contacto"
+msgstr "pago sin contacto"
 
 #: lib/dotcom_web/views/alert_view.ex:92
 #, elixir-autogen, elixir-format
 msgid "current"
-msgstr "Actualidad"
+msgstr "actual"
 
 #: lib/vehicle_helpers.ex:159
 #, elixir-autogen, elixir-format
 msgid "departed"
-msgstr "Partida"
+msgstr "salió"
 
 #: lib/dotcom_web/controllers/schedule/timetable_controller.ex:67
 #, elixir-autogen, elixir-format
 msgid "docks"
-msgstr "Muelles"
+msgstr "muelles"
 
 #: lib/dotcom_web/views/schedule_view.ex:126
 #, elixir-autogen, elixir-format
 msgid "east"
-msgstr "Este"
+msgstr "este"
 
 #: lib/dotcom_web/views/schedule_view.ex:543
 #, elixir-autogen, elixir-format
@@ -4140,28 +4141,28 @@ msgstr "de %{origin}"
 #: lib/vehicle_helpers.ex:160
 #, elixir-autogen, elixir-format
 msgid "has left"
-msgstr "se ha ido"
+msgstr "ha salido"
 
 #: lib/dotcom_web/views/schedule_view.ex:123
 #, elixir-autogen, elixir-format
 msgid "inbound"
-msgstr "Entrada"
+msgstr "entrada a la ciudad"
 
 #: lib/dotcom_web/templates/stop/index.html.heex:46
 #: lib/dotcom_web/templates/stop/index.html.heex:56
 #, elixir-autogen, elixir-format
 msgid "info"
-msgstr "Info"
+msgstr "información"
 
 #: lib/dotcom_web/templates/schedule/_timetable_blocked.html.heex:2
 #, elixir-autogen, elixir-format
 msgid "is temporarily unavailable due to a service change."
-msgstr "está temporalmente indisponible debido a un cambio de servicio."
+msgstr "no está disponible temporalmente debido a un cambio de servicio."
 
 #: lib/dotcom_web/views/helpers.ex:559
 #, elixir-autogen, elixir-format
 msgid "line"
-msgstr "Línea"
+msgstr "línea"
 
 #: lib/dotcom_web/templates/cms/paragraph/_fare_card.html.heex:29
 #: lib/fares/format.ex:39
@@ -4177,12 +4178,12 @@ msgstr "muchos"
 #: lib/dotcom_web/views/schedule_view.ex:127
 #, elixir-autogen, elixir-format
 msgid "north"
-msgstr "Norte"
+msgstr "norte"
 
 #: lib/alerts/alert.ex:289
 #, elixir-autogen, elixir-format
 msgid "of more than 30 min"
-msgstr "de más de 30 minutos"
+msgstr "de más de 30 min"
 
 #: lib/alerts/alert.ex:290
 #, elixir-autogen, elixir-format
@@ -4192,7 +4193,7 @@ msgstr "de más de una hora"
 #: lib/dotcom_web/components/trip_planner/helpers.ex:218
 #, elixir-autogen, elixir-format
 msgid "onto"
-msgstr "A"
+msgstr "a"
 
 #: lib/util/and_or.ex:17
 #, elixir-autogen, elixir-format
@@ -4207,52 +4208,52 @@ msgstr "o "
 #: lib/dotcom_web/templates/customer_support/_accessibility.html.heex:4
 #, elixir-autogen, elixir-format
 msgid "or complete the feedback form on this page."
-msgstr "O completa el formulario de comentarios en esta página."
+msgstr "o complete el formulario de comentarios en esta página."
 
 #: lib/dotcom_web/views/schedule_view.ex:124
 #, elixir-autogen, elixir-format
 msgid "outbound"
-msgstr "Salida"
+msgstr "salida de la ciudad"
 
 #: lib/fares/format.ex:40
 #, elixir-autogen, elixir-format
 msgid "paper ferry ticket"
-msgstr "Billete de ferry de papel"
+msgstr "boleto de papel para el ferry"
 
 #: lib/dotcom_web/views/alert_view.ex:88
 #, elixir-autogen, elixir-format
 msgid "planned"
-msgstr "Planificado"
+msgstr "planificado"
 
 #: lib/fares/format.ex:25
 #, elixir-autogen, elixir-format
 msgid "reduced fare card"
-msgstr "Tarjeta de tarifa reducida"
+msgstr "tarjeta de tarifa reducida"
 
 #: lib/dotcom_web/templates/error/error_layout.html.heex:26
 #, elixir-autogen, elixir-format
 msgid "report an issue"
-msgstr "Reporta un problema"
+msgstr "informar un problema"
 
 #: lib/dotcom_web/templates/fare/proposed_sales_locations.html.heex:19
 #, elixir-autogen, elixir-format
 msgid "retail sales location finder"
-msgstr "Localizador de ubicación de ventas al por menor"
+msgstr "buscador de puntos de venta minorista"
 
 #: lib/dotcom_web/views/helpers.ex:558
 #, elixir-autogen, elixir-format
 msgid "route"
-msgstr "Ruta"
+msgstr "ruta"
 
 #: lib/dotcom_web/templates/fare/proposed_sales_locations.html.heex:11
 #, elixir-autogen, elixir-format
 msgid "see a map of all proposed sales locations"
-msgstr "Consulta un mapa de todas las ubicaciones de venta propuestas"
+msgstr "consulte un mapa de todos los puntos de venta propuestos"
 
 #: lib/dotcom_web/templates/cms/page/_alerts.html.heex:11
 #, elixir-autogen, elixir-format
 msgid "service"
-msgstr "Servicio"
+msgstr "servicio"
 
 #: lib/dotcom_web/views/schedule_view.ex:542
 #, elixir-autogen, elixir-format
@@ -4262,18 +4263,18 @@ msgstr "algunos"
 #: lib/dotcom_web/views/schedule_view.ex:128
 #, elixir-autogen, elixir-format
 msgid "south"
-msgstr "Sur"
+msgstr "sur"
 
 #: lib/dotcom_web/components/trip_planner/transit_leg.ex:174
 #: lib/dotcom_web/views/stop_view.ex:63
 #, elixir-autogen, elixir-format
 msgid "station"
-msgstr "Estación"
+msgstr "estación"
 
 #: lib/dotcom_web/controllers/schedule/timetable_controller.ex:68
 #, elixir-autogen, elixir-format
 msgid "stations"
-msgstr "Estaciones"
+msgstr "estaciones"
 
 #: lib/dotcom_web/templates/stop/index.html.heex:73
 #, elixir-autogen, elixir-format
@@ -4283,12 +4284,12 @@ msgstr "paradas"
 #: lib/dotcom_web/templates/error/error_layout.html.heex:26
 #, elixir-autogen, elixir-format
 msgid "the MBTA's home page"
-msgstr "la página principal de la MBTA"
+msgstr "la página de inicio de la MBTA"
 
 #: lib/dotcom_web/templates/schedule/_timetable_icon_key.html.heex:21
 #, elixir-autogen, elixir-format
 msgid "the conductor"
-msgstr "El director"
+msgstr "el conductor"
 
 #: lib/dotcom_web/components/trip_planner/helpers.ex:216
 #, elixir-autogen, elixir-format
@@ -4299,7 +4300,7 @@ msgstr "a través de"
 #: lib/dotcom_web/components/timetable.ex:197
 #, elixir-autogen, elixir-format
 msgid "timetable for"
-msgstr "Calendario para"
+msgstr "horario para"
 
 #: lib/dotcom_web/components/trip_planner/itinerary_summary.ex:70
 #: lib/dotcom_web/views/helpers.ex:227
@@ -4311,17 +4312,17 @@ msgstr "a"
 #: lib/dotcom_web/live/schedule_finder_live.ex:579
 #, elixir-autogen, elixir-format
 msgid "to %{destination}"
-msgstr "para %{destination}"
+msgstr "a %{destination}"
 
 #: lib/dotcom_web/templates/vote/show.html.heex:58
 #, elixir-autogen, elixir-format
 msgid "to find your polling place, and then use the"
-msgstr "para encontrar tu colegio electoral y luego usar el"
+msgstr "para encontrar su lugar de votación y luego usar la"
 
 #: lib/dotcom_web/templates/vote/show.html.heex:62
 #, elixir-autogen, elixir-format
 msgid "to plan your trip"
-msgstr "para planificar tu viaje"
+msgstr "para planificar su viaje"
 
 #: lib/dotcom_web/components/trip_planner/helpers.ex:217
 #: lib/dotcom_web/live/schedule_finder_live.ex:383
@@ -4332,7 +4333,7 @@ msgstr "hacia"
 #: lib/journey.ex:234
 #, elixir-autogen, elixir-format
 msgid "track "
-msgstr "Pista "
+msgstr "vía "
 
 #: lib/dotcom_web/components/trip_planner/transit_leg.ex:267
 #, elixir-autogen, elixir-format
@@ -4342,37 +4343,37 @@ msgstr "tren"
 #: lib/dotcom_web/templates/schedule/_empty.html.heex:5
 #, elixir-autogen, elixir-format
 msgid "trips for today"
-msgstr "Viajes para hoy"
+msgstr "viajes de hoy"
 
 #: lib/alerts/alert.ex:284
 #, elixir-autogen, elixir-format
 msgid "up to 10 min"
-msgstr "hasta 10 minutos"
+msgstr "hasta 10 min"
 
 #: lib/alerts/alert.ex:285
 #, elixir-autogen, elixir-format
 msgid "up to 15 min"
-msgstr "hasta 15 minutos"
+msgstr "hasta 15 min"
 
 #: lib/alerts/alert.ex:286
 #, elixir-autogen, elixir-format
 msgid "up to 20 min"
-msgstr "hasta 20 minutos"
+msgstr "hasta 20 min"
 
 #: lib/alerts/alert.ex:287
 #, elixir-autogen, elixir-format
 msgid "up to 25 min"
-msgstr "hasta 25 minutos"
+msgstr "hasta 25 min"
 
 #: lib/alerts/alert.ex:288
 #, elixir-autogen, elixir-format
 msgid "up to 30 min"
-msgstr "hasta 30 minutos"
+msgstr "hasta 30 min"
 
 #: lib/dotcom_web/views/schedule_view.ex:129
 #, elixir-autogen, elixir-format
 msgid "west"
-msgstr "Oeste"
+msgstr "oeste"
 
 #: lib/dotcom_web/templates/cms/paragraph/_fare_card.html.heex:91
 #: lib/dotcom_web/templates/cms/paragraph/_fare_card.html.heex:117
@@ -4384,28 +4385,28 @@ msgstr "con"
 #: lib/dotcom_web/templates/customer_support/_request_public_records.html.heex:11
 #, elixir-autogen, elixir-format
 msgid "with your request."
-msgstr "Con tu petición."
+msgstr "con su solicitud."
 
 #: lib/dotcom_web/views/customer_support_view.ex:110
 #, elixir-autogen, elixir-format
 msgid "Bus Other"
-msgstr "Autobús Otros"
+msgstr "Otros autobuses"
 
 #: lib/dotcom_web/templates/stop/show.html.heex:41
 #, elixir-autogen, elixir-format
 msgid "%{place} Information"
-msgstr "%{place} Información"
+msgstr "Información de %{place}"
 
 #: lib/dotcom_web/components/stops/elevator_amenity.html.heex:11
 #: lib/dotcom_web/components/stops/escalator_amenity.html.heex:11
 #, elixir-autogen, elixir-format
 msgid "%{y} of %{x} working"
-msgstr "%{y} de %{x} funcionando"
+msgstr "%{y} de %{x} en funcionamiento"
 
 #: lib/dotcom_web/components/stops/accessibility_amenity.html.heex:70
 #, elixir-autogen, elixir-format
 msgid "2 areas where wheeled mobility devices can be secured"
-msgstr "2 zonas donde se pueden asegurar dispositivos de movilidad con ruedas"
+msgstr "2 áreas donde se pueden asegurar dispositivos de movilidad con ruedas"
 
 #: lib/dotcom_web/components/stops/accessibility_amenity.html.heex:95
 #, elixir-autogen, elixir-format
@@ -4425,47 +4426,47 @@ msgstr "Apple Pay"
 #: lib/dotcom_web/components/stops/fare_amenity.html.heex:33
 #, elixir-autogen, elixir-format
 msgid "At fare vending machines, you can"
-msgstr "En las máquinas expendedoras de tarifas puedes"
+msgstr "En las máquinas expendedoras de boletos, puede"
 
 #: lib/dotcom_web/components/stops/bike_amenity.html.heex:4
 #, elixir-autogen, elixir-format
 msgid "Bike Storage"
-msgstr "Almacén de bicicletas"
+msgstr "Estacionamiento de bicicletas"
 
 #: lib/dotcom_web/components/stops/bike_amenity.html.heex:30
 #, elixir-autogen, elixir-format
 msgid "Bike Storage at %{name}"
-msgstr "Almacenamiento de bicicletas en %{name}"
+msgstr "Estacionamiento de bicicletas en %{name}"
 
 #: lib/dotcom_web/templates/stop/show.html.heex:49
 #, elixir-autogen, elixir-format
 msgid "Bringing your car or bike"
-msgstr "Llevar tu coche o bicicleta"
+msgstr "Traer su automóvil o bicicleta"
 
 #: lib/dotcom_web/components/stops/accessibility_amenity.html.heex:66
 #, elixir-autogen, elixir-format
 msgid "Bus Features"
-msgstr "Características del autobús"
+msgstr "Características de los autobuses"
 
 #: lib/dotcom_web/components/stops/accessibility_amenity.html.heex:68
 #, elixir-autogen, elixir-format
 msgid "Buses that can be lowered for easier boarding and exiting"
-msgstr "Autobuses que se pueden bajar para facilitar el subido y la bajada"
+msgstr "Autobuses que pueden bajar su altura para facilitar el ascenso y el descenso"
 
 #: lib/dotcom_web/components/stops/parking_amenity.html.heex:82
 #, elixir-autogen, elixir-format
 msgid "Call"
-msgstr "Llamada"
+msgstr "Llame"
 
 #: lib/dotcom_web/components/stops/fare_amenity.html.heex:24
 #, elixir-autogen, elixir-format
 msgid "Cost"
-msgstr "Coste"
+msgstr "Costo"
 
 #: lib/dotcom_web/components/stops/bike_amenity.html.heex:44
 #, elixir-autogen, elixir-format
 msgid "Covered bike racks"
-msgstr "Portabicicletas cubiertas"
+msgstr "Portabicicletas cubiertos"
 
 #: lib/dotcom_web/components/stops/bike_amenity.html.heex:21
 #, elixir-autogen, elixir-format
@@ -4485,12 +4486,12 @@ msgstr "Diario"
 #: lib/dotcom_web/components/stops/accessibility_amenity.html.heex:72
 #, elixir-autogen, elixir-format
 msgid "Digital displays and automated announcements that share key route and stop info"
-msgstr "Pantallas digitales y anuncios automáticos que comparten información clave sobre rutas y paradas"
+msgstr "Pantallas digitales y anuncios automatizados que proporcionan información clave sobre rutas y paradas"
 
 #: lib/dotcom_web/components/stops/fare_amenity.html.heex:44
 #, elixir-autogen, elixir-format
 msgid "EBT card"
-msgstr "Tarjeta EBT"
+msgstr "tarjeta EBT"
 
 #: lib/dotcom_web/components/stops/elevator_amenity.html.heex:4
 #, elixir-autogen, elixir-format
@@ -4505,17 +4506,17 @@ msgstr "Ascensores en %{name}"
 #: lib/dotcom_web/components/stops/accessibility_amenity.html.heex:46
 #, elixir-autogen, elixir-format
 msgid "Escalator (down only)"
-msgstr "Escalera mecánica (solo para bajar)"
+msgstr "Escalera mecánica (solo de bajada)"
 
 #: lib/dotcom_web/components/stops/accessibility_amenity.html.heex:44
 #, elixir-autogen, elixir-format
 msgid "Escalator (up and down)"
-msgstr "Escalera mecánica (subiendo y bajando)"
+msgstr "Escalera mecánica (de subida y bajada)"
 
 #: lib/dotcom_web/components/stops/accessibility_amenity.html.heex:45
 #, elixir-autogen, elixir-format
 msgid "Escalator (up only)"
-msgstr "Escalera mecánica (solo para subir)"
+msgstr "Escalera mecánica (solo de subida)"
 
 #: lib/dotcom_web/components/stops/escalator_amenity.html.heex:4
 #, elixir-autogen, elixir-format
@@ -4531,22 +4532,22 @@ msgstr "Escaleras mecánicas en %{name}"
 #: lib/dotcom_web/components/stops/parking_amenity.html.heex:63
 #, elixir-autogen, elixir-format
 msgid "Facility Information"
-msgstr "Información sobre la instalación"
+msgstr "Información de las instalaciones"
 
 #: lib/dotcom_web/components/stops/fare_amenity.html.heex:8
 #, elixir-autogen, elixir-format
 msgid "Fare Options"
-msgstr "Opciones tarifarias"
+msgstr "Opciones de tarifa"
 
 #: lib/dotcom_web/components/stops/fare_amenity.html.heex:17
 #, elixir-autogen, elixir-format
 msgid "Fare Options at %{name}"
-msgstr "Opciones de tarifas en %{name}"
+msgstr "Opciones de tarifa en %{name}"
 
 #: lib/dotcom_web/components/stops/fare_amenity.html.heex:48
 #, elixir-autogen, elixir-format
 msgid "Fare Retail Locations"
-msgstr "Ubicaciones de venta de tarifas"
+msgstr "Puntos de venta de tarifas"
 
 #: lib/dotcom_web/components/stops/fare_amenity.html.heex:20
 #, elixir-autogen, elixir-format
@@ -4556,27 +4557,27 @@ msgstr "Tipos de tarifas"
 #: lib/dotcom_web/components/stops/fare_amenity.html.heex:28
 #, elixir-autogen, elixir-format
 msgid "Fare Vending Machines"
-msgstr "Máquinas expendedoras de tarifas"
+msgstr "Máquinas expendedoras de boletos"
 
 #: lib/dotcom_web/components/stops/bike_amenity.html.heex:40
 #, elixir-autogen, elixir-format
 msgid "Free Pedal and Park secured parking"
-msgstr "Aparcamiento seguro gratuito para pedales y aparcamiento"
+msgstr "Estacionamiento seguro gratuito de Pedal and Park"
 
 #: lib/dotcom_web/components/stops/accessibility_amenity.html.heex:49
 #, elixir-autogen, elixir-format
 msgid "Full high level platform to provide level boarding to every car in a train set"
-msgstr "Andén de nivel alto completo para proporcionar un abordaje nivelado a cada vagón de un tren"
+msgstr "Andén de nivel alto completo para permitir el abordaje a nivel en todos los vagones de una formación de tren"
 
 #: lib/dotcom_web/components/stops/parking_amenity.html.heex:58
 #, elixir-autogen, elixir-format
 msgid "Get an invoice in the mail for a $1 fee"
-msgstr "Recibe una factura por correo por una tarifa de 1 dólar"
+msgstr "Reciba una factura por correo por un cargo de $1"
 
 #: lib/dotcom_web/components/stops/parking_amenity.html.heex:92
 #, elixir-autogen, elixir-format
 msgid "Get directions to this parking facility"
-msgstr "Obtén indicaciones para este aparcamiento"
+msgstr "Cómo llegar a este estacionamiento"
 
 #: lib/dotcom_web/components/stops/fare_amenity.html.heex:41
 #, elixir-autogen, elixir-format
@@ -4586,47 +4587,47 @@ msgstr "Google Pay"
 #: lib/dotcom_web/components/stops/accessibility_amenity.html.heex:88
 #, elixir-autogen, elixir-format
 msgid "Learn more about accessibility on the T"
-msgstr "Descubre más sobre accesibilidad en la T"
+msgstr "Obtenga más información sobre la accesibilidad en la T"
 
 #: lib/dotcom_web/components/stops/bike_amenity.html.heex:54
 #, elixir-autogen, elixir-format
 msgid "Learn more about bike parking at the T"
-msgstr "Descubre más sobre el aparcamiento para bicicletas en el T"
+msgstr "Obtenga más información sobre el estacionamiento de bicicletas en la T"
 
 #: lib/dotcom_web/components/stops/bike_amenity.html.heex:15
 #, elixir-autogen, elixir-format
 msgid "Learn more about bike storage at this station."
-msgstr "Descubre más sobre el almacenamiento de bicicletas en esta estación."
+msgstr "Obtenga más información sobre el estacionamiento de bicicletas en esta estación."
 
 #: lib/dotcom_web/components/stops/accessibility_amenity.html.heex:93
 #, elixir-autogen, elixir-format
 msgid "Learn more about bus accessibility"
-msgstr "Infórmate sobre la accesibilidad a los autobuses"
+msgstr "Obtenga más información sobre la accesibilidad de los autobuses"
 
 #: lib/dotcom_web/components/stops/fare_amenity.html.heex:59
 #, elixir-autogen, elixir-format
 msgid "Learn more about fares"
-msgstr "Infórmate sobre tarifas"
+msgstr "Obtenga más información sobre las tarifas"
 
 #: lib/dotcom_web/components/stops/accessibility_amenity.html.heex:83
 #, elixir-autogen, elixir-format
 msgid "Learn more about ferry accessibility"
-msgstr "Más información sobre la accesibilidad de los transbordadores"
+msgstr "Obtenga más información sobre la accesibilidad del ferry"
 
 #: lib/dotcom_web/components/stops/parking_amenity.html.heex:96
 #, elixir-autogen, elixir-format
 msgid "Learn more about parking at the T"
-msgstr "Infórmate más sobre el aparcamiento en el T"
+msgstr "Obtenga más información sobre el estacionamiento en la T"
 
 #: lib/dotcom_web/components/stops/fare_amenity.html.heex:62
 #, elixir-autogen, elixir-format
 msgid "Learn more about reduced fares and eligibility"
-msgstr "Infórmate sobre tarifas reducidas y elegibilidad"
+msgstr "Obtenga más información sobre las tarifas reducidas y los requisitos de elegibilidad"
 
 #: lib/dotcom_web/components/stops/accessibility_amenity.html.heex:17
 #, elixir-autogen, elixir-format
 msgid "Learn more about the accessibility features at this %{place}."
-msgstr "Infórmate más sobre las funciones de accesibilidad en este %{place}."
+msgstr "Obtenga más información sobre las funciones de accesibilidad de este %{place}."
 
 #: lib/dotcom_web/components/stops/accessibility_amenity.html.heex:47
 #, elixir-autogen, elixir-format
@@ -4636,17 +4637,17 @@ msgstr "Rampa larga"
 #: lib/dotcom_web/components/stops/fare_amenity.html.heex:31
 #, elixir-autogen, elixir-format
 msgid "MBTA fare vending machines"
-msgstr "Máquinas expendedoras de tarifas de la MBTA"
+msgstr "Máquinas expendedoras de boletos de la MBTA"
 
 #: lib/dotcom_web/components/stops/parking_amenity.html.heex:73
 #, elixir-autogen, elixir-format
 msgid "Managed by"
-msgstr "Gestionado por"
+msgstr "Administrado por"
 
 #: lib/dotcom_web/components/stops/accessibility_amenity.html.heex:51
 #, elixir-autogen, elixir-format
 msgid "Mini high level platform to provide level boarding to certain cars in a train set"
-msgstr "Mini andén de nivel alto para proporcionar subidón a nivel a ciertos vagones de un tren"
+msgstr "Miniandén elevado para permitir el abordaje a nivel en determinados vagones de una formación de tren"
 
 #: lib/dotcom_web/components/stops/parking_amenity.html.heex:39
 #, elixir-autogen, elixir-format
@@ -4656,9 +4657,9 @@ msgstr "Mensual"
 #: lib/dotcom_web/components/stops/accessibility_amenity.html.heex:33
 #, elixir-autogen, elixir-format
 msgid "Most, but not all, MBTA docks are accessible to riders with disabilities. Based on the tide level and the type of vessel used for travel, you may encounter significant slopes and narrow walkways, even at accessible docks. At all docks, wait until a crew member tells you it is safe to proceed."
-msgstr "La mayoría, pero no todos, los muelles de la MBTA son accesibles para ciclistas con discapacidad. Según el nivel de la marea y el tipo de embarcación utilizada"
-" para viajar, puedes encontrar pendientes significativas y pasillos estrechos, incluso en muelles accesibles. En todos los muelles, espera hasta que un"
-" miembro de la tripulación te diga que es seguro continuar."
+msgstr "La mayoría de los muelles de la MBTA, aunque no todos, son accesibles para pasajeros con discapacidad. Según el nivel de la marea y el tipo de embarcación"
+" utilizada para el viaje, puede encontrar pendientes pronunciadas y pasarelas estrechas, incluso en muelles accesibles. En todos los muelles, espere hasta"
+" que un miembro de la tripulación le indique que es seguro continuar."
 
 #: lib/dotcom_web/components/stops/bike_amenity.html.heex:6
 #: lib/dotcom_web/components/stops/elevator_amenity.html.heex:6
@@ -4671,7 +4672,7 @@ msgstr "No disponible"
 #: lib/dotcom_web/components/stops/accessibility_amenity.html.heex:69
 #, elixir-autogen, elixir-format
 msgid "Onboard ramps at the front door of each bus"
-msgstr "Rampas a bordo en la puerta principal de cada autobús"
+msgstr "Rampas a bordo en la puerta delantera de cada autobús"
 
 #: lib/dotcom_web/components/stops.ex:78
 #, elixir-autogen, elixir-format
@@ -4686,22 +4687,22 @@ msgstr "Portabicicletas al aire libre"
 #: lib/dotcom_web/components/stops/bike_amenity.html.heex:23
 #, elixir-autogen, elixir-format
 msgid "Outdoor bike racks are available"
-msgstr "Hay aparcabicicletas al aire libre disponibles"
+msgstr "Hay portabicicletas al aire libre disponibles"
 
 #: lib/dotcom_web/components/stops/parking_amenity.html.heex:42
 #, elixir-autogen, elixir-format
 msgid "Overnight"
-msgstr "Durante la noche"
+msgstr "Nocturno"
 
 #: lib/dotcom_web/components/stops/parking_amenity.html.heex:33
 #, elixir-autogen, elixir-format
 msgid "Parking Rates"
-msgstr "Tarifas de aparcamiento"
+msgstr "Tarifas de estacionamiento"
 
 #: lib/dotcom_web/components/stops/parking_amenity.html.heex:24
 #, elixir-autogen, elixir-format
 msgid "Parking at %{name}"
-msgstr "Aparcamiento en %{name}"
+msgstr "Estacionamiento en %{name}"
 
 #: lib/dotcom_web/components/stops/parking_amenity.html.heex:46
 #, elixir-autogen, elixir-format
@@ -4713,52 +4714,52 @@ msgstr "Métodos de pago"
 #: lib/dotcom_web/components/stops/escalator_amenity.html.heex:37
 #, elixir-autogen, elixir-format
 msgid "Plan an accessible trip"
-msgstr "Planifica un viaje accesible"
+msgstr "Planifique un viaje accesible"
 
 #: lib/dotcom_web/components/stops/accessibility_amenity.html.heex:53
 #, elixir-autogen, elixir-format
 msgid "Portable boarding lift"
-msgstr "Ascensor portátil de subida"
+msgstr "Plataforma elevadora portátil para abordar"
 
 #: lib/dotcom_web/components/stops/fare_amenity.html.heex:36
 #, elixir-autogen, elixir-format
 msgid "Purchase CharlieTickets"
-msgstr "Compra entradas para Charlie"
+msgstr "Compre CharlieTickets"
 
 #: lib/dotcom_web/components/stops/fare_amenity.html.heex:35
 #, elixir-autogen, elixir-format
 msgid "Purchase a CharlieCard or reload an existing one"
-msgstr "Compra una CharlieCard o recarga una existente"
+msgstr "Compre una CharlieCard o recargue una existente"
 
 #: lib/dotcom_web/components/stops/fare_amenity.html.heex:12
 #, elixir-autogen, elixir-format
 msgid "Purchase fares at fare vending machines."
-msgstr "Compra tarifas en las máquinas expendedoras de tarifas."
+msgstr "Pague su tarifa en las máquinas expendedoras de boletos."
 
 #: lib/dotcom_web/components/stops/fare_amenity.html.heex:13
 #, elixir-autogen, elixir-format
 msgid "Purchase fares at nearby retail sales locations."
-msgstr "Compra tarifas en los puntos de venta cercanos."
+msgstr "Pague su tarifa en puntos de venta minorista cercanos."
 
 #: lib/dotcom_web/components/stops/bike_amenity.html.heex:50
 #, elixir-autogen, elixir-format
 msgid "Register your CharlieCard for bike parking"
-msgstr "Regístrate tu CharlieCard para aparcamiento de bicicletas"
+msgstr "Registre su CharlieCard para el estacionamiento de bicicletas"
 
 #: lib/dotcom_web/components/stops/accessibility_amenity.html.heex:78
 #, elixir-autogen, elixir-format
 msgid "Report an accessibility issue"
-msgstr "Reporta un problema de accesibilidad"
+msgstr "Informe un problema de accesibilidad"
 
 #: lib/dotcom_web/components/stops/elevator_amenity.html.heex:38
 #, elixir-autogen, elixir-format
 msgid "Report an elevator issue"
-msgstr "Reporta un problema con el ascensor"
+msgstr "Informe un problema con el ascensor"
 
 #: lib/dotcom_web/components/stops/escalator_amenity.html.heex:38
 #, elixir-autogen, elixir-format
 msgid "Report an escalator issue"
-msgstr "Reporta un problema con la escalera mecánica"
+msgstr "Informe un problema con la escalera mecánica"
 
 #: lib/dotcom_web/components/stops/fare_amenity.html.heex:42
 #, elixir-autogen, elixir-format
@@ -4768,7 +4769,7 @@ msgstr "Samsung Pay"
 #: lib/dotcom_web/components/stops/bike_amenity.html.heex:19
 #, elixir-autogen, elixir-format
 msgid "Secured parking is available but requires Charlie Card registration in advance."
-msgstr "Hay aparcamiento asegurado, pero se requiere registro previo de la Charlie Card."
+msgstr "Hay estacionamiento seguro disponible, pero es necesario registrar la CharlieCard con anticipación."
 
 #: lib/dotcom_web/components/stops/accessibility_amenity.html.heex:36
 #, elixir-autogen, elixir-format
@@ -4783,7 +4784,7 @@ msgstr "Estado"
 #: lib/dotcom_web/components/stops/accessibility_amenity.html.heex:43
 #, elixir-autogen, elixir-format
 msgid "TTY Phone"
-msgstr "Teléfono TTY"
+msgstr "Línea de relé telefónico de texto (TTY)"
 
 #: lib/dotcom_web/components/stops/bike_amenity.html.heex:9
 #: lib/dotcom_web/components/stops/parking_amenity.html.heex:9
@@ -4794,7 +4795,7 @@ msgstr "Cerrado temporalmente"
 #: lib/dotcom_web/components/stops/accessibility_amenity.html.heex:60
 #, elixir-autogen, elixir-format
 msgid "There are no additional accessibility features, but buses are always accessible to board."
-msgstr "No hay funciones adicionales de accesibilidad, pero los autobuses siempre están accesibles para embarcar."
+msgstr "No hay funciones de accesibilidad adicionales, pero los autobuses siempre son accesibles para abordar."
 
 #: lib/dotcom_web/components/stops/accessibility_amenity.html.heex:21
 #, elixir-autogen, elixir-format
@@ -4804,7 +4805,7 @@ msgstr "Este %{place} no es accesible."
 #: lib/dotcom_web/components/stops/bike_amenity.html.heex:25
 #, elixir-autogen, elixir-format
 msgid "This station does not have bike storage."
-msgstr "Esta estación no dispone de almacén para bicicletas."
+msgstr "Esta estación no tiene estacionamiento para bicicletas."
 
 #: lib/dotcom_web/components/stops/elevator_amenity.html.heex:17
 #, elixir-autogen, elixir-format
@@ -4819,12 +4820,12 @@ msgstr "Esta estación no tiene escaleras mecánicas."
 #: lib/dotcom_web/components/stops/parking_amenity.html.heex:18
 #, elixir-autogen, elixir-format
 msgid "This station does not have parking."
-msgstr "Esta estación no tiene aparcamiento."
+msgstr "Esta estación no tiene estacionamiento."
 
 #: lib/dotcom_web/components/stops/fare_amenity.html.heex:50
 #, elixir-autogen, elixir-format
 msgid "This stop does not have fare vending machines, but you can purchase fares at a"
-msgstr "Esta parada no tiene máquinas expendedoras de tarifas, pero puedes comprar tarifas en un"
+msgstr "Esta parada no tiene máquinas expendedoras de boletos, pero puede pagar su tarifa en un"
 
 #: lib/dotcom_web/components/stops/fare_amenity.html.heex:23
 #, elixir-autogen, elixir-format
@@ -4839,67 +4840,67 @@ msgstr "Uso"
 #: lib/dotcom_web/components/stops/elevator_amenity.html.heex:18
 #, elixir-autogen, elixir-format
 msgid "View available elevators."
-msgstr "Consulta los ascensores disponibles."
+msgstr "Consulte los ascensores disponibles."
 
 #: lib/dotcom_web/components/stops/escalator_amenity.html.heex:18
 #, elixir-autogen, elixir-format
 msgid "View available escalators."
-msgstr "Consulta las escaleras mecánicas disponibles."
+msgstr "Consulte las escaleras mecánicas disponibles."
 
 #: lib/dotcom_web/components/stops/parking_amenity.html.heex:95
 #, elixir-autogen, elixir-format
 msgid "View more payment information"
-msgstr "Ver más información sobre pagos"
+msgstr "Ver más información sobre el pago"
 
 #: lib/dotcom_web/components/stops/parking_amenity.html.heex:20
 #, elixir-autogen, elixir-format
 msgid "View parking rates, facility information, and more."
-msgstr "Consulta tarifas de aparcamiento, información sobre las instalaciones y más."
+msgstr "Consulte las tarifas de estacionamiento, la información de las instalaciones y más."
 
 #: lib/dotcom_web/components/stops/parking_amenity.html.heex:76
 #, elixir-autogen, elixir-format
 msgid "Visit"
-msgstr "Visita"
+msgstr "Visite"
 
 #: lib/dotcom_web/components/stops/accessibility_amenity.html.heex:104
 #, elixir-autogen, elixir-format
 msgid "Visit the Mobility Center"
-msgstr "Visita el Centro de Movilidad"
+msgstr "Visite el Centro de movilidad"
 
 #: lib/dotcom_web/components/stops.ex:81
 #, elixir-autogen, elixir-format
 msgid "Working"
-msgstr "Funcionamiento"
+msgstr "En funcionamiento"
 
 #: lib/dotcom_web/components/stops/fare_amenity.html.heex:38
 #, elixir-autogen, elixir-format
 msgid "You can pay for your fare with"
-msgstr "Puedes pagar tu billete con"
+msgstr "Puede pagar la tarifa con"
 
 #: lib/dotcom_web/components/stops/parking_amenity.html.heex:69
 #, elixir-autogen, elixir-format
 msgid "accessible spots"
-msgstr "Lugares accesibles"
+msgstr "lugares accesibles"
 
 #: lib/dotcom_web/components/stops/parking_amenity.html.heex:51
 #, elixir-autogen, elixir-format
 msgid "location"
-msgstr "Ubicación"
+msgstr "ubicación"
 
 #: lib/dotcom_web/components/stops/fare_amenity.html.heex:54
 #, elixir-autogen, elixir-format
 msgid "nearby retail location"
-msgstr "Ubicación comercial cercana"
+msgstr "punto de venta cercano"
 
 #: lib/dotcom_web/components/stops/fare_amenity.html.heex:56
 #, elixir-autogen, elixir-format
 msgid "or pay with cash on any bus"
-msgstr "O pagar en efectivo en cualquier autobús"
+msgstr "o pagar en efectivo en cualquier autobús"
 
 #: lib/dotcom_web/components/stops/bike_amenity.html.heex:42
 #, elixir-autogen, elixir-format
 msgid "registration in advance"
-msgstr "Registro con antelación"
+msgstr "registro con anticipación"
 
 #: lib/dotcom_web/components/stops/bike_amenity.html.heex:40
 #, elixir-autogen, elixir-format
@@ -4909,17 +4910,17 @@ msgstr "requiere"
 #: lib/dotcom_web/views/stop_view.ex:63
 #, elixir-autogen, elixir-format
 msgid "stop"
-msgstr "¡Para"
+msgstr "parada"
 
 #: lib/dotcom_web/components/stops/parking_amenity.html.heex:66
 #, elixir-autogen, elixir-format
 msgid "total parking spots"
-msgstr "Total de plazas de aparcamiento"
+msgstr "total de espacios de estacionamiento"
 
 #: lib/dotcom_web/components/stops/parking_amenity.html.heex:78
 #, elixir-autogen, elixir-format
 msgid "website"
-msgstr "Sitio web"
+msgstr "sitio web"
 
 #: lib/dotcom/service_patterns.ex:215
 #, elixir-autogen, elixir-format
@@ -4929,18 +4930,18 @@ msgstr "%{rating} Trabajo planificado"
 #: lib/dotcom/service_patterns.ex:234
 #, elixir-autogen, elixir-format
 msgid "%{rating} Schedules, ends %{date}"
-msgstr "%{rating} Horarios, termina %{date}"
+msgstr "Horarios de %{rating}, termina el %{date}"
 
 #: lib/dotcom/service_patterns.ex:239
 #: lib/dotcom/service_patterns.ex:249
 #, elixir-autogen, elixir-format
 msgid "%{rating} Schedules, starts %{date}"
-msgstr "%{rating} Horarios, empiezas %{date}"
+msgstr "Horarios de %{rating}, comienza el %{date}"
 
 #: lib/dotcom_web/live/upcoming_departures_live.ex:541
 #, elixir-autogen, elixir-format
 msgid "Approaching"
-msgstr "Acercándose"
+msgstr "Próximo a llegar"
 
 #: lib/dotcom_web/live/upcoming_departures_live.ex:718
 #, elixir-autogen, elixir-format
@@ -4950,12 +4951,12 @@ msgstr "Llegando"
 #: lib/dotcom_web/live/upcoming_departures_live.ex:719
 #, elixir-autogen, elixir-format
 msgid "Boarding"
-msgstr "Internado"
+msgstr "Abordaje"
 
 #: lib/dotcom_web/components/system_status/status_row_heading.ex:226
 #, elixir-autogen, elixir-format
 msgid "Both Directions"
-msgstr "Ambas direcciones"
+msgstr "Ambos sentidos"
 
 #: lib/dotcom_web/live/upcoming_departures_live.ex:775
 #, elixir-autogen, elixir-format
@@ -4965,7 +4966,7 @@ msgstr "Cancelado"
 #: lib/dotcom_web/live/schedule_finder_live.ex:408
 #, elixir-autogen, elixir-format
 msgid "Choose a schedule type from the available options"
-msgstr "Elige un tipo de horario entre las opciones disponibles"
+msgstr "Seleccione un tipo de horario entre las opciones disponibles"
 
 #: lib/holiday/repo.ex:78
 #, elixir-autogen, elixir-format
@@ -4980,27 +4981,27 @@ msgstr "Día de Colón"
 #: lib/dotcom_web/live/upcoming_departures_live.ex:584
 #, elixir-autogen, elixir-format
 msgid "Crowded"
-msgstr "Abarrotado"
+msgstr "Concurrido"
 
 #: lib/dotcom_web/live/schedule_finder_live.ex:129
 #, elixir-autogen, elixir-format
 msgid "Daily Schedules"
-msgstr "Calendarios diarios"
+msgstr "Horarios diarios"
 
 #: lib/dotcom_web/live/upcoming_departures_live.ex:544
 #, elixir-autogen, elixir-format
 msgid "Finishing another trip"
-msgstr "Terminando otro viaje"
+msgstr "Finalizando otro viaje"
 
 #: lib/dotcom_web/live/schedule_finder_live.ex:474
 #, elixir-autogen, elixir-format
 msgid "First %{vehicle}"
-msgstr "Primera %{vehicle}"
+msgstr "Primer %{vehicle}"
 
 #: lib/dotcom/service_patterns.ex:209
 #, elixir-autogen, elixir-format
 msgid "Holiday Schedules"
-msgstr "Horarios de festivos"
+msgstr "Horarios de días festivos"
 
 #: lib/holiday/repo.ex:73
 #, elixir-autogen, elixir-format
@@ -5010,7 +5011,7 @@ msgstr "Día de la Independencia"
 #: lib/holiday/repo.ex:72
 #, elixir-autogen, elixir-format
 msgid "Juneteenth Independence Day"
-msgstr "Día de la Independencia del Juneteenth"
+msgstr "Día de la Independencia de Juneteenth"
 
 #: lib/holiday/repo.ex:74
 #, elixir-autogen, elixir-format
@@ -5020,7 +5021,7 @@ msgstr "Día del Trabajo"
 #: lib/dotcom_web/live/schedule_finder_live.ex:480
 #, elixir-autogen, elixir-format
 msgid "Last %{vehicle}"
-msgstr "El último %{vehicle}"
+msgstr "Último %{vehicle}"
 
 #: lib/dotcom_web/live/schedule_finder_live.ex:543
 #, elixir-autogen, elixir-format
@@ -5030,17 +5031,17 @@ msgstr "Cargando llegadas..."
 #: lib/dotcom_web/live/schedule_finder_live.ex:138
 #, elixir-autogen, elixir-format
 msgid "Loading schedules for selected service"
-msgstr "Horarios de carga para servicios seleccionados"
+msgstr "Cargando los horarios para el servicio seleccionado"
 
 #: lib/holiday/repo.ex:68
 #, elixir-autogen, elixir-format
 msgid "Martin Luther King, Jr. Day"
-msgstr "Día de Martin Luther King, Jr."
+msgstr "Día de Martin Luther King Jr."
 
 #: lib/holiday/repo.ex:71
 #, elixir-autogen, elixir-format
 msgid "Memorial Day"
-msgstr "Día de los caídos"
+msgstr "Día de los Caídos"
 
 #: lib/holiday/repo.ex:67
 #, elixir-autogen, elixir-format
@@ -5056,7 +5057,7 @@ msgstr "Hoy no hay servicio"
 #: lib/dotcom_web/live/upcoming_departures_live.ex:582
 #, elixir-autogen, elixir-format
 msgid "Not crowded"
-msgstr "No está lleno"
+msgstr "Poco concurrido"
 
 #: lib/holiday/repo.ex:42
 #, elixir-autogen, elixir-format
@@ -5071,7 +5072,7 @@ msgstr "A tiempo"
 #: lib/dotcom/service_patterns.ex:256
 #, elixir-autogen, elixir-format
 msgid "Other Schedules"
-msgstr "Otros calendarios"
+msgstr "Otros horarios"
 
 #: lib/holiday/repo.ex:70
 #, elixir-autogen, elixir-format
@@ -5081,7 +5082,7 @@ msgstr "Día de los Patriotas"
 #: lib/dotcom_web/live/upcoming_departures_live.ex:273
 #, elixir-autogen, elixir-format
 msgid "Predicted departure times aren’t available yet, but they’ll appear here before the scheduled first trip."
-msgstr "Los horarios previstos de salida aún no están disponibles, pero aparecerán aquí antes del primer viaje programado."
+msgstr "Las horas de salida previstas aún no están disponibles, pero aparecerán aquí antes del primer viaje programado."
 
 #: lib/dotcom_web/live/schedule_finder_live.ex:587
 #, elixir-autogen, elixir-format
@@ -5092,28 +5093,28 @@ msgstr "Ruta %{route}"
 #: lib/dotcom_web/live/upcoming_departures_live.ex:774
 #, elixir-autogen, elixir-format
 msgid "Scheduled"
-msgstr "Programados"
+msgstr "Programado"
 
 #: lib/dotcom_web/live/schedule_finder_live.ex:525
 #, elixir-autogen, elixir-format
 msgid "School days only"
-msgstr "Solo días escolares"
+msgstr "Solo en días escolares"
 
 #: lib/dotcom_web/live/upcoming_departures_live.ex:853
 #, elixir-autogen, elixir-format
 msgid "Show"
-msgstr "Programa"
+msgstr "Mostrar"
 
 #: lib/dotcom_web/components/trip_planner/transit_leg.ex:203
 #: lib/dotcom_web/live/upcoming_departures_live.ex:620
 #, elixir-autogen, elixir-format
 msgid "Skipped"
-msgstr "Omitido"
+msgstr "Omitida"
 
 #: lib/dotcom_web/live/upcoming_departures_live.ex:583
 #, elixir-autogen, elixir-format
 msgid "Some crowding"
-msgstr "Algo de hacinamiento"
+msgstr "Algo concurrido"
 
 #: lib/dotcom_web/components/system_status/commuter_rail_route_status.ex:82
 #: lib/dotcom_web/components/system_status/commuter_rail_status.ex:192
@@ -5121,13 +5122,13 @@ msgstr "Algo de hacinamiento"
 #: lib/dotcom_web/live/upcoming_departures_live.ex:776
 #, elixir-autogen, elixir-format
 msgid "Stop Skipped"
-msgstr "Parada saltada"
+msgstr "Parada omitida"
 
 #: lib/dotcom_web/components/system_status/commuter_rail_status.ex:197
 #: lib/dotcom_web/components/system_status/status_row_heading.ex:157
 #, elixir-autogen, elixir-format
 msgid "Stops Skipped"
-msgstr "Paradas saltadas"
+msgstr "Paradas omitidas"
 
 #: lib/holiday/repo.ex:77
 #, elixir-autogen, elixir-format
@@ -5137,27 +5138,27 @@ msgstr "Día de Acción de Gracias"
 #: lib/dotcom_web/live/schedule_finder_live.ex:592
 #, elixir-autogen, elixir-format
 msgid "There is currently no scheduled %{route_name}."
-msgstr "Actualmente no hay %{route_name}programadas."
+msgstr "Actualmente no hay ningún %{route_name} programado."
 
 #: lib/dotcom_web/live/schedule_finder_live.ex:594
 #, elixir-autogen, elixir-format
 msgid "There is no scheduled %{route} service at %{stop} for this time period."
-msgstr "No hay servicio de %{route} programado en %{stop} durante este periodo."
+msgstr "No hay servicio programado de %{route} en %{stop} durante este período."
 
 #: lib/dotcom_web/live/schedule_finder_live.ex:547
 #, elixir-autogen, elixir-format
 msgid "There was a problem loading arrivals"
-msgstr "Hubo un problema para cargar las llegadas"
+msgstr "Hubo un problema al cargar las llegadas"
 
 #: lib/dotcom_web/live/schedule_finder_live.ex:143
 #, elixir-autogen, elixir-format
 msgid "There was a problem loading schedules"
-msgstr "Hubo un problema con los horarios de carga"
+msgstr "Hubo un problema al cargar los horarios"
 
 #: lib/dotcom/schedule_finder.ex:225
 #, elixir-autogen, elixir-format
 msgid "Track TBA"
-msgstr "Canción por anunciar"
+msgstr "Vía por anunciar"
 
 #: lib/dotcom_web/live/schedule_finder_live.ex:531
 #, elixir-autogen, elixir-format
@@ -5182,27 +5183,27 @@ msgstr "Día de los Veteranos"
 #: lib/holiday/repo.ex:69
 #, elixir-autogen, elixir-format
 msgid "Washington’s Birthday"
-msgstr "El cumpleaños de Washington"
+msgstr "Día del natalicio de Washington"
 
 #: lib/dotcom_web/views/schedule_view.ex:415
 #, elixir-autogen, elixir-format
 msgid " Additional service between Boston, Hingham, and Hull is available via the %{link}"
-msgstr " Hay servicio adicional entre Boston, Hingham y Hull disponible a través de la %{link}"
+msgstr " Hay servicio adicional entre Boston, Hingham y Hull disponible a través de %{link}"
 
 #: lib/dotcom_web/views/schedule_view.ex:438
 #, elixir-autogen, elixir-format
 msgid " Service continues later in the day in the opposite direction. %{link}"
-msgstr " El servicio continúa más tarde en dirección contraria. %{link}"
+msgstr " El servicio continúa más tarde durante el día en la dirección opuesta. %{link}"
 
 #: lib/dotcom_web/views/schedule_view.ex:460
 #, elixir-autogen, elixir-format
 msgid " Service is available earlier in the day in the opposite direction. %{link}"
-msgstr " El servicio está disponible más temprano en la dirección contraria. %{link}"
+msgstr " Hay servicio disponible más temprano durante el día en la dirección opuesta. %{link}"
 
 #: lib/dotcom_web/components/system_status/commuter_rail_upcoming_changes.ex:57
 #, elixir-autogen, elixir-format
 msgid "%{count} later %{change_text}"
-msgstr "%{count} más adelante %{change_text}"
+msgstr "%{count} más tarde %{change_text}"
 
 #: lib/dotcom_web/live/upcoming_departures_live.ex:845
 #, elixir-autogen, elixir-format
@@ -5214,23 +5215,23 @@ msgstr[1] "%{count} viajes más tarde hoy"
 #: lib/dotcom_web/templates/event/_add_button.html.heex:3
 #, elixir-autogen, elixir-format
 msgid "Add %{title} to calendar"
-msgstr "Añadir %{title} al calendario"
+msgstr "Agregar %{title} al calendario"
 
 #: lib/dotcom_web/live/world_cup_timetable_live.html.heex:131
 #, elixir-autogen, elixir-format
 msgid "All Boston Stadium Train tickets include a return trip after the match. Trains will start leaving Foxboro Station 30 minutes after the final whistle. Return trains will leave the stadium roughly every 15 minutes until all trains have departed."
-msgstr "Todas las entradas para el tren del Boston Stadium incluyen un viaje de regreso tras el partido. Los trenes comenzarán a salir de la estación Foxboro 30"
-" minutos después del pitido final. Los trenes de regreso saldrán del estadio aproximadamente cada 15 minutos hasta que todos los trenes hayan salido."
+msgstr "Todos los boletos de tren a Boston Stadium incluyen un viaje de regreso después del partido. Los trenes comenzarán a salir de la estación Foxboro 30 minutos"
+" después del silbido final. Los trenes de regreso saldrán del estadio aproximadamente cada 15 minutos hasta que hayan salido todos los trenes."
 
 #: lib/dotcom_web/live/world_cup_timetable_live.html.heex:133
 #, elixir-autogen, elixir-format
 msgid "Bag Policy & Prohibited Items"
-msgstr "Política de bolsas y artículos prohibidos"
+msgstr "Política de bolsos y artículos prohibidos"
 
 #: lib/dotcom_web/live/world_cup_timetable_live.html.heex:127
 #, elixir-autogen, elixir-format
 msgid "Be at South Station at the time shown for your boarding group. Your boarding group is on your Boston Stadium Train ticket."
-msgstr "Estate en la Estación Sur a la hora indicada para tu grupo de abordaje. Tu grupo de embarque está en tu billete para el tren del estadio de Boston."
+msgstr "Esté en South Station a la hora indicada para su grupo de embarque. El grupo de embarque aparece en el boleto de tren para Boston Stadium."
 
 #: lib/dotcom_web/live/world_cup_timetable_live.ex:26
 #: lib/dotcom_web/live/world_cup_timetable_live.ex:40
@@ -5241,7 +5242,7 @@ msgstr "Estate en la Estación Sur a la hora indicada para tu grupo de abordaje.
 #: lib/dotcom_web/live/world_cup_timetable_live.ex:110
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Boarding Group A"
-msgstr "Grupo de Abordaje A"
+msgstr "Grupo de embarque A"
 
 #: lib/dotcom_web/live/world_cup_timetable_live.ex:27
 #: lib/dotcom_web/live/world_cup_timetable_live.ex:41
@@ -5252,7 +5253,7 @@ msgstr "Grupo de Abordaje A"
 #: lib/dotcom_web/live/world_cup_timetable_live.ex:111
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Boarding Group B"
-msgstr "Grupo de Abordaje B"
+msgstr "Grupo de embarque B"
 
 #: lib/dotcom_web/live/world_cup_timetable_live.ex:28
 #: lib/dotcom_web/live/world_cup_timetable_live.ex:42
@@ -5263,7 +5264,7 @@ msgstr "Grupo de Abordaje B"
 #: lib/dotcom_web/live/world_cup_timetable_live.ex:112
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Boarding Group C"
-msgstr "Grupo de Abordaje C"
+msgstr "Grupo de embarque C"
 
 #: lib/dotcom_web/live/world_cup_timetable_live.ex:29
 #: lib/dotcom_web/live/world_cup_timetable_live.ex:43
@@ -5274,7 +5275,7 @@ msgstr "Grupo de Abordaje C"
 #: lib/dotcom_web/live/world_cup_timetable_live.ex:113
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Boarding Group D"
-msgstr "Grupo de Abordaje D"
+msgstr "Grupo de embarque D"
 
 #: lib/dotcom_web/live/world_cup_timetable_live.ex:30
 #: lib/dotcom_web/live/world_cup_timetable_live.ex:44
@@ -5285,28 +5286,28 @@ msgstr "Grupo de Abordaje D"
 #: lib/dotcom_web/live/world_cup_timetable_live.ex:114
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Boarding Group E"
-msgstr "Grupo de Embarque E"
+msgstr "Grupo de embarque E"
 
 #: lib/dotcom_web/live/world_cup_timetable_live.html.heex:76
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Boarding Groups"
-msgstr "Grupos de internado"
+msgstr "Grupos de embarque"
 
 #: lib/dotcom_web/live/world_cup_timetable_live.html.heex:113
 #, elixir-autogen, elixir-format
 msgid "Boston Stadium Train Ticket Required"
-msgstr "Se requiere entrada para el tren del Boston Stadium"
+msgstr "Se requiere boleto de tren para Boston Stadium"
 
 #: lib/dotcom_web/live/world_cup_timetable_live.html.heex:115
 #, elixir-autogen, elixir-format
 msgid "Boston Stadium Train tickets must be purchased in advance on the mTicket app. For more information, read our %{world_cup_link}"
-msgstr "Las entradas para el tren del Boston Stadium deben comprarse con antelación en la aplicación mTicket. Para más información, lee nuestro %{world_cup_link}"
+msgstr "Los boletos de tren a Boston Stadium deben comprarse con anticipación en la aplicación mTicket. Para obtener más información, lea nuestra %{world_cup_link}"
 
 #: lib/dotcom_web/hooks/breadcrumbs.ex:25
 #: lib/dotcom_web/views/page_view.ex:202
 #, elixir-autogen, elixir-format
 msgid "Boston Stadium Trains"
-msgstr "Trenes del Estadio de Boston"
+msgstr "Trenes a Boston Stadium"
 
 #: lib/dotcom/upcoming_departures/processor.ex:219
 #, elixir-autogen, elixir-format
@@ -5326,7 +5327,7 @@ msgstr "Registro en South Station"
 #: lib/dotcom_web/views/layout_view.ex:247
 #, elixir-autogen, elixir-format
 msgid "Choose Your Language"
-msgstr "Elige tu idioma"
+msgstr "Elija el idioma"
 
 #: lib/dotcom_web/components/system_status/commuter_rail_route_status.ex:23
 #, elixir-autogen, elixir-format, fuzzy
@@ -5341,17 +5342,17 @@ msgstr "Salidas"
 #: lib/dotcom_web/live/world_cup_timetable_live.html.heex:89
 #, elixir-autogen, elixir-format
 msgid "Estimated Arrival at Foxboro Station"
-msgstr "Llegada estimada a la estación de Foxboro"
+msgstr "Llegada estimada a la estación Foxboro"
 
 #: lib/dotcom_web/live/world_cup_timetable_live.html.heex:18
 #, elixir-autogen, elixir-format
 msgid "For all information about World Cup train service, read our %{world_cup_link}"
-msgstr "Para toda la información sobre el servicio de trenes en la Copa del Mundo, lee nuestro %{world_cup_link}"
+msgstr "Para obtener toda la información sobre el servicio de trenes para la Copa Mundial, consulte nuestra %{world_cup_link}"
 
 #: lib/dotcom_web/components/components.ex:372
 #, elixir-autogen, elixir-format
 msgid "Going to a World Cup match at Boston Stadium?"
-msgstr "¿Vas a un partido de la Copa del Mundo en el Boston Stadium?"
+msgstr "¿Asistirá a un partido de la Copa Mundial en Boston Stadium?"
 
 #: lib/dotcom_web/live/world_cup_timetable_live.html.heex:82
 #, elixir-autogen, elixir-format
@@ -5366,7 +5367,7 @@ msgstr "Harbor Loop Ferry"
 #: lib/dotcom_web/views/schedule_view.ex:419
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Hingham/Hull ferry"
-msgstr "Ferry Hingham/Hull"
+msgstr "Hingham/Hull Ferry"
 
 #: lib/dotcom_web/live/world_cup_timetable_live.html.heex:112
 #, elixir-autogen, elixir-format
@@ -5376,7 +5377,7 @@ msgstr "Información importante"
 #: lib/dotcom_web/live/world_cup_timetable_live.html.heex:125
 #, elixir-autogen, elixir-format
 msgid "Know Your Boarding Group"
-msgstr "Conoce tu grupo de abordaje"
+msgstr "Conozca su grupo de embarque"
 
 #: lib/dotcom_web/templates/layout/_footer.html.heex:105
 #: lib/dotcom_web/views/layout_view.ex:243
@@ -5387,22 +5388,22 @@ msgstr "Idiomas"
 #: lib/dotcom_web/live/upcoming_departures_live.ex:382
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Last"
-msgstr "última"
+msgstr "Último"
 
 #: lib/dotcom_web/templates/fare/retail_sales_locations.html.heex:71
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Learn more about CharlieCard"
-msgstr "Más información sobre CharlieCard"
+msgstr "Obtenga más información sobre la CharlieCard"
 
 #: lib/dotcom_web/live/upcoming_departures_live.ex:423
 #, elixir-autogen, elixir-format
 msgid "Loading trip details"
-msgstr "Detalles del viaje de carga"
+msgstr "Cargando los detalles del viaje"
 
 #: lib/dotcom_web/live/upcoming_departures_live.ex:66
 #, elixir-autogen, elixir-format
 msgid "Loading upcoming departures"
-msgstr "Cargando salidas próximas"
+msgstr "Cargando las próximas salidas"
 
 #: lib/dotcom_web/live/upcoming_departures_live.ex:543
 #, elixir-autogen, elixir-format, fuzzy
@@ -5412,8 +5413,8 @@ msgstr "Ubicación no disponible"
 #: lib/dotcom_web/templates/fare/retail_sales_locations.html.heex:6
 #, elixir-autogen, elixir-format, fuzzy
 msgid "MBTA riders can purchase CharlieTickets and reload and purchase %{charlie_card} for the bus, subway, Commuter Rail, and ferry in retailers throughout the Greater Boston and Providence areas."
-msgstr "Los pasajeros de la MBTA pueden comprar CharlieTickets y recargar y adquirir %{charlie_card} para el autobús, metro, tren de cercanías y ferry en comercios"
-" de toda la zona metropolitana de Boston y Providence."
+msgstr "Los pasajeros de la MBTA pueden comprar CharlieTickets, así como comprar y recargar la %{charlie_card} para el autobús, el subterráneo, el Commuter Rail"
+" y el ferry en comercios de las áreas del Gran Boston y Providence."
 
 #: lib/dotcom_web/live/world_cup_timetable_live.ex:36
 #, elixir-autogen, elixir-format
@@ -5453,7 +5454,7 @@ msgstr "Partido 97"
 #: lib/dotcom_web/live/world_cup_timetable_live.html.heex:121
 #, elixir-autogen, elixir-format
 msgid "Match Ticket Required "
-msgstr "Requiere entrada para el partido "
+msgstr "Se requiere un boleto para el partido "
 
 #: lib/dotcom_web/live/upcoming_departures_live.ex:540
 #, elixir-autogen, elixir-format, fuzzy
@@ -5463,7 +5464,7 @@ msgstr "Próxima parada"
 #: lib/dotcom_web/components/system_status/commuter_rail_upcoming_changes.ex:71
 #, elixir-autogen, elixir-format
 msgid "No changes posted for the next 7 days"
-msgstr "No se han publicado cambios durante los próximos 7 días"
+msgstr "No hay cambios publicados para los próximos 7 días"
 
 #: lib/alerts/alert.ex:239
 #, elixir-autogen, elixir-format, fuzzy
@@ -5478,7 +5479,7 @@ msgstr "Ahora en"
 #: lib/dotcom_web/live/world_cup_timetable_live.html.heex:135
 #, elixir-autogen, elixir-format
 msgid "Only wallets or small clear bags are permitted. Prohibited items must be discarded before boarding."
-msgstr "Solo se permiten carteras o bolsas transparentes pequeñas. Los objetos prohibidos deben descartarse antes de embarcar."
+msgstr "Solo se permiten billeteras o bolsos pequeños transparentes. Los artículos prohibidos deben desecharse antes de abordar."
 
 #: lib/dotcom_web/live/world_cup_timetable_live.ex:108
 #, elixir-autogen, elixir-format
@@ -5488,32 +5489,32 @@ msgstr "Cuartos de final"
 #: lib/dotcom_web/components/components.ex:375
 #, elixir-autogen, elixir-format
 msgid "Read our %{world_cup_link}"
-msgstr "Lee nuestro %{world_cup_link}"
+msgstr "Lea nuestra %{world_cup_link}"
 
 #: lib/dotcom_web/live/world_cup_timetable_live.html.heex:129
 #, elixir-autogen, elixir-format
 msgid "Return Trip Included"
-msgstr "Viaje de ida y vuelta incluido"
+msgstr "Viaje de regreso incluido"
 
 #: lib/dotcom_web/live/world_cup_timetable_live.html.heex:123
 #, elixir-autogen, elixir-format
 msgid "Riders without match tickets will not be permitted to board Boston Stadium Trains."
-msgstr "No se permitirá a los pasajeros sin entrada para el partido subir a Boston Stadium Trains."
+msgstr "A los pasajeros que no tengan boletos para el partido no se les permitirá abordar los trenes al Boston Stadium."
 
 #: lib/dotcom_web/live/world_cup_timetable_live.ex:94
 #, elixir-autogen, elixir-format
 msgid "Round of 32"
-msgstr "Octavos de final"
+msgstr "Dieciseisavos de final"
 
 #: lib/dotcom_web/live/upcoming_departures_live.ex:823
 #, elixir-autogen, elixir-format
 msgid "Scheduled service continues until %{end_of_service}"
-msgstr "El servicio regular continúa hasta %{end_of_service}"
+msgstr "El servicio programado continúa hasta la(s) %{end_of_service}"
 
 #: lib/dotcom_web/live/upcoming_departures_live.ex:538
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Scheduled to depart"
-msgstr "Previsto para partir"
+msgstr "Programado para salir"
 
 #: lib/dotcom_web/templates/mode/_grid_buttons_ferry.html.heex:18
 #, elixir-autogen, elixir-format
@@ -5528,23 +5529,22 @@ msgstr "Servicio estacional"
 #: lib/dotcom_web/live/world_cup_timetable_live.html.heex:136
 #, elixir-autogen, elixir-format
 msgid "See what you can bring on Boston Stadium Trains"
-msgstr "Descubre qué puedes traer en Boston Stadium Trains"
+msgstr "Consulte qué puede llevar en los trenes al Boston Stadium"
 
 #: lib/dotcom_web/components/components.ex:427
 #, elixir-autogen, elixir-format
 msgid "Service changes are in effect June 6 – July 12. Check each day of your line’s %{timetable_link} for the most up-to-date schedule."
-msgstr "Los cambios en el servicio están en vigor del 6 de junio al 12 de julio. Consulta cada día de tu %{timetable_link} de línea para encontrar el horario más"
-" actualizado."
+msgstr "Los cambios de servicio estarán vigentes del 6 de junio al 12 de julio. Consulte cada día el %{timetable_link} de su línea para ver el horario más actualizado."
 
 #: lib/dotcom_web/live/upcoming_departures_live.ex:280
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Service ended"
-msgstr "Finalización del servicio"
+msgstr "Servicio finalizado"
 
 #: lib/dotcom_web/live/world_cup_timetable_live.html.heex:12
 #, elixir-autogen, elixir-format
 msgid "Service to the World Cup"
-msgstr "Servicio en la Copa del Mundo"
+msgstr "Servicio para la Copa Mundial"
 
 #: lib/dotcom_web/live/upcoming_departures_live.ex:484
 #, elixir-autogen, elixir-format
@@ -5559,22 +5559,22 @@ msgstr "Mostrar más paradas"
 #: lib/fares/format.ex:18
 #, elixir-autogen, elixir-format
 msgid "Special ticket required"
-msgstr "Se requiere entrada especial"
+msgstr "Se requiere un boleto especial"
 
 #: lib/dotcom_web/components/components.ex:398
 #, elixir-autogen, elixir-format
 msgid "Taking the train to a World Cup match?"
-msgstr "¿Vas en tren a un partido de la Copa del Mundo?"
+msgstr "¿Viajará en tren a un partido de la Copa Mundial?"
 
 #: lib/dotcom_web/components/stops/accessibility_amenity.html.heex:12
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Temporary Issue"
-msgstr "Descendencia temporal"
+msgstr "Problema temporal"
 
 #: lib/dotcom_web/components/stops/parking_amenity.html.heex:11
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Temporary issue"
-msgstr "Descendencia temporal"
+msgstr "Problema temporal"
 
 #: lib/dotcom_web/live/upcoming_departures_live.ex:292
 #, elixir-autogen, elixir-format
@@ -5589,28 +5589,28 @@ msgstr "Actualmente no hay salidas en tiempo real disponibles. Las salidas progr
 #: lib/dotcom_web/live/upcoming_departures_live.ex:427
 #, elixir-autogen, elixir-format, fuzzy
 msgid "There was a problem loading trip details"
-msgstr "Hubo un problema para cargar los detalles del viaje"
+msgstr "Hubo un problema al cargar los detalles del viaje"
 
 #: lib/dotcom_web/live/upcoming_departures_live.ex:59
 #: lib/dotcom_web/live/upcoming_departures_live.ex:71
 #, elixir-autogen, elixir-format, fuzzy
 msgid "There was a problem loading upcoming departures"
-msgstr "Hubo un problema al cargar las salidas próximas"
+msgstr "Hubo un problema al cargar las próximas salidas"
 
 #: lib/dotcom_web/components/components.ex:486
 #, elixir-autogen, elixir-format
 msgid "Track your %{route_type_text} trip live with the <strong>MBTA Go</strong> app"
-msgstr "Sigue tu viaje de %{route_type_text} en directo con la app <strong>MBTA Go</strong>"
+msgstr "Siga su viaje de %{route_type_text} en tiempo real con la aplicación <strong>MBTA Go</strong>"
 
 #: lib/dotcom_web/components/components.ex:401
 #, elixir-autogen, elixir-format
 msgid "View %{timetable_link} for departure information."
-msgstr "Consulta %{timetable_link} para información sobre las salidas."
+msgstr "Consulte %{timetable_link} para obtener información sobre las salidas."
 
 #: lib/dotcom_web/templates/cms/paragraph/_person.html.heex:11
 #, elixir-autogen, elixir-format
 msgid "View Bio for %{name}"
-msgstr "Ver biografía para %{name}"
+msgstr "Ver la biografía de %{name}"
 
 #: lib/dotcom_web/live/world_cup_timetable_live.html.heex:43
 #, elixir-autogen, elixir-format, fuzzy
@@ -5620,28 +5620,28 @@ msgstr "Ver todos los partidos"
 #: lib/dotcom_web/views/schedule_view.ex:442
 #, elixir-autogen, elixir-format
 msgid "View evening timetable"
-msgstr "Consulta el horario nocturno"
+msgstr "Ver el horario de la noche"
 
 #: lib/dotcom_web/views/schedule_view.ex:464
 #, elixir-autogen, elixir-format
 msgid "View morning timetable"
-msgstr "Ver horario matutino"
+msgstr "Ver horario de la mañana"
 
 #: lib/dotcom_web/live/upcoming_departures_live.ex:539
 #, elixir-autogen, elixir-format
 msgid "Waiting to depart"
-msgstr "Esperando para partir"
+msgstr "Esperando para salir"
 
 #: lib/dotcom_web/live/world_cup_timetable_live.html.heex:117
 #: lib/dotcom_web/views/layout_view.ex:100
 #, elixir-autogen, elixir-format
 msgid "World Cup Guide"
-msgstr "Guía de la Copa del Mundo"
+msgstr "Guía de la Copa Mundial"
 
 #: lib/dotcom_web/live/world_cup_timetable_live.html.heex:31
 #, elixir-autogen, elixir-format
 msgid "World Cup Matches"
-msgstr "Partidos de la Copa del Mundo"
+msgstr "Partidos de la Copa Mundial"
 
 #: lib/dotcom_web/templates/mode/_grid_buttons_ferry.html.heex:1
 #, elixir-autogen, elixir-format
@@ -5651,9 +5651,9 @@ msgstr "Todo el año"
 #: lib/dotcom_web/components/components.ex:424
 #, elixir-autogen, elixir-format
 msgid "Your Commuter Rail trip will be affected by the World Cup."
-msgstr "Tu viaje en tren de cercanías se verá afectado por la Copa del Mundo."
+msgstr "El viaje en Commuter Rail se verá afectado por la Copa Mundial."
 
 #: lib/dotcom_web/live/schedule_finder_live.ex:484
 #, elixir-autogen, elixir-format
 msgid "the next morning"
-msgstr "a la mañana siguiente"
+msgstr "la mañana siguiente"
