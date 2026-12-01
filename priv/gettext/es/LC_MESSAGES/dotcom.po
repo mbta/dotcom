@@ -3890,7 +3890,7 @@ msgstr "Mostrar"
 #: lib/dotcom_web/live/schedule_finder_live.ex
 #, elixir-autogen, elixir-format
 msgid "Show %{n} more dates"
-msgstr ""
+msgstr "Mostrar otras %{n} fechas"
 
 #: lib/dotcom_web/components/trip_planner/transit_leg.ex
 #, elixir-autogen, elixir-format
@@ -3905,7 +3905,7 @@ msgstr "Mostrar más"
 #: lib/dotcom_web/live/schedule_finder_live.ex
 #, elixir-autogen, elixir-format
 msgid "Show fewer dates"
-msgstr ""
+msgstr "Mostrar menos fechas"
 
 #: lib/dotcom_web/live/upcoming_departures_live.ex
 #, elixir-autogen, elixir-format
@@ -5534,12 +5534,12 @@ msgstr "con %{mticket}, %{paper_ferry}, %{contactless} o efectivo"
 #: lib/dotcom_web/components/fare_card.ex
 #, elixir-autogen, elixir-format
 msgid "with CharlieTicket or mTicket App"
-msgstr ""
+msgstr "con un CharlieTicket o la aplicación mTicket"
 
 #: lib/dotcom_web/components/fare_card.ex
 #, elixir-autogen, elixir-format
 msgid "with mTicket App, paper ferry ticket, contactless payment, or cash"
-msgstr ""
+msgstr "con la aplicación mTicket, un boleto de ferry de papel, pago sin contacto o efectivo"
 
 #: lib/dotcom_web/components/fare_card.ex
 #, elixir-autogen, elixir-format
