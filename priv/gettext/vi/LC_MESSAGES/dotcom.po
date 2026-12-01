@@ -4388,7 +4388,7 @@ msgstr "Hiện không có %{alert_type}"
 #: lib/dotcom_web/templates/alert/show.html.heex
 #, elixir-autogen, elixir-format
 msgid "There are no %{mode} alerts at this time."
-msgstr ""
+msgstr "Hiện không có cảnh báo nào về %{mode}."
 
 #: lib/dotcom_web/components/stops/accessibility_amenity.html.heex
 #, elixir-autogen, elixir-format

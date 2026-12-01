@@ -4398,7 +4398,7 @@ msgstr "Pas de %{alert_type} pour le moment"
 #: lib/dotcom_web/templates/alert/show.html.heex
 #, elixir-autogen, elixir-format
 msgid "There are no %{mode} alerts at this time."
-msgstr ""
+msgstr "Aucune alerte concernant %{mode} pour le moment."
 
 #: lib/dotcom_web/components/stops/accessibility_amenity.html.heex
 #, elixir-autogen, elixir-format
