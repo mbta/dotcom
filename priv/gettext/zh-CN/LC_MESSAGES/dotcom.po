@@ -3860,7 +3860,7 @@ msgstr "显示"
 #: lib/dotcom_web/live/schedule_finder_live.ex
 #, elixir-autogen, elixir-format
 msgid "Show %{n} more dates"
-msgstr ""
+msgstr "再显示 %{n} 个日期"
 
 #: lib/dotcom_web/components/trip_planner/transit_leg.ex
 #, elixir-autogen, elixir-format
@@ -3875,7 +3875,7 @@ msgstr "显示更多"
 #: lib/dotcom_web/live/schedule_finder_live.ex
 #, elixir-autogen, elixir-format
 msgid "Show fewer dates"
-msgstr ""
+msgstr "显示更少日期"
 
 #: lib/dotcom_web/live/upcoming_departures_live.ex
 #, elixir-autogen, elixir-format
@@ -5072,7 +5072,7 @@ msgstr "全年"
 #: lib/dotcom_web/templates/customer_support/_request_public_records.html.heex
 #, elixir-autogen, elixir-format
 msgid "You can also email %{email_address} with your request"
-msgstr "您也可以通过电子邮件向 %{email_address} 发送您的请求"
+msgstr "您也可以向 %{email_address} 发送请求邮件"
 
 #: lib/dotcom_web/views/customer_support_view.ex
 #, elixir-autogen, elixir-format
@@ -5494,12 +5494,12 @@ msgstr "使用 %{mticket}、%{paper_ferry}、%{contactless} 或现金"
 #: lib/dotcom_web/components/fare_card.ex
 #, elixir-autogen, elixir-format
 msgid "with CharlieTicket or mTicket App"
-msgstr ""
+msgstr "使用 CharlieTicket 或 mTicket 应用"
 
 #: lib/dotcom_web/components/fare_card.ex
 #, elixir-autogen, elixir-format
 msgid "with mTicket App, paper ferry ticket, contactless payment, or cash"
-msgstr ""
+msgstr "使用 mTicket 应用、纸质渡轮车票、非接触式支付或现金"
 
 #: lib/dotcom_web/components/fare_card.ex
 #, elixir-autogen, elixir-format

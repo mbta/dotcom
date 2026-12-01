@@ -3877,7 +3877,7 @@ msgstr "Montre"
 #: lib/dotcom_web/live/schedule_finder_live.ex
 #, elixir-autogen, elixir-format
 msgid "Show %{n} more dates"
-msgstr ""
+msgstr "Montre %{n} plis dat"
 
 #: lib/dotcom_web/components/trip_planner/transit_leg.ex
 #, elixir-autogen, elixir-format
@@ -3892,7 +3892,7 @@ msgstr "Montre plis"
 #: lib/dotcom_web/live/schedule_finder_live.ex
 #, elixir-autogen, elixir-format
 msgid "Show fewer dates"
-msgstr ""
+msgstr "Montre mwens dat"
 
 #: lib/dotcom_web/live/upcoming_departures_live.ex
 #, elixir-autogen, elixir-format
@@ -5096,7 +5096,7 @@ msgstr "Pandan tout ane a"
 #: lib/dotcom_web/templates/customer_support/_request_public_records.html.heex
 #, elixir-autogen, elixir-format
 msgid "You can also email %{email_address} with your request"
-msgstr "Ou kapab voye demann ou an bay %{email_address} tou pa imèl"
+msgstr "Ou kapab voye demann ou an pa imèl tou bay %{email_address}"
 
 #: lib/dotcom_web/views/customer_support_view.ex
 #, elixir-autogen, elixir-format
@@ -5518,12 +5518,12 @@ msgstr "avèk %{mticket}, %{paper_ferry}, %{contactless}, oswa lajan kach"
 #: lib/dotcom_web/components/fare_card.ex
 #, elixir-autogen, elixir-format
 msgid "with CharlieTicket or mTicket App"
-msgstr ""
+msgstr "avèk CharlieTicket oswa aplikasyon mTicket la"
 
 #: lib/dotcom_web/components/fare_card.ex
 #, elixir-autogen, elixir-format
 msgid "with mTicket App, paper ferry ticket, contactless payment, or cash"
-msgstr ""
+msgstr "avèk aplikasyon mTicket la, tikè bato an papye, pèman san kontak, oswa lajan kach"
 
 #: lib/dotcom_web/components/fare_card.ex
 #, elixir-autogen, elixir-format

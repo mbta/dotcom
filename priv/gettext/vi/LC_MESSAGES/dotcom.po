@@ -3881,7 +3881,7 @@ msgstr "Hiển thị"
 #: lib/dotcom_web/live/schedule_finder_live.ex
 #, elixir-autogen, elixir-format
 msgid "Show %{n} more dates"
-msgstr ""
+msgstr "Hiển thị thêm %{n} ngày"
 
 #: lib/dotcom_web/components/trip_planner/transit_leg.ex
 #, elixir-autogen, elixir-format
@@ -3896,7 +3896,7 @@ msgstr "Xem thêm"
 #: lib/dotcom_web/live/schedule_finder_live.ex
 #, elixir-autogen, elixir-format
 msgid "Show fewer dates"
-msgstr ""
+msgstr "Hiển thị ít ngày hơn"
 
 #: lib/dotcom_web/live/upcoming_departures_live.ex
 #, elixir-autogen, elixir-format
@@ -5523,12 +5523,12 @@ msgstr "bằng %{mticket}, %{paper_ferry}, %{contactless} hoặc tiền mặt"
 #: lib/dotcom_web/components/fare_card.ex
 #, elixir-autogen, elixir-format
 msgid "with CharlieTicket or mTicket App"
-msgstr ""
+msgstr "bằng CharlieTicket hoặc ứng dụng mTicket"
 
 #: lib/dotcom_web/components/fare_card.ex
 #, elixir-autogen, elixir-format
 msgid "with mTicket App, paper ferry ticket, contactless payment, or cash"
-msgstr ""
+msgstr "bằng ứng dụng mTicket, vé phà giấy, thanh toán không tiếp xúc hoặc tiền mặt"
 
 #: lib/dotcom_web/components/fare_card.ex
 #, elixir-autogen, elixir-format
