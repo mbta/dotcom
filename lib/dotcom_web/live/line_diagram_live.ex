@@ -674,7 +674,13 @@ defmodule DotcomWeb.LineDiagramLive do
       socket.assigns.route.id
       |> alerts_on_route()
 
-    assign(socket, :alerts, alerts)
+    socket = assign(socket, :alerts, alerts)
+
+    if changed?(socket, :alerts) do
+      assign_line_diagram(socket)
+    else
+      socket
+    end
   end
 
   defp assign_route_data(socket) do
