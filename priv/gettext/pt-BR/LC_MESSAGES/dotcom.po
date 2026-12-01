@@ -46,11 +46,6 @@ msgstr " Os trens partem de Foxboro 30 minutos após o término dos eventos."
 msgid " at %{address}"
 msgstr " em %{address}"
 
-#: lib/dotcom_web/controllers/mode/commuter.ex
-#, elixir-autogen, elixir-format
-msgid " depend on the distance traveled (zones). Refer to the information below:"
-msgstr " dependem da distância percorrida (zonas). Consulte as informações abaixo:"
-
 #: lib/vehicle_helpers.ex
 #, elixir-autogen, elixir-format
 msgid " has arrived at "
@@ -710,7 +705,6 @@ msgstr "Guia de acesso aos ônibus"
 msgid "Bus Beginner's Guide"
 msgstr "Guia para Iniciantes em Ônibus"
 
-#: lib/dotcom_web/controllers/mode/bus.ex
 #: lib/dotcom_web/views/layout_view.ex
 #, elixir-autogen, elixir-format
 msgid "Bus Fares"
@@ -963,7 +957,6 @@ msgstr "Guia de acesso ao Commuter Rail"
 msgid "Commuter Rail Beginner's Guide"
 msgstr "Guia para iniciantes do Commuter Rail"
 
-#: lib/dotcom_web/controllers/mode/commuter.ex
 #: lib/dotcom_web/views/layout_view.ex
 #, elixir-autogen, elixir-format
 msgid "Commuter Rail Fares"
@@ -3899,6 +3892,11 @@ msgstr "Viagem mais curta"
 msgid "Show"
 msgstr "Mostrar"
 
+#: lib/dotcom_web/live/schedule_finder_live.ex
+#, elixir-autogen, elixir-format
+msgid "Show %{n} more dates"
+msgstr ""
+
 #: lib/dotcom_web/components/trip_planner/transit_leg.ex
 #, elixir-autogen, elixir-format
 msgid "Show Details"
@@ -3908,6 +3906,11 @@ msgstr "Mostrar detalhes"
 #, elixir-autogen, elixir-format
 msgid "Show More"
 msgstr "Mostrar mais"
+
+#: lib/dotcom_web/live/schedule_finder_live.ex
+#, elixir-autogen, elixir-format
+msgid "Show fewer dates"
+msgstr ""
 
 #: lib/dotcom_web/live/upcoming_departures_live.ex
 #, elixir-autogen, elixir-format
@@ -4679,11 +4682,6 @@ msgstr "Trânsito"
 #, elixir-autogen, elixir-format
 msgid "Transit Police"
 msgstr "Polícia de Trânsito"
-
-#: lib/dotcom_web/controllers/mode/subway.ex
-#, elixir-autogen, elixir-format
-msgid "Travel anywhere on the Blue, Orange, Red, and Green lines for the same price."
-msgstr "Viaje para qualquer lugar nas linhas Blue, Orange, Red e Green pelo mesmo preço."
 
 #: lib/dotcom_web/components/timetable.ex
 #, elixir-autogen, elixir-format
@@ -5538,10 +5536,10 @@ msgstr "com %{mticket}, %{paper_ferry}, %{contactless} ou dinheiro"
 
 #: lib/dotcom_web/components/fare_card.ex
 #, elixir-autogen, elixir-format
-msgid "with reduced fare card"
-msgstr "com cartão de tarifa reduzida"
+msgid "with CharlieTicket or mTicket App"
+msgstr ""
 
-#: lib/dotcom_web/templates/customer_support/_request_public_records.html.heex
+#: lib/dotcom_web/components/fare_card.ex
 #, elixir-autogen, elixir-format
 msgid "with your request."
 msgstr "Conforme sua solicitação."

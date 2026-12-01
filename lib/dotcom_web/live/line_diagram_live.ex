@@ -9,7 +9,6 @@ defmodule DotcomWeb.LineDiagramLive do
   @route_patterns_repo Application.compile_env!(:dotcom, :repo_modules)[:route_patterns]
   @stops_repo Application.compile_env!(:dotcom, :repo_modules)[:stops]
   @routes_repo Application.compile_env!(:dotcom, :repo_modules)[:routes]
-  @alerts_repo Application.compile_env!(:dotcom, :repo_modules)[:alerts]
   @date_time_module Application.compile_env!(:dotcom, :date_time_module)
   @map_config Application.compile_env(:mbta_metro, :map)
   @vehicles_repo Application.compile_env!(:dotcom, :repo_modules)[:vehicles]
@@ -116,6 +115,7 @@ defmodule DotcomWeb.LineDiagramLive do
   import DotcomWeb.Components.A11yParking, only: [a11y_and_parking: 1]
   import DotcomWeb.Components.FareCard, only: [fare_card: 1]
 
+  import Dotcom.Alerts, only: [alerts_on_route: 1]
   import DotcomWeb.Components.VariantPicker, only: [variant_picker: 1, variant_picker?: 1]
 
   import DotcomWeb.Components.ScheduleHeaderComponents, only: [route_header: 1]
@@ -139,6 +139,7 @@ defmodule DotcomWeb.LineDiagramLive do
     only: [route_to_diagram_class: 1, get_segments: 4, stop_card_segment: 1]
 
   on_mount DotcomWeb.Hooks.AssignRoute
+  on_mount {DotcomWeb.Hooks.Alerts, :line_page}
   on_mount {DotcomWeb.Hooks.Breadcrumbs, :schedule_page}
 
   on_mount {SyncUrlParam,
@@ -174,7 +175,8 @@ defmodule DotcomWeb.LineDiagramLive do
 
     _ =
       if connected?(socket) do
-        Vehicles.Notifications.subscribe({:route, route_id, direction_id})
+        _ = Vehicles.Notifications.subscribe({:route, route_id, direction_id})
+        _ = Alerts.Cache.Store.subscribe()
       end
 
     {:ok,
@@ -223,6 +225,10 @@ defmodule DotcomWeb.LineDiagramLive do
   @impl true
   def handle_info({:vehicles_changed, _}, socket) do
     {:noreply, socket |> fetch_vehicle_icons() |> assign(:move_map, false)}
+  end
+
+  def handle_info(%{event: "alerts_updated"}, socket) do
+    {:noreply, assign_alerts(socket)}
   end
 
   @impl true
@@ -422,13 +428,13 @@ defmodule DotcomWeb.LineDiagramLive do
     end
   end
 
-  def header_tabs(%{route: route} = assigns) do
+  def header_tabs(%{alerts: alerts, route: route} = assigns) do
     route = route
     info_link = make_link(assigns, "line")
     line_path = make_link(assigns, "line_new")
     timetable_link = make_link(assigns, "timetable", true)
     alerts_link = make_link(assigns, "alerts")
-    alert_count = @alerts_repo.by_route_ids([route.id], @date_time_module.now()) |> Enum.count()
+    alert_count = Enum.count(alerts)
 
     tabs = [
       %HeaderTab{
@@ -661,6 +667,14 @@ defmodule DotcomWeb.LineDiagramLive do
 
   def handle_event(_event, _params, socket) do
     {:noreply, socket}
+  end
+
+  defp assign_alerts(socket) do
+    alerts =
+      socket.assigns.route.id
+      |> alerts_on_route()
+
+    assign(socket, :alerts, alerts)
   end
 
   defp assign_route_data(socket) do
@@ -908,7 +922,10 @@ defmodule DotcomWeb.LineDiagramLive do
       )
 
     ~H"""
-    <section class="m-schedule-diagram__content flex justify-between p-1">
+    <section
+      id={"stop_card-#{@stop.id}"}
+      class="m-schedule-diagram__content flex justify-between p-1 ml-[3rem] stop_card"
+    >
       <div data-id="wrapper" class="w-full flex flex-row justify-between">
         <div data-id="left" class="flex flex-col w-full" style="width: calc( 100% - 2rem )">
           <div data-id="top" class="flex flex-row w-full justify-between mb-1">

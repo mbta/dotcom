@@ -379,4 +379,10 @@ defmodule Dotcom.Alerts do
     |> MapSet.delete(nil)
     |> MapSet.to_list()
   end
+
+  @spec alerts_on_route(Route.id_t()) :: [Alert.t()]
+  def alerts_on_route(route_id) do
+    [route_id]
+    |> @alerts_repo_module.by_route_ids(@date_time_module.now())
+  end
 end
