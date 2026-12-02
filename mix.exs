@@ -141,6 +141,7 @@ defmodule Dotcom.Mixfile do
       {:jason, "1.4.5", override: true},
       {:lazy_html, "0.1.14", only: [:test]},
       {:live_isolated_component, "0.11.0", only: [:test]},
+      {:koyomi, "0.3.0"},
       {:logster, "~> 2.0.0-rc.5"},
       # reverted from 0.4
       {:mail, "0.3.1"},

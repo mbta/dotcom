@@ -26,6 +26,7 @@
     "jquery": "^3.5.1",
     "leaflet": "^1.4.0",
     "leaflet-rotatedmarker": "^0.2.0",
+    "koyomi": "file:../deps/koyomi",
     "lodash": "^4.17.21",
     "maplibre-gl": "5.24.0",
     "maplibrex": "file:../deps/maplibrex",

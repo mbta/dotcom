@@ -356,6 +356,41 @@ defmodule DotcomWeb.ScheduleFinderLiveTest do
       assert no_service =~ ~r/There is no scheduled (\N+) service at (\N+) on (\N+)./
     end
 
+    test "datepicker mutes dates without service and marks holidays", %{conn: conn} do
+      today = Dotcom.Utils.ServiceDateTime.service_date()
+      holiday = Date.shift(today, day: 1)
+      no_service_date = Date.shift(today, day: 2)
+
+      expect(Services.Repo.Mock, :by_route_id, 4, fn _ ->
+        [
+          %{
+            Factories.Services.Service.build(:service)
+            | typicality: :holiday_service,
+              all_active_dates: [today, holiday],
+              added_dates_notes: %{Date.to_iso8601(holiday) => "Extra holiday service"}
+          }
+        ]
+      end)
+
+      assert {:ok, view, _html} = visit_with_valid_params(conn)
+
+      render_hook(view, "koyomi:days", %{
+        "id" => "picker",
+        "from" => Date.to_iso8601(today),
+        "to" => Date.to_iso8601(no_service_date),
+        "ref" => 1
+      })
+
+      assert_reply(view, %{"days" => days})
+
+      refute Map.has_key?(days, Date.to_iso8601(today))
+
+      assert %{"marks" => [_], "title" => "Extra holiday service"} =
+               days[Date.to_iso8601(holiday)]
+
+      assert %{"tone" => "muted"} = days[Date.to_iso8601(no_service_date)]
+    end
+
     test "handles loading errors & shows custom message", %{conn: conn} do
       actual_error = "nonsense only a computer will understand"
 

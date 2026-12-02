@@ -12,11 +12,10 @@ defmodule DotcomWeb.ScheduleFinderLive do
   import Dotcom.Utils.ServiceDateTime, only: [service_date: 0]
   import Dotcom.Utils.Time, only: [format!: 2]
   import DotcomWeb.RouteComponents, only: [lined_list: 1]
-  import Phoenix.HTML.Form, only: [input_id: 2]
 
   alias Dotcom.InSeatTransfers
   alias Dotcom.ServicePatterns
-  alias DotcomWeb.Components.{DatePicker, Departures}
+  alias DotcomWeb.Components.Departures
   alias DotcomWeb.Live.UpcomingDeparturesLive
   alias DotcomWeb.RouteComponents
   alias MbtaMetro.Components.SystemIcons
@@ -231,10 +230,20 @@ defmodule DotcomWeb.ScheduleFinderLive do
   end
 
   def handle_event("select_service", %{"date" => selected_service_date}, socket) do
-    {:noreply,
-     socket
-     |> assign(:daily_schedule_date, Date.from_iso8601!(selected_service_date))
-     |> assign_departures()}
+    case Date.from_iso8601(selected_service_date) do
+      {:ok, date} ->
+        {:noreply,
+         socket
+         |> assign(:daily_schedule_date, date)
+         |> assign_departures()}
+
+      _ ->
+        {:noreply, socket}
+    end
+  end
+
+  def handle_event("koyomi:days", params, socket) do
+    Koyomi.Live.handle_days(socket, params, &service_days(&1, socket.assigns))
   end
 
   def handle_event(
@@ -502,16 +511,7 @@ defmodule DotcomWeb.ScheduleFinderLive do
       assigns
       |> assign(:max_count, 3)
       |> assign(:form, to_form(%{"date" => assigns.displayed_date}))
-      |> assign(:on_select, &select_service_date("##{assigns.id}-datepicker", &1))
-      |> assign(:datepicker_config, %{
-        alt_format: "l, F J, Y",
-        default_date: assigns.displayed_date,
-        enable_time: false,
-        enable: assigns.valid_dates,
-        min_date: assigns.today,
-        date_format: "Y-m-d",
-        position: "above"
-      })
+      |> assign(:on_select, &select_service_date/1)
 
     ~H"""
     <.form
@@ -523,7 +523,7 @@ defmodule DotcomWeb.ScheduleFinderLive do
       id={@id <> "-form"}
     >
       <div class="flex gap-sm justify-between items-baseline">
-        <.label for={input_id(@form, :date)} class="font-bold pt-0">
+        <.label id={@id <> "-label"} class="font-bold pt-0">
           {~t(Schedule for)}
         </.label>
         <div :if={@displayed_date !== @today} class="text-sm shrink-0">
@@ -534,14 +534,14 @@ defmodule DotcomWeb.ScheduleFinderLive do
           />
         </div>
       </div>
-      <.live_component
-        phx-change="select_service"
-        module={DatePicker}
-        config={@datepicker_config}
-        locale={Gettext.get_locale(Dotcom.Gettext)}
-        field={@form[:date]}
-        label={nil}
+      <Koyomi.Components.date_picker
         id={@id <> "-datepicker"}
+        field={@form[:date]}
+        label_id={@id <> "-label"}
+        locale={Gettext.get_locale(Dotcom.Gettext)}
+        min={@today}
+        days
+        required
       />
       <div :if={!Enum.empty?(@holiday_services)} class="text-sm mt-sm mb-0">
         <div id="upcoming-holidays" class="font-bold">{~t(Upcoming Holidays)}</div>
@@ -604,10 +604,24 @@ defmodule DotcomWeb.ScheduleFinderLive do
     """
   end
 
-  # updates the datepicker JS and this LiveView
-  defp select_service_date(target, date) do
-    JS.push("set_datetime", target: target, value: %{datetime: date})
-    |> JS.push("select_service", value: %{date: date})
+  # the datepicker follows the re-rendered form value
+  defp select_service_date(date) do
+    JS.push("select_service", value: %{date: date})
+  end
+
+  # Day content for the datepicker: dates without service are muted, and
+  # upcoming holidays are marked.
+  defp service_days(range, %{served_dates: served_dates, holiday_services: holiday_services}) do
+    served_dates = MapSet.new(served_dates)
+    holidays = Map.new(holiday_services, fn {date, name, _} -> {date, name} end)
+
+    range
+    |> Enum.map(fn date ->
+      tone = if MapSet.member?(served_dates, date), do: [], else: [tone: :muted]
+      mark = if name = holidays[date], do: [marks: 1, title: name], else: []
+      {date, tone ++ mark}
+    end)
+    |> Enum.reject(fn {_, day} -> day == [] end)
   end
 
   attr :stop, Stop

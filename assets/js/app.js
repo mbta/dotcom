@@ -17,6 +17,7 @@ import fullstory from "./fullstory";
 import googleAnalytics from "./google-analytics";
 import googleTranslate from "./google-translate";
 import juxtapose from "./juxtapose";
+import { Koyomi } from "koyomi";
 import { MapHooks } from "maplibrex";
 import modal from "./modal";
 import photoGallery from "./photo-gallery";
@@ -51,7 +52,7 @@ import storageOptions from "./storage.js";
 
 let liveSocket = new LiveSocket("/live", Socket, {
   params: { _csrf_token: csrfToken },
-  hooks: { ...MapHooks, ...DotcomHooks, Map },
+  hooks: { ...MapHooks, ...DotcomHooks, Map, Koyomi },
   dom: {
     onBeforeElUpdated(from, to) {
       /*
