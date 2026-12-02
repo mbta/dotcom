@@ -123,6 +123,7 @@ defmodule DotcomWeb.LineDiagramLive do
   import DotcomWeb.ModeView, only: [mode_fare_card: 1]
 
   import Routes.Route, only: [is_silver_line?: 1]
+  import CSSHelpers, only: [route_to_stroke_class: 1]
 
   import DotcomWeb.ScheduleView,
     only: [
@@ -933,13 +934,13 @@ defmodule DotcomWeb.LineDiagramLive do
   defp atypical_stop_group(assigns) do
     last_stop = assigns.stop_groups |> Enum.at(assigns.index - 1) |> Kernel.elem(0) |> List.last();
     segment_data = Map.get(assigns.stop_id_to_segment, last_stop |> Map.get(:id))
-    cleaned_connections = segment_data |> Map.get(:connections, []) |> Enum.filter(fn connection -> connection.to_vpos == :bottom or connection.from_vpos == :top end)
+    cleaned_connections = segment_data |> Map.get(:connections, []) |> Enum.filter(fn connection -> connection.to_vpos == :bottom end)
     assigns = assigns |> assign(:segment_data, segment_data) |> assign(:cleaned_connections, cleaned_connections)
     ~H"""
     <li class="w-full m-schedule-diagram__stop border-xs border-gray-lightest stop_list_main_result relative pl-0 pb-0 pr-0 pt-0">
       <DotcomWeb.Components.unstyled_accordion class="w-full" summary_class="ml-2" chevron_class={"absolute right-[1rem] top-[0.5rem]"}>
         <:heading>
-          <div class={"overflow-clip h-[2rem] hidden relative group-open:inline"}>
+          <div class={"overflow-clip h-[3rem] hidden relative group-open:inline flex"}>
             <.stop_card_segment
               segment_data={
                 %{@segment_data | connections: @cleaned_connections}
@@ -961,9 +962,9 @@ defmodule DotcomWeb.LineDiagramLive do
               )}
             </span>
           </div>
-          <div class={"overflow-clip h-[2rem] relative group-open:hidden"}>
-            <span>SQUIGGLE</span>
-            <span class=" ml-[4rem]">
+          <div class={"overflow-clip h-[3rem] relative group-open:hidden flex"}>
+            <span><.squiggle route={@route}/></span>
+            <span class="relative t-0 ml-[4rem]">
               {gettext(
                 "Show %{count} %{stop_label}",
                 %{
@@ -987,6 +988,11 @@ defmodule DotcomWeb.LineDiagramLive do
     """
   end
 
+  defp squiggle(%{route: route} = assigns) do
+    ~H"""
+      <.icon type="icon-svg" name="icon-squiggle" class={"ml-[-0.225rem] #{route_to_stroke_class(@route)} relative top-0 h-full "}/>
+    """
+  end
   attr :stop, Stops.Stop, required: true
   attr :bus_route?, :integer, required: true
   attr :route, Routes.Route, required: true
