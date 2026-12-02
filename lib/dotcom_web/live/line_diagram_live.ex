@@ -939,16 +939,16 @@ defmodule DotcomWeb.LineDiagramLive do
     <li class="w-full m-schedule-diagram__stop border-xs border-gray-lightest stop_list_main_result relative pl-0 pb-0 pr-0 pt-0">
       <DotcomWeb.Components.unstyled_accordion class="w-full" summary_class="ml-2" chevron_class={"absolute right-[1rem] top-[0.5rem]"}>
         <:heading>
-          <div class={"overflow-clip h-[2rem] relative"}>
+          <div class={"overflow-clip h-[2rem] hidden relative group-open:inline"}>
             <.stop_card_segment
               segment_data={
                 %{@segment_data | connections: @cleaned_connections}
               }
               :if={assigns.index > 0}
             />
-            <span class=" ml-[4rem] group-open:hidden">
+            <span class=" ml-[4rem]">
               {gettext(
-                "Show %{count} %{stop_label}",
+                "Hide %{count} %{stop_label}",
                 %{
                   count: assigns.stops |> Enum.count(),
                   stop_label:
@@ -960,9 +960,12 @@ defmodule DotcomWeb.LineDiagramLive do
                 }
               )}
             </span>
-            <span class=" ml-[4rem] hidden group-open:inline">
+          </div>
+          <div class={"overflow-clip h-[2rem] relative group-open:hidden"}>
+            <span>SQUIGGLE</span>
+            <span class=" ml-[4rem]">
               {gettext(
-                "Hide %{count} %{stop_label}",
+                "Show %{count} %{stop_label}",
                 %{
                   count: assigns.stops |> Enum.count(),
                   stop_label:
