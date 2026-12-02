@@ -579,7 +579,7 @@ defmodule DotcomWeb.LineDiagramLive do
         </form>
         <div class={"m-schedule-diagram #{route_to_diagram_class(@route)} my-4"}>
           <ol>
-            <div :for={stop_group <- stop_groups(assigns)}>
+            <div :for={{stop_group,index} <- stop_groups(assigns)}>
               <.typical_stop_group
                 :if={stop_group |> List.first() |> Map.get(:typical?, false) == true}
                 stop_id_to_segment={@stop_id_to_segment}
@@ -601,6 +601,8 @@ defmodule DotcomWeb.LineDiagramLive do
                 stops={stop_group}
                 stop_type_label={@stop_type_label}
                 stop_type_label_plural={@stop_type_label_plural}
+                stop_groups={stop_groups(assigns)}
+                index={index}
               />
             </div>
           </ol>
@@ -929,14 +931,21 @@ defmodule DotcomWeb.LineDiagramLive do
   end
 
   defp atypical_stop_group(assigns) do
+    last_stop = assigns.stop_groups |> Enum.at(assigns.index - 1) |> Kernel.elem(0) |> List.last();
+    segment_data = Map.get(assigns.stop_id_to_segment, last_stop |> Map.get(:id))
+    cleaned_connections = segment_data |> Map.get(:connections, []) |> Enum.filter(fn connection -> connection.to_vpos == :bottom end)
+    assigns = assigns |> assign(:segment_data, segment_data) |> assign(:cleaned_connections, cleaned_connections)
     ~H"""
     <li class="w-full m-schedule-diagram__stop border-xs border-gray-lightest stop_list_main_result relative pl-0 pb-0 pr-0">
-      <DotcomWeb.Components.unstyled_accordion class="w-full" summary_class="ml-2">
+      <DotcomWeb.Components.unstyled_accordion class="w-full" summary_class="ml-2" chevron_class={"absolute right-[1rem] top-[0.5rem]"}>
         <:heading>
-          <div class="">
-            <.stop_card_segment segment_data={
-              Map.get(@stop_id_to_segment, assigns.stops |> List.first() |> Map.get(:id))
-            } />
+          <div>
+            <.stop_card_segment
+              segment_data={
+                @segment_data
+              }
+              :if={assigns.index > 0}
+            />
             <span class=" ml-[4rem]">
               {gettext(
                 "Show %{count} %{stop_label}",
@@ -1287,6 +1296,6 @@ defmodule DotcomWeb.LineDiagramLive do
   end
 
   def stop_groups(%{stops: stops}) do
-    stops |> Enum.chunk_by(fn stop -> stop.typical? end)
+    stops |> Enum.chunk_by(fn stop -> stop.typical? end) |> Enum.with_index()
   end
 end
