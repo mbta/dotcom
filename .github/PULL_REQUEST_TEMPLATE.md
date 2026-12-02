@@ -38,7 +38,7 @@
   - A relative path to be checked out locally
 -->
 
-# Due Diligence
+## Due Diligence
 
 <!--
 This section is more a reminder to the PR author than for the
