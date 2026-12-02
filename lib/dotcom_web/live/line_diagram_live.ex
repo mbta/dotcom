@@ -577,25 +577,32 @@ defmodule DotcomWeb.LineDiagramLive do
             </button>
           </div>
         </form>
-
         <div class={"m-schedule-diagram #{route_to_diagram_class(@route)} my-4"}>
           <ol>
-            <li
-              :for={stop <- @stops}
-              class={search_class(stop, @search_phrase) <> " m-schedule-diagram__stop border-xs border-gray-lightest stop_list_main_result relative"}
-            >
-              <.stop_card_segment
-                :if={Map.has_key?(@stop_id_to_segment, stop.id)}
-                segment_data={Map.get(@stop_id_to_segment, stop.id)}
-              />
-              <.stop_card
-                stop={stop}
-                bus_route?={@bus_route?}
+            <div :for={stop_group <- stop_groups(assigns)}>
+              <.typical_stop_group
+                :if={stop_group |> List.first() |> Map.get(:typical?, false) == true}
+                stop_id_to_segment={@stop_id_to_segment}
                 route={@route}
                 direction_id={@direction_id}
+                bus_route?={@bus_route?}
                 search_phrase={@search_phrase}
+                stops={stop_group}
+                stop_type_label={@stop_type_label}
+                stop_type_label_plural={@stop_type_label_plural}
               />
-            </li>
+              <.atypical_stop_group
+                :if={stop_group |> List.first() |> Map.get(:typical?, false) == false}
+                stop_id_to_segment={@stop_id_to_segment}
+                route={@route}
+                direction_id={@direction_id}
+                bus_route?={@bus_route?}
+                search_phrase={@search_phrase}
+                stops={stop_group}
+                stop_type_label={@stop_type_label}
+                stop_type_label_plural={@stop_type_label_plural}
+              />
+            </div>
           </ol>
           <DotcomWeb.Components.unstyled_accordion
             :if={@other_stops |> Enum.count() > 0}
@@ -739,7 +746,9 @@ defmodule DotcomWeb.LineDiagramLive do
       |> Enum.uniq()
       |> Map.new(fn id ->
         stop = @stops_repo.get(id)
-        {id, inherit_parent_parking(stop)}
+
+        {id,
+         inherit_parent_parking(stop) |> assign_stop_typicality(socket.assigns.route_patterns)}
       end)
 
     assign(socket, :stops_by_id, stops_by_id)
@@ -760,6 +769,15 @@ defmodule DotcomWeb.LineDiagramLive do
   end
 
   defp inherit_parent_parking(stop), do: stop
+
+  defp assign_stop_typicality(stop, route_patterns) do
+    typical_patterns =
+      route_patterns
+      |> Enum.reject(fn pattern -> pattern.typicality > 1 end)
+      |> Enum.filter(fn pattern -> stop.id in pattern.stop_ids end)
+
+    stop |> Map.put(:typical?, typical_patterns |> Enum.count() > 0)
+  end
 
   defp assign_line_diagram(
          %{
@@ -886,6 +904,60 @@ defmodule DotcomWeb.LineDiagramLive do
         {~t(View Schedule)}
       </a>
     </div>
+    """
+  end
+
+  defp typical_stop_group(assigns) do
+    ~H"""
+    <li
+      :for={stop <- @stops}
+      class={search_class(stop, @search_phrase) <> " m-schedule-diagram__stop border-xs border-gray-lightest stop_list_main_result relative"}
+    >
+      <.stop_card_segment
+        :if={Map.has_key?(@stop_id_to_segment, stop.id)}
+        segment_data={Map.get(@stop_id_to_segment, stop.id)}
+      />
+      <.stop_card
+        stop={stop}
+        bus_route?={@bus_route?}
+        route={@route}
+        direction_id={@direction_id}
+        search_phrase={@search_phrase}
+      />
+    </li>
+    """
+  end
+
+  defp atypical_stop_group(assigns) do
+    ~H"""
+    <li class="w-full m-schedule-diagram__stop border-xs border-gray-lightest stop_list_main_result relative pl-0 pb-0 pr-0">
+      <DotcomWeb.Components.unstyled_accordion class="w-full" summary_class="ml-2">
+        <:heading>
+          <div class="">
+            <.stop_card_segment segment_data={
+              Map.get(@stop_id_to_segment, assigns.stops |> List.first() |> Map.get(:id))
+            } />
+            <span class=" ml-[4rem]">
+              {gettext(
+                "Show %{count} %{stop_label}",
+                %{
+                  count: assigns.stops |> Enum.count(),
+                  stop_label:
+                    if assigns.stops |> Enum.count() > 1 do
+                      assigns.stop_type_label_plural
+                    else
+                      assigns.stop_type_label
+                    end
+                }
+              )}
+            </span>
+          </div>
+        </:heading>
+        <:content>
+          <.typical_stop_group {assigns} />
+        </:content>
+      </DotcomWeb.Components.unstyled_accordion>
+    </li>
     """
   end
 
@@ -1212,5 +1284,9 @@ defmodule DotcomWeb.LineDiagramLive do
       <div>{guide.title}</div>
     </a>
     """
+  end
+
+  def stop_groups(%{stops: stops}) do
+    stops |> Enum.chunk_by(fn stop -> stop.typical? end)
   end
 end
