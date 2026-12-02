@@ -57,15 +57,24 @@ defmodule DotcomWeb.Live.UpcomingDeparturesLive do
       id={"upcoming-#{@route.id}-#{@direction_id}-#{@stop.id}-section"}
       phx-hook="PageVisibility"
     >
-      <div class="text-xs"
-        :if={@last_updated}>
-        {~t(Last updated:)} {@last_updated}
-      </div>
+      <.mbta_go_cta
+        :if={!Map.has_key?(assigns, :no_realtime)}
+        banner_source="schedule-finder"
+      >
+        {gettext("Track your %{route_type_text} trip live with the <strong>MBTA Go</strong> app",
+          route_type_text: Routes.Route.type_atom(@route) |> mode_name() |> String.downcase()
+        )
+        |> Phoenix.HTML.raw()}
+      </.mbta_go_cta>
       <div class="hidden phx-error:block">
         <div class="text-center bg-firebrick-90 border-xs border-gray-lightest p-4" data-test="u_d:async_failed">
           <div class="font-bold">Connection lost</div>
           <div>{~t(Departure times will not update until the connection to the server is reestablished)}</div>
         </div>
+      </div>
+      <div class="text-xs"
+        :if={@last_updated}>
+        {~t(Last updated:)} {@last_updated}
       </div>
       <div>
         <.async_result :let={departures} assign={@departures}>
@@ -311,15 +320,6 @@ defmodule DotcomWeb.Live.UpcomingDeparturesLive do
 
   def upcoming_departures_section(assigns) do
     ~H"""
-    <.mbta_go_cta
-      :if={!Map.has_key?(assigns, :no_realtime)}
-      banner_source="schedule-finder"
-    >
-      {gettext("Track your %{route_type_text} trip live with the <strong>MBTA Go</strong> app",
-        route_type_text: Routes.Route.type_atom(@route) |> mode_name() |> String.downcase()
-      )
-      |> Phoenix.HTML.raw()}
-    </.mbta_go_cta>
     <.upcoming_departures_table
       stop_id={@stop.id}
       upcoming_departures={@upcoming_departures |> Enum.take(5)}
@@ -379,7 +379,7 @@ defmodule DotcomWeb.Live.UpcomingDeparturesLive do
       <:headsign>
         <div class="flex gap-x-sm gap-y-xs flex-wrap items-center">
           {@upcoming_departure.headsign}
-          <.badge :if={@upcoming_departure.last_trip?} class="bg-charcoal-80 text-nowrap text-sm">
+          <.badge :if={@upcoming_departure.last_trip?} class="bg-charcoal-80 text-nowrap text-sm phx-error:hidden">
             {~t"Last"}
           </.badge>
         </div>
@@ -688,7 +688,7 @@ defmodule DotcomWeb.Live.UpcomingDeparturesLive do
 
   defp realtime_display(assigns) do
     ~H"""
-    <span class="font-bold text-nowrap">
+    <span class="font-bold text-nowrap phx-error:hidden">
       <.icon
         type="icon-svg"
         name="icon-realtime-tracking"
