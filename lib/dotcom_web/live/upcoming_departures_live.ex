@@ -57,12 +57,17 @@ defmodule DotcomWeb.Live.UpcomingDeparturesLive do
       id={"upcoming-#{@route.id}-#{@direction_id}-#{@stop.id}-section"}
       phx-hook="PageVisibility"
     >
-      <div class="hidden phx-error:block">
-        <.callout data-test="u_d:error">
-          {~t(There was a problem loading upcoming departures)}
-        </.callout>
+      <div class="text-xs"
+        :if={@last_updated}>
+        {~t(Last updated:)} {@last_updated}
       </div>
-      <div class="block">
+      <div class="hidden phx-error:block">
+        <div class="text-center bg-firebrick-90 border-xs border-gray-lightest p-4" data-test="u_d:async_failed">
+          <div class="font-bold">Connection lost</div>
+          <div>{~t(Departure times will not update until the connection to the server is reestablished)}</div>
+        </div>
+      </div>
+      <div>
         <.async_result :let={departures} assign={@departures}>
           <:loading>
             <div data-test="u_d:async_loading" class="mt-lg mb-md flex justify-center">
@@ -74,10 +79,6 @@ defmodule DotcomWeb.Live.UpcomingDeparturesLive do
               {~t(There was a problem loading upcoming departures)}
             </.callout>
           </:failed>
-          <div class="text-xs"
-           :if={@last_updated}>
-            {~t(Last updated:)} {@last_updated}
-          </div>
           <section data-test="u_d:async_success">
             <.upcoming_departures_section
               stop={@stop}
