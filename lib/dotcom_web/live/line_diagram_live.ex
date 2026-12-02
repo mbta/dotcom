@@ -933,16 +933,16 @@ defmodule DotcomWeb.LineDiagramLive do
   defp atypical_stop_group(assigns) do
     last_stop = assigns.stop_groups |> Enum.at(assigns.index - 1) |> Kernel.elem(0) |> List.last();
     segment_data = Map.get(assigns.stop_id_to_segment, last_stop |> Map.get(:id))
-    cleaned_connections = segment_data |> Map.get(:connections, []) |> Enum.filter(fn connection -> connection.to_vpos == :bottom end)
+    cleaned_connections = segment_data |> Map.get(:connections, []) |> Enum.filter(fn connection -> connection.to_vpos == :bottom or connection.from_vpos == :top end)
     assigns = assigns |> assign(:segment_data, segment_data) |> assign(:cleaned_connections, cleaned_connections)
     ~H"""
-    <li class="w-full m-schedule-diagram__stop border-xs border-gray-lightest stop_list_main_result relative pl-0 pb-0 pr-0">
+    <li class="w-full m-schedule-diagram__stop border-xs border-gray-lightest stop_list_main_result relative pl-0 pb-0 pr-0 pt-0">
       <DotcomWeb.Components.unstyled_accordion class="w-full" summary_class="ml-2" chevron_class={"absolute right-[1rem] top-[0.5rem]"}>
         <:heading>
-          <div>
+          <div class={"overflow-clip h-[2rem] relative"}>
             <.stop_card_segment
               segment_data={
-                @segment_data
+                %{@segment_data | connections: @cleaned_connections}
               }
               :if={assigns.index > 0}
             />
