@@ -946,9 +946,23 @@ defmodule DotcomWeb.LineDiagramLive do
               }
               :if={assigns.index > 0}
             />
-            <span class=" ml-[4rem]">
+            <span class=" ml-[4rem] group-open:hidden">
               {gettext(
                 "Show %{count} %{stop_label}",
+                %{
+                  count: assigns.stops |> Enum.count(),
+                  stop_label:
+                    if assigns.stops |> Enum.count() > 1 do
+                      assigns.stop_type_label_plural
+                    else
+                      assigns.stop_type_label
+                    end
+                }
+              )}
+            </span>
+            <span class=" ml-[4rem] hidden group-open:inline">
+              {gettext(
+                "Hide %{count} %{stop_label}",
                 %{
                   count: assigns.stops |> Enum.count(),
                   stop_label:
