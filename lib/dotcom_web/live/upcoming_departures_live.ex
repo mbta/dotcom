@@ -67,13 +67,17 @@ defmodule DotcomWeb.Live.UpcomingDeparturesLive do
         |> Phoenix.HTML.raw()}
       </.mbta_go_cta>
       <div class="hidden phx-error:block">
-        <div class="text-center bg-firebrick-90 border-xs border-gray-lightest p-4" data-test="u_d:async_failed">
+        <div
+          class="text-center bg-firebrick-90 border-xs border-gray-lightest p-4"
+          data-test="u_d:async_failed"
+        >
           <div class="font-bold">Connection lost</div>
-          <div>{~t(Departure times will not update until the connection to the server is reestablished)}</div>
+          <div>
+            {~t(Departure times will not update until the connection to the server is reestablished)}
+          </div>
         </div>
       </div>
-      <div class="text-xs"
-        :if={@last_updated}>
+      <div :if={@last_updated} class="text-xs">
         {~t(Last updated:)} {@last_updated}
       </div>
       <div>
@@ -148,6 +152,7 @@ defmodule DotcomWeb.Live.UpcomingDeparturesLive do
 
   def handle_info({:upcoming_departures, upcoming_departures}, socket) do
     now = @date_time.now()
+
     {:noreply,
      socket
      |> update(:departures, &AsyncResult.ok(&1, upcoming_departures))
@@ -168,6 +173,7 @@ defmodule DotcomWeb.Live.UpcomingDeparturesLive do
 
       upcoming_departures ->
         now = @date_time.now()
+
         {:noreply,
          socket
          |> update(:departures, &AsyncResult.ok(&1, upcoming_departures))
@@ -379,7 +385,7 @@ defmodule DotcomWeb.Live.UpcomingDeparturesLive do
       <:headsign>
         <div class="flex gap-x-sm gap-y-xs flex-wrap items-center">
           {@upcoming_departure.headsign}
-          <.badge :if={@upcoming_departure.last_trip?} class="bg-charcoal-80 text-nowrap text-sm phx-error:hidden">
+          <.badge :if={@upcoming_departure.last_trip?} class="bg-charcoal-80 text-nowrap text-sm">
             {~t"Last"}
           </.badge>
         </div>
@@ -688,11 +694,11 @@ defmodule DotcomWeb.Live.UpcomingDeparturesLive do
 
   defp realtime_display(assigns) do
     ~H"""
-    <span class="font-bold text-nowrap phx-error:hidden">
+    <span class="font-bold text-nowrap">
       <.icon
         type="icon-svg"
         name="icon-realtime-tracking"
-        class="size-3"
+        class="size-3 phx-error:hidden"
       />
       {render_slot(@inner_block)}
     </span>
