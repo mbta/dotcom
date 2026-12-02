@@ -98,8 +98,8 @@ jobs:
           tags: assets-image
           build-args: |
             SENTRY_RELEASE=${{ steps.version-ids.outputs.sentry-release }}
-          cache-from: type=gha,src=/tmp/.buildx-cache
-          cache-to: type=gha,dest=/tmp/.buildx-cache,mode=max
+          cache-from: type=gha,scope=dotcom-v2
+          cache-to: type=gha,scope=dotcom-v2,mode=max
 
       - name: Upload assets from image into s3
         env:
@@ -116,8 +116,8 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           build-args: |
             SENTRY_RELEASE=${{ steps.version-ids.outputs.sentry-release }}
-          cache-from: type=gha,src=/tmp/.buildx-cache
-          cache-to: type=gha,dest=/tmp/.buildx-cache,mode=max
+          cache-from: type=gha,scope=dotcom-v2
+          cache-to: type=gha,scope=dotcom-v2,mode=max
 
       - uses: mbta/actions/deploy-ecs@d37877022d4ae12e96663d2e0a970a5214a2e232 # v2.20
         with:
