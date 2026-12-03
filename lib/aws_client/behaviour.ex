@@ -91,6 +91,11 @@ defmodule AwsClient.Behaviour do
 
   @impl __MODULE__
   def client do
+    credentials_client()
+    |> AWS.Client.put_http_client({AWS.HTTPClient.Finch, finch_name: Dotcom.Finch})
+  end
+
+  defp credentials_client do
     case :aws_credentials.get_credentials() do
       %{
         access_key_id: access_key_id,
