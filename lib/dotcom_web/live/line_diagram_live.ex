@@ -137,7 +137,7 @@ defmodule DotcomWeb.LineDiagramLive do
   import DotcomWeb.Schedule.Defaults, only: [default_direction_id: 1]
 
   import DotcomWeb.LineDiagramHelpers,
-    only: [route_to_diagram_class: 1, get_segments: 4, stop_card_segment: 1, segment_indent: 1, interpolated_segment: 3]
+    only: [route_to_diagram_class: 1, get_segments: 5, stop_card_segment: 1, segment_indent: 1, interpolated_segment: 3]
 
   on_mount DotcomWeb.Hooks.AssignRoute
   on_mount {DotcomWeb.Hooks.Alerts, :line_page}
@@ -684,7 +684,13 @@ defmodule DotcomWeb.LineDiagramLive do
       socket.assigns.route.id
       |> alerts_on_route()
 
-    assign(socket, :alerts, alerts)
+    socket = assign(socket, :alerts, alerts)
+
+    if changed?(socket, :alerts) do
+      assign_line_diagram(socket)
+    else
+      socket
+    end
   end
 
   defp assign_route_data(socket) do
@@ -776,6 +782,7 @@ defmodule DotcomWeb.LineDiagramLive do
   defp assign_line_diagram(
          %{
            assigns: %{
+             alerts: alerts,
              direction_id: direction_id,
              route: route,
              selected_route_patterns: selected_route_patterns,
@@ -783,7 +790,7 @@ defmodule DotcomWeb.LineDiagramLive do
            }
          } = socket
        ) do
-    segments = get_segments(route, direction_id, stops_by_id, selected_route_patterns)
+    segments = get_segments(route, direction_id, stops_by_id, selected_route_patterns, alerts)
 
     stop_id_to_segment =
       Enum.reduce(segments, %{}, fn segment, acc ->
