@@ -111,7 +111,7 @@ defmodule DotcomWeb.LineDiagramHelpers do
     <svg
       xmlns="http://www.w3.org/2000/svg"
       role="img"
-      class="line-diagram-svg"
+      class="line-diagram-svg pointer-events-none"
       aria-hidden
       height="100%"
       style={"overflow-clip-margin: #{max(1, ceil(@marker_size / 2 - lane_to_x(:left)))}px"}
@@ -204,6 +204,116 @@ defmodule DotcomWeb.LineDiagramHelpers do
   defp vpos_to_y(:top), do: 0
   defp vpos_to_y(:center), do: "1em"
   defp vpos_to_y(:bottom), do: "100%"
+
+  def segment_indent(segment_data) do
+    lane_to_x(segment_data.stop_lane)
+  end
+
+  def interpolated_segment(stop_id_to_segment, nil, next_stop) do
+    next_segment = stop_id_to_segment |> Map.get(next_stop.id)
+    %{next_segment | connections: []}
+  end
+
+  def interpolated_segment(stop_id_to_segment, last_stop, nil) do
+    last_segment = stop_id_to_segment |> Map.get(last_stop.id)
+
+    connections =
+      [
+        if last_segment.connections
+           |> Enum.find(fn connection ->
+             connection.to_vpos == :bottom and connection.to_lane == :left
+           end) do
+          %{
+            from_lane: :left,
+            from_vpos: :top,
+            to_lane: :left,
+            to_vpos: :bottom,
+            service_status: nil
+          }
+        end,
+        if last_segment.connections
+           |> Enum.find(fn connection ->
+             connection.to_vpos == :bottom and connection.to_lane == :center
+           end) do
+          %{
+            from_lane: :center,
+            from_vpos: :top,
+            to_lane: :center,
+            to_vpos: :bottom,
+            service_status: nil
+          }
+        end,
+        if last_segment.connections
+           |> Enum.find(fn connection ->
+             connection.to_vpos == :bottom and connection.to_lane == :right
+           end) do
+          %{
+            from_lane: :right,
+            from_vpos: :top,
+            to_lane: :right,
+            to_vpos: :bottom,
+            service_status: nil
+          }
+        end
+      ]
+      |> Enum.reject(fn connection -> is_nil(connection) end)
+
+    %{last_segment | connections: connections}
+  end
+
+  def interpolated_segment(stop_id_to_segment, last_stop, next_stop) do
+    last_segment = stop_id_to_segment |> Map.get(last_stop.id)
+    next_segment = stop_id_to_segment |> Map.get(next_stop.id)
+
+    connections =
+      [
+        if connected_lane?(last_segment, next_segment, :left) do
+          %{
+            from_lane: :left,
+            from_vpos: :top,
+            to_lane: :left,
+            to_vpos: :bottom,
+            service_status: nil
+          }
+        end,
+        if connected_lane?(last_segment, next_segment, :center) do
+          %{
+            from_lane: :center,
+            from_vpos: :top,
+            to_lane: :center,
+            to_vpos: :bottom,
+            service_status: nil
+          }
+        end,
+        if connected_lane?(last_segment, next_segment, :right) do
+          %{
+            from_lane: :right,
+            from_vpos: :top,
+            to_lane: :right,
+            to_vpos: :bottom,
+            service_status: nil
+          }
+        end
+      ]
+      |> Enum.reject(fn connection -> is_nil(connection) end)
+
+    %{last_segment | connections: connections}
+  end
+
+  defp connected_lane?(last_segment, next_segment, lane) do
+    !is_nil(
+      last_segment.connections
+      |> Enum.find(fn connection ->
+        connection.to_lane == lane and connection.to_vpos == :bottom
+      end)
+    ) and
+      !is_nil(
+        next_segment.connections
+        |> Enum.find(fn connection ->
+          connection.from_lane == lane and connection.from_vpos == :top
+        end)
+      )
+  end
 
   defp disruption_pattern?(%{service_status: :shuttle}), do: true
   defp disruption_pattern?(%{service_status: :suspension}), do: true
