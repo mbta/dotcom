@@ -137,7 +137,13 @@ defmodule DotcomWeb.LineDiagramLive do
   import DotcomWeb.Schedule.Defaults, only: [default_direction_id: 1]
 
   import DotcomWeb.LineDiagramHelpers,
-    only: [route_to_diagram_class: 1, get_segments: 5, stop_card_segment: 1, segment_indent: 1, interpolated_segment: 3]
+    only: [
+      route_to_diagram_class: 1,
+      get_segments: 5,
+      stop_card_segment: 1,
+      segment_indent: 1,
+      interpolated_segment: 3
+    ]
 
   on_mount DotcomWeb.Hooks.AssignRoute
   on_mount {DotcomWeb.Hooks.Alerts, :line_page}
@@ -580,7 +586,7 @@ defmodule DotcomWeb.LineDiagramLive do
         </form>
         <div class={"m-schedule-diagram #{route_to_diagram_class(@route)} my-4"}>
           <ol>
-            <div :for={{stop_group,index} <- stop_groups(assigns)}>
+            <div :for={{stop_group, index} <- stop_groups(assigns)}>
               <.typical_stop_group
                 :if={stop_group |> List.first() |> typical_stop?(@line_diagram_segments)}
                 stop_id_to_segment={@stop_id_to_segment}
@@ -756,8 +762,7 @@ defmodule DotcomWeb.LineDiagramLive do
       |> Map.new(fn id ->
         stop = @stops_repo.get(id)
 
-        {id,
-         inherit_parent_parking(stop)}
+        {id, inherit_parent_parking(stop)}
       end)
 
     assign(socket, :stops_by_id, stops_by_id)
@@ -930,33 +935,36 @@ defmodule DotcomWeb.LineDiagramLive do
     """
   end
 
-
-
   defp atypical_stop_group(assigns) do
-    last_stop = if assigns.index > 0 do
-      assigns.stop_groups |> Enum.at(assigns.index - 1) |> Kernel.elem(0) |> List.last();
-    else
-      nil
-    end
+    last_stop =
+      if assigns.index > 0 do
+        assigns.stop_groups |> Enum.at(assigns.index - 1) |> Kernel.elem(0) |> List.last()
+      else
+        nil
+      end
 
-    next_stop = if (assigns.index+1) < (assigns.stop_groups |> Enum.count()) do
-      assigns.stop_groups |> Enum.at(assigns.index + 1) |> Kernel.elem(0) |> List.first();
-    else
-      nil
-    end
+    next_stop =
+      if assigns.index + 1 < assigns.stop_groups |> Enum.count() do
+        assigns.stop_groups |> Enum.at(assigns.index + 1) |> Kernel.elem(0) |> List.first()
+      else
+        nil
+      end
 
     segment_data = interpolated_segment(assigns.stop_id_to_segment, last_stop, next_stop)
     assigns = assigns |> assign(:segment_data, segment_data)
+
     ~H"""
     <li class="w-full m-schedule-diagram__stop border-xs border-gray-lightest stop_list_main_result relative pl-0 pb-0 pr-0 pt-0">
-      <DotcomWeb.Components.unstyled_accordion class="w-full" summary_class="ml-2" chevron_class={"absolute right-[1rem] top-[0.5rem]"}>
+      <DotcomWeb.Components.unstyled_accordion
+        class="w-full"
+        summary_class="ml-2"
+        chevron_class="absolute right-[1rem] top-[0.5rem]"
+      >
         <:heading>
-          <div class={"overflow-clip h-[3rem] hidden relative group-open:inline flex"}>
+          <div class="overflow-clip h-[3rem] hidden relative group-open:inline flex">
             <.stop_card_segment
-              segment_data={
-                @segment_data
-              }
               :if={assigns.index > 0}
+              segment_data={@segment_data}
             />
             <span class=" ml-[4rem]">
               {gettext(
@@ -973,8 +981,11 @@ defmodule DotcomWeb.LineDiagramLive do
               )}
             </span>
           </div>
-          <div class={"overflow-clip h-[3rem] relative group-open:hidden flex"}>
-            <span><.squiggle route={@route} style={"margin-left: calc(#{segment_indent(@segment_data)}px - 1.5rem)"}/></span>
+          <div class="overflow-clip h-[3rem] relative group-open:hidden flex">
+            <span><.squiggle
+              route={@route}
+              style={"margin-left: calc(#{segment_indent(@segment_data)}px - 1.5rem)"}
+            /></span>
             <span class="relative t-0 ml-[4rem]">
               {gettext(
                 "Show %{count} %{stop_label}",
@@ -1001,9 +1012,16 @@ defmodule DotcomWeb.LineDiagramLive do
 
   defp squiggle(assigns) do
     ~H"""
-      <.icon type="icon-svg" name="icon-squiggle" class={"ml-[-0.225rem] #{route_to_stroke_class(@route)} relative top-0 h-full "} style={assigns.style}/>
+    <.icon
+      type="icon-svg"
+      aria-hidden
+      name="icon-squiggle"
+      class={"ml-[-0.225rem] #{route_to_stroke_class(@route)} relative top-0 h-full "}
+      style={assigns.style}
+    />
     """
   end
+
   attr :stop, Stops.Stop, required: true
   attr :bus_route?, :integer, required: true
   attr :route, Routes.Route, required: true
@@ -1045,7 +1063,7 @@ defmodule DotcomWeb.LineDiagramLive do
     >
       <div data-id="wrapper" class="w-full flex flex-row justify-between">
         <div data-id="left" class="flex flex-col w-full" style="width: calc( 100% - 2rem )">
-          <div data-id="top" class="flex flex-row w-full justify-between mb-1" >
+          <div data-id="top" class="flex flex-row w-full justify-between mb-1">
             <.link
               class="w-full flex flex-row"
               navigate={
@@ -1332,15 +1350,21 @@ defmodule DotcomWeb.LineDiagramLive do
   end
 
   def stop_groups(%{stops: stops, line_diagram_segments: line_diagram_segments}) do
-    stops |> Enum.chunk_by(fn stop -> typical_stop?(stop, line_diagram_segments) end) |> Enum.with_index()
+    stops
+    |> Enum.chunk_by(fn stop -> typical_stop?(stop, line_diagram_segments) end)
+    |> Enum.with_index()
   end
 
   def typical_stop?(%{id: id}, line_diagram_segments) do
-    segment = line_diagram_segments |> Enum.find(fn segment ->
-      segment.stops |> Enum.find(fn branch_stop ->
-        branch_stop.stop_id == id
+    segment =
+      line_diagram_segments
+      |> Enum.find(fn segment ->
+        segment.stops
+        |> Enum.find(fn branch_stop ->
+          branch_stop.stop_id == id
+        end)
       end)
-    end)
+
     segment.typical?
   end
 end
