@@ -1174,6 +1174,11 @@ msgstr "Khởi hành lúc"
 msgid "Depart onto %{street_name}"
 msgstr "Đi ra %{street_name}"
 
+#: lib/dotcom_web/live/upcoming_departures_live.ex
+#, elixir-autogen, elixir-format
+msgid "Departure times will not update until the connection to the server is reestablished"
+msgstr ""
+
 #: lib/dotcom_web/live/schedule_finder_live.ex
 #, elixir-autogen, elixir-format
 msgid "Departures"
@@ -2130,6 +2135,11 @@ msgstr "Cập nhật lần cuối"
 #, elixir-autogen, elixir-format
 msgid "Last updated"
 msgstr "Cập nhật lần cuối"
+
+#: lib/dotcom_web/live/upcoming_departures_live.ex
+#, elixir-autogen, elixir-format
+msgid "Last updated:"
+msgstr ""
 
 #: lib/dotcom/utils/service_date_time.ex
 #, elixir-autogen, elixir-format
