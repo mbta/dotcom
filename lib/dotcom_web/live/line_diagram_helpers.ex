@@ -221,21 +221,24 @@ defmodule DotcomWeb.LineDiagramHelpers do
         %{from_lane: :left,
           from_vpos: :top,
           to_lane: :left,
-          to_vpos: :bottom
+          to_vpos: :bottom,
+          service_status: nil
         }
       end,
       if last_segment.connections |> Enum.find(fn connection -> connection.to_vpos == :bottom and connection.to_lane == :center end) do
         %{from_lane: :center,
           from_vpos: :top,
           to_lane: :center,
-          to_vpos: :bottom
+          to_vpos: :bottom,
+          service_status: nil
         }
       end,
       if last_segment.connections |> Enum.find(fn connection -> connection.to_vpos == :bottom and connection.to_lane == :right end) do
         %{from_lane: :right,
           from_vpos: :top,
           to_lane: :right,
-          to_vpos: :bottom
+          to_vpos: :bottom,
+          service_status: nil
         }
       end
 
@@ -251,21 +254,24 @@ defmodule DotcomWeb.LineDiagramHelpers do
         %{from_lane: :left,
           from_vpos: :top,
           to_lane: :left,
-          to_vpos: :bottom
+          to_vpos: :bottom,
+          service_status: nil
         }
       end,
       if connected_lane?(last_segment, next_segment, :center) do
         %{from_lane: :center,
           from_vpos: :top,
           to_lane: :center,
-          to_vpos: :bottom
+          to_vpos: :bottom,
+          service_status: nil
         }
       end,
       if connected_lane?(last_segment, next_segment, :right) do
         %{from_lane: :right,
           from_vpos: :top,
           to_lane: :right,
-          to_vpos: :bottom
+          to_vpos: :bottom,
+          service_status: nil
         }
       end
     ] |> Enum.reject(fn connection -> is_nil(connection) end)
@@ -278,7 +284,7 @@ defmodule DotcomWeb.LineDiagramHelpers do
     !is_nil(last_segment.connections |> Enum.find(fn connection -> connection.to_lane == lane and connection.to_vpos == :bottom end)) and
     !is_nil(next_segment.connections |> Enum.find(fn connection -> connection.from_lane == lane and connection.from_vpos == :top end))
   end
-  
+
   defp disruption_pattern?(%{service_status: :shuttle}), do: true
   defp disruption_pattern?(%{service_status: :suspension}), do: true
   defp disruption_pattern?(_), do: false
