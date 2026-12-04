@@ -582,7 +582,7 @@ defmodule DotcomWeb.LineDiagramLive do
           <ol>
             <div :for={{stop_group,index} <- stop_groups(assigns)}>
               <.typical_stop_group
-                :if={stop_group |> List.first() |> Map.get(:typical?, false) == true}
+                :if={stop_group |> List.first() |> typical_stop?(@line_diagram_segments)}
                 stop_id_to_segment={@stop_id_to_segment}
                 route={@route}
                 direction_id={@direction_id}
@@ -593,7 +593,7 @@ defmodule DotcomWeb.LineDiagramLive do
                 stop_type_label_plural={@stop_type_label_plural}
               />
               <.atypical_stop_group
-                :if={stop_group |> List.first() |> Map.get(:typical?, false) == false}
+                :if={stop_group |> List.first() |> typical_stop?(@line_diagram_segments) == false}
                 stop_id_to_segment={@stop_id_to_segment}
                 route={@route}
                 direction_id={@direction_id}
@@ -751,7 +751,7 @@ defmodule DotcomWeb.LineDiagramLive do
         stop = @stops_repo.get(id)
 
         {id,
-         inherit_parent_parking(stop) |> assign_stop_typicality(socket.assigns.route_patterns)}
+         inherit_parent_parking(stop)}
       end)
 
     assign(socket, :stops_by_id, stops_by_id)
@@ -772,15 +772,6 @@ defmodule DotcomWeb.LineDiagramLive do
   end
 
   defp inherit_parent_parking(stop), do: stop
-
-  defp assign_stop_typicality(stop, route_patterns) do
-    typical_patterns =
-      route_patterns
-      |> Enum.reject(fn pattern -> pattern.typicality > 1 end)
-      |> Enum.filter(fn pattern -> stop.id in pattern.stop_ids end)
-
-    stop |> Map.put(:typical?, typical_patterns |> Enum.count() > 0)
-  end
 
   defp assign_line_diagram(
          %{
@@ -1318,7 +1309,16 @@ defmodule DotcomWeb.LineDiagramLive do
     """
   end
 
-  def stop_groups(%{stops: stops}) do
-    stops |> Enum.chunk_by(fn stop -> stop.typical? end) |> Enum.with_index()
+  def stop_groups(%{stops: stops, line_diagram_segments: line_diagram_segments}) do
+    stops |> Enum.chunk_by(fn stop -> typical_stop?(stop, line_diagram_segments) end) |> Enum.with_index()
+  end
+
+  def typical_stop?(%{id: id}=stop, line_diagram_segments) do
+    segment = line_diagram_segments |> Enum.find(fn segment ->
+      segment.stops |> Enum.find(fn branch_stop ->
+        branch_stop.stop_id == id
+      end)
+    end)
+    segment.typical?
   end
 end
