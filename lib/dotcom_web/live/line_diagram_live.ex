@@ -988,7 +988,7 @@ defmodule DotcomWeb.LineDiagramLive do
     """
   end
 
-  defp squiggle(%{route: route} = assigns) do
+  defp squiggle(assigns) do
     ~H"""
       <.icon type="icon-svg" name="icon-squiggle" class={"ml-[-0.225rem] #{route_to_stroke_class(@route)} relative top-0 h-full "}/>
     """
