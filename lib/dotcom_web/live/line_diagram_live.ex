@@ -967,7 +967,7 @@ defmodule DotcomWeb.LineDiagramLive do
             </span>
           </div>
           <div class={"overflow-clip h-[3rem] relative group-open:hidden flex"}>
-            <span><.squiggle route={@route} style={"margin-left: calc(#{segment_indent(segment_data)}px - 1.5rem)"}/></span>
+            <span><.squiggle route={@route} style={"margin-left: calc(#{segment_indent(@segment_data)}px - 1.5rem)"}/></span>
             <span class="relative t-0 ml-[4rem]">
               {gettext(
                 "Show %{count} %{stop_label}",
@@ -1328,7 +1328,7 @@ defmodule DotcomWeb.LineDiagramLive do
     stops |> Enum.chunk_by(fn stop -> typical_stop?(stop, line_diagram_segments) end) |> Enum.with_index()
   end
 
-  def typical_stop?(%{id: id}=stop, line_diagram_segments) do
+  def typical_stop?(%{id: id}, line_diagram_segments) do
     segment = line_diagram_segments |> Enum.find(fn segment ->
       segment.stops |> Enum.find(fn branch_stop ->
         branch_stop.stop_id == id
