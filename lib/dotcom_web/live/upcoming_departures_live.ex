@@ -46,6 +46,7 @@ defmodule DotcomWeb.Live.UpcomingDeparturesLive do
      |> assign_new(:loaded_upcoming_trips, fn -> %{} end)
      |> assign_last_trip_time(service_date())
      |> assign(:departures, AsyncResult.loading())
+     |> assign(:last_updated, nil)
      |> subscribe_to_upcoming_departures()}
   end
 
@@ -56,12 +57,30 @@ defmodule DotcomWeb.Live.UpcomingDeparturesLive do
       id={"upcoming-#{@route.id}-#{@direction_id}-#{@stop.id}-section"}
       phx-hook="PageVisibility"
     >
+      <.mbta_go_cta
+        :if={!Map.has_key?(assigns, :no_realtime)}
+        banner_source="schedule-finder"
+      >
+        {gettext("Track your %{route_type_text} trip live with the <strong>MBTA Go</strong> app",
+          route_type_text: Routes.Route.type_atom(@route) |> mode_name() |> String.downcase()
+        )
+        |> Phoenix.HTML.raw()}
+      </.mbta_go_cta>
       <div class="hidden phx-error:block">
-        <.callout data-test="u_d:error">
-          {~t(There was a problem loading upcoming departures)}
-        </.callout>
+        <div
+          class="text-center bg-firebrick-90 border-xs border-gray-lightest p-4"
+          data-test="u_d:async_failed"
+        >
+          <div class="font-bold">Connection lost</div>
+          <div>
+            {~t(Departure times will not update until the connection to the server is reestablished)}
+          </div>
+        </div>
       </div>
-      <div class="block phx-error:hidden">
+      <div :if={@last_updated} class="text-xs">
+        {~t(Last updated:)} {@last_updated}
+      </div>
+      <div>
         <.async_result :let={departures} assign={@departures}>
           <:loading>
             <div data-test="u_d:async_loading" class="mt-lg mb-md flex justify-center">
@@ -132,9 +151,12 @@ defmodule DotcomWeb.Live.UpcomingDeparturesLive do
   end
 
   def handle_info({:upcoming_departures, upcoming_departures}, socket) do
+    now = @date_time.now()
+
     {:noreply,
      socket
      |> update(:departures, &AsyncResult.ok(&1, upcoming_departures))
+     |> assign(:last_updated, format!(now, :hour_12_minutes))
      |> refresh_upcoming_trip_details()}
   end
 
@@ -150,9 +172,12 @@ defmodule DotcomWeb.Live.UpcomingDeparturesLive do
         {:noreply, update(socket, :departures, &AsyncResult.loading(&1, :loading))}
 
       upcoming_departures ->
+        now = @date_time.now()
+
         {:noreply,
          socket
          |> update(:departures, &AsyncResult.ok(&1, upcoming_departures))
+         |> assign(:last_updated, format!(now, :hour_12_minutes))
          |> refresh_upcoming_trip_details()}
     end
   end
@@ -301,15 +326,6 @@ defmodule DotcomWeb.Live.UpcomingDeparturesLive do
 
   def upcoming_departures_section(assigns) do
     ~H"""
-    <.mbta_go_cta
-      :if={!Map.has_key?(assigns, :no_realtime)}
-      banner_source="schedule-finder"
-    >
-      {gettext("Track your %{route_type_text} trip live with the <strong>MBTA Go</strong> app",
-        route_type_text: Routes.Route.type_atom(@route) |> mode_name() |> String.downcase()
-      )
-      |> Phoenix.HTML.raw()}
-    </.mbta_go_cta>
     <.upcoming_departures_table
       stop_id={@stop.id}
       upcoming_departures={@upcoming_departures |> Enum.take(5)}
@@ -682,7 +698,7 @@ defmodule DotcomWeb.Live.UpcomingDeparturesLive do
       <.icon
         type="icon-svg"
         name="icon-realtime-tracking"
-        class="size-3"
+        class="size-3 phx-error:hidden"
       />
       {render_slot(@inner_block)}
     </span>
