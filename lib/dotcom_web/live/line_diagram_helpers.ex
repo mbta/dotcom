@@ -87,7 +87,7 @@ defmodule DotcomWeb.LineDiagramHelpers do
     <svg
       xmlns="http://www.w3.org/2000/svg"
       role="img"
-      class="line-diagram-svg"
+      class="line-diagram-svg z-[-1]"
       aria-hidden
       height="100%"
     >
@@ -135,4 +135,8 @@ defmodule DotcomWeb.LineDiagramHelpers do
   defp vpos_to_y(:top), do: 0
   defp vpos_to_y(:center), do: "1em"
   defp vpos_to_y(:bottom), do: "100%"
+
+  def segment_indent(segment_data) do
+    lane_to_x(segment_data.stop_lane)
+  end
 end
