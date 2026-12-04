@@ -92,6 +92,93 @@ defmodule DotcomWeb.LineDiagramLiveTest do
     |> Enum.map(&(Floki.text(&1) |> String.trim()))
   end
 
+  describe "alert updates" do
+    test "redraws the diagram when alerts change, but not when they are unchanged", %{
+      conn: conn,
+      route: route,
+      pattern_a: pattern
+    } do
+      [from_stop, to_stop | _] = pattern.stop_ids
+
+      connection = %GTFSRouteBranching.Segment.StickConnection{
+        from_stop: from_stop,
+        to_stop: to_stop,
+        from_lane: :center,
+        to_lane: :center,
+        from_vpos: :center,
+        to_vpos: :bottom
+      }
+
+      segments = [
+        %GTFSRouteBranching.Segment{
+          stops: [
+            %GTFSRouteBranching.Segment.BranchStop{
+              stop_id: from_stop,
+              stop_lane: :center,
+              connections: [connection]
+            },
+            %GTFSRouteBranching.Segment.BranchStop{
+              stop_id: to_stop,
+              stop_lane: :center,
+              connections: []
+            }
+          ]
+        }
+      ]
+
+      alert =
+        Factories.Alerts.Alert.build(:alert, %{
+          effect: :shuttle,
+          informed_entity:
+            Alerts.InformedEntitySet.new([
+              %Alerts.InformedEntity{route: route.id, stop: from_stop},
+              %Alerts.InformedEntity{route: route.id, stop: to_stop}
+            ])
+        })
+        |> Factories.Alerts.Alert.active_now()
+
+      stub(GTFSRouteBranching.Mock, :calculate, fn _, _, _, _ ->
+        {nil, nil, segments}
+      end)
+
+      {:ok, view, _html} = live(conn, "/schedules/#{route.id}/line_new?variant=#{pattern.id}")
+      marker = fn stop_id, type -> ~s|[data-stop-id="#{stop_id}"][data-marker="#{type}"]| end
+
+      update = fn ->
+        send(view.pid, %Phoenix.Socket.Broadcast{
+          topic: "alerts",
+          event: "alerts_updated",
+          payload: []
+        })
+
+        render(view)
+      end
+
+      assert has_element?(view, marker.(from_stop, "normal"))
+      assert has_element?(view, marker.(to_stop, "normal"))
+
+      deny(GTFSRouteBranching.Mock, :calculate, 4)
+      update.()
+
+      stub(Alerts.Repo.Mock, :by_route_ids, fn _, _ -> [alert] end)
+      expect(GTFSRouteBranching.Mock, :calculate, fn _, _, _, _ -> {nil, nil, segments} end)
+      update.()
+      assert has_element?(view, marker.(from_stop, "shuttle"))
+      assert has_element?(view, marker.(to_stop, "normal"))
+      assert has_element?(view, ~s|[data-test="segment-connection"][stroke^="url("]|)
+
+      deny(GTFSRouteBranching.Mock, :calculate, 4)
+      update.()
+
+      stub(Alerts.Repo.Mock, :by_route_ids, fn _, _ -> [] end)
+      expect(GTFSRouteBranching.Mock, :calculate, fn _, _, _, _ -> {nil, nil, segments} end)
+      update.()
+      assert has_element?(view, marker.(from_stop, "normal"))
+      refute has_element?(view, marker.(from_stop, "shuttle"))
+      refute has_element?(view, ~s|[data-test="segment-connection"][stroke^="url("]|)
+    end
+  end
+
   describe "accessibility and parking icons" do
     test "shows parking when the parent station has parking", %{
       conn: conn,

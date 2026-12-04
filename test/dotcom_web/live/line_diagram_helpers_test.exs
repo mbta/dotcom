@@ -62,7 +62,7 @@ defmodule DotcomWeb.LineDiagramHelpersTest do
           direction_id: 0
         })
 
-      mock_segments = [%{type: "test_segment"}]
+      mock_segments = [%GTFSRouteBranching.Segment{}]
 
       expect(
         GTFSRouteBranching.Mock,
@@ -72,7 +72,7 @@ defmodule DotcomWeb.LineDiagramHelpersTest do
         end
       )
 
-      segments = get_segments(route, 0, stops_by_id, [route_pattern])
+      segments = get_segments(route, 0, stops_by_id, [route_pattern], [])
 
       assert segments == mock_segments
     end
@@ -88,7 +88,7 @@ defmodule DotcomWeb.LineDiagramHelpersTest do
           direction_id: 0
         })
 
-      mock_segments = [%{type: "test_segment"}]
+      mock_segments = [%GTFSRouteBranching.Segment{}]
 
       expect(
         GTFSRouteBranching.Mock,
@@ -105,7 +105,7 @@ defmodule DotcomWeb.LineDiagramHelpersTest do
         end
       )
 
-      segments = get_segments(green_route, 0, stops_by_id, [green_branch_pattern])
+      segments = get_segments(green_route, 0, stops_by_id, [green_branch_pattern], [])
       assert segments == mock_segments
     end
   end
@@ -118,8 +118,115 @@ defmodule DotcomWeb.LineDiagramHelpersTest do
       |> Floki.parse_fragment!()
     end
 
+    test "renders one route-colored marker for each disruption state" do
+      for {statuses, closure, marker} <- [
+            {[], :open, "normal"},
+            {[:normal], :open, "normal"},
+            {[:shuttle], :open, "shuttle"},
+            {[:suspension], :open, "disruption"},
+            {[], :closed, "disruption"},
+            {[:suspension, :shuttle], :closed, "shuttle"}
+          ] do
+        connections =
+          Enum.map(
+            statuses,
+            &%StickConnection{
+              service_status: &1,
+              from_lane: :center,
+              to_lane: :center,
+              from_vpos: :top,
+              to_vpos: :bottom
+            }
+          )
+
+        segment_data = %BranchStop{
+          stop_id: "test_stop",
+          stop_lane: :center,
+          connections: connections,
+          closure_status: closure
+        }
+
+        html = render_svg_component(segment_data)
+
+        assert length(Floki.find(html, "[data-stop-id='test_stop']")) == 1
+        assert Floki.find(html, "[data-stop-id='test_stop'][data-marker='#{marker}']") != []
+        assert Floki.find(html, "foreignObject") == []
+
+        case marker do
+          "normal" ->
+            assert Floki.find(html, "circle.line-diagram-svg__stop") != []
+
+          "shuttle" ->
+            assert Floki.find(html, ".line-diagram-svg__marker svg path") != []
+
+          "disruption" ->
+            icon_paths = Floki.find(html, ".line-diagram-svg__marker-cancelled > path")
+
+            reference_paths =
+              "priv/static/icon-svg/icon-cancelled-default.svg"
+              |> File.read!()
+              |> Floki.parse_fragment!()
+              |> Floki.find("svg > path")
+
+            assert Enum.map(icon_paths, &Floki.attribute(&1, "d")) ==
+                     Enum.map(reference_paths, &Floki.attribute(&1, "d"))
+
+            assert length(icon_paths) == 2
+        end
+      end
+    end
+
+    test "centers disruption markers on each lane" do
+      for status <- [:shuttle, :suspension],
+          {lane, center_x} <- [left: 10, center: 40, right: 70] do
+        connection = %StickConnection{
+          service_status: status,
+          from_lane: :center,
+          to_lane: :center,
+          from_vpos: :top,
+          to_vpos: :bottom
+        }
+
+        html =
+          render_svg_component(%BranchStop{
+            stop_id: "test_stop",
+            stop_lane: lane,
+            connections: [connection]
+          })
+
+        marker = Floki.find(html, ".line-diagram-svg__marker")
+        assert Floki.attribute(marker, "width") == ["30"]
+        assert Floki.attribute(marker, "height") == ["30"]
+        assert Floki.attribute(marker, "x") == [to_string(center_x - 15.0)]
+        assert Floki.attribute(marker, "transform") == ["translate(0 -15.0)"]
+      end
+    end
+
+    test "renders disrupted connections using the hatch pattern" do
+      for status <- [:normal, :shuttle, :suspension] do
+        connection = %StickConnection{
+          service_status: status,
+          from_lane: :left,
+          to_lane: :center,
+          from_vpos: :top,
+          to_vpos: :bottom
+        }
+
+        html =
+          render_svg_component(%BranchStop{
+            stop_id: "test_stop",
+            stop_lane: :center,
+            connections: [connection]
+          })
+
+        line = Floki.find(html, "[data-test='segment-connection']")
+        expected_stroke = if status == :normal, do: [], else: ["url(#diagonalHatch-test_stop)"]
+        assert Floki.attribute(line, "stroke") == expected_stroke
+      end
+    end
+
     test "renders stop at different lanes" do
-      for {lane, expected_x} <- [left: "20", center: "50", right: "80"] do
+      for {lane, expected_x} <- [left: "10", center: "40", right: "70"] do
         segment_data = %BranchStop{
           stop_id: "test_stop",
           stop_lane: lane,
@@ -163,20 +270,22 @@ defmodule DotcomWeb.LineDiagramHelpersTest do
 
       lines =
         Floki.find(html, "line.line-diagram-svg__line")
-        |> Enum.filter(fn line -> Floki.attribute(line, "stroke") != [] end)
+        |> Enum.filter(fn line ->
+          Floki.attribute(line, "data-test") == ["segment-connection"]
+        end)
 
       # First connection: left top to center center
       first_line = Enum.at(lines, 0)
-      assert Floki.attribute(first_line, "x1") == ["20"]
+      assert Floki.attribute(first_line, "x1") == ["10"]
       assert Floki.attribute(first_line, "y1") == ["0"]
-      assert Floki.attribute(first_line, "x2") == ["50"]
+      assert Floki.attribute(first_line, "x2") == ["40"]
       assert Floki.attribute(first_line, "y2") == ["1em"]
 
       # Second connection: center center to right bottom
       second_line = Enum.at(lines, 1)
-      assert Floki.attribute(second_line, "x1") == ["50"]
+      assert Floki.attribute(second_line, "x1") == ["40"]
       assert Floki.attribute(second_line, "y1") == ["1em"]
-      assert Floki.attribute(second_line, "x2") == ["80"]
+      assert Floki.attribute(second_line, "x2") == ["70"]
       assert Floki.attribute(second_line, "y2") == ["100%"]
     end
   end
@@ -226,7 +335,7 @@ defmodule DotcomWeb.LineDiagramHelpersTest do
         end
       )
 
-      get_segments(route, 0, stops_by_id, [pattern])
+      get_segments(route, 0, stops_by_id, [pattern], [])
     end
 
     test "handles all valid typicality values", %{
@@ -268,7 +377,7 @@ defmodule DotcomWeb.LineDiagramHelpersTest do
             direction_id: 0
           })
 
-        get_segments(route, 0, stops_by_id, [pattern])
+        get_segments(route, 0, stops_by_id, [pattern], [])
       end
     end
   end
