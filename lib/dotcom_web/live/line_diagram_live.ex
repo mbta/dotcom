@@ -137,7 +137,7 @@ defmodule DotcomWeb.LineDiagramLive do
   import DotcomWeb.Schedule.Defaults, only: [default_direction_id: 1]
 
   import DotcomWeb.LineDiagramHelpers,
-    only: [route_to_diagram_class: 1, get_segments: 4, stop_card_segment: 1, segment_indent: 1]
+    only: [route_to_diagram_class: 1, get_segments: 4, stop_card_segment: 1, segment_indent: 1, interpolated_segment: 3]
 
   on_mount DotcomWeb.Hooks.AssignRoute
   on_mount {DotcomWeb.Hooks.Alerts, :line_page}
@@ -926,10 +926,20 @@ defmodule DotcomWeb.LineDiagramLive do
 
 
   defp atypical_stop_group(assigns) do
-    last_stop = assigns.stop_groups |> Enum.at(assigns.index - 1) |> Kernel.elem(0) |> List.last();
-    segment_data = Map.get(assigns.stop_id_to_segment, last_stop |> Map.get(:id))
-    cleaned_connections = segment_data |> Map.get(:connections, []) |> Enum.filter(fn connection -> connection.to_vpos == :bottom end)
-    assigns = assigns |> assign(:segment_data, segment_data) |> assign(:cleaned_connections, cleaned_connections)
+    last_stop = if assigns.index > 0 do
+      assigns.stop_groups |> Enum.at(assigns.index - 1) |> Kernel.elem(0) |> List.last();
+    else
+      nil
+    end
+
+    next_stop = if (assigns.index+1) < (assigns.stop_groups |> Enum.count()) do
+      assigns.stop_groups |> Enum.at(assigns.index + 1) |> Kernel.elem(0) |> List.first();
+    else
+      nil
+    end
+
+    segment_data = interpolated_segment(assigns.stop_id_to_segment, last_stop, next_stop)
+    assigns = assigns |> assign(:segment_data, segment_data)
     ~H"""
     <li class="w-full m-schedule-diagram__stop border-xs border-gray-lightest stop_list_main_result relative pl-0 pb-0 pr-0 pt-0">
       <DotcomWeb.Components.unstyled_accordion class="w-full" summary_class="ml-2" chevron_class={"absolute right-[1rem] top-[0.5rem]"}>
@@ -937,7 +947,7 @@ defmodule DotcomWeb.LineDiagramLive do
           <div class={"overflow-clip h-[3rem] hidden relative group-open:inline flex"}>
             <.stop_card_segment
               segment_data={
-                %{@segment_data | connections: @cleaned_connections}
+                @segment_data
               }
               :if={assigns.index > 0}
             />
