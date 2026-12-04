@@ -38,7 +38,7 @@
   - A relative path to be checked out locally
 -->
 
-# Due Diligence
+## Due Diligence
 
 <!--
 This section is more a reminder to the PR author than for the
@@ -47,11 +47,7 @@ to delete this section.
 -->
 
 I have...
-- [ ] Tested this feature with keyboard navigation, and using a screen
-      reader
+- [ ] Tested this feature with keyboard navigation, and using a screen reader
 - [ ] Updated unit, integration, and smoke tests as appropriate
-- [ ] Made sure that any rider-facing strings are translated with
-      `gettext` or the `~t` sigil
-- [ ] Tested this against any interesting or unusual routes (like the
-      [SL1](https://www.mbta.com/schedules/741) or the [Harbor Loop
-      Ferry](https://www.mbta.com/schedules/Boat-F10))
+- [ ] Made sure that any rider-facing strings are translated with `gettext` or the `~t` sigil
+- [ ] Tested this against any interesting or unusual routes (like the [SL1](https://www.mbta.com/schedules/741) or the [Harbor Loop Ferry](https://www.mbta.com/schedules/Boat-F10))
