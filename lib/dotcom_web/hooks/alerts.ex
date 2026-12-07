@@ -5,11 +5,20 @@ defmodule DotcomWeb.Hooks.Alerts do
   alias Alerts.Alert
 
   import Alerts.Alert, only: [global_banner_alert?: 1]
+  import Dotcom.Alerts, only: [alerts_on_route: 1]
   import Dotcom.Alerts.StartTime, only: [active_in_next_n_days?: 3]
   import Phoenix.Component, only: [assign: 3]
 
   @date_time_module Application.compile_env!(:dotcom, :date_time_module)
   @alerts_repo Application.compile_env!(:dotcom, :repo_modules)[:alerts]
+
+  def on_mount(:line_page, _params, _session, socket) do
+    route_alerts =
+      socket.assigns.route.id
+      |> alerts_on_route()
+
+    {:cont, assign(socket, :alerts, route_alerts)}
+  end
 
   def on_mount(:stop_page, _params, _session, socket) do
     date_time = socket.assigns[:date_time] || @date_time_module.now()

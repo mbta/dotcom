@@ -10,11 +10,13 @@ defmodule DotcomWeb.ScheduleFinderLive do
   import DotcomWeb.Components.Alerts
   import Dotcom.Alerts, only: [subheading_data: 1]
   import Dotcom.Utils.ServiceDateTime, only: [service_date: 0]
+  import Dotcom.Utils.Time, only: [format!: 2]
   import DotcomWeb.RouteComponents, only: [lined_list: 1]
+  import Phoenix.HTML.Form, only: [input_id: 2]
 
   alias Dotcom.InSeatTransfers
-  alias Dotcom.ScheduleFinder.ServiceGroup
-  alias DotcomWeb.Components.Departures
+  alias Dotcom.ServicePatterns
+  alias DotcomWeb.Components.{DatePicker, Departures}
   alias DotcomWeb.Live.UpcomingDeparturesLive
   alias DotcomWeb.RouteComponents
   alias MbtaMetro.Components.SystemIcons
@@ -56,38 +58,28 @@ defmodule DotcomWeb.ScheduleFinderLive do
             yesterday: yesterday
           })
 
-        service_date = if yesterday_service_date?, do: yesterday, else: today
-        service_groups = ServiceGroup.for_route(route.id, service_date)
-
-        all_services = Enum.flat_map(service_groups, & &1.services)
-        selected_service = Enum.find(all_services, %{}, &(&1.now_date || &1.next_date))
-
         {
           :ok,
           socket
           |> subscribe_to_alerts()
           |> assign_new(:route, fn -> route end)
           |> assign_page_title(route)
+          |> assign(:today, today)
           |> assign_new(:vehicle_name, fn -> Route.vehicle_name(route) end)
           |> assign_new(:direction_id, fn -> direction_id end)
           |> assign_new(:stop, fn -> stop end)
           |> assign_new(:alerts, fn -> [] end)
-          |> assign_new(:service_groups, fn -> service_groups end)
           |> assign_new(:loaded_trips, fn -> %{} end)
-          |> assign_new(:selected_service_name, fn -> Map.get(selected_service, :label, "") end)
-          |> assign_new(:selected_service_key, fn -> service_key(selected_service) end)
-          |> assign_new(:service_today?, fn ->
-            Enum.any?(all_services, &(!is_nil(&1.now_date)))
+          |> assign_new(:served_dates, fn ->
+            ServicePatterns.served_dates_for_route(route.id)
           end)
-          |> assign_new(:daily_schedule_date, fn assigns ->
-            # Current date if there's service today, next available service date otherwise... or current date if there's no service at all!
-
-            cond do
-              yesterday_service_date? -> yesterday
-              assigns.service_today? -> today
-              true -> Map.get(selected_service, :next_date, today)
-            end
+          |> assign_new(:service_today?, fn %{served_dates: dates} ->
+            today in dates
           end)
+          |> assign_new(:holiday_services, fn ->
+            ServicePatterns.upcoming_holidays_and_service(route.id)
+          end)
+          |> assign(:daily_schedule_date, if(yesterday_service_date?, do: yesterday, else: today))
           |> assign_alerts()
           |> assign_departures()
           |> assign_duplex_stop?()
@@ -134,11 +126,16 @@ defmodule DotcomWeb.ScheduleFinderLive do
         <section>
           <h2 class="mt-0 mb-md">{~t(Daily Schedules)}</h2>
           <.service_picker
+            :if={length(@served_dates) > 0}
             id={"service-picker-#{@route.id}"}
-            selected_service_name={@selected_service_name}
-            selected_service_key={@selected_service_key}
-            service_groups={@service_groups}
+            today={@today}
+            displayed_date={@daily_schedule_date}
+            valid_dates={@served_dates}
+            holiday_services={@holiday_services}
           />
+          <h3 class="mb-sm text-lg">
+            {format!(@daily_schedule_date, :date_full_ordinal)}
+          </h3>
           <.async_result :let={departures} assign={@departures}>
             <:loading>
               <div class="mt-lg mb-md flex justify-center" data-test="departures_loading">
@@ -166,7 +163,7 @@ defmodule DotcomWeb.ScheduleFinderLive do
                       {route, destination, times} <-
                         get_subway_groups(departures, @direction_id, @stop.id)
                     }
-                    class="mt-lg mb-md"
+                    class="mt-md mb-md"
                     data-test="subway_group"
                   >
                     <.subway_destination route={route} destination={destination} />
@@ -182,7 +179,7 @@ defmodule DotcomWeb.ScheduleFinderLive do
               </div>
             <% else %>
               <.callout data-test="no_service">
-                {no_service_message(@service_groups, @route, @stop)}
+                {no_service_message(@route, @stop, @daily_schedule_date)}
               </.callout>
             <% end %>
           </.async_result>
@@ -233,10 +230,10 @@ defmodule DotcomWeb.ScheduleFinderLive do
     end
   end
 
-  def handle_event("select_service", %{"selected_service" => selected_service_key}, socket) do
+  def handle_event("select_service", %{"date" => selected_service_date}, socket) do
     {:noreply,
      socket
-     |> assign_service(selected_service_key)
+     |> assign(:daily_schedule_date, Date.from_iso8601!(selected_service_date))
      |> assign_departures()}
   end
 
@@ -374,23 +371,6 @@ defmodule DotcomWeb.ScheduleFinderLive do
     InSeatTransfers.trim_at_return(arrivals, &(&1.stop_id == stop.id))
   end
 
-  defp assign_service(socket, selected_service_key) do
-    selected_dated_service =
-      socket.assigns.service_groups
-      |> Enum.flat_map(& &1.services)
-      |> Enum.find(&(service_key(&1) == selected_service_key))
-
-    socket
-    |> assign(:selected_service_name, selected_dated_service.label)
-    |> assign(:selected_service_key, selected_service_key)
-    |> assign(:daily_schedule_date, selected_dated_service.last_service_date)
-  end
-
-  defp service_key(%{label: label, last_service_date: date}),
-    do: "#{Date.to_iso8601(date)}:#{label}"
-
-  defp service_key(_), do: ""
-
   defp get_departures(route_id, direction_id, stop_id, date) do
     case @schedule_finder.daily_departures(route_id, direction_id, stop_id, date) do
       {:ok, departures} -> {:ok, %{departures: departures}}
@@ -476,23 +456,34 @@ defmodule DotcomWeb.ScheduleFinderLive do
               </span>
             </div>
           </.link>
-          <div
+          <form
             :if={@duplex_stop}
-            phx-click="toggle_direction"
             style="background-color:rgb(0,0,0,0.4)"
-            class="rounded-lg relative cursor-pointer p-0.5 flex items-center gap-xs flex-row"
+            class="text-left rounded-lg relative  p-0.5 flex items-center gap-xs flex-row"
           >
-            <div
+            <label
               :for={{index, direction_name} <- @route.direction_names}
-              class={"w-1/2 p-2 rounded-md #{if index == @direction_id, do: route_to_background_class(@route)}"}
+              for={"direction_radio_#{index}"}
+              class={"has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-primary-light cursor-pointer w-1/2 p-2 rounded-md #{if index == @direction_id, do: route_to_background_class(@route)} mb-0  "}
             >
+              <input
+                phx-change="toggle_direction"
+                name="direction_id"
+                id={"direction_radio_#{index}"}
+                value={direction_name}
+                type="radio"
+                class="w-0 absolute"
+                aria-current={index == @direction_id}
+                checked={index == @direction_id}
+              />
+
               {direction_name}
               <%= if @route.id != "Green" do %>
                 {~t"towards"}
                 <div class="font-bold">{@route.direction_destinations[index]}</div>
               <% end %>
-            </div>
-          </div>
+            </label>
+          </form>
         </div>
       </div>
     </div>
@@ -500,44 +491,123 @@ defmodule DotcomWeb.ScheduleFinderLive do
   end
 
   attr :id, :string, required: true
-  attr :service_groups, :list, required: true
-  attr :selected_service_name, :string, default: ""
-  attr :selected_service_key, :string, default: ""
+  attr :today, Date, required: true
+  attr :displayed_date, Date, required: true
+  attr :valid_dates, :list, required: true
+  attr :holiday_services, :list, required: true
 
   defp service_picker(assigns) do
+    # assigns.today should always be the current service date, which at 1am should resolve to the prior day.
+    assigns =
+      assigns
+      |> assign(:max_count, 3)
+      |> assign(:form, to_form(%{"date" => assigns.displayed_date}))
+      |> assign(:on_select, &select_service_date("##{assigns.id}-datepicker", &1))
+      |> assign(:datepicker_config, %{
+        alt_format: "l, F J, Y",
+        default_date: assigns.displayed_date,
+        enable_time: false,
+        enable: assigns.valid_dates,
+        min_date: assigns.today,
+        date_format: "Y-m-d",
+        position: "above"
+      })
+
     ~H"""
-    <form
-      :if={length(@service_groups) > 0}
+    <.form
+      for={@form}
+      data-test="service-picker-form"
       phx-change="select_service"
-      class="mb-lg"
-      id="service-picker-form"
+      phx-submit="select_service"
+      class="mb-lg p-md bg-gray-bordered-background rounded"
+      id={@id <> "-form"}
     >
-      <label for={@id} class="sr-only">
-        {~t(Choose a schedule type from the available options)}
-      </label>
-      <select id={@id} class="mbta-input w-full" name="selected_service">
-        <%= for service_group <- @service_groups do %>
-          <optgroup label={service_group.group_label}>
-            <option
-              :for={service <- service_group.services}
-              value={service_key(service)}
-              selected={service_key(service) == @selected_service_key}
-            >
-              {service.label} {if(service.now_date, do: " (#{~t(Now)})")}
-            </option>
-          </optgroup>
+      <div class="flex gap-sm justify-between items-baseline">
+        <.label for={input_id(@form, :date)} class="font-bold pt-0">
+          {~t(Schedule for)}
+        </.label>
+        <div :if={@displayed_date !== @today} class="text-sm shrink-0">
+          <.service_picker_link
+            date={@today}
+            on_select={@on_select}
+            label={~t(Go to today)}
+          />
+        </div>
+      </div>
+      <.live_component
+        phx-change="select_service"
+        module={DatePicker}
+        config={@datepicker_config}
+        locale={Gettext.get_locale(Dotcom.Gettext)}
+        field={@form[:date]}
+        label={nil}
+        id={@id <> "-datepicker"}
+      />
+      <div :if={!Enum.empty?(@holiday_services)} class="text-sm mt-sm mb-0">
+        <div id="upcoming-holidays" class="font-bold">{~t(Upcoming Holidays)}</div>
+        <%= if Enum.count(@holiday_services) <= @max_count do %>
+          <.holiday_list on_select={@on_select} holiday_services={@holiday_services} />
+        <% else %>
+          <% {shown, hidden} = Enum.split(@holiday_services, @max_count - 1) %>
+          <.holiday_list on_select={@on_select} holiday_services={shown} />
+          <details class="group">
+            <summary class="cursor-pointer flex items-center gap-xs">
+              <.icon
+                name="angle-right"
+                class="h-3 w-3 transition-transform group-open:rotate-90"
+              />
+              <span class="group-open:hidden">
+                {gettext("Show %{n} more dates", n: Enum.count(hidden))}
+              </span>
+              <span class="hidden group-open:inline-block">{~t(Show fewer dates)}</span>
+            </summary>
+            <.holiday_list on_select={@on_select} holiday_services={hidden} />
+          </details>
         <% end %>
-      </select>
-      <output
-        for="service-picker"
-        name="Schedules for selected service type"
-        role="status"
-        class="sr-only"
-      >
-        {@selected_service_name}
-      </output>
-    </form>
+      </div>
+    </.form>
     """
+  end
+
+  defp holiday_list(assigns) do
+    ~H"""
+    <ul aria-labelledby="upcoming-holidays" class="list-unstyled p-0 m-0">
+      <li :for={{holiday_date, holiday_name, has_service?} <- @holiday_services}>
+        <span>{holiday_name}</span>
+        <%= if has_service? do %>
+          <.service_picker_link
+            date={holiday_date}
+            on_select={@on_select}
+          />
+        <% else %>
+          {format!(holiday_date, :weekday_month_day_short)} ({~t(No service)})
+        <% end %>
+      </li>
+    </ul>
+    """
+  end
+
+  defp service_picker_link(assigns) do
+    assigns =
+      assign_new(assigns, :label, fn %{date: date} ->
+        format!(date, :weekday_month_day_short)
+      end)
+
+    ~H"""
+    <button
+      type="button"
+      class="underline font-medium text-brand-primary bg-transparent p-0 hover:text-brand-primary-darkest"
+      phx-click={@on_select.(@date)}
+    >
+      {@label}
+    </button>
+    """
+  end
+
+  # updates the datepicker JS and this LiveView
+  defp select_service_date(target, date) do
+    JS.push("set_datetime", target: target, value: %{datetime: date})
+    |> JS.push("select_service", value: %{date: date})
   end
 
   attr :stop, Stop
@@ -669,28 +739,32 @@ defmodule DotcomWeb.ScheduleFinderLive do
 
   defp subway_destination(assigns) do
     ~H"""
-    <div class="flex gap-sm text-lg font-bold font-heading mb-3">
+    <h4 class="flex gap-sm mb-3 text-md items-center">
       <RouteComponents.route_icon route={@route} />
       {gettext("to %{destination}", destination: @destination)}
-    </div>
+    </h4>
     """
   end
 
-  defp no_service_message(service_groups, route, stop) do
+  defp no_service_message(%{name: "Foxboro Event Service"}, stop, date) do
+    gettext("There is no scheduled Foxboro Event Service at %{stop} on %{date}.",
+      stop: stop.name,
+      date: format!(date, :date_full)
+    )
+  end
+
+  defp no_service_message(route, stop, date) do
     route_name =
       if(route.type == 3 && not Route.silver_line?(route),
         do: gettext("Route %{route}", route: route.name),
         else: route.name
       )
 
-    if service_groups == [] do
-      gettext("There is currently no scheduled %{route_name}.", route_name: route_name)
-    else
-      gettext("There is no scheduled %{route} service at %{stop} for this time period.",
-        route: route_name,
-        stop: stop.name
-      )
-    end
+    gettext("There is no scheduled %{route_name} service at %{stop} on %{date}.",
+      route_name: route_name,
+      stop: stop.name,
+      date: format!(date, :date_full)
+    )
   end
 
   defp future_trips_from_yesterdays_service?(%{

@@ -12,6 +12,18 @@
       border-bottom: 0.0625rem solid #e9eaed;
     }
   }
+
+  .result .line-diagram-svg {
+    display: none;
+  }
+
+  @each $line in map-keys($mbta-line-colors) {
+    $fill-color: map-get($mbta-line-colors, $line);
+
+    &.#{$line} .line-diagram-svg {
+      color: $fill-color;
+    }
+  }
 }
 
 .m-schedule-diagram__stop {
@@ -30,6 +42,8 @@
   stroke-linecap: round;
   stroke-linejoin: round;
   top: 0;
+  overflow: clip;
+  overflow-clip-margin: 1px;
 
   &__line:not([stroke]),
   &__stop {
@@ -44,6 +58,33 @@
   &__stop[data-shuttle='true'] {
     stroke: black;
     stroke-width: 1.25px;
+  }
+
+  &__marker-background {
+    fill: currentColor;
+    stroke: $body-bg;
+    stroke-width: 5;
+  }
+
+  &__marker-symbol {
+    fill: $white;
+  }
+
+  &__marker-cancelled-viewport,
+  &__marker-cancelled {
+    overflow: visible !important;
+  }
+
+  &__marker-cancelled {
+    path:first-child {
+      fill: currentColor;
+      stroke: $body-bg;
+      stroke-width: 5;
+    }
+
+    path:last-child {
+      fill: $white;
+    }
   }
 
   &__merge {
@@ -70,16 +111,6 @@
 
     &.#{$line},
     &__toggle.#{$line} {
-      color: $fill-color;
-    }
-  }
-}
-
-.m-schedule-diagram {
-  @each $line in map-keys($mbta-line-colors) {
-    $fill-color: map-get($mbta-line-colors, $line);
-
-    &.#{$line} .line-diagram-svg__line {
       color: $fill-color;
     }
   }
