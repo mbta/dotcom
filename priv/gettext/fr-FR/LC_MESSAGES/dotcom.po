@@ -1506,7 +1506,6 @@ msgid "Fare Retail Locations"
 msgstr "Points de vente de titres de transport"
 
 #: lib/dotcom_web/controllers/fare_controller.ex
-#: lib/dotcom_web/views/layout_view.ex
 #, elixir-autogen, elixir-format
 msgid "Fare Transformation"
 msgstr "Modernisation du système de paiement"
@@ -5709,3 +5708,8 @@ msgstr "Les passagers doivent indiquer au contrôleur qu’ils souhaitent descen
 #, elixir-autogen, elixir-format
 msgid "The %{mode_name} may leave ahead of schedule at these stops."
 msgstr "Le %{mode_name} peut partir plus tôt que prévu à ces arrêts."
+
+#: lib/dotcom_web/views/layout_view.ex
+#, elixir-autogen, elixir-format
+msgid "Fare Projects"
+msgstr ""

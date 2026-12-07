@@ -1503,7 +1503,6 @@ msgid "Fare Retail Locations"
 msgstr "Kote pou achte tikè"
 
 #: lib/dotcom_web/controllers/fare_controller.ex
-#: lib/dotcom_web/views/layout_view.ex
 #, elixir-autogen, elixir-format
 msgid "Fare Transformation"
 msgstr "Transfòmasyon pri tikè"
@@ -5690,3 +5689,8 @@ msgstr "Pasaje yo dwe di kondiktè a yo vle desann. Pasaje k ap tann pou yo mont
 #, elixir-autogen, elixir-format
 msgid "The %{mode_name} may leave ahead of schedule at these stops."
 msgstr "%{mode_name} la ka pati anvan lè ki nan orè a nan estasyon sa yo."
+
+#: lib/dotcom_web/views/layout_view.ex
+#, elixir-autogen, elixir-format
+msgid "Fare Projects"
+msgstr ""
