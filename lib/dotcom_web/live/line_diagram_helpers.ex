@@ -5,6 +5,10 @@ defmodule DotcomWeb.LineDiagramHelpers do
   """
   use Phoenix.Component
 
+  alias GTFSRouteBranching.Segment.BranchStop
+
+  @disruption_marker_size 30
+
   @gtfs_route_branching_module Application.compile_env(
                                  :dotcom,
                                  :gtfs_route_branching_module,
@@ -18,10 +22,16 @@ defmodule DotcomWeb.LineDiagramHelpers do
   def route_to_diagram_class(route),
     do: route |> Routes.Route.icon_atom() |> Atom.to_string() |> String.replace("_", "-")
 
-  @spec get_segments(Routes.Route.t(), 0 | 1, %{String.t() => Stops.Stop.t()}, [
-          RoutePatterns.RoutePattern.t()
-        ]) :: [GTFSRouteBranching.Segment.t()]
-  def get_segments(route, direction_id, stops_by_id, selected_route_patterns) do
+  @spec get_segments(
+          Routes.Route.t(),
+          0 | 1,
+          %{String.t() => Stops.Stop.t()},
+          [
+            RoutePatterns.RoutePattern.t()
+          ],
+          [Alerts.Alert.t()]
+        ) :: [GTFSRouteBranching.Segment.t()]
+  def get_segments(route, direction_id, stops_by_id, selected_route_patterns, alerts) do
     route_patterns_by_id =
       Map.new(selected_route_patterns, fn pattern ->
         normalized_pattern =
@@ -57,7 +67,16 @@ defmodule DotcomWeb.LineDiagramHelpers do
         }
       )
 
-    segments
+    alert_data =
+      alerts
+      |> Enum.filter(&Dotcom.Alerts.in_effect_now?/1)
+      |> Enum.map(&simplify_alert/1)
+
+    GTFSRouteBranching.Segment.apply_alerts(segments, alert_data)
+  end
+
+  defp simplify_alert(%Alerts.Alert{effect: effect, informed_entity: entity}) do
+    %{effect: effect, informed_entities: entity.entities}
   end
 
   defp atomize_typicality(%{typicality: typicality} = pattern) when is_atom(typicality),
@@ -80,9 +99,14 @@ defmodule DotcomWeb.LineDiagramHelpers do
 
   defp atomize_typicality(pattern), do: pattern
 
-  attr :segment_data, GTFSRouteBranching.Segment.BranchStop, required: true
+  attr :segment_data, BranchStop, required: true
 
   def stop_card_segment(assigns) do
+    assigns =
+      assigns
+      |> assign(:marker_type, marker_type(assigns.segment_data))
+      |> assign(:marker_size, @disruption_marker_size)
+
     ~H"""
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -90,6 +114,7 @@ defmodule DotcomWeb.LineDiagramHelpers do
       class="line-diagram-svg"
       aria-hidden
       height="100%"
+      style={"overflow-clip-margin: #{max(1, ceil(@marker_size / 2 - lane_to_x(:left)))}px"}
     >
       <defs>
         <pattern
@@ -108,31 +133,92 @@ defmodule DotcomWeb.LineDiagramHelpers do
       </defs>
       <%= for connection <- @segment_data.connections do %>
         <line
+          data-test="segment-connection"
           x1={lane_to_x(connection.from_lane)}
           y1={vpos_to_y(connection.from_vpos)}
           x2={lane_to_x(connection.to_lane)}
           y2={vpos_to_y(connection.to_vpos)}
           stroke-width="10"
-          stroke={"url(#diagonalHatch-#{@segment_data.stop_id})"}
+          stroke={
+            if(disruption_pattern?(connection), do: "url(#diagonalHatch-#{@segment_data.stop_id})")
+          }
           class="line-diagram-svg__line"
         />
       <% end %>
-      <circle
-        cx={lane_to_x(@segment_data.stop_lane)}
-        cy="1em"
-        r="4"
-        class="line-diagram-svg__stop"
-        data-stop-id={@segment_data.stop_id}
-      />
+      <%= if @marker_type == :normal do %>
+        <circle
+          cx={lane_to_x(@segment_data.stop_lane)}
+          cy="1em"
+          r="4"
+          class="line-diagram-svg__stop"
+          data-stop-id={@segment_data.stop_id}
+          data-marker={@marker_type}
+        />
+      <% else %>
+        <svg
+          x={lane_to_x(@segment_data.stop_lane) - @marker_size / 2}
+          y="1em"
+          width={@marker_size}
+          height={@marker_size}
+          viewBox="-2 -2 52 52"
+          transform={"translate(0 #{-@marker_size / 2})"}
+          class="line-diagram-svg__marker"
+          data-stop-id={@segment_data.stop_id}
+          data-marker={@marker_type}
+        >
+          <%= if @marker_type == :shuttle do %>
+            <circle class="line-diagram-svg__marker-background" cx="24" cy="24" r="21" />
+            <svg x="10" y="10" width="28" height="28" viewBox="0 0 48 48">
+              <MbtaMetro.Components.Icon.icon
+                type="icon-svg"
+                name="icon-bus-default"
+                class="line-diagram-svg__marker-symbol"
+              />
+            </svg>
+          <% else %>
+            <svg
+              x="3"
+              y="3"
+              width="42"
+              height="42"
+              viewBox="0 0 48 48"
+              class="line-diagram-svg__marker-cancelled-viewport"
+            >
+              <MbtaMetro.Components.Icon.icon
+                type="icon-svg"
+                name="icon-cancelled-default"
+                class="line-diagram-svg__marker-cancelled"
+              />
+            </svg>
+          <% end %>
+        </svg>
+      <% end %>
     </svg>
     """
   end
 
-  defp lane_to_x(:left), do: 20
-  defp lane_to_x(:center), do: 50
-  defp lane_to_x(:right), do: 80
+  defp lane_to_x(:left), do: 10
+  defp lane_to_x(:center), do: 40
+  defp lane_to_x(:right), do: 70
 
   defp vpos_to_y(:top), do: 0
   defp vpos_to_y(:center), do: "1em"
   defp vpos_to_y(:bottom), do: "100%"
+
+  defp disruption_pattern?(%{service_status: :shuttle}), do: true
+  defp disruption_pattern?(%{service_status: :suspension}), do: true
+  defp disruption_pattern?(_), do: false
+
+  @spec marker_type(BranchStop.t()) :: :normal | :shuttle | :disruption
+  defp marker_type(%BranchStop{connections: connections, closure_status: closure_status}) do
+    has_suspension? = Enum.any?(connections, &(&1.service_status == :suspension))
+    has_shuttle? = Enum.any?(connections, &(&1.service_status == :shuttle))
+    closed_stop? = closure_status == :closed
+
+    cond do
+      has_shuttle? -> :shuttle
+      has_suspension? || closed_stop? -> :disruption
+      true -> :normal
+    end
+  end
 end
