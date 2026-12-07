@@ -1577,13 +1577,17 @@ msgstr "Các lựa chọn giá vé tại %{name}"
 msgid "Fare Policy"
 msgstr "Chính sách giá vé"
 
+#: lib/dotcom_web/views/layout_view.ex
+#, elixir-autogen, elixir-format
+msgid "Fare Projects"
+msgstr ""
+
 #: lib/dotcom_web/components/stops/fare_amenity.html.heex
 #, elixir-autogen, elixir-format
 msgid "Fare Retail Locations"
 msgstr "Các điểm bán vé"
 
 #: lib/dotcom_web/controllers/fare_controller.ex
-#: lib/dotcom_web/views/layout_view.ex
 #, elixir-autogen, elixir-format
 msgid "Fare Transformation"
 msgstr "Chuyển đổi giá vé"
