@@ -14,9 +14,9 @@ defmodule DotcomWeb.Plugs.SetLocale do
   If no locale is present, the default locale "en" is used.
   """
   def call(conn, _opts) do
-    # Since we're only testing this out right now, don't
-    # enable this in the live prod website yet.
-    if Application.get_env(:dotcom, :is_prod_env?) do
+    # Since we're only testing this out right now,
+    # only enable this when the :use_smartling_translations flag is enabled.
+    if not Laboratory.enabled?(conn, :use_smartling_translations) do
       conn
       |> assign(:locale, default_locale_code())
     else
