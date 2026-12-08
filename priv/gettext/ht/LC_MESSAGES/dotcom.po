@@ -1584,7 +1584,7 @@ msgstr "Règleman sou pri tikè yo"
 #: lib/dotcom_web/views/layout_view.ex
 #, elixir-autogen, elixir-format
 msgid "Fare Projects"
-msgstr ""
+msgstr "Pwojè sou pri tikè"
 
 #: lib/dotcom_web/components/stops/fare_amenity.html.heex
 #, elixir-autogen, elixir-format
