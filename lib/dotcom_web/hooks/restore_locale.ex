@@ -18,7 +18,12 @@ defmodule DotcomWeb.Hooks.RestoreLocale do
   end
 
   # From session
-  def on_mount(:default, _params, %{"locale" => locale, "use_smartling_translations" => true}, socket)
+  def on_mount(
+        :default,
+        _params,
+        %{"locale" => locale, "use_smartling_translations" => true},
+        socket
+      )
       when is_binary(locale) do
     set_and_assign_locale(socket, locale)
   end
