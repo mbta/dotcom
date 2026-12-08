@@ -100,12 +100,17 @@ defmodule DotcomWeb.LineDiagramHelpers do
   defp atomize_typicality(pattern), do: pattern
 
   attr :segment_data, BranchStop, required: true
+  attr :occurrence, :integer, default: 1
 
   def stop_card_segment(assigns) do
+    pattern_id =
+      "diagonalHatch-#{assigns.segment_data.stop_id}#{if assigns.occurrence > 1, do: "-occurrence-#{assigns.occurrence}"}"
+
     assigns =
       assigns
       |> assign(:marker_type, marker_type(assigns.segment_data))
       |> assign(:marker_size, @disruption_marker_size)
+      |> assign(:pattern_id, pattern_id)
 
     ~H"""
     <svg
@@ -118,7 +123,7 @@ defmodule DotcomWeb.LineDiagramHelpers do
     >
       <defs>
         <pattern
-          id={"diagonalHatch-#{@segment_data.stop_id}"}
+          id={@pattern_id}
           width="10"
           height="10"
           patternTransform="rotate(45 0 0)"
@@ -139,9 +144,7 @@ defmodule DotcomWeb.LineDiagramHelpers do
           x2={lane_to_x(connection.to_lane)}
           y2={vpos_to_y(connection.to_vpos)}
           stroke-width="10"
-          stroke={
-            if(disruption_pattern?(connection), do: "url(#diagonalHatch-#{@segment_data.stop_id})")
-          }
+          stroke={if(disruption_pattern?(connection), do: "url(##{@pattern_id})")}
           class="line-diagram-svg__line"
         />
       <% end %>
