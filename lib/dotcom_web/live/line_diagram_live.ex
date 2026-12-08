@@ -796,9 +796,7 @@ defmodule DotcomWeb.LineDiagramLive do
 
     ordered_stops =
       ordered_stop_ids
-      |> Stream.uniq()
-      |> Stream.map(&Map.fetch!(stops_by_id, &1))
-      |> Enum.to_list()
+      |> Enum.map(&Map.fetch!(stops_by_id, &1))
 
     socket
     |> assign(:stops, ordered_stops)
