@@ -12,8 +12,6 @@ defmodule Stops.Api do
   alias Stops.Stop
   alias Stops.Stop.ParkingLot.{Capacity, Manager, Payment, Utilization}
 
-  @routes_repo Application.compile_env!(:dotcom, :repo_modules)[:routes]
-
   @default_params [
     include: "parent_station,facilities,child_stops,connecting_stops",
     "fields[facility]": "long_name,type,properties,latitude,longitude,id",
@@ -154,6 +152,7 @@ defmodule Stops.Api do
 
   defp parse_v3_response(%Item{} = item) do
     fare_facilities = fare_facilities(item)
+    vehicle_type = Map.get(item.attributes, "vehicle_type")
 
     stop = %Stop{
       id: item.id,
@@ -168,7 +167,7 @@ defmodule Stops.Api do
       bike_storage: bike_storage(item),
       child?: child?(item),
       station?: item.attributes["location_type"] == 1,
-      ferry?: ferry?(item.id),
+      ferry?: vehicle_type === 4,
       has_fare_machine?: MapSet.member?(fare_facilities, :fare_vending_machine),
       has_charlie_card_vendor?: MapSet.member?(fare_facilities, :fare_media_assistant),
       latitude: item.attributes["latitude"],
@@ -178,20 +177,12 @@ defmodule Stops.Api do
       platform_code: platform_code(item),
       description: description(item),
       zone: zone_number(item),
-      vehicle_type: Map.get(item.attributes, "vehicle_type"),
+      vehicle_type: vehicle_type,
       place_id: stop_place_id(item.id),
       connecting_stops: connecting_stops(item)
     }
 
     {:ok, stop}
-  end
-
-  defp ferry?(id) do
-    @routes_repo.by_stop(id)
-    |> Enum.any?(fn route ->
-      # Ferry
-      route.type == 4
-    end)
   end
 
   defp type(%Item{attributes: %{"location_type" => 0}}) do
