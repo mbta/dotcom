@@ -16,10 +16,7 @@ defmodule DotcomWeb.Plugs.SetLocale do
   def call(conn, _opts) do
     # Since we're only testing this out right now,
     # only enable this when the :use_smartling_translations flag is enabled.
-    if not Laboratory.enabled?(conn, :use_smartling_translations) do
-      conn
-      |> assign(:locale, default_locale_code())
-    else
+    if Laboratory.enabled?(conn, :use_smartling_translations) do
       conn = fetch_session(conn)
       locale = get_locale(conn)
       _ = set_locale(locale)
@@ -28,6 +25,9 @@ defmodule DotcomWeb.Plugs.SetLocale do
       |> assign(:locale, locale)
       |> put_session("locale", locale)
       |> put_resp_cookie("locale", locale, max_age: 365 * 24 * 60 * 60)
+    else
+      conn
+      |> assign(:locale, default_locale_code())
     end
   end
 
