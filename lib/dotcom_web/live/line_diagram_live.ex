@@ -811,8 +811,8 @@ defmodule DotcomWeb.LineDiagramLive do
     |> assign(:stop_id_to_segment, stop_id_to_segment)
   end
 
-  defp assign_other_stops(%{search_phrase: ""}) do
-    []
+  defp assign_other_stops(%{assigns: %{search_phrase: ""}} = socket) do
+    assign(socket, :other_stops, [])
   end
 
   defp assign_other_stops(
@@ -820,14 +820,17 @@ defmodule DotcomWeb.LineDiagramLive do
            assigns: %{stops: stops, stops_by_id: stops_by_id, search_phrase: search_phrase}
          } = socket
        ) do
+    displayed_stop_names = Enum.map(stops, & &1.name)
+
     socket
     |> assign(
       :other_stops,
       stops_by_id
-      |> Enum.reject(fn {stop_id, _other_stop} ->
-        stops |> Enum.find(fn stop -> stop.id == stop_id end)
+      |> Map.values()
+      |> Enum.uniq_by(& &1.name)
+      |> Enum.filter(fn %{name: stop_name} ->
+        stop_name not in displayed_stop_names and stop_name_match?(stop_name, search_phrase)
       end)
-      |> stop_search(search_phrase)
     )
   end
 
@@ -835,14 +838,6 @@ defmodule DotcomWeb.LineDiagramLive do
     stop_name
     |> String.downcase()
     |> String.contains?(search_phrase |> String.downcase())
-  end
-
-  defp stop_search(stops, search_phrase) do
-    stops
-    |> Enum.filter(fn {_stop_id, %{name: stop_name}} ->
-      stop_name_match?(stop_name, search_phrase)
-    end)
-    |> Enum.map(fn {_stop_id, stop} -> stop end)
   end
 
   defp assign_map_attributes(socket) do
