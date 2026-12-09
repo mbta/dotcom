@@ -438,7 +438,7 @@ defmodule DotcomWeb.LineDiagramLive do
   def vehicle_popup(assigns) do
     ~H"""
     <div class="bg-white text-black">
-      <div class="p-2 border-b-xs border-b-gray-lighter">
+      <div class="p-2 pr-8 border-b-xs border-b-gray-lighter">
         <div class="flex gap-2 items-center">
           <RouteComponents.route_icon size="small" route={@route} class="shrink-0" />
           <span class="text-sm">{@headsign}</span>
