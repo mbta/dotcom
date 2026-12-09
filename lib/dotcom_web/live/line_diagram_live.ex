@@ -950,20 +950,7 @@ defmodule DotcomWeb.LineDiagramLive do
     ~H"""
     <div class="bg-white text-black">
       <div class="p-2 pr-8 border-b-xs border-b-gray-lighter flex gap-2 items-center">
-        <.icon
-          :if={@route.type == 3}
-          type="icon-svg"
-          aria-label={~t"bus stop"}
-          class="shrink-0 h-5 w-5"
-          name="icon-stop-default"
-        />
-        <.icon
-          :if={@route.type != 3}
-          type="icon-svg"
-          aria-label={~t"station"}
-          class="shrink-0 h-5 w-5"
-          name="icon-circle-t-default"
-        />
+        <.stop_icon route={@route} />
         <strong class="notranslate text-sm leading-tight">
           {@stop.name}
           <.icon
@@ -989,6 +976,28 @@ defmodule DotcomWeb.LineDiagramLive do
         </a>
       </div>
     </div>
+    """
+  end
+
+  defp stop_icon(%{route: %{type: 3}} = assigns) do
+    ~H"""
+    <.icon
+      type="icon-svg"
+      aria-label={~t"bus stop"}
+      class="shrink-0 h-5 w-5"
+      name="icon-stop-default"
+    />
+    """
+  end
+
+  defp stop_icon(assigns) do
+    ~H"""
+    <.icon
+      type="icon-svg"
+      aria-label={~t"station"}
+      class="shrink-0 h-5 w-5"
+      name="icon-circle-t-default"
+    />
     """
   end
 
