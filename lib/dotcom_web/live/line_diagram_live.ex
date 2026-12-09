@@ -949,10 +949,12 @@ defmodule DotcomWeb.LineDiagramLive do
 
     ~H"""
     <div class="bg-white text-black">
-      <div class="p-2 pr-8 border-b-xs border-b-gray-lighter flex gap-2 items-center">
+      <div class="p-2 pr-8 border-b-xs border-b-gray-lighter flex gap-2 items-start">
         <.stop_icon route={@route} />
-        <strong class="notranslate text-sm leading-tight">{@stop.name}</strong>
-        <.a11y_and_parking stop={@stop} bus_route?={@bus_route?} rounded?={true} tooltip?={false} />
+        <strong class="notranslate text-sm leading-5">{@stop.name}</strong>
+        <div class="h-5 flex items-center shrink-0">
+          <.a11y_and_parking stop={@stop} bus_route?={@bus_route?} rounded?={true} tooltip?={false} />
+        </div>
       </div>
 
       <div :if={@connections != []} class="p-2 flex flex-wrap gap-1 items-center">
