@@ -13,6 +13,7 @@ defmodule DotcomWeb.LineDiagramLive do
   @stops_repo Application.compile_env!(:dotcom, :repo_modules)[:stops]
   @routes_repo Application.compile_env!(:dotcom, :repo_modules)[:routes]
   @date_time_module Application.compile_env!(:dotcom, :date_time_module)
+  @schedules_repo Application.compile_env!(:dotcom, :repo_modules)[:schedules]
   @map_config Application.compile_env(:mbta_metro, :map)
   @vehicles_repo Application.compile_env!(:dotcom, :repo_modules)[:vehicles]
 
@@ -335,7 +336,7 @@ defmodule DotcomWeb.LineDiagramLive do
   end
 
   defp vehicle_trip(%Vehicle{trip_id: trip_id}) when trip_id != nil,
-    do: Schedules.Repo.trip(trip_id)
+    do: @schedules_repo.trip(trip_id)
 
   defp vehicle_trip(_), do: nil
 
