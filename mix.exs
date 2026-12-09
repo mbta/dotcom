@@ -145,7 +145,11 @@ defmodule Dotcom.Mixfile do
       # reverted from 0.4
       {:mail, "0.3.1"},
       {:maplibrex, "0.1.0"},
-      {:mbta_metro, "1.4.0", runtime: false},
+      # {:mbta_metro, "1.4.0", runtime: false},
+      {:mbta_metro,
+       github: "mbta/mbta_metro",
+       branch: "jdl/fix/make-small-icons-all-the-same-height",
+       runtime: false},
       {:memoize, "1.4.5"},
       {:mox, "1.3.2", [only: [:dev, :test]]},
       {:msgpack, "0.8.1"},
