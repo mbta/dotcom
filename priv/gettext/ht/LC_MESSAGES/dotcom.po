@@ -1181,7 +1181,7 @@ msgstr "Pati sou %{street_name}"
 #: lib/dotcom_web/live/upcoming_departures_live.ex
 #, elixir-autogen, elixir-format
 msgid "Departure times will not update until the connection to the server is reestablished"
-msgstr ""
+msgstr "Yo p ap mete lè depa yo ajou jiskaske koneksyon ak sèvè a retabli"
 
 #: lib/dotcom_web/live/schedule_finder_live.ex
 #, elixir-autogen, elixir-format
@@ -2142,7 +2142,7 @@ msgstr "Dènye mizajou"
 #: lib/dotcom_web/live/upcoming_departures_live.ex
 #, elixir-autogen, elixir-format
 msgid "Last updated:"
-msgstr ""
+msgstr "Dènye mizajou:"
 
 #: lib/dotcom/utils/service_date_time.ex
 #, elixir-autogen, elixir-format
