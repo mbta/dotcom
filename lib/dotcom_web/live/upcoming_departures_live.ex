@@ -524,10 +524,7 @@ defmodule DotcomWeb.Live.UpcomingDeparturesLive do
   def vehicle_label(assigns) do
     ~H"""
     <div class={"font-normal text-charcoal-30 #{@classes} text-sm"}>
-      <span :if={@vehicle_info.status != :in_transit} class="sr-only">
-        {Routes.Route.vehicle_name(@route)}
-      </span>
-      {vehicle_status_message(@vehicle_info.status)}
+      <.vehicle_status vehicle_info={@vehicle_info} route={@route} />
     </div>
     <Departures.stop_label
       stop_name={@vehicle_info.stop_name}
@@ -539,6 +536,15 @@ defmodule DotcomWeb.Live.UpcomingDeparturesLive do
       show_label?
       white_bg?={@white_bg?}
     />
+    """
+  end
+
+  def vehicle_status(assigns) do
+    ~H"""
+    <span :if={@vehicle_info.status != :in_transit} class="sr-only">
+      {Routes.Route.vehicle_name(@route)}
+    </span>
+    {vehicle_status_message(@vehicle_info.status)}
     """
   end
 
@@ -557,7 +563,7 @@ defmodule DotcomWeb.Live.UpcomingDeparturesLive do
   attr :classes, :string, default: ""
   attr :white_bg?, :boolean, default: false
 
-  defp vehicle_crowding(%{show_label?: true} = assigns) do
+  def vehicle_crowding(%{show_label?: true} = assigns) do
     ~H"""
     <div :if={@crowding} class="flex gap-xs text-sm flex-nowrap items-center">
       <.crowding_icon class="size-4" crowding={@crowding} aria-hidden white_bg?={@white_bg?} />
@@ -566,7 +572,7 @@ defmodule DotcomWeb.Live.UpcomingDeparturesLive do
     """
   end
 
-  defp vehicle_crowding(assigns) do
+  def vehicle_crowding(assigns) do
     ~H"""
     <.crowding_icon
       :if={@crowding}
