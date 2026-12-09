@@ -9,12 +9,12 @@ defmodule DotcomWeb.LineDiagramLive do
   alias Schedules.Trip
   alias Vehicles.Vehicle
 
-  @route_patterns_repo Application.compile_env!(:dotcom, :repo_modules)[:route_patterns]
-  @stops_repo Application.compile_env!(:dotcom, :repo_modules)[:stops]
-  @routes_repo Application.compile_env!(:dotcom, :repo_modules)[:routes]
   @date_time_module Application.compile_env!(:dotcom, :date_time_module)
-  @schedules_repo Application.compile_env!(:dotcom, :repo_modules)[:schedules]
   @map_config Application.compile_env(:mbta_metro, :map)
+  @route_patterns_repo Application.compile_env!(:dotcom, :repo_modules)[:route_patterns]
+  @routes_repo Application.compile_env!(:dotcom, :repo_modules)[:routes]
+  @schedules_repo Application.compile_env!(:dotcom, :repo_modules)[:schedules]
+  @stops_repo Application.compile_env!(:dotcom, :repo_modules)[:stops]
   @vehicles_repo Application.compile_env!(:dotcom, :repo_modules)[:vehicles]
 
   @fog_poly_data %{
