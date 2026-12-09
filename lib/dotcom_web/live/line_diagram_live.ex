@@ -958,22 +958,14 @@ defmodule DotcomWeb.LineDiagramLive do
     assigns =
       assigns
       |> assign(:connections, stop_connections(stop_id, assigns.route.id))
-      |> assign(:accessible?, assigns.route.type == 3 || Stops.Stop.accessible?(assigns.stop))
+      |> assign(:bus_route?, assigns.route.type == 3)
 
     ~H"""
     <div class="bg-white text-black">
       <div class="p-2 pr-8 border-b-xs border-b-gray-lighter flex gap-2 items-center">
         <.stop_icon route={@route} />
-        <strong class="notranslate text-sm leading-tight">
-          {@stop.name}
-          <.icon
-            :if={@accessible?}
-            type="icon-svg"
-            name="icon-accessible-default"
-            class="h-3 w-3 shrink-0 ml-1.5"
-            aria-label={~t"Accessible"}
-          />
-        </strong>
+        <strong class="notranslate text-sm leading-tight">{@stop.name}</strong>
+        <.a11y_and_parking stop={@stop} bus_route?={@bus_route?} rounded?={true} />
       </div>
 
       <div :if={@connections != []} class="p-2 flex flex-wrap gap-1 items-center">
