@@ -965,7 +965,7 @@ defmodule DotcomWeb.LineDiagramLive do
       <div class="p-2 pr-8 border-b-xs border-b-gray-lighter flex gap-2 items-center">
         <.stop_icon route={@route} />
         <strong class="notranslate text-sm leading-tight">{@stop.name}</strong>
-        <.a11y_and_parking stop={@stop} bus_route?={@bus_route?} rounded?={true} />
+        <.a11y_and_parking stop={@stop} bus_route?={@bus_route?} rounded?={true} tooltip?={false} />
       </div>
 
       <div :if={@connections != []} class="p-2 flex flex-wrap gap-1 items-center">
