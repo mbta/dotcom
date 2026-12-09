@@ -1584,13 +1584,17 @@ msgstr "Opciones de tarifa en %{name}"
 msgid "Fare Policy"
 msgstr "Política de tarifas"
 
+#: lib/dotcom_web/views/layout_view.ex
+#, elixir-autogen, elixir-format
+msgid "Fare Projects"
+msgstr "Proyectos de tarifas"
+
 #: lib/dotcom_web/components/stops/fare_amenity.html.heex
 #, elixir-autogen, elixir-format
 msgid "Fare Retail Locations"
 msgstr "Puntos de venta de tarifas"
 
 #: lib/dotcom_web/controllers/fare_controller.ex
-#: lib/dotcom_web/views/layout_view.ex
 #, elixir-autogen, elixir-format
 msgid "Fare Transformation"
 msgstr "Transformación de tarifas"
