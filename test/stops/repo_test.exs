@@ -199,11 +199,13 @@ defmodule Stops.RepoTest do
       green_stop_id = "Green-#{Test.Support.FactoryHelpers.build(:id)}"
       green_stop_item = build(:stop_item, id: green_stop_id)
 
+      green_branches = Enum.join(GreenLine.branch_ids(), ",")
+
       stub(MBTA.Api.Mock, :get_json, fn "/stops/", args ->
         case args[:route] do
           "Boat-F2H" -> %JsonApi{data: [f2h_stop_item]}
-          "Green-B" -> %JsonApi{data: [green_stop_item]}
-          _ -> %JsonApi{data: []}
+          ^green_branches -> %JsonApi{data: [green_stop_item]}
+          "Boat-F1" -> %JsonApi{data: []}
         end
       end)
 
