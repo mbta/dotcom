@@ -953,15 +953,54 @@ defmodule DotcomWeb.LineDiagramLive do
   end
 
   defp stop_popup(assigns) do
-    ~H"""
-    <div class="popup-title">{@stop.name}</div>
+    stop_id = assigns.stop.parent_id || assigns.stop.id
 
-    <div class="popup-link">
-      <a href={
-        ~p"/departures/?route_id=#{@route.id}&direction_id=#{@direction_id}&stop_id=#{@stop.id}"
-      }>
-        {~t(View Schedule)}
-      </a>
+    assigns =
+      assigns
+      |> assign(:connections, stop_connections(stop_id, assigns.route.id))
+      |> assign(:accessible?, assigns.route.type == 3 || Stops.Stop.accessible?(assigns.stop))
+
+    ~H"""
+    <div class="bg-white text-black">
+      <div class="p-2 pr-8 border-b-xs border-b-gray-lighter flex gap-2 items-center">
+        <.icon
+          :if={@route.type == 3}
+          type="icon-svg"
+          aria-label={~t"bus stop"}
+          class="shrink-0 h-5 w-5"
+          name="icon-stop-default"
+        />
+        <.icon
+          :if={@route.type != 3}
+          type="icon-svg"
+          aria-label={~t"station"}
+          class="shrink-0 h-5 w-5"
+          name="icon-circle-t-default"
+        />
+        <strong class="notranslate text-sm leading-tight">
+          {@stop.name}
+          <.icon
+            :if={@accessible?}
+            type="icon-svg"
+            name="icon-accessible-default"
+            class="h-3 w-3 shrink-0 ml-1.5"
+            aria-label={~t"Accessible"}
+          />
+        </strong>
+      </div>
+
+      <div :if={@connections != []} class="p-2 flex flex-wrap gap-1 items-center">
+        <span class="text-xs text-charcoal-30">{~t"Connections"}</span>
+        <RouteComponents.route_icon :for={route <- @connections} size="small" route={route} />
+      </div>
+
+      <div class="p-2 text-sm">
+        <a href={
+          ~p"/departures/?route_id=#{@route.id}&direction_id=#{@direction_id}&stop_id=#{@stop.id}"
+        }>
+          {~t(View Schedule)}
+        </a>
+      </div>
     </div>
     """
   end
