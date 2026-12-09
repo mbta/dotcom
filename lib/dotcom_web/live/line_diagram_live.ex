@@ -581,15 +581,17 @@ defmodule DotcomWeb.LineDiagramLive do
         <div class={"m-schedule-diagram #{route_to_diagram_class(@route)} my-4"}>
           <ol>
             <li
-              :for={stop <- @stops}
+              :for={{stop, {_, occurrence} = stop_key} <- @stops_with_keys}
               class={search_class(stop, @search_phrase) <> " m-schedule-diagram__stop border-xs border-gray-lightest stop_list_main_result relative"}
             >
               <.stop_card_segment
-                :if={Map.has_key?(@stop_id_to_segment, stop.id)}
-                segment_data={Map.get(@stop_id_to_segment, stop.id)}
+                :if={Map.has_key?(@stop_id_to_segment, stop_key)}
+                segment_data={Map.fetch!(@stop_id_to_segment, stop_key)}
+                occurrence={occurrence}
               />
               <.stop_card
                 stop={stop}
+                occurrence={occurrence}
                 bus_route?={@bus_route?}
                 route={@route}
                 direction_id={@direction_id}
@@ -780,28 +782,31 @@ defmodule DotcomWeb.LineDiagramLive do
        ) do
     segments = get_segments(route, direction_id, stops_by_id, selected_route_patterns, alerts)
 
-    stop_id_to_segment =
-      Enum.reduce(segments, %{}, fn segment, acc ->
-        Enum.reduce(segment.stops, acc, fn branch_stop, acc ->
-          Map.put(acc, branch_stop.stop_id, branch_stop)
-        end)
-      end)
+    branch_stops = Enum.flat_map(segments, & &1.stops)
 
     ordered_stop_ids =
       if Enum.empty?(segments) do
         selected_route_patterns |> Stream.flat_map(& &1.stop_ids)
       else
-        segments |> Stream.flat_map(& &1.stops) |> Stream.map(& &1.stop_id)
+        Stream.map(branch_stops, & &1.stop_id)
       end
 
+    {ordered_stop_keys, _counts} =
+      Enum.map_reduce(ordered_stop_ids, %{}, fn stop_id, counts ->
+        occurrence = Map.get(counts, stop_id, 0) + 1
+        {{stop_id, occurrence}, Map.put(counts, stop_id, occurrence)}
+      end)
+
+    stop_id_to_segment = ordered_stop_keys |> Enum.zip(branch_stops) |> Map.new()
+
     ordered_stops =
-      ordered_stop_ids
-      |> Stream.uniq()
-      |> Stream.map(&Map.fetch!(stops_by_id, &1))
-      |> Enum.to_list()
+      Enum.map(ordered_stop_keys, fn {stop_id, _occurrence} ->
+        Map.fetch!(stops_by_id, stop_id)
+      end)
 
     socket
     |> assign(:stops, ordered_stops)
+    |> assign(:stops_with_keys, Enum.zip(ordered_stops, ordered_stop_keys))
     |> assign(:line_diagram_segments, segments)
     |> assign(:stop_id_to_segment, stop_id_to_segment)
   end
@@ -901,6 +906,7 @@ defmodule DotcomWeb.LineDiagramLive do
   attr :route, Routes.Route, required: true
   attr :direction_id, :string, required: true
   attr :search_phrase, :string, default: ""
+  attr :occurrence, :integer, default: 1
 
   defp stop_card(assigns) do
     stop_id =
@@ -930,7 +936,7 @@ defmodule DotcomWeb.LineDiagramLive do
 
     ~H"""
     <section
-      id={"stop_card-#{@stop.id}"}
+      id={"stop_card-#{@stop.id}#{if @occurrence > 1, do: "-occurrence-#{@occurrence}"}"}
       class="m-schedule-diagram__content flex justify-between p-1 ml-[3rem] stop_card"
     >
       <div data-id="wrapper" class="w-full flex flex-row justify-between">

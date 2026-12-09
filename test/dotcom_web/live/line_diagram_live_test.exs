@@ -92,6 +92,78 @@ defmodule DotcomWeb.LineDiagramLiveTest do
     |> Enum.map(&(Floki.text(&1) |> String.trim()))
   end
 
+  describe "repeated stops" do
+    test "renders each occurrence with its own segment data", %{
+      conn: conn,
+      route: route,
+      pattern_a: pattern
+    } do
+      [stop_a, stop_b | _] = pattern.stop_ids
+
+      first_a = %GTFSRouteBranching.Segment.BranchStop{
+        stop_id: stop_a,
+        stop_lane: :left,
+        connections: []
+      }
+
+      first_b = %GTFSRouteBranching.Segment.BranchStop{
+        stop_id: stop_b,
+        stop_lane: :center,
+        connections: []
+      }
+
+      second_a = %GTFSRouteBranching.Segment.BranchStop{
+        stop_id: stop_a,
+        stop_lane: :right,
+        connections: []
+      }
+
+      segments = [
+        %GTFSRouteBranching.Segment{stops: [first_a, first_b]},
+        %GTFSRouteBranching.Segment{stops: [second_a]}
+      ]
+
+      stub(GTFSRouteBranching.Mock, :calculate, fn _, _, _, _ -> {nil, nil, segments} end)
+
+      {:ok, view, _html} = live(conn, "/schedules/#{route.id}/line_new?variant=#{pattern.id}")
+
+      assert has_element?(
+               view,
+               ~s|.stop_list_main_result:nth-child(1) circle[data-stop-id="#{stop_a}"][cx="10"]|
+             )
+
+      assert has_element?(
+               view,
+               ~s|.stop_list_main_result:nth-child(2) circle[data-stop-id="#{stop_b}"][cx="40"]|
+             )
+
+      assert has_element?(
+               view,
+               ~s|.stop_list_main_result:nth-child(3) circle[data-stop-id="#{stop_a}"][cx="70"]|
+             )
+
+      stop_id_to_segment = :sys.get_state(view.pid).socket.assigns.stop_id_to_segment
+      assert stop_id_to_segment[{stop_a, 1}] == %{first_a | closure_status: :open}
+      assert stop_id_to_segment[{stop_b, 1}] == %{first_b | closure_status: :open}
+      assert stop_id_to_segment[{stop_a, 2}] == %{second_a | closure_status: :open}
+    end
+
+    test "renders repeated stops when there are no segments", %{
+      conn: conn,
+      route: route,
+      pattern_a: pattern
+    } do
+      [stop_a, stop_b | _] = pattern.stop_ids
+      pattern = %{pattern | stop_ids: [stop_a, stop_b, stop_a]}
+      stub(RoutePatterns.Repo.Mock, :by_route_id, fn _, _ -> [pattern] end)
+
+      {:ok, view, _html} = live(conn, "/schedules/#{route.id}/line_new?variant=#{pattern.id}")
+
+      assert stop_names(view) == ["Stop #{stop_a}", "Stop #{stop_b}", "Stop #{stop_a}"]
+      refute has_element?(view, ".stop_list_main_result .line-diagram-svg")
+    end
+  end
+
   describe "alert updates" do
     test "redraws the diagram when alerts change, but not when they are unchanged", %{
       conn: conn,
