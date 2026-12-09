@@ -1183,7 +1183,7 @@ msgstr "Acesse %{street_name}"
 #: lib/dotcom_web/live/upcoming_departures_live.ex
 #, elixir-autogen, elixir-format
 msgid "Departure times will not update until the connection to the server is reestablished"
-msgstr ""
+msgstr "Os horários de partida não serão atualizados até restabelecer a conexão com o servidor"
 
 #: lib/dotcom_web/live/schedule_finder_live.ex
 #, elixir-autogen, elixir-format
@@ -2145,7 +2145,7 @@ msgstr "Última atualização"
 #: lib/dotcom_web/live/upcoming_departures_live.ex
 #, elixir-autogen, elixir-format
 msgid "Last updated:"
-msgstr ""
+msgstr "Última atualização:"
 
 #: lib/dotcom/utils/service_date_time.ex
 #, elixir-autogen, elixir-format
