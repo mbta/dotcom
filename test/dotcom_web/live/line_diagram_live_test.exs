@@ -56,7 +56,9 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       Factories.Stops.Stop.build(:stop, %{id: id, name: "Stop #{id}"})
     end)
 
-    stub(Stops.Repo.Mock, :get_parent, fn stop -> stop end)
+    stub(Stops.Repo.Mock, :by_route, fn _, _ ->
+      Factories.Stops.Stop.build_list(15, :stop)
+    end)
 
     stub(Vehicles.Repo.Mock, :route, fn route_id, opts ->
       Vehicles.Repo.route(route_id, Keyword.put(opts, :name, vehicle_repo))
@@ -252,7 +254,7 @@ defmodule DotcomWeb.LineDiagramLiveTest do
   end
 
   describe "accessibility and parking icons" do
-    test "shows parking when the parent station has parking", %{
+    test "shows parking when the parent station has parking and child does not", %{
       conn: conn,
       route: route,
       pattern_a: pattern
@@ -260,14 +262,13 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       stop_id = hd(pattern.stop_ids)
       parent = Factories.Stops.Stop.build(:stop, %{parking_lots: [%Stops.Stop.ParkingLot{}]})
 
-      stub(Stops.Repo.Mock, :get, fn
-        ^stop_id -> Factories.Stops.Stop.build(:stop, %{id: stop_id, parent_id: parent.id})
-        id -> Factories.Stops.Stop.build(:stop, %{id: id, name: "Stop #{id}"})
+      stub(Stops.Repo.Mock, :by_route, fn _, _ ->
+        [parent]
       end)
 
-      stub(Stops.Repo.Mock, :get_parent, fn
-        %{id: ^stop_id} -> parent
-        stop -> stop
+      stub(Stops.Repo.Mock, :get, fn
+        ^stop_id -> Factories.Stops.Stop.build(:stop, %{id: stop_id, parent_id: parent.id})
+        id -> Factories.Stops.Stop.build(:stop, %{id: id, name: "Stop #{id}", parking_lots: []})
       end)
 
       {:ok, view, _html} = live(conn, "/schedules/#{route.id}/line_new?variant=#{pattern.id}")
@@ -321,6 +322,28 @@ defmodule DotcomWeb.LineDiagramLiveTest do
   end
 
   describe "variant picker interaction" do
+    test "uses route stops for the current direction", %{conn: conn, route: route} do
+      route_id = route.id
+      test_pid = self()
+
+      stub(Stops.Repo.Mock, :by_route, fn ^route_id, direction_id ->
+        [Factories.Stops.Stop.build(:stop, %{id: "direction_#{direction_id}"})]
+      end)
+
+      stub(GTFSRouteBranching.Mock, :calculate, fn _, direction_id, canon_stop_ids, _ ->
+        send(test_pid, {:canonical_stops, direction_id, canon_stop_ids})
+        {nil, nil, []}
+      end)
+
+      {:ok, view, _html} =
+        live(conn, "/schedules/#{route.id}/line_new?schedule_direction[direction_id]=0")
+
+      assert_receive {:canonical_stops, 0, ["direction_0"]}
+
+      view |> element("#direction-filter") |> render_click()
+      assert_receive {:canonical_stops, 1, ["direction_1"]}
+    end
+
     test "defaults to all variants without a variant param", %{
       conn: conn,
       route: route,

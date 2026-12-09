@@ -136,7 +136,7 @@ defmodule DotcomWeb.LineDiagramLive do
   import DotcomWeb.Schedule.Defaults, only: [default_direction_id: 1]
 
   import DotcomWeb.LineDiagramHelpers,
-    only: [route_to_diagram_class: 1, get_segments: 5, stop_card_segment: 1]
+    only: [route_to_diagram_class: 1, get_segments: 6, stop_card_segment: 1]
 
   on_mount DotcomWeb.Hooks.AssignRoute
   on_mount {DotcomWeb.Hooks.Alerts, :line_page}
@@ -740,34 +740,37 @@ defmodule DotcomWeb.LineDiagramLive do
 
   defp filter_unwanted_route_patterns(route_patterns, _route), do: route_patterns
 
-  defp assign_route_stops(socket) do
-    stops_by_id =
+  defp assign_route_stops(%{assigns: %{route: route, direction_id: direction_id}} = socket) do
+    # this will include parent stops
+    route_stops = @stops_repo.by_route(route.id, direction_id)
+
+    # this will get platforms and less-commonly visited stops too
+    route_pattern_stops =
       socket.assigns.route_patterns
       |> Enum.flat_map(& &1.stop_ids)
       |> Enum.uniq()
-      |> Map.new(fn id ->
-        stop = @stops_repo.get(id)
-        {id, inherit_parent_parking(stop)}
-      end)
+      |> Enum.map(&@stops_repo.get/1)
+      |> Enum.reject(&is_nil/1)
 
-    assign(socket, :stops_by_id, stops_by_id)
+    # route stops come last so they take precedence on duplicate ids
+    by_id = Map.new(route_pattern_stops ++ route_stops, &{&1.id, &1})
+
+    stops_by_id =
+      Map.new(by_id, fn {id, stop} -> {id, inherit_parent_parking(stop, by_id)} end)
+
+    socket
+    |> assign(:stops_by_id, stops_by_id)
+    |> assign(:canon_stop_ids, Enum.map(route_stops, & &1.id))
   end
 
-  defp inherit_parent_parking(%Stops.Stop{} = stop) do
-    if Stops.Stop.has_parking?(stop) do
-      stop
+  defp inherit_parent_parking(stop, by_id) do
+    with false <- Stops.Stop.has_parking?(stop),
+         %{parking_lots: parking_lots} <- by_id[stop.parent_id] do
+      %{stop | parking_lots: parking_lots}
     else
-      case @stops_repo.get_parent(stop) do
-        %Stops.Stop{parking_lots: [_ | _] = parking_lots} ->
-          %{stop | parking_lots: parking_lots}
-
-        _ ->
-          stop
-      end
+      _ -> stop
     end
   end
-
-  defp inherit_parent_parking(stop), do: stop
 
   defp assign_line_diagram(
          %{
@@ -775,12 +778,21 @@ defmodule DotcomWeb.LineDiagramLive do
              alerts: alerts,
              direction_id: direction_id,
              route: route,
+             canon_stop_ids: canon_stop_ids,
              selected_route_patterns: selected_route_patterns,
              stops_by_id: stops_by_id
            }
          } = socket
        ) do
-    segments = get_segments(route, direction_id, stops_by_id, selected_route_patterns, alerts)
+    segments =
+      get_segments(
+        route,
+        direction_id,
+        canon_stop_ids,
+        stops_by_id,
+        selected_route_patterns,
+        alerts
+      )
 
     branch_stops = Enum.flat_map(segments, & &1.stops)
 
