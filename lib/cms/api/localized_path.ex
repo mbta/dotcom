@@ -8,10 +8,12 @@ defmodule CMS.Api.LocalizedPath do
     * Views (REST exports, anything under `/cms/`) take the language as an
       argument. How that argument is sent depends on the strategy:
         * `:path` (default) - appended as the last path segment,
-          e.g. `/cms/teasers/any/any/es`. English is included: `/cms/events/en`.
+          e.g. `/cms/teasers/any/any/es`.
         * `:query` - sent as a `lang` param, e.g. `/cms/teasers/any/any?lang=es`.
-    * Nodes (path aliases such as `/news/2018/news-entry`) are always prefixed
-      with the language, e.g. `/es/news/2018/news-entry`. English has no prefix.
+    * Nodes (path aliases such as `/news/2018/news-entry`) are prefixed with
+      the language, e.g. `/es/news/2018/news-entry`.
+
+  English is never added to a URL: a request without a language is English.
 
   To change how views receive the language, set:
 
@@ -46,16 +48,19 @@ defmodule CMS.Api.LocalizedPath do
     end
   end
 
-  @doc "Adds the language argument to a view path or its params."
+  @doc "Adds the language argument to a view path or its params. English has no argument."
   @spec localize_view(String.t(), params, String.t(), strategy) :: {String.t(), params}
-  def localize_view(path, params, lang, strategy \\ strategy())
-  def localize_view(path, params, lang, :path), do: {"#{path}/#{lang}", params}
-  def localize_view(path, params, lang, :query), do: {path, put_lang_param(params, lang)}
+  def localize_view(path, params, lang, strategy \\ strategy()) do
+    if lang == default(), do: {path, params}, else: do_localize_view(path, params, lang, strategy)
+  end
+
+  defp do_localize_view(path, params, lang, :path), do: {"#{path}/#{lang}", params}
+  defp do_localize_view(path, params, lang, :query), do: {path, put_lang_param(params, lang)}
 
   @doc "Prefixes a node path with the language. English has no prefix."
   @spec localize_node(String.t(), String.t()) :: String.t()
   def localize_node(path, lang) do
-    if lang == Locales.default_locale_code(), do: path, else: "/#{lang}#{path}"
+    if lang == default(), do: path, else: "/#{lang}#{path}"
   end
 
   @doc """
