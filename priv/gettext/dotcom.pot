@@ -1003,6 +1003,11 @@ msgstr ""
 msgid "Compliment"
 msgstr ""
 
+#: lib/dotcom_web/live/upcoming_departures_live.ex
+#, elixir-autogen, elixir-format
+msgid "Connection lost"
+msgstr ""
+
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
 msgid "Connections"
@@ -1173,6 +1178,11 @@ msgstr ""
 #: lib/dotcom_web/components/trip_planner/helpers.ex
 #, elixir-autogen, elixir-format
 msgid "Depart onto %{street_name}"
+msgstr ""
+
+#: lib/dotcom_web/live/upcoming_departures_live.ex
+#, elixir-autogen, elixir-format
+msgid "Departure times will not update until the connection to the server is reestablished"
 msgstr ""
 
 #: lib/dotcom_web/live/schedule_finder_live.ex
@@ -2132,6 +2142,11 @@ msgstr ""
 #: lib/dotcom_web/live/projects_page_live.html.heex
 #, elixir-autogen, elixir-format
 msgid "Last updated"
+msgstr ""
+
+#: lib/dotcom_web/live/upcoming_departures_live.ex
+#, elixir-autogen, elixir-format
+msgid "Last updated:"
 msgstr ""
 
 #: lib/dotcom/utils/service_date_time.ex

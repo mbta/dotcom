@@ -1006,6 +1006,11 @@ msgstr "Plent"
 msgid "Compliment"
 msgstr "Konpliman"
 
+#: lib/dotcom_web/live/upcoming_departures_live.ex
+#, elixir-autogen, elixir-format
+msgid "Connection lost"
+msgstr ""
+
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
 msgid "Connections"
@@ -1177,6 +1182,11 @@ msgstr "Lè depa"
 #, elixir-autogen, elixir-format
 msgid "Depart onto %{street_name}"
 msgstr "Pati sou %{street_name}"
+
+#: lib/dotcom_web/live/upcoming_departures_live.ex
+#, elixir-autogen, elixir-format
+msgid "Departure times will not update until the connection to the server is reestablished"
+msgstr "Yo p ap mete lè depa yo ajou jiskaske koneksyon ak sèvè a retabli"
 
 #: lib/dotcom_web/live/schedule_finder_live.ex
 #, elixir-autogen, elixir-format
@@ -2137,6 +2147,11 @@ msgstr "Dènye mizajou"
 #, elixir-autogen, elixir-format
 msgid "Last updated"
 msgstr "Dènye mizajou"
+
+#: lib/dotcom_web/live/upcoming_departures_live.ex
+#, elixir-autogen, elixir-format
+msgid "Last updated:"
+msgstr "Dènye mizajou:"
 
 #: lib/dotcom/utils/service_date_time.ex
 #, elixir-autogen, elixir-format

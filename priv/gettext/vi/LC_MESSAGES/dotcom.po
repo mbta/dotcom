@@ -1001,6 +1001,11 @@ msgstr "Khiếu nại"
 msgid "Compliment"
 msgstr "Lời khen"
 
+#: lib/dotcom_web/live/upcoming_departures_live.ex
+#, elixir-autogen, elixir-format
+msgid "Connection lost"
+msgstr ""
+
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
 msgid "Connections"
@@ -1173,6 +1178,11 @@ msgstr "Khởi hành lúc"
 #, elixir-autogen, elixir-format
 msgid "Depart onto %{street_name}"
 msgstr "Đi ra %{street_name}"
+
+#: lib/dotcom_web/live/upcoming_departures_live.ex
+#, elixir-autogen, elixir-format
+msgid "Departure times will not update until the connection to the server is reestablished"
+msgstr "Giờ khởi hành sẽ không được cập nhật cho đến khi kết nối với máy chủ được thiết lập lại"
 
 #: lib/dotcom_web/live/schedule_finder_live.ex
 #, elixir-autogen, elixir-format
@@ -2134,6 +2144,11 @@ msgstr "Cập nhật lần cuối"
 #, elixir-autogen, elixir-format
 msgid "Last updated"
 msgstr "Cập nhật lần cuối"
+
+#: lib/dotcom_web/live/upcoming_departures_live.ex
+#, elixir-autogen, elixir-format
+msgid "Last updated:"
+msgstr "Cập nhật lần cuối:"
 
 #: lib/dotcom/utils/service_date_time.ex
 #, elixir-autogen, elixir-format
