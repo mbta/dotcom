@@ -6,7 +6,12 @@ defmodule DotcomWeb.Plugs.SetLocaleTest do
   alias Dotcom.Locales
 
   setup %{conn: conn} do
-    {:ok, conn: Plug.Test.init_test_session(conn, %{})}
+    conn =
+      conn
+      |> Plug.Test.init_test_session(%{})
+      |> put_cookie("use_smartling_translations", "true")
+
+    {:ok, conn: conn}
   end
 
   # Reset locale after each test
@@ -36,7 +41,7 @@ defmodule DotcomWeb.Plugs.SetLocaleTest do
   test "a conn with a cookie locale sets the locale", %{conn: conn} do
     locale = Locales.locale_codes() |> Enum.random()
 
-    conn |> Map.put(:cookies, %{"locale" => locale}) |> call(%{})
+    conn |> put_cookie("locale", locale) |> call(%{})
 
     assert Gettext.get_locale(Dotcom.Gettext) == locale
   end
@@ -53,7 +58,7 @@ defmodule DotcomWeb.Plugs.SetLocaleTest do
   end
 
   test "a conn with an unsupported locale uses the default locale", %{conn: conn} do
-    conn |> Map.put(:cookies, %{"locale" => "zz"}) |> call(%{})
+    conn |> put_cookie("locale", "zz") |> call(%{})
 
     assert Gettext.get_locale(Dotcom.Gettext) == Locales.default_locale_code()
   end
@@ -63,4 +68,28 @@ defmodule DotcomWeb.Plugs.SetLocaleTest do
 
     assert Gettext.get_locale(Dotcom.Gettext) == Locales.default_locale_code()
   end
+
+  test "ignores the requested locale when the smartling translations flag is off", %{conn: conn} do
+    conn =
+      conn
+      |> put_cookie("use_smartling_translations", "false")
+      |> Map.put(:params, %{"locale" => "es"})
+      |> call(%{})
+
+    assert conn.assigns.locale == Locales.default_locale_code()
+    assert Gettext.get_locale(Dotcom.Gettext) == Locales.default_locale_code()
+  end
+
+  # Sets an already-fetched cookie, keeping any others, the way earlier
+  # plugs in the browser pipeline would have left the conn.
+  defp put_cookie(conn, key, value) do
+    %{
+      conn
+      | req_cookies: conn.req_cookies |> fetched_cookies() |> Map.put(key, value),
+        cookies: conn.cookies |> fetched_cookies() |> Map.put(key, value)
+    }
+  end
+
+  defp fetched_cookies(%Plug.Conn.Unfetched{}), do: %{}
+  defp fetched_cookies(cookies), do: cookies
 end

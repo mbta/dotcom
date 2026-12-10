@@ -42,7 +42,7 @@ defmodule DotcomWeb.LineDiagramHelpersTest do
     end
   end
 
-  describe "get_segments/4" do
+  describe "get_segments/6" do
     setup do
       stops_by_id =
         Map.new(["stop_1", "stop_2", "stop_3"], fn stop_id ->
@@ -50,6 +50,25 @@ defmodule DotcomWeb.LineDiagramHelpersTest do
         end)
 
       %{stops_by_id: stops_by_id}
+    end
+
+    test "passes canonical stop ids through unchanged and simplifies stops", %{
+      stops_by_id: stops_by_id
+    } do
+      route = Factories.Routes.Route.build(:route, %{id: "1", type: 3})
+      canon_stop_ids = ["stop_3", "stop_1", "stop_3"]
+
+      expect(GTFSRouteBranching.Mock, :calculate, fn _, _, ^canon_stop_ids, system_data ->
+        assert system_data.stops["stop_1"] == %{
+                 id: "stop_1",
+                 name: stops_by_id["stop_1"].name,
+                 parent_station_id: stops_by_id["stop_1"].parent_id
+               }
+
+        {nil, nil, []}
+      end)
+
+      assert get_segments(route, 0, canon_stop_ids, stops_by_id, [], []) == []
     end
 
     test "returns segments for valid patterns", %{stops_by_id: stops_by_id} do
@@ -72,7 +91,7 @@ defmodule DotcomWeb.LineDiagramHelpersTest do
         end
       )
 
-      segments = get_segments(route, 0, stops_by_id, [route_pattern], [])
+      segments = get_segments(route, 0, [], stops_by_id, [route_pattern], [])
 
       assert segments == mock_segments
     end
@@ -105,7 +124,7 @@ defmodule DotcomWeb.LineDiagramHelpersTest do
         end
       )
 
-      segments = get_segments(green_route, 0, stops_by_id, [green_branch_pattern], [])
+      segments = get_segments(green_route, 0, [], stops_by_id, [green_branch_pattern], [])
       assert segments == mock_segments
     end
   end
@@ -363,7 +382,7 @@ defmodule DotcomWeb.LineDiagramHelpersTest do
         end
       )
 
-      get_segments(route, 0, stops_by_id, [pattern], [])
+      get_segments(route, 0, [], stops_by_id, [pattern], [])
     end
 
     test "handles all valid typicality values", %{
@@ -405,7 +424,7 @@ defmodule DotcomWeb.LineDiagramHelpersTest do
             direction_id: 0
           })
 
-        get_segments(route, 0, stops_by_id, [pattern], [])
+        get_segments(route, 0, [], stops_by_id, [pattern], [])
       end
     end
   end

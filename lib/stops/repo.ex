@@ -94,7 +94,9 @@ defmodule Stops.Repo do
               opts: [ttl: @ttl]
             )
   defp do_by_route("Green", direction_id, opts) do
-    by_routes(GreenLine.branch_ids(), direction_id, opts)
+    GreenLine.branch_ids()
+    |> Enum.join(",")
+    |> do_by_route(direction_id, opts)
   end
 
   # Combine stops from Boat-F1 onto the Boat-F2H route.

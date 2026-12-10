@@ -139,11 +139,12 @@ defmodule DotcomWeb.LineDiagramLive do
   import DotcomWeb.LineDiagramHelpers,
     only: [
       route_to_diagram_class: 1,
-      get_segments: 5,
+      get_segments: 6,
       stop_card_segment: 1,
       segment_indent: 1,
       interpolated_segment: 3
     ]
+
 
   on_mount DotcomWeb.Hooks.AssignRoute
   on_mount {DotcomWeb.Hooks.Alerts, :line_page}
@@ -766,35 +767,37 @@ defmodule DotcomWeb.LineDiagramLive do
 
   defp filter_unwanted_route_patterns(route_patterns, _route), do: route_patterns
 
-  defp assign_route_stops(socket) do
-    stops_by_id =
+  defp assign_route_stops(%{assigns: %{route: route, direction_id: direction_id}} = socket) do
+    # this will include parent stops
+    route_stops = @stops_repo.by_route(route.id, direction_id)
+
+    # this will get platforms and less-commonly visited stops too
+    route_pattern_stops =
       socket.assigns.route_patterns
       |> Enum.flat_map(& &1.stop_ids)
       |> Enum.uniq()
-      |> Map.new(fn id ->
-        stop = @stops_repo.get(id)
+      |> Enum.map(&@stops_repo.get/1)
+      |> Enum.reject(&is_nil/1)
 
-        {id, inherit_parent_parking(stop)}
-      end)
+    # route stops come last so they take precedence on duplicate ids
+    by_id = Map.new(route_pattern_stops ++ route_stops, &{&1.id, &1})
 
-    assign(socket, :stops_by_id, stops_by_id)
+    stops_by_id =
+      Map.new(by_id, fn {id, stop} -> {id, inherit_parent_parking(stop, by_id)} end)
+
+    socket
+    |> assign(:stops_by_id, stops_by_id)
+    |> assign(:canon_stop_ids, Enum.map(route_stops, & &1.id))
   end
 
-  defp inherit_parent_parking(%Stops.Stop{} = stop) do
-    if Stops.Stop.has_parking?(stop) do
-      stop
+  defp inherit_parent_parking(stop, by_id) do
+    with false <- Stops.Stop.has_parking?(stop),
+         %{parking_lots: parking_lots} <- by_id[stop.parent_id] do
+      %{stop | parking_lots: parking_lots}
     else
-      case @stops_repo.get_parent(stop) do
-        %Stops.Stop{parking_lots: [_ | _] = parking_lots} ->
-          %{stop | parking_lots: parking_lots}
-
-        _ ->
-          stop
-      end
+      _ -> stop
     end
   end
-
-  defp inherit_parent_parking(stop), do: stop
 
   defp assign_line_diagram(
          %{
@@ -802,12 +805,21 @@ defmodule DotcomWeb.LineDiagramLive do
              alerts: alerts,
              direction_id: direction_id,
              route: route,
+             canon_stop_ids: canon_stop_ids,
              selected_route_patterns: selected_route_patterns,
              stops_by_id: stops_by_id
            }
          } = socket
        ) do
-    segments = get_segments(route, direction_id, stops_by_id, selected_route_patterns, alerts)
+    segments =
+      get_segments(
+        route,
+        direction_id,
+        canon_stop_ids,
+        stops_by_id,
+        selected_route_patterns,
+        alerts
+      )
 
     branch_stops = Enum.flat_map(segments, & &1.stops)
 
@@ -838,8 +850,8 @@ defmodule DotcomWeb.LineDiagramLive do
     |> assign(:stop_id_to_segment, stop_id_to_segment)
   end
 
-  defp assign_other_stops(%{search_phrase: ""}) do
-    []
+  defp assign_other_stops(%{assigns: %{search_phrase: ""}} = socket) do
+    assign(socket, :other_stops, [])
   end
 
   defp assign_other_stops(
@@ -847,14 +859,17 @@ defmodule DotcomWeb.LineDiagramLive do
            assigns: %{stops: stops, stops_by_id: stops_by_id, search_phrase: search_phrase}
          } = socket
        ) do
+    displayed_stop_names = Enum.map(stops, & &1.name)
+
     socket
     |> assign(
       :other_stops,
       stops_by_id
-      |> Enum.reject(fn {stop_id, _other_stop} ->
-        stops |> Enum.find(fn stop -> stop.id == stop_id end)
+      |> Map.values()
+      |> Enum.uniq_by(& &1.name)
+      |> Enum.filter(fn %{name: stop_name} ->
+        stop_name not in displayed_stop_names and stop_name_match?(stop_name, search_phrase)
       end)
-      |> stop_search(search_phrase)
     )
   end
 
@@ -862,14 +877,6 @@ defmodule DotcomWeb.LineDiagramLive do
     stop_name
     |> String.downcase()
     |> String.contains?(search_phrase |> String.downcase())
-  end
-
-  defp stop_search(stops, search_phrase) do
-    stops
-    |> Enum.filter(fn {_stop_id, %{name: stop_name}} ->
-      stop_name_match?(stop_name, search_phrase)
-    end)
-    |> Enum.map(fn {_stop_id, stop} -> stop end)
   end
 
   defp assign_map_attributes(socket) do
