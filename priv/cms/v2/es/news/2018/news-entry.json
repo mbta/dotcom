@@ -1,0 +1,151 @@
+{
+  "nid": [
+    {
+      "value": 3519
+    }
+  ],
+  "uuid": [
+    {
+      "value": "3f5003b0-68d3-42e0-8b28-708ed6d1e722"
+    }
+  ],
+  "vid": [
+    {
+      "value": 10095
+    }
+  ],
+  "langcode": [
+    {
+      "value": "en"
+    }
+  ],
+  "type": [
+    {
+      "target_id": "news_entry",
+      "target_type": "node_type",
+      "target_uuid": "1944f2c9-6e14-46d1-9f16-4f54428e8f3c"
+    }
+  ],
+  "revision_timestamp": [
+    {
+      "value": 1522420641
+    }
+  ],
+  "revision_uid": [
+    {
+      "target_id": 24,
+      "target_type": "user",
+      "target_uuid": "7c7e0f53-7558-455b-b10c-ac94b611f4a4",
+      "url": "/user/24"
+    }
+  ],
+  "revision_log": [],
+  "status": [
+    {
+      "value": true
+    }
+  ],
+  "title": [
+    {
+      "value": "Noticia de ejemplo (placeholder)"
+    }
+  ],
+  "uid": [
+    {
+      "target_id": 24,
+      "target_type": "user",
+      "target_uuid": "7c7e0f53-7558-455b-b10c-ac94b611f4a4",
+      "url": "/user/24"
+    }
+  ],
+  "created": [
+    {
+      "value": 1522353808
+    }
+  ],
+  "changed": [
+    {
+      "value": 1522420641
+    }
+  ],
+  "promote": [
+    {
+      "value": false
+    }
+  ],
+  "sticky": [
+    {
+      "value": false
+    }
+  ],
+  "default_langcode": [
+    {
+      "value": true
+    }
+  ],
+  "revision_translation_affected": [
+    {
+      "value": true
+    }
+  ],
+  "moderation_state": [
+    {
+      "value": "published"
+    }
+  ],
+  "sidebar": [
+    {
+      "value": true
+    }
+  ],
+  "path": [],
+  "publish_on": [],
+  "unpublish_on": [],
+  "menu_link": [],
+  "body": [
+    {
+      "value": "<p><iframe class=\"iframe iframe-full-width\" src=\"https://www.youtube.com/embed/nkCUw_nhHK4?rel=0\"><br />\r\n</iframe></p>\r\n\r\n<p>Beginning Sunday, April 1, the MBTA will begin a one-year <a href=\"/earlyAM\">early morning bus service pilot</a> on its busiest key bus routes serving neighborhoods within the immediate Boston core traveling to downtown Boston, the Seaport, and key stops in between beginning as early as 3:20 AM. Serving residents who start their work day before many people's alarms ring, the new routes are part of the MBTA's continued commitment to expanding offerings for those riders who need them most.</p>\r\n\r\n<p>\"The T's expansion into early morning bus service will provide an important opportunity for the changing needs of Massachusetts' workforce,\" said Governor Charlie Baker. \"Throughout this one-year pilot, the MBTA will be able to gather important information about changes in bus ridership and analyze that data to better inform future transportation plans around the Greater Boston area.\"</p>\r\n\r\n<p>\"The launch of early morning service demonstrates that the MBTA is acting on its top priority to put the needs of its customers first,\" said Transportation Secretary Stephanie Pollack. \"This new transit option will serve workers who must start their day earlier than most. Other commuters and city residents depend upon these essential workers and the MBTA's ability to get them to their workplaces safely and on time.”</p>\r\n\r\n<p>\"These new early morning routes are here for the people who make Boston run,\" said MBTA General Manager Luis Manuel Ramírez. \"We know that getting downtown before the sun rises can be a challenge, and our vision is to offer more service for riders who need accessible, affordable, and reliable options in their neighborhoods.\"</p>\r\n\r\n<p>The changes also include additional service on existing routes during pre-dawn hours. Some routes will extend beyond their normal end points during the early morning to provide direct service to downtown Boston and Logan Airport, allowing customers to reach those destinations even before the trains start running. Early morning service is already a part of the MBTA's bus service on several routes, but these added services represent earlier and/or extended routes on several bus lines. This expansion is the result of a year-long ridership study and planning initiative at the T, which resulted in the identification of key routes where early morning demand is heaviest.</p>\r\n\r\n<p>Customers are encouraged to <a href=\"/trip-planner\">visit the MBTA's Trip Planner</a> to learn if early morning bus service is available within their communities beginning on April 1.</p>\r\n\r\n<p>Routes with added early morning service include:</p>\r\n\r\n<table border=\"1\" cellpadding=\"1\" cellspacing=\"1\" style=\"width: 500px;\">\r\n\t<thead>\r\n\t\t<tr>\r\n\t\t\t<th scope=\"col\">Days</th>\r\n\t\t\t<th scope=\"col\">Routes</th>\r\n\t\t</tr>\r\n\t</thead>\r\n\t<tbody>\r\n\t\t<tr>\r\n\t\t\t<td>Monday – Friday</td>\r\n\t\t\t<td><a href=\"/schedules/16/schedule?date=2018-04-01\">16</a>, <a href=\"/schedules/19/schedule?date=2018-04-01\">19</a>, <a href=\"/schedules/31/schedule?date=2018-04-01\">31</a>, <a href=\"/schedules/32/schedule?date=2018-04-01\">32</a>, <a href=\"/schedules/65/schedule?date=2018-04-01\">65</a>, <a href=\"/schedules/70/schedule?date=2018-04-01\">70</a>, <a href=\"/schedules/104/schedule?date=2018-04-01\">104</a>, <a href=\"/schedules/109/schedule?date=2018-04-01\">109</a>, <a href=\"/schedules/455/schedule?date=2018-04-01\">455</a></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Saturday</td>\r\n\t\t\t<td><a href=\"/schedules/109/schedule?date=2018-04-01\">109</a>, <a href=\"/schedules/117/schedule?date=2018-04-01\">117</a>, <a href=\"/schedules/455/schedule?date=2018-04-01\">455</a></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td>Sunday</td>\r\n\t\t\t<td><a href=\"/schedules/31/schedule?date=2018-04-01\">31</a>, <a href=\"/schedules/109/schedule?date=2018-04-01\">109</a>, <a href=\"/schedules/455/schedule?date=2018-04-01\">455</a></td>\r\n\t\t</tr>\r\n\t</tbody>\r\n</table>\r\n\r\n<p><a href=\"/earlyAM\">Learn more about Early Morning Bus Service {{fa \"arrow-right\"}}</a></p>\r\n",
+      "format": "full_html",
+      "processed": "<p><iframe class=\"iframe iframe-full-width\" src=\"https://www.youtube.com/embed/nkCUw_nhHK4?rel=0\"><br /></iframe></p>\n\n<p>Beginning Sunday, April 1, the MBTA will begin a one-year <a href=\"/earlyAM\">early morning bus service pilot</a> on its busiest key bus routes serving neighborhoods within the immediate Boston core traveling to downtown Boston, the Seaport, and key stops in between beginning as early as 3:20 AM. Serving residents who start their work day before many people's alarms ring, the new routes are part of the MBTA's continued commitment to expanding offerings for those riders who need them most.</p>\n\n<p>\"The T's expansion into early morning bus service will provide an important opportunity for the changing needs of Massachusetts' workforce,\" said Governor Charlie Baker. \"Throughout this one-year pilot, the MBTA will be able to gather important information about changes in bus ridership and analyze that data to better inform future transportation plans around the Greater Boston area.\"</p>\n\n<p>\"The launch of early morning service demonstrates that the MBTA is acting on its top priority to put the needs of its customers first,\" said Transportation Secretary Stephanie Pollack. \"This new transit option will serve workers who must start their day earlier than most. Other commuters and city residents depend upon these essential workers and the MBTA's ability to get them to their workplaces safely and on time.”</p>\n\n<p>\"These new early morning routes are here for the people who make Boston run,\" said MBTA General Manager Luis Manuel Ramírez. \"We know that getting downtown before the sun rises can be a challenge, and our vision is to offer more service for riders who need accessible, affordable, and reliable options in their neighborhoods.\"</p>\n\n<p>The changes also include additional service on existing routes during pre-dawn hours. Some routes will extend beyond their normal end points during the early morning to provide direct service to downtown Boston and Logan Airport, allowing customers to reach those destinations even before the trains start running. Early morning service is already a part of the MBTA's bus service on several routes, but these added services represent earlier and/or extended routes on several bus lines. This expansion is the result of a year-long ridership study and planning initiative at the T, which resulted in the identification of key routes where early morning demand is heaviest.</p>\n\n<p>Customers are encouraged to <a href=\"/trip-planner\">visit the MBTA's Trip Planner</a> to learn if early morning bus service is available within their communities beginning on April 1.</p>\n\n<p>Routes with added early morning service include:</p>\n\n<table border=\"1\" cellpadding=\"1\" cellspacing=\"1\" style=\"width: 500px;\"><thead><tr><th scope=\"col\">Days</th>\n\t\t\t<th scope=\"col\">Routes</th>\n\t\t</tr></thead><tbody><tr><td>Monday – Friday</td>\n\t\t\t<td><a href=\"/schedules/16/schedule?date=2018-04-01\">16</a>, <a href=\"/schedules/19/schedule?date=2018-04-01\">19</a>, <a href=\"/schedules/31/schedule?date=2018-04-01\">31</a>, <a href=\"/schedules/32/schedule?date=2018-04-01\">32</a>, <a href=\"/schedules/65/schedule?date=2018-04-01\">65</a>, <a href=\"/schedules/70/schedule?date=2018-04-01\">70</a>, <a href=\"/schedules/104/schedule?date=2018-04-01\">104</a>, <a href=\"/schedules/109/schedule?date=2018-04-01\">109</a>, <a href=\"/schedules/455/schedule?date=2018-04-01\">455</a></td>\n\t\t</tr><tr><td>Saturday</td>\n\t\t\t<td><a href=\"/schedules/109/schedule?date=2018-04-01\">109</a>, <a href=\"/schedules/117/schedule?date=2018-04-01\">117</a>, <a href=\"/schedules/455/schedule?date=2018-04-01\">455</a></td>\n\t\t</tr><tr><td>Sunday</td>\n\t\t\t<td><a href=\"/schedules/31/schedule?date=2018-04-01\">31</a>, <a href=\"/schedules/109/schedule?date=2018-04-01\">109</a>, <a href=\"/schedules/455/schedule?date=2018-04-01\">455</a></td>\n\t\t</tr></tbody></table><p><a href=\"/earlyAM\">Learn more about Early Morning Bus Service {{fa \"arrow-right\"}}</a></p>\n",
+      "summary": ""
+    }
+  ],
+  "field_keywords": [],
+  "field_media_contact": [
+    {
+      "value": "MassDOT Press Office"
+    }
+  ],
+  "field_media_email": [
+    {
+      "value": "Lisa.Battiston@dot.state.ma.us"
+    }
+  ],
+  "field_media_phone": [
+    {
+      "value": "857-368-8500"
+    }
+  ],
+  "field_migration_id": [
+    {
+      "value": "1234"
+    }
+  ],
+  "field_more_information": [
+    {
+      "value": "<p>For more information, contact us</p>"
+    }
+  ],
+  "field_page_type": [],
+  "field_posted_on": [
+    {
+      "value": "2018-03-29"
+    }
+  ],
+  "field_related_transit": [],
+  "field_teaser": [
+    {
+      "value": "The MBTA will begin a one-year early morning bus service pilot on its busiest key bus routes serving neighborhoods within the immediate Boston core traveling to downtown Boston, the Seaport, and key stops in between beginning as early as 3:20 AM."
+    }
+  ]
+}
