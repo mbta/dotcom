@@ -9,21 +9,23 @@ defmodule DotcomWeb.Hooks.RestoreLocale do
   import Phoenix.Component, only: [assign: 3]
 
   # Using URL params
-  def on_mount(:default, %{"locale" => locale}, _session, socket) do
-    if Application.get_env(:dotcom, :is_prod_env?) do
-      {:cont, socket}
-    else
-      set_and_assign_locale(socket, locale)
-    end
+  # In plain English: run this clause when the URL contains a locale string and the user has the Smartling translations flag turned on.
+  # If the flag isn't on, or the URL has no locale param or a non-string one, this clause is skipped.
+  # Elixir tries the session clause next, then the catch-all.
+  def on_mount(:default, %{"locale" => locale}, %{"use_smartling_translations" => true}, socket)
+      when is_binary(locale) do
+    set_and_assign_locale(socket, locale)
   end
 
   # From session
-  def on_mount(:default, _params, %{"locale" => locale}, socket) do
-    if Application.get_env(:dotcom, :is_prod_env?) do
-      {:cont, socket}
-    else
-      set_and_assign_locale(socket, locale)
-    end
+  def on_mount(
+        :default,
+        _params,
+        %{"locale" => locale, "use_smartling_translations" => true},
+        socket
+      )
+      when is_binary(locale) do
+    set_and_assign_locale(socket, locale)
   end
 
   # catch-all case

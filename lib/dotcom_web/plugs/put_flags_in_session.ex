@@ -16,8 +16,8 @@ defmodule DotcomWeb.Plugs.PutFlagsInSession do
     Enum.reduce(flags, conn, fn flag, conn ->
       value =
         case conn.cookies[Atom.to_string(flag)] do
-          nil -> false
           "true" -> true
+          _ -> false
         end
 
       conn
