@@ -25,13 +25,21 @@ defmodule DotcomWeb.LineDiagramHelpers do
   @spec get_segments(
           Routes.Route.t(),
           0 | 1,
-          %{String.t() => Stops.Stop.t()},
+          [Stops.Stop.id_t()],
+          %{Stops.Stop.id_t() => Stops.Stop.t()},
           [
             RoutePatterns.RoutePattern.t()
           ],
           [Alerts.Alert.t()]
         ) :: [GTFSRouteBranching.Segment.t()]
-  def get_segments(route, direction_id, stops_by_id, selected_route_patterns, alerts) do
+  def get_segments(
+        route,
+        direction_id,
+        canon_stop_ids,
+        stops_by_id,
+        selected_route_patterns,
+        alerts
+      ) do
     route_patterns_by_id =
       Map.new(selected_route_patterns, fn pattern ->
         normalized_pattern =
@@ -53,17 +61,15 @@ defmodule DotcomWeb.LineDiagramHelpers do
       end)
       |> Map.new()
 
-    canon_stop_ids = Map.keys(stops_by_id)
-
     {_stop_graph, _segment_graph, segments} =
       @gtfs_route_branching_module.calculate(
-        route,
+        simplify_route(route),
         direction_id,
         canon_stop_ids,
         %{
           route_patterns: route_patterns_by_id,
           representative_trips: representative_trips_by_id,
-          stops: stops_by_id
+          stops: Map.new(stops_by_id, fn {k, v} -> {k, simplify_stop(v)} end)
         }
       )
 
@@ -77,6 +83,18 @@ defmodule DotcomWeb.LineDiagramHelpers do
 
   defp simplify_alert(%Alerts.Alert{effect: effect, informed_entity: entity}) do
     %{effect: effect, informed_entities: entity.entities}
+  end
+
+  defp simplify_route(%Routes.Route{} = route) do
+    route
+    |> Map.from_struct()
+    |> Map.take([:id, :type, :direction_destinations, :long_name])
+    |> Map.update!(:type, &normalize_route_type/1)
+    |> Map.update!(:direction_destinations, &normalize_destinations/1)
+  end
+
+  defp simplify_stop(%Stops.Stop{} = stop) do
+    %{id: stop.id, name: stop.name, parent_station_id: stop.parent_id}
   end
 
   defp atomize_typicality(%{typicality: typicality} = pattern) when is_atom(typicality),
@@ -98,6 +116,16 @@ defmodule DotcomWeb.LineDiagramHelpers do
   end
 
   defp atomize_typicality(pattern), do: pattern
+
+  defp normalize_route_type(4), do: :ferry
+  defp normalize_route_type(3), do: :bus
+  defp normalize_route_type(2), do: :commuter_rail
+  defp normalize_route_type(1), do: :heavy_rail
+  defp normalize_route_type(0), do: :light_rail
+
+  defp normalize_destinations(dest) do
+    [Map.get(dest, 0), Map.get(dest, 1)]
+  end
 
   attr :segment_data, BranchStop, required: true
   attr :occurrence, :integer, default: 1
