@@ -245,62 +245,12 @@ defmodule DotcomWeb.LineDiagramHelpers do
     %{next_segment | connections: [], stop_lane: :left}
   end
 
-  def interpolated_segment(stop_id_to_segment, last_stop_key, nil) do
-    last_segment = stop_id_to_segment |> Map.fetch!(last_stop_key)
-    stop_lane = :left
-
-    connections =
-      [
-        if last_segment.connections
-           |> Enum.find(fn connection ->
-             connection.to_vpos == :bottom and connection.to_lane == :left
-           end) do
-          %{
-            from_lane: :left,
-            from_vpos: :top,
-            to_lane: :left,
-            to_vpos: :bottom,
-            service_status: nil
-          }
-        end,
-        if last_segment.connections
-           |> Enum.find(fn connection ->
-             connection.to_vpos == :bottom and connection.to_lane == :center
-           end) do
-          stop_lane = :center
-
-          %{
-            from_lane: :center,
-            from_vpos: :top,
-            to_lane: :center,
-            to_vpos: :bottom,
-            service_status: nil
-          }
-        end,
-        if last_segment.connections
-           |> Enum.find(fn connection ->
-             connection.to_vpos == :bottom and connection.to_lane == :right
-           end) do
-          stop_lane = :right
-
-          %{
-            from_lane: :right,
-            from_vpos: :top,
-            to_lane: :right,
-            to_vpos: :bottom,
-            service_status: nil
-          }
-        end
-      ]
-      |> Enum.reject(fn connection -> is_nil(connection) end)
-
-    %{last_segment | connections: connections, stop_lane: stop_lane}
-  end
-
   def interpolated_segment(stop_id_to_segment, last_stop_key, next_stop_key) do
     last_segment = stop_id_to_segment |> Map.fetch!(last_stop_key)
     next_segment = stop_id_to_segment |> Map.fetch!(next_stop_key)
     stop_lane = :left
+    dbg(last_segment)
+    dbg(next_segment)
 
     connections =
       [

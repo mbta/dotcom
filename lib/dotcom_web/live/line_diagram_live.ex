@@ -145,7 +145,6 @@ defmodule DotcomWeb.LineDiagramLive do
       interpolated_segment: 3
     ]
 
-
   on_mount DotcomWeb.Hooks.AssignRoute
   on_mount {DotcomWeb.Hooks.Alerts, :line_page}
   on_mount {DotcomWeb.Hooks.Breadcrumbs, :schedule_page}
@@ -972,15 +971,11 @@ defmodule DotcomWeb.LineDiagramLive do
       end
 
     next_stop_key =
-      if assigns.index + 1 < assigns.stop_groups |> Enum.count() do
-        assigns.stop_groups
-        |> Enum.at(assigns.index + 1)
-        |> Kernel.elem(0)
-        |> List.first()
-        |> elem(1)
-      else
-        nil
-      end
+      assigns.stop_groups
+      |> Enum.at(assigns.index)
+      |> Kernel.elem(0)
+      |> List.first()
+      |> elem(1)
 
     segment_data = interpolated_segment(assigns.stop_id_to_segment, last_stop_key, next_stop_key)
     assigns = assigns |> assign(:segment_data, segment_data)
