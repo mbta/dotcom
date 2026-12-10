@@ -1001,6 +1001,11 @@ msgstr "Khiếu nại"
 msgid "Compliment"
 msgstr "Lời khen"
 
+#: lib/dotcom_web/live/upcoming_departures_live.ex
+#, elixir-autogen, elixir-format
+msgid "Connection lost"
+msgstr ""
+
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
 msgid "Connections"

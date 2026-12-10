@@ -71,7 +71,7 @@ defmodule DotcomWeb.Live.UpcomingDeparturesLive do
           class="text-center bg-firebrick-90 border-xs border-gray-lightest p-4"
           data-test="u_d:async_failed"
         >
-          <div class="font-bold">Connection lost</div>
+          <div class="font-bold">{~t(Connection lost)}</div>
           <div>
             {~t(Departure times will not update until the connection to the server is reestablished)}
           </div>
