@@ -971,14 +971,37 @@ defmodule DotcomWeb.LineDiagramLive do
       end
 
     next_stop_key =
+      if assigns.index + 1 < assigns.stop_groups |> Enum.count() do
+        assigns.stop_groups
+        |> Enum.at(assigns.index + 1)
+        |> Kernel.elem(0)
+        |> List.first()
+        |> elem(1)
+      else
+        nil
+      end
+
+    this_stop_key =
       assigns.stop_groups
       |> Enum.at(assigns.index)
       |> Kernel.elem(0)
       |> List.first()
       |> elem(1)
 
-    segment_data = interpolated_segment(assigns.stop_id_to_segment, last_stop_key, next_stop_key)
-    assigns = assigns |> assign(:segment_data, segment_data)
+    segment_data = interpolated_segment(assigns.stop_id_to_segment, last_stop_key, this_stop_key)
+    dbg(next_stop_key)
+
+    next_segment_data =
+      if next_stop_key do
+        assigns.stop_id_to_segment |> Map.fetch!(next_stop_key)
+      else
+        segment_data
+      end
+
+    assigns =
+      assigns
+      |> assign(:segment_data, segment_data)
+      |> assign(:next_segment_data, next_segment_data)
 
     ~H"""
     <li class="w-full m-schedule-diagram__stop border-xs border-gray-lightest stop_list_main_result relative pl-0 pb-0 pr-0 pt-0">
@@ -992,8 +1015,9 @@ defmodule DotcomWeb.LineDiagramLive do
             <.stop_card_segment
               :if={assigns.index > 0}
               segment_data={@segment_data}
+              show_marker?={false}
             />
-            <span class=" ml-[4rem]">
+            <span style={"margin-left: calc( #{segment_indent(@segment_data)}px + 1rem )"}>
               {gettext(
                 "Hide %{count} %{stop_label}",
                 %{
@@ -1011,7 +1035,7 @@ defmodule DotcomWeb.LineDiagramLive do
           <div class="overflow-clip h-[3rem] relative group-open:hidden flex">
             <span><.squiggle
               route={@route}
-              style={"margin-left: calc(#{segment_indent(@segment_data)}px - 1.5rem)"}
+              style={"margin-left: calc(#{segment_indent(@next_segment_data)}px - 1.5rem)"}
             /></span>
             <span class="relative t-0 ml-[4rem]">
               {gettext(

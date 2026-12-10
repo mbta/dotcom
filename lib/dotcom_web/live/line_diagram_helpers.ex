@@ -129,6 +129,7 @@ defmodule DotcomWeb.LineDiagramHelpers do
 
   attr :segment_data, BranchStop, required: true
   attr :occurrence, :integer, default: 1
+  attr :show_marker?, :boolean, default: true
 
   def stop_card_segment(assigns) do
     pattern_id =
@@ -176,53 +177,55 @@ defmodule DotcomWeb.LineDiagramHelpers do
           class="line-diagram-svg__line"
         />
       <% end %>
-      <%= if @marker_type == :normal do %>
-        <circle
-          cx={lane_to_x(@segment_data.stop_lane)}
-          cy="1em"
-          r="4"
-          class="line-diagram-svg__stop"
-          data-stop-id={@segment_data.stop_id}
-          data-marker={@marker_type}
-        />
-      <% else %>
-        <svg
-          x={lane_to_x(@segment_data.stop_lane) - @marker_size / 2}
-          y="1em"
-          width={@marker_size}
-          height={@marker_size}
-          viewBox="-2 -2 52 52"
-          transform={"translate(0 #{-@marker_size / 2})"}
-          class="line-diagram-svg__marker"
-          data-stop-id={@segment_data.stop_id}
-          data-marker={@marker_type}
-        >
-          <%= if @marker_type == :shuttle do %>
-            <circle class="line-diagram-svg__marker-background" cx="24" cy="24" r="21" />
-            <svg x="10" y="10" width="28" height="28" viewBox="0 0 48 48">
-              <MbtaMetro.Components.Icon.icon
-                type="icon-svg"
-                name="icon-bus-default"
-                class="line-diagram-svg__marker-symbol"
-              />
-            </svg>
-          <% else %>
-            <svg
-              x="3"
-              y="3"
-              width="42"
-              height="42"
-              viewBox="0 0 48 48"
-              class="line-diagram-svg__marker-cancelled-viewport"
-            >
-              <MbtaMetro.Components.Icon.icon
-                type="icon-svg"
-                name="icon-cancelled-default"
-                class="line-diagram-svg__marker-cancelled"
-              />
-            </svg>
-          <% end %>
-        </svg>
+      <%= if @show_marker? do %>
+        <%= if @marker_type == :normal do %>
+          <circle
+            cx={lane_to_x(@segment_data.stop_lane)}
+            cy="1em"
+            r="4"
+            class="line-diagram-svg__stop"
+            data-stop-id={@segment_data.stop_id}
+            data-marker={@marker_type}
+          />
+        <% else %>
+          <svg
+            x={lane_to_x(@segment_data.stop_lane) - @marker_size / 2}
+            y="1em"
+            width={@marker_size}
+            height={@marker_size}
+            viewBox="-2 -2 52 52"
+            transform={"translate(0 #{-@marker_size / 2})"}
+            class="line-diagram-svg__marker"
+            data-stop-id={@segment_data.stop_id}
+            data-marker={@marker_type}
+          >
+            <%= if @marker_type == :shuttle do %>
+              <circle class="line-diagram-svg__marker-background" cx="24" cy="24" r="21" />
+              <svg x="10" y="10" width="28" height="28" viewBox="0 0 48 48">
+                <MbtaMetro.Components.Icon.icon
+                  type="icon-svg"
+                  name="icon-bus-default"
+                  class="line-diagram-svg__marker-symbol"
+                />
+              </svg>
+            <% else %>
+              <svg
+                x="3"
+                y="3"
+                width="42"
+                height="42"
+                viewBox="0 0 48 48"
+                class="line-diagram-svg__marker-cancelled-viewport"
+              >
+                <MbtaMetro.Components.Icon.icon
+                  type="icon-svg"
+                  name="icon-cancelled-default"
+                  class="line-diagram-svg__marker-cancelled"
+                />
+              </svg>
+            <% end %>
+          </svg>
+        <% end %>
       <% end %>
     </svg>
     """
@@ -248,7 +251,7 @@ defmodule DotcomWeb.LineDiagramHelpers do
   def interpolated_segment(stop_id_to_segment, last_stop_key, next_stop_key) do
     last_segment = stop_id_to_segment |> Map.fetch!(last_stop_key)
     next_segment = stop_id_to_segment |> Map.fetch!(next_stop_key)
-    stop_lane = :left
+
     connections =
       [
         if connected_lane?(last_segment, next_segment, :left) do
@@ -261,8 +264,6 @@ defmodule DotcomWeb.LineDiagramHelpers do
           }
         end,
         if connected_lane?(last_segment, next_segment, :center) do
-          stop_lane = :center
-
           %{
             from_lane: :center,
             from_vpos: :top,
@@ -272,8 +273,6 @@ defmodule DotcomWeb.LineDiagramHelpers do
           }
         end,
         if connected_lane?(last_segment, next_segment, :right) do
-          stop_lane = :right
-
           %{
             from_lane: :right,
             from_vpos: :top,
@@ -284,6 +283,20 @@ defmodule DotcomWeb.LineDiagramHelpers do
         end
       ]
       |> Enum.reject(fn connection -> is_nil(connection) end)
+
+    stop_lane =
+      cond do
+        connections |> Enum.any?(fn connection -> connection.to_lane == :right end) and
+            connections |> Enum.any?(fn connection -> connection.from_lane == :right end) ->
+          :right
+
+        connections |> Enum.any?(fn connection -> connection.to_lane == :center end) and
+            connections |> Enum.any?(fn connection -> connection.from_lane == :center end) ->
+          :center
+
+        true ->
+          :left
+      end
 
     %{last_segment | connections: connections, stop_lane: stop_lane}
   end
