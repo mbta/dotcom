@@ -225,6 +225,34 @@ defmodule DotcomWeb.LineDiagramHelpersTest do
       end
     end
 
+    test "uses a distinct hatch pattern for a repeated stop" do
+      connection = %StickConnection{
+        service_status: :shuttle,
+        from_lane: :left,
+        to_lane: :center,
+        from_vpos: :top,
+        to_vpos: :bottom
+      }
+
+      segment_data = %BranchStop{
+        stop_id: "test_stop",
+        stop_lane: :center,
+        connections: [connection]
+      }
+
+      html =
+        render_component(&DotcomWeb.LineDiagramHelpers.stop_card_segment/1, %{
+          segment_data: segment_data,
+          occurrence: 2
+        })
+        |> Floki.parse_fragment!()
+
+      assert Floki.find(html, "#diagonalHatch-test_stop-occurrence-2") != []
+
+      assert Floki.attribute(Floki.find(html, "[data-test='segment-connection']"), "stroke") ==
+               ["url(#diagonalHatch-test_stop-occurrence-2)"]
+    end
+
     test "renders stop at different lanes" do
       for {lane, expected_x} <- [left: "10", center: "40", right: "70"] do
         segment_data = %BranchStop{

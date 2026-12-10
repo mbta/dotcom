@@ -588,24 +588,36 @@ defmodule DotcomWeb.LineDiagramLive do
           <ol>
             <div :for={{stop_group, index} <- stop_groups(assigns)}>
               <.typical_stop_group
-                :if={stop_group |> List.first() |> typical_stop?(@line_diagram_segments)}
+                :if={
+                  stop_group
+                  |> List.first()
+                  |> elem(0)
+                  |> typical_stop?(@stop_id_to_segment, @line_diagram_segments)
+                }
                 stop_id_to_segment={@stop_id_to_segment}
                 route={@route}
                 direction_id={@direction_id}
                 bus_route?={@bus_route?}
                 search_phrase={@search_phrase}
-                stops={stop_group}
+                stop_group={stop_group}
+                stops_with_keys={@stops_with_keys}
                 stop_type_label={@stop_type_label}
                 stop_type_label_plural={@stop_type_label_plural}
               />
               <.atypical_stop_group
-                :if={stop_group |> List.first() |> typical_stop?(@line_diagram_segments) == false}
+                :if={
+                  stop_group
+                  |> List.first()
+                  |> elem(0)
+                  |> typical_stop?(@stop_id_to_segment, @line_diagram_segments) == false
+                }
                 stop_id_to_segment={@stop_id_to_segment}
                 route={@route}
                 direction_id={@direction_id}
                 bus_route?={@bus_route?}
                 search_phrase={@search_phrase}
-                stops={stop_group}
+                stop_group={stop_group}
+                stops_with_keys={@stops_with_keys}
                 stop_type_label={@stop_type_label}
                 stop_type_label_plural={@stop_type_label_plural}
                 stop_groups={stop_groups(assigns)}
@@ -797,28 +809,31 @@ defmodule DotcomWeb.LineDiagramLive do
        ) do
     segments = get_segments(route, direction_id, stops_by_id, selected_route_patterns, alerts)
 
-    stop_id_to_segment =
-      Enum.reduce(segments, %{}, fn segment, acc ->
-        Enum.reduce(segment.stops, acc, fn branch_stop, acc ->
-          Map.put(acc, branch_stop.stop_id, branch_stop)
-        end)
-      end)
+    branch_stops = Enum.flat_map(segments, & &1.stops)
 
     ordered_stop_ids =
       if Enum.empty?(segments) do
         selected_route_patterns |> Stream.flat_map(& &1.stop_ids)
       else
-        segments |> Stream.flat_map(& &1.stops) |> Stream.map(& &1.stop_id)
+        Stream.map(branch_stops, & &1.stop_id)
       end
 
+    {ordered_stop_keys, _counts} =
+      Enum.map_reduce(ordered_stop_ids, %{}, fn stop_id, counts ->
+        occurrence = Map.get(counts, stop_id, 0) + 1
+        {{stop_id, occurrence}, Map.put(counts, stop_id, occurrence)}
+      end)
+
+    stop_id_to_segment = ordered_stop_keys |> Enum.zip(branch_stops) |> Map.new()
+
     ordered_stops =
-      ordered_stop_ids
-      |> Stream.uniq()
-      |> Stream.map(&Map.fetch!(stops_by_id, &1))
-      |> Enum.to_list()
+      Enum.map(ordered_stop_keys, fn {stop_id, _occurrence} ->
+        Map.fetch!(stops_by_id, stop_id)
+      end)
 
     socket
     |> assign(:stops, ordered_stops)
+    |> assign(:stops_with_keys, Enum.zip(ordered_stops, ordered_stop_keys))
     |> assign(:line_diagram_segments, segments)
     |> assign(:stop_id_to_segment, stop_id_to_segment)
   end
@@ -916,41 +931,54 @@ defmodule DotcomWeb.LineDiagramLive do
   defp typical_stop_group(assigns) do
     ~H"""
     <li
-      :for={stop <- @stops}
-      class={search_class(stop, @search_phrase) <> " m-schedule-diagram__stop border-xs border-gray-lightest stop_list_main_result relative"}
+      :for={{{stop_id, occurrence} = stop_key, _} <- @stop_group}
+      class={search_class(@stops_with_keys |> Enum.find(fn {_stop, key} -> key==stop_key end) |> elem(0), @search_phrase) <> " m-schedule-diagram__stop border-xs border-gray-lightest stop_list_main_result relative"}
     >
+      <%
+       stop=@stops_with_keys |> Enum.find(fn {_stop, key} -> key==stop_key end) |> elem(0) %>
+
       <.stop_card_segment
-        :if={Map.has_key?(@stop_id_to_segment, stop.id)}
-        segment_data={Map.get(@stop_id_to_segment, stop.id)}
+        :if={Map.has_key?(@stop_id_to_segment, stop_key)}
+        segment_data={Map.fetch!(@stop_id_to_segment, stop_key)}
+        occurrence={occurrence}
       />
       <.stop_card
         stop={stop}
+        occurrence={occurrence}
         bus_route?={@bus_route?}
         route={@route}
         direction_id={@direction_id}
         search_phrase={@search_phrase}
-        stop_x={segment_indent(Map.get(@stop_id_to_segment, stop.id))}
+        stop_x={segment_indent(Map.get(@stop_id_to_segment, stop_key))}
       />
     </li>
     """
   end
 
   defp atypical_stop_group(assigns) do
-    last_stop =
+    last_stop_key =
       if assigns.index > 0 do
-        assigns.stop_groups |> Enum.at(assigns.index - 1) |> Kernel.elem(0) |> List.last()
+        assigns.stop_groups
+        |> Enum.at(assigns.index - 1)
+        |> Kernel.elem(0)
+        |> List.last()
+        |> elem(0)
       else
         nil
       end
 
-    next_stop =
+    next_stop_key =
       if assigns.index + 1 < assigns.stop_groups |> Enum.count() do
-        assigns.stop_groups |> Enum.at(assigns.index + 1) |> Kernel.elem(0) |> List.first()
+        assigns.stop_groups
+        |> Enum.at(assigns.index + 1)
+        |> Kernel.elem(0)
+        |> List.first()
+        |> elem(0)
       else
         nil
       end
 
-    segment_data = interpolated_segment(assigns.stop_id_to_segment, last_stop, next_stop)
+    segment_data = interpolated_segment(assigns.stop_id_to_segment, last_stop_key, next_stop_key)
     assigns = assigns |> assign(:segment_data, segment_data)
 
     ~H"""
@@ -970,9 +998,9 @@ defmodule DotcomWeb.LineDiagramLive do
               {gettext(
                 "Hide %{count} %{stop_label}",
                 %{
-                  count: assigns.stops |> Enum.count(),
+                  count: assigns.stop_group |> Enum.count(),
                   stop_label:
-                    if assigns.stops |> Enum.count() > 1 do
+                    if assigns.stop_group |> Enum.count() > 1 do
                       assigns.stop_type_label_plural
                     else
                       assigns.stop_type_label
@@ -990,9 +1018,9 @@ defmodule DotcomWeb.LineDiagramLive do
               {gettext(
                 "Show %{count} %{stop_label}",
                 %{
-                  count: assigns.stops |> Enum.count(),
+                  count: assigns.stop_group  |> Enum.count(),
                   stop_label:
-                    if assigns.stops |> Enum.count() > 1 do
+                    if assigns.stop_group  |> Enum.count() > 1 do
                       assigns.stop_type_label_plural
                     else
                       assigns.stop_type_label
@@ -1028,6 +1056,7 @@ defmodule DotcomWeb.LineDiagramLive do
   attr :direction_id, :string, required: true
   attr :search_phrase, :string, default: ""
   attr :stop_x, :integer, default: 50
+  attr :occurrence, :integer, default: 1
 
   defp stop_card(assigns) do
     stop_id =
@@ -1057,7 +1086,7 @@ defmodule DotcomWeb.LineDiagramLive do
 
     ~H"""
     <section
-      id={"stop_card-#{@stop.id}"}
+      id={"stop_card-#{@stop.id}#{if @occurrence > 1, do: "-occurrence-#{@occurrence}"}"}
       class="m-schedule-diagram__content flex justify-between p-1 stop_card"
       style={"margin-left: calc( #{@stop_x}px + 2rem )"}
     >
@@ -1349,20 +1378,25 @@ defmodule DotcomWeb.LineDiagramLive do
     """
   end
 
-  def stop_groups(%{stops: stops, line_diagram_segments: line_diagram_segments}) do
-    stops
-    |> Enum.chunk_by(fn stop -> typical_stop?(stop, line_diagram_segments) end)
+  def stop_groups(%{
+        stop_id_to_segment: stop_id_to_segment,
+        line_diagram_segments: line_diagram_segments
+      }) do
+    stop_id_to_segment
+    |> Enum.chunk_by(fn {{stop_id, occurrence} = stop_key, segment} ->
+      typical_stop?(stop_key, stop_id_to_segment, line_diagram_segments)
+    end)
     |> Enum.with_index()
   end
 
-  def typical_stop?(%{id: id}, line_diagram_segments) do
+  def typical_stop?(stop_key, stop_id_to_segment, line_diagram_segments) do
+    sub_segment =
+      stop_id_to_segment |> Map.fetch!(stop_key)
+
     segment =
       line_diagram_segments
       |> Enum.find(fn segment ->
-        segment.stops
-        |> Enum.find(fn branch_stop ->
-          branch_stop.stop_id == id
-        end)
+        segment.stops |> Enum.find_value(fn stop -> stop == sub_segment end)
       end)
 
     segment.typical?
