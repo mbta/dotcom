@@ -249,9 +249,6 @@ defmodule DotcomWeb.LineDiagramHelpers do
     last_segment = stop_id_to_segment |> Map.fetch!(last_stop_key)
     next_segment = stop_id_to_segment |> Map.fetch!(next_stop_key)
     stop_lane = :left
-    dbg(last_segment)
-    dbg(next_segment)
-
     connections =
       [
         if connected_lane?(last_segment, next_segment, :left) do
