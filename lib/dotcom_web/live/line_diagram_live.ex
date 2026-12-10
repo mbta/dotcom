@@ -445,7 +445,7 @@ defmodule DotcomWeb.LineDiagramLive do
           <span class="text-sm">{@headsign}</span>
         </div>
         <div :if={@route.type == 4} class="italic text-xs">{@vehicle_info.vehicle_name}</div>
-        <div :if={@route.type == 2} class="italic">
+        <div :if={@route.type == 2}>
           {gettext("Train %{train_no}", %{
             train_no: @trip_name
           })}
