@@ -209,7 +209,6 @@ defmodule DotcomWeb.LineDiagramHelpers do
   defp vpos_to_y(:bottom), do: "100%"
 
   def segment_indent(segment_data) do
-
     lane_to_x(segment_data.stop_lane)
   end
 
@@ -221,6 +220,7 @@ defmodule DotcomWeb.LineDiagramHelpers do
   def interpolated_segment(stop_id_to_segment, last_stop_key, nil) do
     last_segment = stop_id_to_segment |> Map.fetch!(last_stop_key)
     stop_lane = :left
+
     connections =
       [
         if last_segment.connections
@@ -239,7 +239,8 @@ defmodule DotcomWeb.LineDiagramHelpers do
            |> Enum.find(fn connection ->
              connection.to_vpos == :bottom and connection.to_lane == :center
            end) do
-            stop_lane=:center
+          stop_lane = :center
+
           %{
             from_lane: :center,
             from_vpos: :top,
@@ -252,7 +253,8 @@ defmodule DotcomWeb.LineDiagramHelpers do
            |> Enum.find(fn connection ->
              connection.to_vpos == :bottom and connection.to_lane == :right
            end) do
-            stop_lane=:right
+          stop_lane = :right
+
           %{
             from_lane: :right,
             from_vpos: :top,
@@ -271,6 +273,7 @@ defmodule DotcomWeb.LineDiagramHelpers do
     last_segment = stop_id_to_segment |> Map.fetch!(last_stop_key)
     next_segment = stop_id_to_segment |> Map.fetch!(next_stop_key)
     stop_lane = :left
+
     connections =
       [
         if connected_lane?(last_segment, next_segment, :left) do
@@ -284,6 +287,7 @@ defmodule DotcomWeb.LineDiagramHelpers do
         end,
         if connected_lane?(last_segment, next_segment, :center) do
           stop_lane = :center
+
           %{
             from_lane: :center,
             from_vpos: :top,
@@ -294,6 +298,7 @@ defmodule DotcomWeb.LineDiagramHelpers do
         end,
         if connected_lane?(last_segment, next_segment, :right) do
           stop_lane = :right
+
           %{
             from_lane: :right,
             from_vpos: :top,
