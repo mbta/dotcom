@@ -74,6 +74,8 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       end
     )
 
+    stub(Schedules.Repo.Mock, :trip, fn _ -> Factories.Schedules.Trip.build(:trip) end)
+
     %{route: route, pattern_a: pattern_a, pattern_b: pattern_b, vehicle_repo: vehicle_repo}
   end
 

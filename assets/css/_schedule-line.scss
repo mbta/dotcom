@@ -52,8 +52,18 @@
       text-decoration: underline;
     }
     padding: 0.5rem;
+
+    // Vehicle popups: put a black "x" inside the white body, past the content padding
+    &:has(.bg-white) .maplibregl-popup-close-button {
+      color: $black;
+      font-size: 1.25rem;
+      line-height: 1;
+      padding: 0;
+      right: 1rem;
+      top: 0.75rem;
+    }
   }
-  
+
 
   .popup-title {
     margin-top: -0.25rem;

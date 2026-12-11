@@ -5,12 +5,16 @@ defmodule DotcomWeb.LineDiagramLive do
 
   use DotcomWeb, :live_view
   require Logger
+  alias DotcomWeb.RouteComponents
+  alias Schedules.Trip
+  alias Vehicles.Vehicle
 
-  @route_patterns_repo Application.compile_env!(:dotcom, :repo_modules)[:route_patterns]
-  @stops_repo Application.compile_env!(:dotcom, :repo_modules)[:stops]
-  @routes_repo Application.compile_env!(:dotcom, :repo_modules)[:routes]
   @date_time_module Application.compile_env!(:dotcom, :date_time_module)
   @map_config Application.compile_env(:mbta_metro, :map)
+  @route_patterns_repo Application.compile_env!(:dotcom, :repo_modules)[:route_patterns]
+  @routes_repo Application.compile_env!(:dotcom, :repo_modules)[:routes]
+  @schedules_repo Application.compile_env!(:dotcom, :repo_modules)[:schedules]
+  @stops_repo Application.compile_env!(:dotcom, :repo_modules)[:stops]
   @vehicles_repo Application.compile_env!(:dotcom, :repo_modules)[:vehicles]
 
   @fog_poly_data %{
@@ -305,11 +309,42 @@ defmodule DotcomWeb.LineDiagramLive do
         trip_vehicle: vehicle
       })
 
-    popup = vehicle_popup(%{route: route, vehicle_info: vehicle_info, vehicle: vehicle})
+    popup =
+      vehicle_popup(%{
+        route: route,
+        headsign: vehicle |> vehicle_headsign(),
+        trip_name: vehicle |> vehicle_trip_name(),
+        vehicle_info: vehicle_info,
+        vehicle: vehicle
+      })
+
     {icon, icon_class} = icon_combo(route)
 
     marker_stack(vehicle, popup, icon, icon_class)
   end
+
+  defp vehicle_headsign(vehicle) do
+    vehicle
+    |> vehicle_trip()
+    |> trip_headsign()
+  end
+
+  defp vehicle_trip_name(vehicle) do
+    vehicle
+    |> vehicle_trip()
+    |> trip_name()
+  end
+
+  defp vehicle_trip(%Vehicle{trip_id: trip_id}) when trip_id != nil,
+    do: @schedules_repo.trip(trip_id)
+
+  defp vehicle_trip(_), do: nil
+
+  defp trip_headsign(%Trip{headsign: headsign}), do: headsign
+  defp trip_headsign(_), do: nil
+
+  defp trip_name(%Trip{name: name}), do: name
+  defp trip_name(_), do: nil
 
   # I disagree that the following function is too complex, it simply mirrors the state of our complex system
   # credo:disable-for-next-line
@@ -403,17 +438,40 @@ defmodule DotcomWeb.LineDiagramLive do
 
   def vehicle_popup(assigns) do
     ~H"""
-    <div :if={@route.type == 4} class="italic">{@vehicle_info.vehicle_name}</div>
-    <div :if={@route.type == 2} class="italic">
-      {gettext("Train %{train_no}", %{train_no: @vehicle.trip_id |> String.split("-") |> Enum.at(2)})}
+    <div class="bg-white text-black">
+      <div class="p-2 pr-8 border-b-xs border-b-gray-lighter">
+        <div class="flex gap-1 items-center">
+          <RouteComponents.route_icon size="small" route={@route} class="shrink-0" />
+          <span class="text-sm">{@headsign}</span>
+        </div>
+        <div :if={@route.type == 4} class="italic text-xs">{@vehicle_info.vehicle_name}</div>
+        <div :if={@route.type == 2}>
+          {gettext("Train %{train_no}", %{
+            train_no: @trip_name
+          })}
+        </div>
+      </div>
+
+      <div class="p-2">
+        <div class="text-xs text-charcoal-30">
+          <DotcomWeb.Live.UpcomingDeparturesLive.vehicle_status
+            route={@route}
+            vehicle_info={@vehicle_info}
+          />
+        </div>
+        <div class="text-sm">
+          <DotcomWeb.Components.Departures.stop_label
+            stop_name={@vehicle_info.stop_name}
+            platform_name={@vehicle_info.platform_name}
+          />
+        </div>
+        <DotcomWeb.Live.UpcomingDeparturesLive.vehicle_crowding
+          crowding={@vehicle_info.crowding}
+          classes="text-xs"
+          show_label?
+        />
+      </div>
     </div>
-    <DotcomWeb.Live.UpcomingDeparturesLive.vehicle_label
-      route={@route}
-      vehicle_info={@vehicle_info}
-      classes="text-white mr-2"
-      crowding_classes="text-white"
-      white_bg?={true}
-    />
     """
   end
 
