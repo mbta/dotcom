@@ -250,7 +250,15 @@ defmodule DotcomWeb.LineDiagramLive do
      socket
      |> update(:direction_id, &direction_from_params(params, &1))
      |> apply_if_param_changed(:direction_id, &apply_direction_change/1)
-     |> apply_if_param_changed(:selected_variant, &apply_variant_change/1)
+     |> then(fn socket ->
+       if changed?(socket, :direction_id) or changed?(socket, :selected_variant) do
+         socket
+         |> apply_variant_change()
+         |> fetch_vehicle_icons()
+       else
+         socket
+       end
+     end)
      |> assign_route_data()
      |> push_fit_bounds()
      |> assign_other_stops()}
