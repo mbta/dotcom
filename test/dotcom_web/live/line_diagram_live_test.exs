@@ -634,6 +634,44 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       assert Floki.attribute(marker, "data-coordinates") == ["[-71.1,42.4]"]
     end
 
+    test "switches vehicle subscriptions when the direction changes", %{
+      conn: conn,
+      route: route,
+      vehicle_repo: vehicle_repo
+    } do
+      route = %{route | id: "direction-test-#{System.unique_integer([:positive])}"}
+      stub(Routes.Repo.Mock, :get, fn _ -> route end)
+
+      vehicle =
+        Factories.Vehicles.Vehicle.build(:vehicle, %{
+          route_id: route.id,
+          direction_id: 1,
+          latitude: 42.35,
+          longitude: -71.06,
+          bearing: 90
+        })
+
+      {:ok, view, _html} =
+        live(conn, "/schedules/#{route.id}/line_new?schedule_direction[direction_id]=0")
+
+      view |> element("#direction-filter") |> render_click()
+      test_pid = self()
+
+      stub(Vehicles.Repo.Mock, :route, fn route_id, opts ->
+        send(test_pid, {:vehicle_snapshot, route_id, opts[:direction_id]})
+        Vehicles.Repo.route(route_id, Keyword.put(opts, :name, vehicle_repo))
+      end)
+
+      assert :ok = Vehicles.Repo.sync_send(vehicle_repo, {:add, [vehicle]})
+      assert has_element?(view, ~s|#new-map-vehicles [data-marker-id="#{vehicle.id}_bearingA"]|)
+      assert_receive {:vehicle_snapshot, _, 1}
+
+      old_direction_vehicle = %{vehicle | id: "old-direction", direction_id: 0}
+      assert :ok = Vehicles.Repo.sync_send(vehicle_repo, {:add, [old_direction_vehicle]})
+      _ = render(view)
+      refute_receive {:vehicle_snapshot, _, _}, 100
+    end
+
     test "shows a different icon when a vehicle has no bearing", %{
       conn: conn,
       route: route
