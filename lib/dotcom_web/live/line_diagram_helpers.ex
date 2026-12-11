@@ -82,6 +82,10 @@ defmodule DotcomWeb.LineDiagramHelpers do
     %{pattern | route_id: "Green"}
   end
 
+  defp maybe_replace_shared_route_id(%{route_id: "Boat-F1"} = pattern, "Boat-F2H") do
+    %{pattern | route_id: "Boat-F2H"}
+  end
+
   defp maybe_replace_shared_route_id(pattern, _), do: pattern
 
   defp simplify_alert(%Alerts.Alert{effect: effect, informed_entity: entity}) do
