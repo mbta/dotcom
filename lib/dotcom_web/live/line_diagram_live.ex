@@ -1242,9 +1242,12 @@ defmodule DotcomWeb.LineDiagramLive do
   end
 
   def inner_harbor_dock?(stop) do
-    outer = ferry_zones() |> Enum.any?(fn zone ->
-      zone.dock_ids |> Enum.any?(fn dock_id -> dock_id == stop.id end)
-    end)
+    outer =
+      ferry_zones()
+      |> Enum.any?(fn zone ->
+        zone.dock_ids |> Enum.any?(fn dock_id -> dock_id == stop.id end)
+      end)
+
     !outer
   end
 end
