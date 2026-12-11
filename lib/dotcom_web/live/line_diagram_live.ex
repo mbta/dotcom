@@ -168,6 +168,48 @@ defmodule DotcomWeb.LineDiagramLive do
       |> Map.get("direction_id")
       |> String.to_integer()
 
+    direction_id =
+      if route_id in ["Green", "Green-B", "Green-C", "Green-D", "Green-E"] do
+        direction_from_params(params, direction_id)
+      else
+        direction_id
+      end
+
+    socket =
+      socket
+      |> assign(:direction_id, direction_id)
+      |> assign_route_patterns()
+
+    case green_branch_path(route_id, direction_id, params, socket.assigns.route_patterns) do
+      nil -> mount_line(socket, route, direction_id)
+      path -> {:ok, redirect(socket, to: path)}
+    end
+  end
+
+  defp green_branch_path(route_id, direction_id, params, route_patterns)
+       when route_id in ["Green-B", "Green-C", "Green-D", "Green-E"] do
+    case Enum.find(route_patterns, &(&1.route_id == route_id)) do
+      nil ->
+        Logger.warning("No canonical route pattern found for #{route_id}")
+        nil
+
+      pattern ->
+        query =
+          params
+          |> Map.delete("route_id")
+          |> Map.put("direction_id", Integer.to_string(direction_id))
+          |> Map.put("variant", pattern.id)
+          |> Plug.Conn.Query.encode()
+
+        ~p"/schedules/Green/line_new" <> "?" <> query
+    end
+  end
+
+  defp green_branch_path(_route_id, _direction_id, _params, _route_patterns), do: nil
+
+  defp mount_line(socket, route, direction_id) do
+    route_id = route.id
+
     tab_params = %{"schedule_direction[direction_id]": direction_id}
 
     guides_for_this_route =
@@ -182,7 +224,6 @@ defmodule DotcomWeb.LineDiagramLive do
     {:ok,
      socket
      |> assign(:map_config, @map_config)
-     |> assign(:direction_id, direction_id)
      |> assign(:route_id, route_id)
      |> assign(:route, route)
      |> assign(:stop_type_label, Routes.Route.stop_type_label(route))
@@ -190,7 +231,6 @@ defmodule DotcomWeb.LineDiagramLive do
      |> fetch_vehicle_icons()
      |> assign(:line_diagram_segments, [])
      |> assign(:stop_id_to_segment, %{})
-     |> assign_route_patterns()
      |> assign_route_stops()
      |> assign_route_data()
      |> assign(:tab, "new_line")
@@ -208,18 +248,20 @@ defmodule DotcomWeb.LineDiagramLive do
   def handle_params(params, _uri, socket) do
     {:noreply,
      socket
-     |> update(:direction_id, fn current_direction ->
-       case Map.get(params, "direction_id") do
-         "0" -> 0
-         "1" -> 1
-         _ -> current_direction
-       end
-     end)
+     |> update(:direction_id, &direction_from_params(params, &1))
      |> apply_if_param_changed(:direction_id, &apply_direction_change/1)
      |> apply_if_param_changed(:selected_variant, &apply_variant_change/1)
      |> assign_route_data()
      |> push_fit_bounds()
      |> assign_other_stops()}
+  end
+
+  defp direction_from_params(params, current_direction) do
+    case Map.get(params, "direction_id") do
+      "0" -> 0
+      "1" -> 1
+      _ -> current_direction
+    end
   end
 
   @impl true

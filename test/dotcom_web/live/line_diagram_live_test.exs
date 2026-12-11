@@ -94,6 +94,105 @@ defmodule DotcomWeb.LineDiagramLiveTest do
     |> Enum.map(&(Floki.text(&1) |> String.trim()))
   end
 
+  describe "Green Line branch URLs" do
+    setup %{route: route, pattern_a: pattern_a, pattern_b: pattern_b} do
+      branch = %{route | id: "Green-C", type: 0}
+      green = %{branch | id: "Green"}
+      inbound = %{pattern_a | id: "current-inbound", route_id: branch.id, canonical: true}
+      outbound = %{pattern_b | id: "current-outbound", route_id: branch.id, canonical: true}
+
+      other = %{
+        pattern_a
+        | id: "other-branch",
+          route_id: "Green-B",
+          canonical: true,
+          headsign: "Other branch"
+      }
+
+      stub(Routes.Repo.Mock, :get, fn
+        "Green-C" -> branch
+        "Green" -> green
+      end)
+
+      stub(Routes.Repo.Mock, :green_line, fn -> [branch] end)
+
+      stub(RoutePatterns.Repo.Mock, :by_route_id, fn "Green", opts ->
+        case Keyword.fetch!(opts, :direction_id) do
+          0 -> [other, outbound]
+          1 -> [other, inbound]
+        end
+      end)
+
+      %{inbound: inbound, outbound: outbound}
+    end
+
+    test "redirects to the current branch variant for the requested direction", %{
+      conn: conn,
+      inbound: inbound
+    } do
+      conn = get(conn, "/schedules/Green-C/line_new?direction_id=1&variant=old&foo=bar")
+      uri = URI.parse(redirected_to(conn))
+
+      assert uri.path == "/schedules/Green/line_new"
+
+      assert URI.decode_query(uri.query) == %{
+               "direction_id" => "1",
+               "variant" => inbound.id,
+               "foo" => "bar"
+             }
+
+      {:ok, view, _html} = live(recycle(conn), redirected_to(conn))
+      assert label(view) =~ inbound.headsign
+      assert stop_names(view) == Enum.map(inbound.stop_ids, &"Stop #{&1}")
+    end
+
+    test "uses the other direction's pattern and preserves nested parameters", %{
+      conn: conn,
+      outbound: outbound
+    } do
+      conn =
+        get(conn, "/schedules/Green-C/line_new?direction_id=0&schedule_direction[direction_id]=1")
+
+      uri = URI.parse(redirected_to(conn))
+
+      assert uri.path == "/schedules/Green/line_new"
+
+      assert Plug.Conn.Query.decode(uri.query) == %{
+               "direction_id" => "0",
+               "schedule_direction" => %{"direction_id" => "1"},
+               "variant" => outbound.id
+             }
+
+      {:ok, view, _html} = live(recycle(conn), redirected_to(conn))
+      assert label(view) =~ outbound.headsign
+      assert stop_names(view) == Enum.map(outbound.stop_ids, &"Stop #{&1}")
+    end
+
+    test "includes the resolved direction when none was provided", %{conn: conn} do
+      conn = get(conn, "/schedules/Green-C/line_new")
+      uri = URI.parse(redirected_to(conn))
+      query = URI.decode_query(uri.query)
+
+      assert {query["direction_id"], query["variant"]} in [
+               {"0", "current-outbound"},
+               {"1", "current-inbound"}
+             ]
+
+      assert {:ok, _view, _html} = live(recycle(conn), redirected_to(conn))
+    end
+
+    test "keeps the branch page when no canonical pattern is available", %{
+      conn: conn,
+      inbound: inbound
+    } do
+      stub(RoutePatterns.Repo.Mock, :by_route_id, fn _, _ ->
+        [%{inbound | canonical: false}, %{inbound | route_id: "Green-B"}]
+      end)
+
+      assert {:ok, _view, _html} = live(conn, "/schedules/Green-C/line_new?direction_id=1")
+    end
+  end
+
   describe "repeated stops" do
     test "renders each occurrence with its own segment data", %{
       conn: conn,
