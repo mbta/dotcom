@@ -1004,7 +1004,7 @@ msgstr "Lời khen"
 #: lib/dotcom_web/live/upcoming_departures_live.ex
 #, elixir-autogen, elixir-format
 msgid "Connection lost"
-msgstr ""
+msgstr "Mất kết nối"
 
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format

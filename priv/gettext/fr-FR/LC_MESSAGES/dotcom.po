@@ -1011,7 +1011,7 @@ msgstr "Compliment"
 #: lib/dotcom_web/live/upcoming_departures_live.ex
 #, elixir-autogen, elixir-format
 msgid "Connection lost"
-msgstr ""
+msgstr "Connexion perdue"
 
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
