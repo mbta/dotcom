@@ -1405,13 +1405,13 @@ defmodule DotcomWeb.LineDiagramLive do
         line_diagram_segments: line_diagram_segments
       }) do
     stops_with_keys
-    |> Enum.chunk_by(fn {stop, {stop_id, occurrence} = stop_key} ->
+    |> Enum.chunk_by(fn {_stop, {_stop_id, _occurrence} = stop_key} ->
       typical_stop?(stop_key, line_diagram_segments)
     end)
     |> Enum.with_index()
   end
 
-  def typical_stop?({stop_id, _occurrence} = stop_key, line_diagram_segments) do
+  def typical_stop?({stop_id, _occurrence}, line_diagram_segments) do
     segment =
       line_diagram_segments
       |> Enum.find(fn segment ->
