@@ -49,6 +49,10 @@ defmodule Fares do
     }
   ]
 
+  def ferry_zones() do
+    @ferry_zones
+  end
+
   # A "default" zone - docks that aren't listed above are assumed to
   # be in the inner harbor, Zone 1A (which, for the sake of integer
   # comparison, can be given a zone number of 0).
