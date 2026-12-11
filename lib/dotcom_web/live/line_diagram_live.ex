@@ -138,6 +138,7 @@ defmodule DotcomWeb.LineDiagramLive do
   import DotcomWeb.LineDiagramHelpers,
     only: [route_to_diagram_class: 1, get_segments: 6, stop_card_segment: 1]
 
+  import Fares, only: [ferry_zones: 0]
   on_mount DotcomWeb.Hooks.AssignRoute
   on_mount {DotcomWeb.Hooks.Alerts, :line_page}
   on_mount {DotcomWeb.Hooks.Breadcrumbs, :schedule_page}
@@ -973,6 +974,12 @@ defmodule DotcomWeb.LineDiagramLive do
               >
                 {gettext("Zone %{zone}", %{zone: @stop.zone})}
               </span>
+              <span
+                :if={@route.type == 4 and inner_harbor_dock?(@stop)}
+                class="c-icon__cr-zone h-[1.25rem]"
+              >
+                {~t"Zone 1A"}
+              </span>
             </div>
           </div>
           <div
@@ -1232,5 +1239,15 @@ defmodule DotcomWeb.LineDiagramLive do
       <div>{guide.title}</div>
     </a>
     """
+  end
+
+  def inner_harbor_dock?(stop) do
+    outer =
+      ferry_zones()
+      |> Enum.any?(fn zone ->
+        zone.dock_ids |> Enum.any?(fn dock_id -> dock_id == stop.id end)
+      end)
+
+    !outer
   end
 end

@@ -5135,6 +5135,11 @@ msgstr "区域"
 msgid "Zone %{zone}"
 msgstr "区域%{zone}"
 
+#: lib/dotcom_web/live/line_diagram_live.ex
+#, elixir-autogen, elixir-format
+msgid "Zone 1A"
+msgstr ""
+
 #: lib/fares/format.ex
 #, elixir-autogen, elixir-format
 msgid "Zones 1A-10"
