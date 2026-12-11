@@ -592,7 +592,7 @@ defmodule DotcomWeb.LineDiagramLive do
                   stop_group
                   |> List.first()
                   |> elem(1)
-                  |> typical_stop?(@stops_with_keys, @line_diagram_segments)
+                  |> typical_stop?(@line_diagram_segments)
                 }
                 stop_id_to_segment={@stop_id_to_segment}
                 route={@route}
@@ -609,7 +609,7 @@ defmodule DotcomWeb.LineDiagramLive do
                   stop_group
                   |> List.first()
                   |> elem(1)
-                  |> typical_stop?(@stops_with_keys, @line_diagram_segments) == false
+                  |> typical_stop?(@line_diagram_segments) == false
                 }
                 stop_id_to_segment={@stop_id_to_segment}
                 route={@route}
@@ -1406,12 +1406,12 @@ defmodule DotcomWeb.LineDiagramLive do
       }) do
     stops_with_keys
     |> Enum.chunk_by(fn {stop, {stop_id, occurrence} = stop_key} ->
-      typical_stop?(stop_key, stops_with_keys, line_diagram_segments)
+      typical_stop?(stop_key, line_diagram_segments)
     end)
     |> Enum.with_index()
   end
 
-  def typical_stop?({stop_id, _occurrence} = stop_key, stops_with_keys, line_diagram_segments) do
+  def typical_stop?({stop_id, _occurrence} = stop_key, line_diagram_segments) do
     segment =
       line_diagram_segments
       |> Enum.find(fn segment ->
