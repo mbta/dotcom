@@ -33,9 +33,22 @@ defmodule Vehicles.Repo do
         :error -> :_
       end
 
+    match_spec =
+      if route_id === "Green" do
+        for branch_id <- GreenLine.branch_ids() do
+          {
+            {:_, branch_id, direction_id, :_, :"$1"},
+            [],
+            [:"$1"]
+          }
+        end
+      else
+        [{{:_, route_id, direction_id, :_, :"$1"}, [], [:"$1"]}]
+      end
+
     opts
     |> Keyword.get(:name, __MODULE__)
-    |> :ets.select([{{:_, route_id, direction_id, :_, :"$1"}, [], [:"$1"]}])
+    |> :ets.select(match_spec)
   end
 
   @impl Behaviour
