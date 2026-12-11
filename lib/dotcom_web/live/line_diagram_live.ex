@@ -310,6 +310,24 @@ defmodule DotcomWeb.LineDiagramLive do
     Enum.any?(route_patterns, &(&1.id == variant))
   end
 
+  # if route===Green but selected variant, then we need fewer vehicles
+  defp fetch_vehicle_icons(
+         %{
+           assigns: %{
+             route: %Routes.Route{id: "Green"} = route,
+             selected_variant: variant,
+             selected_route_patterns: [%{route_id: branch_id}]
+           }
+         } = socket
+       )
+       when variant != nil do
+    %{direction_id: direction_id} = socket.assigns
+
+    @vehicles_repo.route(branch_id, direction_id: direction_id)
+    |> Map.new(&{&1.id, to_vehicle_marker(&1, route)})
+    |> then(&assign(socket, :vehicle_icons, &1))
+  end
+
   defp fetch_vehicle_icons(socket) do
     %{route: route, direction_id: direction_id} = socket.assigns
 
