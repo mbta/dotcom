@@ -43,11 +43,8 @@ defmodule DotcomWeb.LineDiagramHelpers do
     route_patterns_by_id =
       Map.new(selected_route_patterns, fn pattern ->
         normalized_pattern =
-          if route.id == "Green" && String.starts_with?(pattern.route_id, "Green-") do
-            %{pattern | route_id: "Green"}
-          else
-            pattern
-          end
+          pattern
+          |> maybe_replace_shared_route_id(route.id)
           |> atomize_typicality()
 
         {pattern.id, normalized_pattern}
@@ -80,6 +77,12 @@ defmodule DotcomWeb.LineDiagramHelpers do
 
     GTFSRouteBranching.Segment.apply_alerts(segments, alert_data)
   end
+
+  defp maybe_replace_shared_route_id(%{route_id: "Green-" <> _} = pattern, "Green") do
+    %{pattern | route_id: "Green"}
+  end
+
+  defp maybe_replace_shared_route_id(pattern, _), do: pattern
 
   defp simplify_alert(%Alerts.Alert{effect: effect, informed_entity: entity}) do
     %{effect: effect, informed_entities: entity.entities}
