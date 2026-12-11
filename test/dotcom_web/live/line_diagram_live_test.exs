@@ -110,6 +110,7 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       }
 
       stub(Routes.Repo.Mock, :get, fn
+        "Green-B" -> %{branch | id: "Green-B"}
         "Green-C" -> branch
         "Green" -> green
       end)
@@ -190,6 +191,165 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       end)
 
       assert {:ok, _view, _html} = live(conn, "/schedules/Green-C/line_new?direction_id=1")
+    end
+
+    test "keeps the same branch selected when changing direction", %{
+      conn: conn,
+      inbound: inbound,
+      outbound: outbound
+    } do
+      {:ok, view, _html} =
+        live(conn, "/schedules/Green/line_new?direction_id=1&variant=#{inbound.id}")
+
+      target = "/schedules/Green/line_new?direction_id=0&variant=#{outbound.id}"
+      assert has_element?(view, ~s|#direction-filter[href="#{target}"]|)
+
+      {:ok, direct_view, _html} = live(conn, target)
+      assert label(direct_view) =~ outbound.headsign
+
+      view |> element("#direction-filter") |> render_click()
+      assert_patch(view, target)
+      assert label(view) =~ outbound.headsign
+      assert stop_names(view) == Enum.map(outbound.stop_ids, &"Stop #{&1}")
+
+      view |> element("#direction-filter") |> render_click()
+      assert_patch(view, "/schedules/Green/line_new?direction_id=1&variant=#{inbound.id}")
+      assert label(view) =~ inbound.headsign
+      assert stop_names(view) == Enum.map(inbound.stop_ids, &"Stop #{&1}")
+    end
+
+    test "shows all branches when the selected branch has no opposite direction pattern", %{
+      conn: conn,
+      inbound: inbound
+    } do
+      stub(RoutePatterns.Repo.Mock, :by_route_id, fn "Green", opts ->
+        other = %{inbound | id: "other", route_id: "Green-B", headsign: "Other branch"}
+
+        case Keyword.fetch!(opts, :direction_id) do
+          0 -> [other, %{other | id: "another", route_id: "Green-D"}]
+          1 -> [other, inbound]
+        end
+      end)
+
+      {:ok, view, _html} =
+        live(conn, "/schedules/Green/line_new?direction_id=1&variant=#{inbound.id}")
+
+      view |> element("#direction-filter") |> render_click()
+      assert_patch(view, "/schedules/Green/line_new?direction_id=0")
+      assert label(view) =~ "All branches"
+    end
+
+    test "keeps all branches selected when changing direction", %{conn: conn} do
+      {:ok, view, _html} = live(conn, "/schedules/Green/line_new?direction_id=1")
+
+      view |> element("#direction-filter") |> render_click()
+      assert_patch(view, "/schedules/Green/line_new?direction_id=0")
+      assert label(view) =~ "All branches"
+    end
+
+    test "keeps the branch selected when both directions share a pattern ID", %{
+      conn: conn,
+      inbound: inbound
+    } do
+      stub(RoutePatterns.Repo.Mock, :by_route_id, fn "Green", opts ->
+        other = %{inbound | id: "other", route_id: "Green-B", headsign: "Other branch"}
+
+        pattern =
+          case Keyword.fetch!(opts, :direction_id) do
+            0 -> %{inbound | headsign: "Opposite direction"}
+            1 -> inbound
+          end
+
+        [other, pattern]
+      end)
+
+      {:ok, view, _html} =
+        live(conn, "/schedules/Green/line_new?direction_id=1&variant=#{inbound.id}")
+
+      view |> element("#direction-filter") |> render_click()
+      assert_patch(view, "/schedules/Green/line_new?direction_id=0&variant=#{inbound.id}")
+      assert label(view) =~ "Opposite direction"
+      assert stop_names(view) == Enum.map(inbound.stop_ids, &"Stop #{&1}")
+    end
+
+    test "accepts a matching variant when navigating directly to another direction", %{
+      conn: conn,
+      inbound: inbound,
+      outbound: outbound
+    } do
+      {:ok, view, _html} =
+        live(conn, "/schedules/Green/line_new?direction_id=1&variant=#{inbound.id}")
+
+      render_patch(view, "/schedules/Green/line_new?direction_id=0&variant=#{outbound.id}")
+      assert label(view) =~ outbound.headsign
+      assert stop_names(view) == Enum.map(outbound.stop_ids, &"Stop #{&1}")
+    end
+
+    test "updates branch vehicles immediately and keeps receiving updates", %{
+      conn: conn,
+      inbound: inbound,
+      vehicle_repo: vehicle_repo
+    } do
+      branch_c =
+        Factories.Vehicles.Vehicle.build(:vehicle, %{
+          id: "branch-c-vehicle",
+          route_id: "Green-C",
+          direction_id: 1,
+          latitude: 42.35,
+          longitude: -71.06,
+          bearing: 90
+        })
+
+      branch_b = %{branch_c | id: "branch-b-vehicle", route_id: "Green-B"}
+      assert :ok = Vehicles.Repo.sync_send(vehicle_repo, {:add, [branch_c]})
+      assert :ok = Vehicles.Repo.sync_send(vehicle_repo, {:add, [branch_b]})
+
+      {:ok, view, _html} =
+        live(conn, "/schedules/Green/line_new?direction_id=1&variant=#{inbound.id}")
+
+      assert has_element?(
+               view,
+               ~s|#new-map-vehicles [data-marker-id="branch-c-vehicle_bearingA"]|
+             )
+
+      refute has_element?(
+               view,
+               ~s|#new-map-vehicles [data-marker-id="branch-b-vehicle_bearingA"]|
+             )
+
+      view
+      |> element(~s|#variant-menu-menu li[phx-value-option="other-branch"]|)
+      |> render_click()
+
+      assert has_element?(
+               view,
+               ~s|#new-map-vehicles [data-marker-id="branch-b-vehicle_bearingA"]|
+             )
+
+      refute has_element?(
+               view,
+               ~s|#new-map-vehicles [data-marker-id="branch-c-vehicle_bearingA"]|
+             )
+
+      assert :ok =
+               Vehicles.Repo.sync_send(vehicle_repo, {:update, [%{branch_b | latitude: 42.4}]})
+
+      assert has_element?(
+               view,
+               ~s|#new-map-vehicles [data-marker-id="branch-b-vehicle_bearingA"][data-coordinates="[-71.06,42.4]"]|
+             )
+
+      view |> element("#variant-menu-menu li:not([phx-value-option])") |> render_click()
+
+      assert has_element?(
+               view,
+               ~s|#new-map-vehicles [data-marker-id="branch-c-vehicle_bearingA"]|
+             )
+
+      assert has_element?(
+               view,
+               ~s|#new-map-vehicles [data-marker-id="branch-b-vehicle_bearingA"]|
+             )
     end
   end
 

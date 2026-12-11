@@ -142,6 +142,9 @@ defmodule DotcomWeb.LineDiagramLive do
   on_mount {DotcomWeb.Hooks.Alerts, :line_page}
   on_mount {DotcomWeb.Hooks.Breadcrumbs, :schedule_page}
 
+  # Load direction-specific patterns before validating the variant URL parameter.
+  on_mount {__MODULE__, :sync_direction}
+
   on_mount {SyncUrlParam,
             %{
               param: "variant",
@@ -150,6 +153,24 @@ defmodule DotcomWeb.LineDiagramLive do
               event_key: "option",
               validate: &__MODULE__.valid_variant?/2
             }}
+
+  def on_mount(:sync_direction, _params, _session, socket) do
+    {:cont, attach_hook(socket, :sync_direction, :handle_params, &sync_direction/3)}
+  end
+
+  defp sync_direction(params, _uri, socket) do
+    previous_direction = socket.assigns.direction_id
+    direction_id = direction_from_params(params, previous_direction)
+
+    if direction_id == previous_direction do
+      {:cont, socket}
+    else
+      {:cont,
+       socket
+       |> assign(:direction_id, direction_id)
+       |> apply_direction_change()}
+    end
+  end
 
   @impl true
   def mount(params, _session, socket) do
@@ -245,11 +266,9 @@ defmodule DotcomWeb.LineDiagramLive do
   end
 
   @impl true
-  def handle_params(params, _uri, socket) do
+  def handle_params(_params, _uri, socket) do
     {:noreply,
      socket
-     |> update(:direction_id, &direction_from_params(params, &1))
-     |> apply_if_param_changed(:direction_id, &apply_direction_change/1)
      |> then(fn socket ->
        if changed?(socket, :direction_id) or changed?(socket, :selected_variant) do
          socket
@@ -259,6 +278,7 @@ defmodule DotcomWeb.LineDiagramLive do
          socket
        end
      end)
+     |> assign_other_direction_path()
      |> assign_route_data()
      |> push_fit_bounds()
      |> assign_other_stops()}
@@ -304,14 +324,6 @@ defmodule DotcomWeb.LineDiagramLive do
     )
 
     {:noreply, assign(socket, :fare_card, [])}
-  end
-
-  defp apply_if_param_changed(socket, param, func) do
-    if changed?(socket, param) do
-      func.(socket)
-    else
-      socket
-    end
   end
 
   def valid_variant?(variant, %{assigns: %{route_patterns: route_patterns}}) do
@@ -594,7 +606,7 @@ defmodule DotcomWeb.LineDiagramLive do
           <.link
             :if={Routes.Route.direction_name(@route, 1 - @direction_id)}
             id="direction-filter"
-            patch={~p"/schedules/#{@route.id}/line_new?direction_id=#{1 - @direction_id}"}
+            patch={@other_direction_path}
             class="m-schedule-direction__button btn btn-primary"
             replace
           >
@@ -720,6 +732,27 @@ defmodule DotcomWeb.LineDiagramLive do
     """
   end
 
+  # try to match selected branch, in the Green Line case
+  defp assign_other_direction_path(socket) do
+    %{route: route, direction_id: direction_id, selected_variant: variant} = socket.assigns
+    opposite_direction = 1 - direction_id
+    query = %{direction_id: opposite_direction}
+
+    query =
+      with "Green" <- route.id,
+           variant when is_binary(variant) <- variant,
+           %{route_id: branch_id} <-
+             Enum.find(socket.assigns.route_patterns, &(&1.id == variant)),
+           %{id: opposite_variant} <-
+             Enum.find(route_patterns(route, opposite_direction), &(&1.route_id == branch_id)) do
+        Map.put(query, :variant, opposite_variant)
+      else
+        _ -> query
+      end
+
+    assign(socket, :other_direction_path, ~p"/schedules/#{route.id}/line_new?#{query}")
+  end
+
   defp search_class(stop, search_phrase) when search_phrase != "" do
     if stop_name_match?(stop.name, search_phrase) do
       "result"
@@ -772,18 +805,21 @@ defmodule DotcomWeb.LineDiagramLive do
   defp push_fit_bounds(socket), do: socket
 
   defp assign_route_patterns(%{assigns: %{route: route, direction_id: direction_id}} = socket) do
-    route_patterns =
-      route.id
-      |> maybe_use_green_line_id()
-      |> @route_patterns_repo.by_route_id(
-        direction_id: direction_id,
-        include: "representative_trip.shape,representative_trip.stops"
-      )
-      |> filter_unwanted_route_patterns(route)
+    route_patterns = route_patterns(route, direction_id)
 
     socket
     |> assign(:route_patterns, route_patterns)
     |> assign(:selected_route_patterns, route_patterns)
+  end
+
+  defp route_patterns(route, direction_id) do
+    route.id
+    |> maybe_use_green_line_id()
+    |> @route_patterns_repo.by_route_id(
+      direction_id: direction_id,
+      include: "representative_trip.shape,representative_trip.stops"
+    )
+    |> filter_unwanted_route_patterns(route)
   end
 
   defp maybe_use_green_line_id("Green-" <> _), do: "Green"
