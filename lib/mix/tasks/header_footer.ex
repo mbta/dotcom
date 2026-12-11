@@ -32,9 +32,9 @@ if Mix.env() in [:dev, :test] do
     - assets/export-headerfooter.ts
     - assets/css/export-headerfooter.scss
     - assets/webpack.config.export-headerfooter.js
+    - `chromedriver` available on the PATH
     """
     use Mix.Task
-    use Wallaby.DSL
 
     @css_prefix "mbta__dotcomchrome__"
     @export_path "export/"
@@ -47,8 +47,9 @@ if Mix.env() in [:dev, :test] do
 
     @impl Mix.Task
     def run(_) do
-      IO.puts("#{IO.ANSI.magenta()}Starting Wallaby.")
-      {:ok, _} = Application.ensure_all_started(:wallaby)
+      IO.puts("#{IO.ANSI.magenta()}Starting chromedriver.")
+      {:ok, _} = Application.ensure_all_started(:req)
+      driver_port = start_chromedriver()
 
       tasks =
         Enum.map(@languages, fn {lang_code, lang_name} ->
@@ -60,6 +61,7 @@ if Mix.env() in [:dev, :test] do
         end)
 
       _ = Task.await_many(tasks, :infinity)
+      Port.close(driver_port)
 
       IO.puts("#{IO.ANSI.magenta()}Done running everything.")
 
@@ -67,29 +69,24 @@ if Mix.env() in [:dev, :test] do
       make_zip()
     end
 
-    defp click_lang(_, "en"), do: nil
+    defp click_lang(_, _, "en"), do: nil
 
-    defp click_lang(dropdown, lang_code) do
-      dropdown
-      |> click(:middle)
-      |> find(Query.css("option[data-lang='#{lang_code}']"), fn option ->
-        Element.click(option)
-        # Translations take so long...
-        :timer.sleep(90_000)
-      end)
+    defp click_lang(session, dropdown, lang_code) do
+      :ok = click(session, dropdown)
+      option = find(session, "option[data-lang='#{lang_code}']", dropdown)
+      :ok = click(session, option)
+      # Translations take so long...
+      :timer.sleep(90_000)
     end
 
     defp make_markup(lang_code) do
       session = new_session()
 
-      html =
-        session
-        |> visit("https://dev.mbtace.com/menu")
-        |> find(
-          Query.css("header .custom-language-selector"),
-          &click_lang(&1, lang_code)
-        )
-        |> page_source()
+      :ok = navigate(session, "https://dev.mbtace.com/menu")
+      dropdown = find(session, "header .custom-language-selector")
+      click_lang(session, dropdown, lang_code)
+      html = page_source(session)
+      end_session(session)
 
       {:ok, html_tree} = Floki.parse_document(html)
 
@@ -102,33 +99,105 @@ if Mix.env() in [:dev, :test] do
         write_mbta_file(
           {:footer, lang_code, Floki.find(html_tree, ".m-footer__outer-background")}
         )
+    end
 
-      close_session(session)
+    # Minimal W3C WebDriver client (https://www.w3.org/TR/webdriver2/) built on Req.
+    @driver_port 9515
+    @element_key "element-6066-11e4-a52e-4f735466cecf"
+
+    defp start_chromedriver do
+      executable =
+        System.find_executable("chromedriver") ||
+          Mix.raise("chromedriver was not found on the PATH")
+
+      port =
+        Port.open({:spawn_executable, executable}, [:binary, args: ["--port=#{@driver_port}"]])
+
+      wait_for_driver(30)
+      port
+    end
+
+    defp wait_for_driver(0), do: Mix.raise("chromedriver did not start")
+
+    defp wait_for_driver(attempts) do
+      case Req.get("http://localhost:#{@driver_port}/status", retry: false) do
+        {:ok, %{status: 200}} ->
+          :ok
+
+        _ ->
+          :timer.sleep(500)
+          wait_for_driver(attempts - 1)
+      end
+    end
+
+    defp driver(method, path, body \\ nil) do
+      options = [
+        method: method,
+        url: "http://localhost:#{@driver_port}#{path}",
+        retry: false,
+        receive_timeout: 120_000
+      ]
+
+      options = if body, do: Keyword.put(options, :json, body), else: options
+
+      case Req.request(options) do
+        {:ok, %{status: 200, body: %{"value" => value}}} -> {:ok, value}
+        {:ok, %{body: body}} -> {:error, body}
+        {:error, error} -> {:error, error}
+      end
     end
 
     defp new_session do
-      {:ok, session} =
-        Wallaby.start_session(
-          readiness_timeout: 60_000,
+      {:ok, %{"sessionId" => id}} =
+        driver(:post, "/session", %{
           capabilities: %{
-            chromeOptions: %{
-              args: [
-                "--no-sandbox",
-                "window-size=1280,800",
-                "--headless"
-              ]
-            },
-            javascriptEnabled: true,
-            nativeEvents: true,
-            detach: true
+            alwaysMatch: %{
+              "goog:chromeOptions": %{
+                args: ["--no-sandbox", "--window-size=1280,800", "--headless"]
+              }
+            }
           }
-        )
+        })
 
-      session
+      id
     end
 
-    defp close_session(session) do
-      Wallaby.end_session(session)
+    defp end_session(session), do: driver(:delete, "/session/#{session}")
+
+    defp navigate(session, url) do
+      {:ok, _} = driver(:post, "/session/#{session}/url", %{url: url})
+      :ok
+    end
+
+    defp page_source(session) do
+      {:ok, html} = driver(:get, "/session/#{session}/source")
+      html
+    end
+
+    defp click(session, element) do
+      {:ok, _} = driver(:post, "/session/#{session}/element/#{element}/click", %{})
+      :ok
+    end
+
+    # Polls for the element, since the page renders asynchronously.
+    defp find(session, selector, parent \\ nil, attempts \\ 60)
+
+    defp find(_session, selector, _parent, 0), do: Mix.raise("could not find #{selector}")
+
+    defp find(session, selector, parent, attempts) do
+      path =
+        if parent,
+          do: "/session/#{session}/element/#{parent}/element",
+          else: "/session/#{session}/element"
+
+      case driver(:post, path, %{using: "css selector", value: selector}) do
+        {:ok, %{@element_key => id}} ->
+          id
+
+        _ ->
+          :timer.sleep(1_000)
+          find(session, selector, parent, attempts - 1)
+      end
     end
 
     defp make_zip do

@@ -8,4 +8,7 @@ defmodule Req.Behaviour do
   @callback new(options :: keyword()) :: Req.Request.t()
   @callback get(url() | keyword() | Req.Request.t(), options :: keyword()) ::
               {:ok, Req.Response.t()} | {:error, Exception.t()}
+
+  @callback post(url() | keyword() | Req.Request.t(), options :: keyword()) ::
+              {:ok, Req.Response.t()} | {:error, Exception.t()}
 end

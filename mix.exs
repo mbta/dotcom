@@ -171,7 +171,6 @@ defmodule Dotcom.Mixfile do
       # Needed for rstar; workaround for mix local.hex bug
       {:proper, "1.5.0"},
       {:quixir, "0.9.3", [only: :test]},
-      {:recaptcha, "3.1.0"},
       {:recase, "0.9.1"},
       {:recon, "2.5.6", [only: :prod]},
       {:redix, "1.10.0"},
@@ -192,7 +191,6 @@ defmodule Dotcom.Mixfile do
       {:typed_ecto_schema, "0.5.0"},
       {:unrooted_polytree, "0.1.1"},
       {:uuid, "1.1.8"},
-      {:wallaby, "0.31.0", [runtime: false, only: [:dev, :test]]},
       {:yaml_elixir, "2.12.2", only: [:dev]},
       {:ymlr, "5.1.6", only: [:dev]},
       {:laboratory, [github: "mbta/laboratory", ref: "master"]}
