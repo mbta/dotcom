@@ -277,10 +277,23 @@ defmodule DotcomWeb.LineDiagramLive do
   end
 
   defp apply_direction_change(socket) do
+    %{route_id: route_id, direction_id: direction_id} = socket.assigns
+
+    if connected?(socket) do
+      :ok = Vehicles.Notifications.subscribe({:route, route_id, direction_id})
+    end
+
+    socket =
+      socket
+      |> assign_route_patterns()
+      |> fetch_vehicle_icons()
+      |> assign_route_stops()
+
+    if connected?(socket) do
+      :ok = Vehicles.Notifications.unsubscribe({:route, route_id, 1 - direction_id})
+    end
+
     socket
-    |> fetch_vehicle_icons()
-    |> assign_route_patterns()
-    |> assign_route_stops()
   end
 
   defp apply_variant_change(socket) do
