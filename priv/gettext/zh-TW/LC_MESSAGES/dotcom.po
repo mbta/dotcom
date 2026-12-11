@@ -1967,6 +1967,11 @@ msgstr "急右轉進入%{street_name}"
 msgid "Hide"
 msgstr "隱藏"
 
+#: lib/dotcom_web/live/line_diagram_live.ex
+#, elixir-autogen, elixir-format
+msgid "Hide %{count} %{stop_label}"
+msgstr ""
+
 #: lib/dotcom_web/components/trip_planner/transit_leg.ex
 #, elixir-autogen, elixir-format
 msgid "Hide Details"
@@ -3875,6 +3880,11 @@ msgstr "最短行程"
 #, elixir-autogen, elixir-format
 msgid "Show"
 msgstr "顯示"
+
+#: lib/dotcom_web/live/line_diagram_live.ex
+#, elixir-autogen, elixir-format
+msgid "Show %{count} %{stop_label}"
+msgstr ""
 
 #: lib/dotcom_web/live/schedule_finder_live.ex
 #, elixir-autogen, elixir-format

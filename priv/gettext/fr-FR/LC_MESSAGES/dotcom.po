@@ -1980,6 +1980,11 @@ msgstr "Virage serré à droite sur %{street_name}"
 msgid "Hide"
 msgstr "Masquer"
 
+#: lib/dotcom_web/live/line_diagram_live.ex
+#, elixir-autogen, elixir-format
+msgid "Hide %{count} %{stop_label}"
+msgstr ""
+
 #: lib/dotcom_web/components/trip_planner/transit_leg.ex
 #, elixir-autogen, elixir-format
 msgid "Hide Details"
@@ -3906,6 +3911,11 @@ msgstr "Trajet le plus court"
 #, elixir-autogen, elixir-format
 msgid "Show"
 msgstr "Afficher"
+
+#: lib/dotcom_web/live/line_diagram_live.ex
+#, elixir-autogen, elixir-format
+msgid "Show %{count} %{stop_label}"
+msgstr ""
 
 #: lib/dotcom_web/live/schedule_finder_live.ex
 #, elixir-autogen, elixir-format

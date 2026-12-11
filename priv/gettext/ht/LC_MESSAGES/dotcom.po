@@ -1977,6 +1977,11 @@ msgstr "Adwat nèt sou %{street_name}"
 msgid "Hide"
 msgstr "Kache"
 
+#: lib/dotcom_web/live/line_diagram_live.ex
+#, elixir-autogen, elixir-format
+msgid "Hide %{count} %{stop_label}"
+msgstr ""
+
 #: lib/dotcom_web/components/trip_planner/transit_leg.ex
 #, elixir-autogen, elixir-format
 msgid "Hide Details"
@@ -3892,6 +3897,11 @@ msgstr "Vwayaj ki pi kout"
 #, elixir-autogen, elixir-format
 msgid "Show"
 msgstr "Montre"
+
+#: lib/dotcom_web/live/line_diagram_live.ex
+#, elixir-autogen, elixir-format
+msgid "Show %{count} %{stop_label}"
+msgstr ""
 
 #: lib/dotcom_web/live/schedule_finder_live.ex
 #, elixir-autogen, elixir-format

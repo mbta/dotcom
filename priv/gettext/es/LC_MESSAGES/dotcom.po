@@ -1980,6 +1980,11 @@ msgstr "Gire bruscamente a la derecha en %{street_name}"
 msgid "Hide"
 msgstr "Ocultar"
 
+#: lib/dotcom_web/live/line_diagram_live.ex
+#, elixir-autogen, elixir-format
+msgid "Hide %{count} %{stop_label}"
+msgstr ""
+
 #: lib/dotcom_web/components/trip_planner/transit_leg.ex
 #, elixir-autogen, elixir-format
 msgid "Hide Details"
@@ -3905,6 +3910,11 @@ msgstr "Viaje más corto"
 #, elixir-autogen, elixir-format
 msgid "Show"
 msgstr "Mostrar"
+
+#: lib/dotcom_web/live/line_diagram_live.ex
+#, elixir-autogen, elixir-format
+msgid "Show %{count} %{stop_label}"
+msgstr ""
 
 #: lib/dotcom_web/live/schedule_finder_live.ex
 #, elixir-autogen, elixir-format

@@ -1973,6 +1973,11 @@ msgstr "Rẽ gấp sang phải vào %{street_name}"
 msgid "Hide"
 msgstr "Ẩn"
 
+#: lib/dotcom_web/live/line_diagram_live.ex
+#, elixir-autogen, elixir-format
+msgid "Hide %{count} %{stop_label}"
+msgstr ""
+
 #: lib/dotcom_web/components/trip_planner/transit_leg.ex
 #, elixir-autogen, elixir-format
 msgid "Hide Details"
@@ -3896,6 +3901,11 @@ msgstr "Chuyến đi ngắn nhất"
 #, elixir-autogen, elixir-format
 msgid "Show"
 msgstr "Hiển thị"
+
+#: lib/dotcom_web/live/line_diagram_live.ex
+#, elixir-autogen, elixir-format
+msgid "Show %{count} %{stop_label}"
+msgstr ""
 
 #: lib/dotcom_web/live/schedule_finder_live.ex
 #, elixir-autogen, elixir-format
