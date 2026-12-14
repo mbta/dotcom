@@ -254,4 +254,8 @@ defmodule Fares do
       true -> :bus
     end
   end
+
+  def inner_harbor_dock?(stop) do
+    !(@ferry_zones_by_dock |> Map.has_key?(stop.id))
+  end
 end
