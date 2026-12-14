@@ -103,7 +103,7 @@ defmodule Dotcom.Mixfile do
       {:algolia, "0.11.0", hex: :algolia_ex},
       {:aws, "1.0.17"},
       {:aws_credentials, "1.1.1", optional: true},
-      {:bandit, "1.14.1"},
+      {:bandit, "1.16.0"},
       {:browser, "0.5.5"},
       {:castore, "1.0.22"},
       {
