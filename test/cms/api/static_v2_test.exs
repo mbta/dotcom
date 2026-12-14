@@ -60,10 +60,18 @@ defmodule CMS.Api.StaticV2Test do
       assert get_in(spanish, empty_title) == ""
     end
 
-    test "returns the English redirects and errors from Static" do
+    test "redirects to the page in the requested language" do
       assert StaticV2.view("/es/news/redirected-url", %{}) ==
-               Static.view("/news/redirected-url", %{})
+               {:error, {:redirect, 301, [to: "/es/news/date/title"]}}
 
+      assert StaticV2.view("/fr-FR/redirected-url", %{"a" => "b"}) ==
+               {:error, {:redirect, 302, [to: "/fr-FR/different-url?a=b"]}}
+
+      assert StaticV2.view("/news/redirected-url", %{}) ==
+               Static.view("/news/redirected-url", %{})
+    end
+
+    test "returns the English errors from Static" do
       assert StaticV2.view("/es/does-not-exist", %{}) == {:error, :not_found}
     end
   end
