@@ -1,16 +1,21 @@
 defmodule DotcomWeb.LineDiagramLive do
   @moduledoc """
   The primary view for looking up stops, maps, and schedules for a particular line
+
+  Predicted schedules use a shared route/direction subscription, independent of
+  the selected variant.
   """
 
   use DotcomWeb, :live_view
   require Logger
   alias DotcomWeb.RouteComponents
+  alias Phoenix.LiveView.AsyncResult
   alias Schedules.Trip
   alias Vehicles.Vehicle
 
   @date_time_module Application.compile_env!(:dotcom, :date_time_module)
   @map_config Application.compile_env(:mbta_metro, :map)
+  @predicted_schedules_module Application.compile_env!(:dotcom, :predicted_schedules_module)
   @route_patterns_repo Application.compile_env!(:dotcom, :repo_modules)[:route_patterns]
   @routes_repo Application.compile_env!(:dotcom, :repo_modules)[:routes]
   @schedules_repo Application.compile_env!(:dotcom, :repo_modules)[:schedules]
@@ -260,6 +265,8 @@ defmodule DotcomWeb.LineDiagramLive do
      |> assign(:map_config, @map_config)
      |> assign(:route_id, route_id)
      |> assign(:route, route)
+     |> assign(:predicted_schedules_subscription, nil)
+     |> assign(:predicted_schedules, AsyncResult.loading())
      |> assign(:stop_type_label, Routes.Route.stop_type_label(route))
      |> assign(:stop_type_label_plural, Routes.Route.stop_type_label_plural(route))
      |> fetch_vehicle_icons()
@@ -294,7 +301,50 @@ defmodule DotcomWeb.LineDiagramLive do
      |> assign_other_direction_path()
      |> assign_route_data()
      |> push_fit_bounds()
-     |> assign_other_stops()}
+     |> assign_other_stops()
+     |> sync_predicted_schedules_subscription()}
+  end
+
+  defp sync_predicted_schedules_subscription(socket) do
+    if connected?(socket) do
+      params = Map.take(socket.assigns, [:route_id, :direction_id])
+
+      case socket.assigns.predicted_schedules_subscription do
+        ^params ->
+          socket
+
+        previous ->
+          :ok = unsubscribe_predicted_schedules(previous)
+
+          socket
+          |> assign(:predicted_schedules_subscription, nil)
+          |> assign(:predicted_schedules, AsyncResult.loading())
+          |> subscribe_predicted_schedules(params)
+      end
+    else
+      socket
+    end
+  end
+
+  defp unsubscribe_predicted_schedules(nil), do: :ok
+
+  defp unsubscribe_predicted_schedules(params),
+    do: @predicted_schedules_module.unsubscribe(params)
+
+  defp subscribe_predicted_schedules(socket, params) do
+    case @predicted_schedules_module.subscribe(params) do
+      :ok ->
+        assign(socket, :predicted_schedules_subscription, params)
+
+      {:error, reason} ->
+        Logger.error(%{
+          event: :predicted_schedules_subscription_failed,
+          params: params,
+          reason: inspect(reason)
+        })
+
+        update(socket, :predicted_schedules, &AsyncResult.failed(&1, reason))
+    end
   end
 
   defp direction_from_params(params, current_direction) do
@@ -313,6 +363,11 @@ defmodule DotcomWeb.LineDiagramLive do
   def handle_info(%{event: "alerts_updated"}, socket) do
     {:noreply, assign_alerts(socket)}
   end
+
+  def handle_info({:predicted_schedules, _params, _result}, socket), do: {:noreply, socket}
+
+  def handle_info(%Phoenix.Socket.Broadcast{event: "presence_diff"}, socket),
+    do: {:noreply, socket}
 
   @impl true
   def handle_async("route_pdfs", {:ok, route_pdfs}, socket) do

@@ -10,6 +10,8 @@ defmodule Dotcom.PredictedSchedules do
   schedules without predictions.
   """
 
+  @behaviour Dotcom.PredictedSchedules.Behaviour
+
   alias Dotcom.PredictedSchedules.Server
   alias Dotcom.Predictions.Subscription
 
@@ -17,6 +19,7 @@ defmodule Dotcom.PredictedSchedules do
   Subscribes the calling process and starts a shared worker if needed.
   """
   @spec subscribe(map()) :: :ok | {:error, term()}
+  @impl true
   def subscribe(params) do
     params = Subscription.normalize(params)
     topic = topic_name(params)
@@ -35,6 +38,7 @@ defmodule Dotcom.PredictedSchedules do
   Unsubscribes the calling process. Workers stop when no subscribers remain.
   """
   @spec unsubscribe(map()) :: :ok
+  @impl true
   def unsubscribe(params) do
     topic = topic_name(params)
     :ok = DotcomWeb.Presence.untrack(self(), topic, "predicted_schedules")
