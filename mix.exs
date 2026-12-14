@@ -101,7 +101,7 @@ defmodule Dotcom.Mixfile do
       {:absinthe_client, "0.2.0"},
       {:address_us, "0.4.3"},
       {:algolia, "0.11.0", hex: :algolia_ex},
-      {:aws, "1.0.15"},
+      {:aws, "1.0.17"},
       {:aws_credentials, "1.1.1", optional: true},
       {:bandit, "1.14.1"},
       {:browser, "0.5.5"},
