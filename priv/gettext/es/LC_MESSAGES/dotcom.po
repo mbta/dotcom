@@ -5228,6 +5228,7 @@ msgid "bus"
 msgstr "autobús"
 
 #: lib/dotcom_web/components/trip_planner/transit_leg.ex
+#: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
 msgid "bus stop"
 msgstr "parada de autobús"
@@ -5404,6 +5405,7 @@ msgid "south"
 msgstr "sur"
 
 #: lib/dotcom_web/components/trip_planner/transit_leg.ex
+#: lib/dotcom_web/live/line_diagram_live.ex
 #: lib/dotcom_web/views/stop_view.ex
 #: lib/routes/route.ex
 #, elixir-autogen, elixir-format
