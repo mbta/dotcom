@@ -121,7 +121,7 @@ defmodule Dotcom.Mixfile do
       {:ecto, "3.15.0"},
       {:eflame, "1.0.1", only: :dev},
       {:ehmon, [github: "mbta/ehmon", only: :prod]},
-      {:ex_cldr, "2.47.5"},
+      {:ex_cldr, "2.47.6"},
       {:ex_cldr_dates_times, "2.25.8"},
       {:ex_cldr_lists, "2.12.2"},
       {:ex_cldr_units, "3.20.5"},
