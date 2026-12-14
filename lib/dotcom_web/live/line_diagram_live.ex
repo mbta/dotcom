@@ -476,12 +476,15 @@ defmodule DotcomWeb.LineDiagramLive do
         }
       ]
     else
+      offset = vehicle_puck_offset(vehicle.bearing)
+
       [
         # Bottom Layer Halo (Rotates)
         %{
           id: vehicle.id <> "_bearingA",
           coordinates: [vehicle.longitude, vehicle.latitude],
           rotation: (vehicle.bearing + 45) |> Integer.mod(360) |> Integer.to_string(),
+          offset_rem: offset,
           name: "vehicle-halo-light",
           type: "icon-svg",
           class: "cursor-pointer size-9 vehicle_black"
@@ -491,6 +494,7 @@ defmodule DotcomWeb.LineDiagramLive do
           id: vehicle.id <> "_bearingB",
           coordinates: [vehicle.longitude, vehicle.latitude],
           rotation: (vehicle.bearing + 45) |> Integer.mod(360) |> Integer.to_string(),
+          offset_rem: offset,
           name: "vehicle-puck",
           type: "icon-svg",
           class: "cursor-pointer #{icon_class} size-7"
@@ -499,6 +503,7 @@ defmodule DotcomWeb.LineDiagramLive do
         %{
           id: vehicle.id,
           coordinates: [vehicle.longitude, vehicle.latitude],
+          offset_rem: offset,
           type: "icon-svg",
           name: icon,
           class: "size-6 cursor-pointer " <> other_color(icon_class),
@@ -507,6 +512,13 @@ defmodule DotcomWeb.LineDiagramLive do
         }
       ]
     end
+  end
+
+  defp vehicle_puck_offset(bearing) do
+    radians = bearing * :math.pi() / 180
+    # Half the size-7 puck's diagonal, in rem, from its center to its tip.
+    distance = 0.875 * :math.sqrt(2)
+    [-:math.sin(radians) * distance, :math.cos(radians) * distance]
   end
 
   defp other_color(icon_class) do
@@ -1362,7 +1374,7 @@ defmodule DotcomWeb.LineDiagramLive do
   attr :icons, :list,
     required: true,
     doc:
-      "Maps with `:coordinates`, `:type`, `:name`, and optionally `:id`, `:class`, `:anchor`, `:rotation`, `:popup`"
+      "Maps with `:coordinates`, `:type`, `:name`, and optionally `:id`, `:class`, `:anchor`, `:rotation`, `:offset_rem`, `:popup`"
 
   attr :z_index, :integer,
     default: nil,
@@ -1386,11 +1398,15 @@ defmodule DotcomWeb.LineDiagramLive do
         data-marker-id={Map.get(icon, :id)}
         data-anchor={Map.get(icon, :anchor, "center")}
         data-rotation={Map.get(icon, :rotation, 0)}
+        data-offset-rem={icon |> Map.get(:offset_rem) |> encode_offset()}
         data-popup={icon |> Map.get(:popup) |> render_popup()}
       />
     </div>
     """
   end
+
+  defp encode_offset(nil), do: nil
+  defp encode_offset(offset), do: Jason.encode!(offset)
 
   defp render_popup(nil), do: nil
 

@@ -22,6 +22,7 @@ class MockMarker {
   element: HTMLElement;
   lngLat: number[] | null = null;
   rotation: number;
+  offset: [number, number] = [0, 0];
   popup: MockPopup | null = null;
   added = false;
   removed = false;
@@ -44,6 +45,11 @@ class MockMarker {
 
   setRotation(rotation: number): this {
     this.rotation = rotation;
+    return this;
+  }
+
+  setOffset(offset: [number, number]): this {
+    this.offset = offset;
     return this;
   }
 
@@ -77,6 +83,7 @@ interface IconOptions {
   id?: string;
   coordinates: number[];
   rotation?: string;
+  offsetRem?: [number, number];
   popup?: string;
 }
 
@@ -84,12 +91,15 @@ const icon = ({
   id,
   coordinates,
   rotation,
+  offsetRem,
   popup
 }: IconOptions): HTMLElement => {
   const el = document.createElement("span");
   el.setAttribute("data-coordinates", JSON.stringify(coordinates));
   if (id !== undefined) el.setAttribute("data-marker-id", id);
   if (rotation !== undefined) el.setAttribute("data-rotation", rotation);
+  if (offsetRem !== undefined)
+    el.setAttribute("data-offset-rem", JSON.stringify(offsetRem));
   if (popup !== undefined) el.setAttribute("data-popup", popup);
   return el;
 };
@@ -132,6 +142,32 @@ describe("IconMarkers hook", () => {
     expect(mockCreated[0].added).toBe(true);
     expect(mockCreated[1].popup).toBeNull();
     expect(mockCreated[1].options.rotation).toBe(0);
+  });
+
+  it("applies and updates arbitrary marker offsets in rem", () => {
+    document.documentElement.style.fontSize = "16px";
+    setIcons([
+      { id: "a", coordinates: [-71, 42], offsetRem: [1, -2] },
+      { id: "b", coordinates: [-71, 42] }
+    ]);
+
+    hook.mounted();
+
+    expect(mockCreated[0].offset).toEqual([16, -32]);
+    expect(mockCreated[1].offset).toEqual([0, 0]);
+
+    setIcons([
+      { id: "a", coordinates: [-71, 42], offsetRem: [-0.5, 0.25] },
+      { id: "b", coordinates: [-71, 42], offsetRem: [0.5, 1] }
+    ]);
+    hook.updated();
+
+    expect(mockCreated[0].offset).toEqual([-8, 4]);
+    expect(mockCreated[1].offset).toEqual([8, 16]);
+
+    setIcons([{ id: "a", coordinates: [-71, 42] }]);
+    hook.updated();
+    expect(mockCreated[0].offset).toEqual([0, 0]);
   });
 
   it("applies data-z-index to marker elements, including ones added later", () => {

@@ -35,6 +35,17 @@ function syncPopup(
   return { marker, popup: activePopup, popupHtml: newPopupHtml };
 }
 
+function markerOffset(source: Element): [number, number] {
+  const offset = source.getAttribute("data-offset-rem");
+  if (!offset) return [0, 0];
+
+  const [x, y]: [number, number] = JSON.parse(offset);
+  const rootFontSize = parseFloat(
+    getComputedStyle(document.documentElement).fontSize
+  );
+  return [x * rootFontSize, y * rootFontSize];
+}
+
 /**
  * Hook that places custom HTML elements on a MaplibreX map.
  *
@@ -49,6 +60,7 @@ function syncPopup(
  *     added, and missing ids are removed. Defaults to the child's position.
  *   - `data-anchor`: marker anchor, e.g. "center" (default) or "bottom"
  *   - `data-rotation`: marker rotation in degrees
+ *   - `data-offset-rem`: JSON `[x, y]` offset in rem relative to the coordinate
  *   - `data-popup`: HTML for a popup that opens when the marker is clicked
  */
 const IconMarkers: Partial<IconMarkersHook> = {
@@ -85,11 +97,15 @@ const IconMarkers: Partial<IconMarkersHook> = {
 
         const lngLat = coordinates as [number, number];
         const rotation = Number(source.getAttribute("data-rotation")) || 0;
+        const offset = markerOffset(source);
         const popupHtml = source.getAttribute("data-popup");
         const existing = this.markers.get(id);
 
         if (existing) {
-          existing.marker.setLngLat(lngLat).setRotation(rotation);
+          existing.marker
+            .setLngLat(lngLat)
+            .setRotation(rotation)
+            .setOffset(offset);
           this.markers.set(id, syncPopup(existing, popupHtml));
           return;
         }
@@ -105,7 +121,7 @@ const IconMarkers: Partial<IconMarkersHook> = {
           element
         }).setLngLat(lngLat);
 
-        marker.addTo(map);
+        marker.setOffset(offset).addTo(map);
         this.markers.set(
           id,
           syncPopup({ marker, popup: null, popupHtml: null }, popupHtml)
