@@ -55,7 +55,7 @@ defmodule Vehicles.Notifications do
     route_scopes =
       case {route_id, direction_id} do
         {route_id, direction_id} when is_binary(route_id) and direction_id in [0, 1] ->
-          [{:route, route_id, direction_id}]
+          {:route, route_id, direction_id} |> maybe_expand_green_id()
 
         _ ->
           []
@@ -63,6 +63,12 @@ defmodule Vehicles.Notifications do
 
     route_scopes
   end
+
+  defp maybe_expand_green_id({:route, "Green-" <> _, direction_id} = branch_scope) do
+    [branch_scope, {:route, "Green", direction_id}]
+  end
+
+  defp maybe_expand_green_id(scope), do: [scope]
 
   defp topic({:route, route_id, direction_id})
        when is_binary(route_id) and direction_id in [0, 1],

@@ -996,6 +996,11 @@ msgstr "投訴"
 msgid "Compliment"
 msgstr "鼓勵"
 
+#: lib/dotcom_web/live/upcoming_departures_live.ex
+#, elixir-autogen, elixir-format
+msgid "Connection lost"
+msgstr "連線已中斷"
+
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
 msgid "Connections"
@@ -1167,6 +1172,11 @@ msgstr "出發時間"
 #, elixir-autogen, elixir-format
 msgid "Depart onto %{street_name}"
 msgstr "沿%{street_name}出發"
+
+#: lib/dotcom_web/live/upcoming_departures_live.ex
+#, elixir-autogen, elixir-format
+msgid "Departure times will not update until the connection to the server is reestablished"
+msgstr "與伺服器的連線恢復前，系統不會更新出發時間"
 
 #: lib/dotcom_web/live/schedule_finder_live.ex
 #, elixir-autogen, elixir-format
@@ -2131,6 +2141,11 @@ msgstr "最後更新時間"
 #, elixir-autogen, elixir-format
 msgid "Last updated"
 msgstr "最後更新時間"
+
+#: lib/dotcom_web/live/upcoming_departures_live.ex
+#, elixir-autogen, elixir-format
+msgid "Last updated:"
+msgstr "最後更新時間："
 
 #: lib/dotcom/utils/service_date_time.ex
 #, elixir-autogen, elixir-format
@@ -5129,6 +5144,11 @@ msgstr "區域"
 #, elixir-autogen, elixir-format
 msgid "Zone %{zone}"
 msgstr "%{zone} 區"
+
+#: lib/dotcom_web/live/line_diagram_live.ex
+#, elixir-autogen, elixir-format
+msgid "Zone 1A"
+msgstr ""
 
 #: lib/fares/format.ex
 #, elixir-autogen, elixir-format

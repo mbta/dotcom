@@ -249,7 +249,7 @@ defmodule DotcomWeb.Live.UpcomingDeparturesLiveTest do
            |> element("[data-test=\"u_d:async_failed\"]")
            |> has_element?()
 
-    assert render(view) =~ "There was a problem loading upcoming departures"
+    assert render(view) =~ "Connection lost"
   end
 
   test "doesn't crash if schedules are nil", %{conn: conn} do
@@ -271,7 +271,7 @@ defmodule DotcomWeb.Live.UpcomingDeparturesLiveTest do
 
     {:ok, view, _} = start_live_view(conn, route_id_param, direction_id, stop_id_param)
 
-    assert render(view) =~ "There was a problem loading upcoming departures"
+    assert render(view) =~ "Connection lost"
   end
 
   test "renders a delayed scheduled time with realtime indicator and Delayed substatus" do
