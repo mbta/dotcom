@@ -176,7 +176,7 @@ defmodule Dotcom.Mixfile do
       {:redix, "1.10.0"},
       {:req, "0.7.5"},
       {:rstar, github: "armon/erl-rstar"},
-      {:sentry, "14.0.1"},
+      {:sentry, "14.2.0"},
       {:server_sent_event_stage, "1.3.0"},
       {:sizeable, "1.0.2"},
       {:stream_data, "1.4.0", only: [:dev, :test]},
