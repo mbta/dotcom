@@ -92,7 +92,7 @@ defmodule AwsClient.Behaviour do
   @impl __MODULE__
   def client do
     credentials_client()
-    |> AWS.Client.put_http_client({AWS.HTTPClient.Finch, finch_name: Dotcom.Finch})
+    |> AWS.Client.put_http_client({AWS.HTTPClient.Finch, finch_name: Dotcom.Finch.AWS})
   end
 
   defp credentials_client do
