@@ -181,6 +181,57 @@ defmodule DotcomWeb.LineDiagramLiveTest do
                :sys.get_state(view.pid).socket.assigns.predicted_schedules
     end
 
+    test "rebuilds vehicle popups when predictions change without refitting the map", %{
+      conn: conn,
+      route: route,
+      vehicle_repo: vehicle_repo,
+      predicted_schedules: [predicted_schedule | _]
+    } do
+      prediction = predicted_schedule.prediction
+      scope = %{route_id: route.id, direction_id: 0}
+
+      vehicle =
+        Factories.Vehicles.Vehicle.build(:vehicle, %{
+          route_id: route.id,
+          direction_id: 0,
+          trip_id: prediction.trip_id,
+          stop_id: prediction.platform_stop_id,
+          stop_sequence: prediction.stop_sequence,
+          status: :stopped,
+          bearing: 90
+        })
+
+      assert :ok = Vehicles.Repo.sync_send(vehicle_repo, {:add, [vehicle]})
+
+      {:ok, view, _html} =
+        live(conn, "/schedules/#{route.id}/line_new?schedule_direction[direction_id]=0")
+
+      marker = ~s|#new-map-vehicles [data-marker-id="#{vehicle.id}"]|
+      assert has_element?(view, marker <> ~s|[data-popup*="Now at"]|)
+      assert_push_event(view, "fit-bounds", %{})
+
+      send(view.pid, {:predicted_schedules, scope, {:ok, [predicted_schedule]}})
+      assert has_element?(view, marker <> ~s|[data-popup*="Waiting to depart"]|)
+
+      arrived = %{
+        predicted_schedule
+        | prediction: %{prediction | arrival_time: prediction.departure_time}
+      }
+
+      send(view.pid, {:predicted_schedules, scope, {:ok, [arrived]}})
+      assert has_element?(view, marker <> ~s|[data-popup*="Now at"]|)
+
+      for reset <- [{:ok, []}, :loading] do
+        send(view.pid, {:predicted_schedules, scope, {:ok, [predicted_schedule]}})
+        assert has_element?(view, marker <> ~s|[data-popup*="Waiting to depart"]|)
+
+        send(view.pid, {:predicted_schedules, scope, reset})
+        assert has_element?(view, marker <> ~s|[data-popup*="Now at"]|)
+      end
+
+      refute_push_event(view, "fit-bounds", %{}, 50)
+    end
+
     test "clears old-direction data and ignores stale snapshots", %{
       conn: conn,
       route: route,
