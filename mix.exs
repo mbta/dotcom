@@ -181,7 +181,7 @@ defmodule Dotcom.Mixfile do
       {:sizeable, "1.0.2"},
       {:stream_data, "1.4.0", only: [:dev, :test]},
       {:sweet_xml, "0.7.5", only: [:dev, :prod]},
-      {:telemetry, "1.4.2", override: true},
+      {:telemetry, "1.4.3", override: true},
       {:telemetry_metrics, "1.2.0", override: true},
       {:telemetry_metrics_splunk, "0.0.6-alpha"},
       {:telemetry_poller, "1.3.0"},
