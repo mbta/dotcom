@@ -157,7 +157,7 @@ defmodule Dotcom.Mixfile do
       },
       {:parallel_stream, "1.1.0"},
       {:phoenix, "1.8.19", override: true},
-      {:phoenix_ecto, "4.7.0"},
+      {:phoenix_ecto, "4.7.1"},
       {:phoenix_html_helpers, "1.0.1"},
       {:phoenix_live_dashboard, "0.9.1"},
       {:phoenix_live_reload, "1.7.0", only: [:dev, :test]},
