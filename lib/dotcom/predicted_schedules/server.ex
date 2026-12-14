@@ -9,6 +9,7 @@ defmodule Dotcom.PredictedSchedules.Server do
 
   alias Dotcom.PredictedSchedules
   alias Dotcom.Predictions.Manager
+  alias Dotcom.Predictions.Subscription
   alias Dotcom.Utils.ServiceDateTime
   alias PredictedSchedule.Collection
 
@@ -16,11 +17,12 @@ defmodule Dotcom.PredictedSchedules.Server do
   @schedules_repo Application.compile_env!(:dotcom, :repo_modules)[:schedules]
 
   def start_link(params) do
+    params = Subscription.normalize(params)
     GenServer.start_link(__MODULE__, params, name: server_name(params))
   end
 
   def server_name(params) do
-    {:global, {__MODULE__, params}}
+    {:global, {__MODULE__, Subscription.normalize(params)}}
   end
 
   @doc """

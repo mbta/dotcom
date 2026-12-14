@@ -1,20 +1,24 @@
 defmodule Dotcom.PredictedSchedules do
   @moduledoc """
-  Shares realtime predicted schedules for a route, direction, and stop.
+  Shares realtime predicted schedules for a route and direction, optionally
+  restricted to a stop.
 
   Subscribers receive an initial snapshot and subsequent updates as
   `{:predicted_schedules, params, :loading | {:ok, predicted_schedules}}`.
+  Snapshot params use integer direction IDs and only contain subscription fields.
   An empty predictions response is loaded successfully and can still include
   schedules without predictions.
   """
 
   alias Dotcom.PredictedSchedules.Server
+  alias Dotcom.Predictions.Subscription
 
   @doc """
   Subscribes the calling process and starts a shared worker if needed.
   """
   @spec subscribe(map()) :: :ok | {:error, term()}
   def subscribe(params) do
+    params = Subscription.normalize(params)
     topic = topic_name(params)
 
     with :ok <- subscribe_to_topic(topic),
@@ -38,10 +42,14 @@ defmodule Dotcom.PredictedSchedules do
   end
 
   @doc """
-  Returns the PubSub topic for a route, direction, and stop.
+  Returns the PubSub topic for a route/direction scope, optionally restricted to a stop.
   """
   def topic_name(%{route_id: route_id, direction_id: direction_id, stop_id: stop_id}) do
     "predicted_schedules:#{route_id}:#{direction_id}:#{stop_id}"
+  end
+
+  def topic_name(%{route_id: route_id, direction_id: direction_id}) do
+    "predicted_schedules:#{route_id}:#{direction_id}"
   end
 
   defp subscribe_to_topic(topic) do
