@@ -125,7 +125,7 @@ defmodule Dotcom.Mixfile do
       {:ex_cldr_dates_times, "2.25.8"},
       {:ex_cldr_lists, "2.12.2"},
       {:ex_cldr_units, "3.20.5"},
-      {:ex_doc, "0.40.4", only: :dev},
+      {:ex_doc, "0.40.5", only: :dev},
       {:ex_machina, "2.8.2", only: [:dev, :test]},
       {:ex_unit_summary, "0.2.0", only: [:dev, :test]},
       {:excoveralls, "0.18.5", only: :test},
