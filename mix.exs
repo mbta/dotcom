@@ -117,7 +117,7 @@ defmodule Dotcom.Mixfile do
       {:cva, "0.2.2"},
       {:decorator, "1.4.0"},
       {:dialyxir, "1.4.9", [only: [:dev, :test], runtime: false]},
-      {:diskusage_logger, "0.2.0"},
+      {:diskusage_logger, "2.0.0"},
       {:ecto, "3.14.3"},
       {:eflame, "1.0.1", only: :dev},
       {:ehmon, [github: "mbta/ehmon", only: :prod]},
