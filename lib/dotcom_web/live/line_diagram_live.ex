@@ -964,7 +964,7 @@ defmodule DotcomWeb.LineDiagramLive do
     <div class="bg-white text-black">
       <div class="p-2 pr-8 border-b-xs border-b-gray-lighter flex gap-2 items-start">
         <.stop_icon route={@route} />
-        <strong class="notranslate text-sm leading-5">{@stop.name}</strong>
+        <strong class="notranslate text-sm leading-5" data-test="stop-name">{@stop.name}</strong>
         <div class="h-5 flex items-center shrink-0">
           <.a11y_and_parking stop={@stop} bus_route?={@bus_route?} rounded?={true} tooltip?={false} />
         </div>
