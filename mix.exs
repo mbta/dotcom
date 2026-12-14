@@ -135,7 +135,7 @@ defmodule Dotcom.Mixfile do
       {:gen_stage, "1.3.2"},
       {:gettext, "1.1.0", override: true},
       {:gtfs_route_branching, github: "mbta/gtfs_route_branching", tag: "0.2.0"},
-      {:hammer, "7.5.1"},
+      {:hammer, "7.6.0"},
       {:html_sanitize_ex, "1.5.6"},
       {:inflex, github: "warmwaffles/inflex", branch: "master", override: true},
       {:jason, "1.4.5", override: true},
