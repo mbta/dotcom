@@ -1105,8 +1105,8 @@ defmodule DotcomWeb.LineDiagramLive do
       <% stop_key = branch_stop_to_stop_key(branch_stop, @stop_id_to_segment)
       {_stop_id, occurrence} = stop_key %>
       <.stop_card_segment
-        :if={Map.has_key?(@stop_id_to_segment, stop_key)}
-        segment_data={Map.fetch!(@stop_id_to_segment, stop_key)}
+        :if={branch_stop}
+        segment_data={branch_stop}
         occurrence={occurrence}
       />
       <.stop_card
@@ -1116,7 +1116,7 @@ defmodule DotcomWeb.LineDiagramLive do
         route={@route}
         direction_id={@direction_id}
         search_phrase={@search_phrase}
-        stop_x={segment_indent(Map.get(@stop_id_to_segment, stop_key))}
+        stop_x={segment_indent(branch_stop)}
       />
     </li>
     """
@@ -1579,5 +1579,4 @@ defmodule DotcomWeb.LineDiagramLive do
     line_diagram_segments
     |> Enum.with_index()
   end
-
 end
