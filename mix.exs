@@ -191,7 +191,7 @@ defmodule Dotcom.Mixfile do
       {:typed_ecto_schema, "0.5.0"},
       {:unrooted_polytree, "0.1.1"},
       {:uuid, "1.1.8"},
-      {:yaml_elixir, "2.12.2", only: [:dev]},
+      {:yaml_elixir, "2.13.1", only: [:dev]},
       {:ymlr, "5.1.6", only: [:dev]},
       {:laboratory, [github: "mbta/laboratory", ref: "master"]}
     ]
