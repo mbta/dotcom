@@ -437,18 +437,19 @@ defmodule DotcomWeb.LineDiagramLive do
          } = socket
        )
        when variant != nil do
-    %{direction_id: direction_id} = socket.assigns
+    %{direction_id: direction_id, predicted_schedules: predicted_schedules} = socket.assigns
 
     @vehicles_repo.route(branch_id, direction_id: direction_id)
-    |> Map.new(&{&1.id, to_vehicle_marker(&1, route)})
+    |> Map.new(&{&1.id, to_vehicle_marker(&1, route, predicted_schedules)})
     |> then(&assign(socket, :vehicle_icons, &1))
   end
 
   defp fetch_vehicle_icons(socket) do
-    %{route: route, direction_id: direction_id} = socket.assigns
+    %{route: route, direction_id: direction_id, predicted_schedules: predicted_schedules} =
+      socket.assigns
 
     @vehicles_repo.route(route.id, direction_id: direction_id)
-    |> Map.new(&{&1.id, to_vehicle_marker(&1, route)})
+    |> Map.new(&{&1.id, to_vehicle_marker(&1, route, predicted_schedules)})
     |> then(&assign(socket, :vehicle_icons, &1))
   end
 
@@ -487,10 +488,18 @@ defmodule DotcomWeb.LineDiagramLive do
     end)
   end
 
-  defp to_vehicle_marker(vehicle, route) do
+  defp to_vehicle_marker(vehicle, route, predicted_schedules) do
+    ps =
+      if predicted_schedules.ok? do
+        predicted_schedules.result
+        |> Enum.filter(&(PredictedSchedule.trip_id(&1) == vehicle.trip_id))
+      else
+        []
+      end
+
     %{stops: _, vehicle_info: vehicle_info} =
       Dotcom.ScheduleFinder.TripDetails.trip_details(%{
-        predicted_schedules: [],
+        predicted_schedules: ps,
         trip_vehicle: vehicle
       })
 
