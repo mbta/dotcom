@@ -2,6 +2,7 @@ defmodule Dotcom.Predictions.SupervisorTest do
   use ExUnit.Case, async: false
 
   import ExUnit.CaptureLog
+  import Test.Support.EnvHelpers, only: [reassign_env: 3]
 
   alias Dotcom.Predictions.EventSupervisor
   alias Dotcom.Predictions.EventBroadcaster
@@ -12,11 +13,7 @@ defmodule Dotcom.Predictions.SupervisorTest do
   @headers [{"x-api-key", "test-key"}]
 
   setup do
-    Application.put_env(:dotcom, :mbta_api, base_url: @base_url, headers: @headers)
-
-    on_exit(fn ->
-      Application.delete_env(:dotcom, :mbta_api)
-    end)
+    reassign_env(:dotcom, :mbta_api, base_url: @base_url, headers: @headers)
 
     n = System.unique_integer([:positive])
     params = %{route_id: "route-#{n}", direction_id: 0, stop_id: "stop-#{n}"}
@@ -29,6 +26,22 @@ defmodule Dotcom.Predictions.SupervisorTest do
   # ---------------------------------------------------------------------------
 
   describe "init/1" do
+    test "omits the stop filter for a route/direction subscription", %{params: params} do
+      params = Map.delete(params, :stop_id)
+      {:ok, {_flags, children}} = EventSupervisor.init(%{params: params, publish_to: self()})
+
+      %{start: {ServerSentEventStage, :start_link, [opts]}} =
+        Enum.find(children, &(&1.id == ServerSentEventStage))
+
+      assert opts[:url]
+             |> URI.parse()
+             |> Map.fetch!(:query)
+             |> URI.decode_query() == %{
+               "filter[route]" => params.route_id,
+               "filter[direction_id]" => "0"
+             }
+    end
+
     test "returns {:ok, _} with :one_for_all supervision strategy", %{params: params} do
       args = %{params: params, publish_to: self()}
 

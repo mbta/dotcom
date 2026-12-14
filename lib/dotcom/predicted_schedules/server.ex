@@ -36,13 +36,18 @@ defmodule Dotcom.PredictedSchedules.Server do
 
   @impl true
   def init(params) do
-    %{route_id: route_id, direction_id: direction_id, stop_id: stop_id} = params
+    %{route_id: route_id, direction_id: direction_id} = params
+
+    stop_opts =
+      case params do
+        %{stop_id: stop_id} -> [stop_ids: [stop_id]]
+        _ -> []
+      end
 
     schedules_fn = fn date ->
-      @schedules_repo.by_route_ids([route_id],
-        direction_id: direction_id,
-        date: date,
-        stop_ids: [stop_id]
+      @schedules_repo.by_route_ids(
+        [route_id],
+        [direction_id: direction_id, date: date] ++ stop_opts
       )
     end
 

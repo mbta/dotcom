@@ -2,7 +2,9 @@ defmodule Dotcom.Predictions.Manager do
   @moduledoc """
   Lets consumers subscribe to predictions changes
 
-  _ = Dotcom.Predictions.Manager.subscribe(self(), params)
+  _ = Dotcom.Predictions.Manager.subscribe(params)
+
+  Params identify a route and direction, optionally restricted to a stop.
 
   def handle_info({:predictions_update, _update}, state) do
     # IO.inspect(update, label: "predictions_update")
@@ -17,12 +19,13 @@ defmodule Dotcom.Predictions.Manager do
   # subscribers, shut down again, start back up again, and so on.
   use GenServer, restart: :transient
 
-  alias Dotcom.Predictions.EventSupervisor
+  alias Dotcom.Predictions.{EventSupervisor, Subscription}
 
   @check_interval_ms 5000
 
   # Client
   def subscribe(params) do
+    params = Subscription.normalize(params)
     topic = topic_name(params)
 
     :ok = Phoenix.PubSub.subscribe(Dotcom.PubSub, topic)
@@ -44,11 +47,14 @@ defmodule Dotcom.Predictions.Manager do
   end
 
   def start_link(params) do
+    params = Subscription.normalize(params)
     GenServer.start_link(__MODULE__, params, name: process_name(params))
   end
 
   # Server
+  @impl true
   def init(params) do
+    params = Subscription.normalize(params)
     _ = EventSupervisor.start_link(%{params: params, publish_to: self()})
 
     Process.send_after(self(), :check_subscribers, @check_interval_ms)
@@ -61,6 +67,7 @@ defmodule Dotcom.Predictions.Manager do
      }}
   end
 
+  @impl true
   def handle_cast(
         {:subscribe, pid},
         %{predictions: predictions} = state
@@ -70,6 +77,7 @@ defmodule Dotcom.Predictions.Manager do
     {:noreply, state}
   end
 
+  @impl true
   def handle_info(:check_subscribers, %{topic: topic} = state) do
     case topic_subscriber_count(topic) do
       0 ->
@@ -91,11 +99,15 @@ defmodule Dotcom.Predictions.Manager do
   end
 
   defp process_name(params) do
-    {:global, {__MODULE__, params}}
+    {:global, {__MODULE__, Subscription.normalize(params)}}
   end
 
   def topic_name(%{route_id: route_id, direction_id: direction_id, stop_id: stop_id}) do
     "predictions:#{route_id}:#{direction_id}:#{stop_id}"
+  end
+
+  def topic_name(%{route_id: route_id, direction_id: direction_id}) do
+    "predictions:#{route_id}:#{direction_id}"
   end
 
   defp publish_predictions_if_any(_pid, :loading) do
