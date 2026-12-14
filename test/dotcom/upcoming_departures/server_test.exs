@@ -21,7 +21,7 @@ defmodule Dotcom.UpcomingDepartures.ServerTest do
 
     params = %{
       route_id: "route-#{n}",
-      direction_id: "0",
+      direction_id: 0,
       stop_id: "stop-#{n}"
     }
 

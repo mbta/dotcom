@@ -40,6 +40,29 @@ defmodule Dotcom.PredictedSchedulesTest do
   end
 
   describe "subscriptions" do
+    test "string and integer directions share a worker and canonical snapshots", %{
+      params: params,
+      prediction: prediction
+    } do
+      string_params = %{params | direction_id: "0"}
+      assert Server.server_name(params) == Server.server_name(string_params)
+
+      :ok = PredictedSchedules.subscribe(params)
+      assert_receive {:predicted_schedules, ^params, :loading}
+      pid = GenServer.whereis(Server.server_name(params))
+
+      :ok = PredictedSchedules.subscribe(string_params)
+      assert_receive {:predicted_schedules, ^params, :loading}
+      assert GenServer.whereis(Server.server_name(string_params)) == pid
+
+      PredictionsManager.publish(params, [prediction], [{"reset", [prediction]}])
+      assert_receive {:predicted_schedules, ^params, {:ok, _}}
+      refute_receive {:predicted_schedules, ^params, {:ok, _}}
+
+      assert :ok = PredictedSchedules.unsubscribe(string_params)
+      assert %{} = DotcomWeb.Presence.list(PredictedSchedules.topic_name(params))
+    end
+
     test "publishes the combined list only after predictions load", %{
       params: params,
       schedule: schedule,

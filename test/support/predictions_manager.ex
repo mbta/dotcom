@@ -6,13 +6,18 @@ defmodule Test.Support.PredictionsManager do
   use GenServer
 
   alias Dotcom.Predictions.Manager
+  alias Dotcom.Predictions.Subscription
 
   def start_link(params) do
+    params = Subscription.normalize(params)
     GenServer.start_link(__MODULE__, params, name: {:global, {Manager, params}})
   end
 
   def publish(params, predictions, events) do
-    GenServer.call({:global, {Manager, params}}, {:publish, predictions, events})
+    GenServer.call(
+      {:global, {Manager, Subscription.normalize(params)}},
+      {:publish, predictions, events}
+    )
   end
 
   @impl true
