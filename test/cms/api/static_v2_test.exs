@@ -1,65 +1,70 @@
 defmodule CMS.Api.StaticV2Test do
   use ExUnit.Case, async: true
 
-  alias CMS.Api.{LocalizedPath, Static, StaticV2}
-
-  # Builds requests with the configured :cms_lang_strategy, so these tests pass
-  # whether views take the language as a path segment or a ?lang= param.
-  defp view(path, params, lang) do
-    {localized_path, localized_params} = LocalizedPath.localize(path, params, lang)
-    StaticV2.view(localized_path, localized_params)
-  end
+  alias CMS.Api.{Static, StaticV2}
 
   defp titles({:ok, items}) when is_list(items), do: Enum.map(items, &title/1)
   defp title(%{"title" => [%{"value" => title}]}), do: title
   defp title(%{"title" => title}), do: title
 
   describe "view/2" do
-    test "serves English for English requests" do
-      assert view("/cms/news", [id: 3519], "en") == Static.view("/cms/news", id: 3519)
-      assert view("/news/2018/news-entry", %{}, "en") == Static.view("/news/2018/news-entry", %{})
+    test "serves English for requests without a language" do
+      assert StaticV2.view("/cms/news", id: 3519) == Static.view("/cms/news", id: 3519)
+
+      assert StaticV2.view("/news/2018/news-entry", %{}) ==
+               Static.view("/news/2018/news-entry", %{})
     end
 
-    test "appends the language name to titles in views" do
+    test "reads the view language from the last path segment or a lang param" do
       english = Static.view("/cms/news", migration_id: "multiple-records") |> titles()
+      spanish = Enum.map(english, &(&1 <> " - Spanish"))
 
-      assert view("/cms/news", [migration_id: "multiple-records"], "es") |> titles() ==
-               Enum.map(english, &(&1 <> " - Spanish"))
+      assert StaticV2.view("/cms/news/es", migration_id: "multiple-records") |> titles() ==
+               spanish
 
-      assert view("/cms/news", [migration_id: "multiple-records"], "fr-FR") |> titles() ==
-               Enum.map(english, &(&1 <> " - French"))
+      assert StaticV2.view("/cms/news", migration_id: "multiple-records", lang: "es")
+             |> titles() == spanish
+
+      assert StaticV2.view("/cms/teasers", %{"lang" => "fr-FR", type: [:event]}) |> titles() ==
+               Static.view("/cms/teasers", %{type: [:event]})
+               |> titles()
+               |> Enum.map(&(&1 <> " - French"))
     end
 
-    test "appends the language name to titles in nodes" do
+    test "reads the node language from the path prefix" do
       {:ok, %{"title" => [%{"value" => english}]}} = Static.view("/news/2018/news-entry", %{})
 
       assert {:ok, %{"title" => [%{"value" => spanish}]}} =
-               view("/news/2018/news-entry", %{}, "es")
+               StaticV2.view("/es/news/2018/news-entry", %{})
 
       assert spanish == english <> " - Spanish"
     end
 
-    test "appends the language name to plain string and nested titles" do
-      english = Static.view("/cms/teasers", %{type: [:event]}) |> titles()
+    test "treats unsupported languages as part of the path" do
+      assert StaticV2.view("/xx/news/2018/news-entry", %{}) == {:error, :not_found}
+    end
 
-      assert view("/cms/teasers", %{type: [:event]}, "vi") |> titles() ==
-               Enum.map(english, &(&1 <> " - Vietnamese"))
+    test "appends the language name to nested titles" do
+      {:ok, %{"field_subtitle" => [%{"value" => subtitle}]}} =
+        StaticV2.view("/vi/landing_page", %{})
 
-      {:ok, %{"field_subtitle" => [%{"value" => subtitle}]}} = view("/landing_page", %{}, "es")
-      assert String.ends_with?(subtitle, " - Spanish")
+      assert String.ends_with?(subtitle, " - Vietnamese")
     end
 
     test "leaves empty titles alone" do
       {:ok, english} = Static.view("/cms/whats-happening", %{})
-      {:ok, spanish} = view("/cms/whats-happening", %{}, "es")
+      {:ok, spanish} = StaticV2.view("/cms/whats-happening/es", %{})
+      empty_title = [Access.at(0), "field_wh_link", Access.at(0), "title"]
 
-      assert get_in(english, [Access.at(0), "field_wh_link", Access.at(0), "title"]) == ""
-      assert get_in(spanish, [Access.at(0), "field_wh_link", Access.at(0), "title"]) == ""
+      assert get_in(english, empty_title) == ""
+      assert get_in(spanish, empty_title) == ""
     end
 
     test "returns the English redirects and errors from Static" do
-      assert view("/news/redirected-url", %{}, "es") == Static.view("/news/redirected-url", %{})
-      assert view("/does-not-exist", %{}, "es") == {:error, :not_found}
+      assert StaticV2.view("/es/news/redirected-url", %{}) ==
+               Static.view("/news/redirected-url", %{})
+
+      assert StaticV2.view("/es/does-not-exist", %{}) == {:error, :not_found}
     end
   end
 end
