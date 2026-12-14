@@ -369,14 +369,22 @@ defmodule DotcomWeb.LineDiagramLive do
         {:predicted_schedules, params, :loading},
         %{assigns: %{predicted_schedules_subscription: params}} = socket
       ) do
-    {:noreply, assign(socket, :predicted_schedules, AsyncResult.loading())}
+    {:noreply,
+     socket
+     |> assign(:predicted_schedules, AsyncResult.loading())
+     |> fetch_vehicle_icons()
+     |> assign(:move_map, false)}
   end
 
   def handle_info(
         {:predicted_schedules, params, {:ok, predicted_schedules}},
         %{assigns: %{predicted_schedules_subscription: params}} = socket
       ) do
-    {:noreply, update(socket, :predicted_schedules, &AsyncResult.ok(&1, predicted_schedules))}
+    {:noreply,
+     socket
+     |> update(:predicted_schedules, &AsyncResult.ok(&1, predicted_schedules))
+     |> fetch_vehicle_icons()
+     |> assign(:move_map, false)}
   end
 
   def handle_info({:predicted_schedules, _params, _result}, socket), do: {:noreply, socket}
