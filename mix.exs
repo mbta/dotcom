@@ -164,7 +164,7 @@ defmodule Dotcom.Mixfile do
       {:phoenix_live_view, "1.2.18", override: true},
       {:phoenix_pubsub, "2.4.1"},
       {:phoenix_view, "2.0.4"},
-      {:plug, "1.20.4"},
+      {:plug, "1.20.6"},
       {:plug_cowboy, "2.9.0"},
       {:polyline, "1.6.0"},
       {:progress_bar, "3.1.0"},
