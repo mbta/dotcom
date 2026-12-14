@@ -53,6 +53,7 @@ config :dotcom, :req_module, Req.Mock
 config :dotcom, :search_service, Dotcom.SearchService.Mock
 
 config :dotcom, :upcoming_departures_module, Dotcom.UpcomingDepartures.Mock
+config :dotcom, :predicted_schedules_module, Dotcom.PredictedSchedules.Mock
 
 # Let test requests get routed through the :secure pipeline
 config :dotcom, :secure_pipeline,

@@ -55,6 +55,7 @@ config :dotcom, :req_module, Req
 config :dotcom, :search_service, Dotcom.SearchService
 
 config :dotcom, :upcoming_departures_module, Dotcom.UpcomingDepartures
+config :dotcom, :predicted_schedules_module, Dotcom.PredictedSchedules
 
 config :dotcom, :service_rollover_time, ~T[03:00:00]
 

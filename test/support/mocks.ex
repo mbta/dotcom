@@ -23,6 +23,7 @@ Mox.defmock(Predictions.Phoenix.PubSub.Mock, for: Phoenix.Channel)
 Mox.defmock(Predictions.PubSub.Mock, for: [GenServer, Predictions.PubSub.Behaviour])
 Mox.defmock(Predictions.Store.Mock, for: Predictions.Store.Behaviour)
 Mox.defmock(Dotcom.UpcomingDepartures.Mock, for: Dotcom.UpcomingDepartures.Behaviour)
+Mox.defmock(Dotcom.PredictedSchedules.Mock, for: Dotcom.PredictedSchedules.Behaviour)
 
 # Repos
 Mox.defmock(Alerts.Repo.Mock, for: Alerts.Repo.Behaviour)

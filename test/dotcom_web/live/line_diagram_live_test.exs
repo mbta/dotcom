@@ -47,6 +47,8 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       })
 
     stub_with(Dotcom.Utils.DateTime.Mock, Dotcom.Utils.DateTime)
+    stub(Dotcom.PredictedSchedules.Mock, :subscribe, fn _ -> :ok end)
+    stub(Dotcom.PredictedSchedules.Mock, :unsubscribe, fn _ -> :ok end)
     stub(Routes.Repo.Mock, :get, fn _ -> route end)
     stub(Routes.Repo.Mock, :by_stop, fn _, _ -> [route] end)
 
@@ -97,6 +99,61 @@ defmodule DotcomWeb.LineDiagramLiveTest do
   end
 
   def stop_name_for_id(stop_id), do: "Stop #{stop_id}"
+  
+  describe "predicted-schedules subscriptions" do
+    test "does not subscribe during the disconnected render", %{conn: conn, route: route} do
+      expect(Dotcom.PredictedSchedules.Mock, :subscribe, 0, fn _ -> :ok end)
+      conn = get(conn, "/schedules/#{route.id}/line_new")
+      assert html_response(conn, 200)
+    end
+
+    test "subscribes to the route and direction after connecting", %{conn: conn, route: route} do
+      test_pid = self()
+      scope = %{route_id: route.id, direction_id: 0}
+
+      expect(Dotcom.PredictedSchedules.Mock, :subscribe, fn params ->
+        send(test_pid, {:subscribed, params})
+        :ok
+      end)
+
+      {:ok, view, _html} =
+        live(conn, "/schedules/#{route.id}/line_new?schedule_direction[direction_id]=0")
+
+      assert_receive {:subscribed, ^scope}
+
+      send(view.pid, %Phoenix.Socket.Broadcast{
+        topic: Dotcom.PredictedSchedules.topic_name(scope),
+        event: "presence_diff",
+        payload: %{}
+      })
+
+      assert has_element?(view, "#direction-filter")
+    end
+
+    test "replaces the subscription when direction changes", %{conn: conn, route: route} do
+      test_pid = self()
+      outbound = %{route_id: route.id, direction_id: 0}
+      inbound = %{outbound | direction_id: 1}
+
+      stub(Dotcom.PredictedSchedules.Mock, :subscribe, fn params ->
+        send(test_pid, {:subscribed, params})
+        :ok
+      end)
+
+      expect(Dotcom.PredictedSchedules.Mock, :unsubscribe, fn params ->
+        send(test_pid, {:unsubscribed, params})
+        :ok
+      end)
+
+      {:ok, view, _html} =
+        live(conn, "/schedules/#{route.id}/line_new?schedule_direction[direction_id]=0")
+
+      assert_receive {:subscribed, ^outbound}
+      view |> element("#direction-filter") |> render_click()
+      assert_receive {:unsubscribed, ^outbound}
+      assert_receive {:subscribed, ^inbound}
+    end
+  end
 
   describe "Green Line branch URLs" do
     setup %{route: route, pattern_a: pattern_a, pattern_b: pattern_b} do
