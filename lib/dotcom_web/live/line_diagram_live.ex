@@ -3,7 +3,8 @@ defmodule DotcomWeb.LineDiagramLive do
   The primary view for looking up stops, maps, and schedules for a particular line
 
   Predicted schedules use a shared route/direction subscription, independent of
-  the selected variant.
+  the selected variant. The `predicted_schedules` assign is an `AsyncResult`
+  containing the full route/direction list, before any display-specific filtering.
   """
 
   use DotcomWeb, :live_view
@@ -362,6 +363,20 @@ defmodule DotcomWeb.LineDiagramLive do
 
   def handle_info(%{event: "alerts_updated"}, socket) do
     {:noreply, assign_alerts(socket)}
+  end
+
+  def handle_info(
+        {:predicted_schedules, params, :loading},
+        %{assigns: %{predicted_schedules_subscription: params}} = socket
+      ) do
+    {:noreply, assign(socket, :predicted_schedules, AsyncResult.loading())}
+  end
+
+  def handle_info(
+        {:predicted_schedules, params, {:ok, predicted_schedules}},
+        %{assigns: %{predicted_schedules_subscription: params}} = socket
+      ) do
+    {:noreply, update(socket, :predicted_schedules, &AsyncResult.ok(&1, predicted_schedules))}
   end
 
   def handle_info({:predicted_schedules, _params, _result}, socket), do: {:noreply, socket}

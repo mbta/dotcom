@@ -158,6 +158,24 @@ defmodule Dotcom.Predictions.ManagerTest do
   # ---------------------------------------------------------------------------
 
   describe "subscribe/1" do
+    test "route-wide string directions reuse the canonical source and its cached snapshot" do
+      params = unique_params() |> Map.delete(:stop_id)
+      start_supervised!({Test.Support.PredictionsManager, params})
+
+      Test.Support.PredictionsManager.publish(
+        params,
+        @predictions,
+        [{"reset", @predictions}]
+      )
+
+      string_params = %{params | direction_id: "0"}
+      assert :ok = Manager.subscribe(string_params)
+      assert_receive {:predictions_update, %{predictions: @predictions}}
+
+      assert :ok = Manager.unsubscribe(string_params)
+      assert %{} = DotcomWeb.Presence.list(Manager.topic_name(params))
+    end
+
     @tag :flaky
     test "starts a server and gets updates" do
       params = unique_params()

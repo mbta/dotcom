@@ -26,6 +26,20 @@ defmodule Dotcom.Predictions.SupervisorTest do
   # ---------------------------------------------------------------------------
 
   describe "init/1" do
+    test "expands the Green Line into all branches for route-wide streams" do
+      params = %{route_id: "Green", direction_id: 1}
+      {:ok, {_flags, children}} = EventSupervisor.init(%{params: params, publish_to: self()})
+
+      %{start: {ServerSentEventStage, :start_link, [opts]}} =
+        Enum.find(children, &(&1.id == ServerSentEventStage))
+
+      query = opts[:url] |> URI.parse() |> Map.fetch!(:query) |> URI.decode_query()
+
+      assert String.split(query["filter[route]"], ",") == GreenLine.branch_ids()
+      assert query["filter[direction_id]"] == "1"
+      refute Map.has_key?(query, "filter[stop]")
+    end
+
     test "omits the stop filter for a route/direction subscription", %{params: params} do
       params = Map.delete(params, :stop_id)
       {:ok, {_flags, children}} = EventSupervisor.init(%{params: params, publish_to: self()})
