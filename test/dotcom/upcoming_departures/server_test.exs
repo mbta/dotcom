@@ -238,6 +238,28 @@ defmodule Dotcom.UpcomingDepartures.ServerTest do
   end
 
   describe "predicted schedules" do
+    test "accepts canonical snapshots when departures use a string direction", %{
+      params: params,
+      topic: topic
+    } do
+      subscribe_and_track(topic)
+      start_supervised!({Server, %{params | direction_id: "0"}})
+
+      assert_receive %Phoenix.Socket.Broadcast{
+        event: "upcoming_departures",
+        payload: :loading,
+        topic: ^topic
+      }
+
+      PredictionsManager.publish(params, [], [{"reset", []}])
+
+      assert_receive %Phoenix.Socket.Broadcast{
+        event: "upcoming_departures",
+        payload: :service_ended,
+        topic: ^topic
+      }
+    end
+
     test "computes departures from feed snapshots and recomputes them on refresh", %{
       params: params,
       topic: topic
