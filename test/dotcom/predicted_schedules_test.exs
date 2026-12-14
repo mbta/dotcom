@@ -1,0 +1,203 @@
+defmodule Dotcom.PredictedSchedulesTest do
+  use ExUnit.Case
+
+  import Mox
+
+  alias Dotcom.PredictedSchedules
+  alias Dotcom.PredictedSchedules.Server
+  alias Dotcom.Utils.ServiceDateTime
+  alias Test.Support.{PredictedScheduleHelper, PredictionsManager}
+
+  setup [:verify_on_exit!, :set_mox_global]
+
+  setup do
+    stub_with(Dotcom.Utils.DateTime.Mock, Dotcom.Utils.DateTime)
+
+    %{route: route, stops: [stop], schedules: [schedule], predictions: [prediction]} =
+      PredictedScheduleHelper.predicted_schedule_trip_data(stop_count: 1, vehicle_stop_index: 0)
+
+    params = %{route_id: route.id, direction_id: 0, stop_id: stop.id}
+    service_date = ServiceDateTime.service_date()
+
+    stub(Schedules.Repo.Mock, :by_route_ids, fn [route_id], opts ->
+      assert route_id == route.id
+      assert opts[:direction_id] == 0
+      assert opts[:stop_ids] == [stop.id]
+      assert opts[:date] == service_date
+      [schedule]
+    end)
+
+    start_supervised!({PredictionsManager, params})
+
+    on_exit(fn ->
+      case GenServer.whereis(Server.server_name(params)) do
+        nil -> :ok
+        pid -> GenServer.stop(pid)
+      end
+    end)
+
+    %{params: params, schedule: schedule, prediction: prediction}
+  end
+
+  describe "subscriptions" do
+    test "publishes the combined list only after predictions load", %{
+      params: params,
+      schedule: schedule,
+      prediction: prediction
+    } do
+      assert :ok = PredictedSchedules.subscribe(params)
+      assert_receive {:predicted_schedules, ^params, :loading}
+
+      PredictionsManager.publish(params, [prediction], [{"reset", [prediction]}])
+
+      assert_receive {:predicted_schedules, ^params,
+                      {:ok, [%PredictedSchedule{schedule: ^schedule, prediction: ^prediction}]}}
+    end
+
+    test "an empty prediction reset is loaded, not loading", %{
+      params: params,
+      schedule: schedule
+    } do
+      assert :ok = PredictedSchedules.subscribe(params)
+      assert_receive {:predicted_schedules, ^params, :loading}
+
+      PredictionsManager.publish(params, [], [{"reset", []}])
+
+      assert_receive {:predicted_schedules, ^params,
+                      {:ok, [%PredictedSchedule{schedule: ^schedule, prediction: nil}]}}
+    end
+
+    test "an empty schedules and predictions response is a loaded empty list", %{params: params} do
+      stub(Schedules.Repo.Mock, :by_route_ids, fn _, _ -> [] end)
+      :ok = PredictedSchedules.subscribe(params)
+      assert_receive {:predicted_schedules, ^params, :loading}
+
+      PredictionsManager.publish(params, [], [{"reset", []}])
+
+      assert_receive {:predicted_schedules, ^params, {:ok, []}}
+    end
+
+    test "repeated subscriptions do not duplicate updates", %{
+      params: params,
+      prediction: prediction
+    } do
+      :ok = PredictedSchedules.subscribe(params)
+      assert_receive {:predicted_schedules, ^params, :loading}
+      :ok = PredictedSchedules.subscribe(params)
+      assert_receive {:predicted_schedules, ^params, :loading}
+
+      PredictionsManager.publish(params, [prediction], [{"reset", [prediction]}])
+
+      assert_receive {:predicted_schedules, ^params, {:ok, _}}
+      refute_receive {:predicted_schedules, ^params, {:ok, _}}
+    end
+
+    test "new subscribers get the cached snapshot without rebroadcasting it", %{
+      params: params,
+      prediction: prediction
+    } do
+      :ok = PredictedSchedules.subscribe(params)
+      assert_receive {:predicted_schedules, ^params, :loading}
+      PredictionsManager.publish(params, [prediction], [{"reset", [prediction]}])
+      assert_receive {:predicted_schedules, ^params, {:ok, predicted_schedules}}
+
+      task =
+        Task.async(fn ->
+          :ok = PredictedSchedules.subscribe(params)
+          assert_receive {:predicted_schedules, ^params, {:ok, ^predicted_schedules}}
+          :ok = PredictedSchedules.unsubscribe(params)
+        end)
+
+      assert :ok = Task.await(task)
+      refute_receive {:predicted_schedules, ^params, _}
+    end
+
+    test "stops when unused and releases its upstream subscription", %{params: params} do
+      :ok = PredictedSchedules.subscribe(params)
+      assert_receive {:predicted_schedules, ^params, :loading}
+      pid = GenServer.whereis(Server.server_name(params))
+      ref = Process.monitor(pid)
+      upstream_topic = Dotcom.Predictions.Manager.topic_name(params)
+      assert %{"predictions" => %{metas: [_]}} = DotcomWeb.Presence.list(upstream_topic)
+
+      assert :ok = PredictedSchedules.unsubscribe(params)
+      send(pid, :check_subscribers)
+
+      assert_receive {:DOWN, ^ref, :process, ^pid, :normal}
+      assert %{} = DotcomWeb.Presence.list(upstream_topic)
+      refute_receive {:predicted_schedules, ^params, _}
+    end
+  end
+
+  describe "updates" do
+    test "applies add, update, remove and reset events", %{
+      params: params,
+      prediction: prediction,
+      schedule: schedule
+    } do
+      :ok = PredictedSchedules.subscribe(params)
+      assert_receive {:predicted_schedules, ^params, :loading}
+
+      PredictionsManager.publish(params, [prediction], [{"add", prediction}])
+      assert_receive {:predicted_schedules, ^params, {:ok, [%{prediction: ^prediction}]}}
+
+      updated = %{prediction | status: "Arriving"}
+      PredictionsManager.publish(params, [updated], [{"update", updated}])
+      assert_receive {:predicted_schedules, ^params, {:ok, [%{prediction: ^updated}]}}
+
+      PredictionsManager.publish(params, [], [{"remove", updated}])
+
+      assert_receive {:predicted_schedules, ^params,
+                      {:ok, [%PredictedSchedule{schedule: ^schedule, prediction: nil}]}}
+
+      PredictionsManager.publish(params, [prediction], [{"reset", [prediction]}])
+      assert_receive {:predicted_schedules, ^params, {:ok, [%{prediction: ^prediction}]}}
+      PredictionsManager.publish(params, [], [{"reset", []}])
+      assert_receive {:predicted_schedules, ^params, {:ok, [%{prediction: nil}]}}
+    end
+
+    test "reloads schedules on service-date rollover while preserving predictions", %{
+      params: params,
+      prediction: prediction,
+      schedule: schedule
+    } do
+      :ok = PredictedSchedules.subscribe(params)
+      assert_receive {:predicted_schedules, ^params, :loading}
+      PredictionsManager.publish(params, [prediction], [{"reset", [prediction]}])
+      assert_receive {:predicted_schedules, ^params, {:ok, _}}
+
+      next_service_date = ServiceDateTime.service_date() |> Date.add(1)
+      new_schedule = %{schedule | time: DateTime.add(schedule.time, 86_400)}
+
+      expect(Schedules.Repo.Mock, :by_route_ids, fn [route_id], opts ->
+        assert route_id == params.route_id
+        assert opts[:date] == next_service_date
+        [new_schedule]
+      end)
+
+      params
+      |> Server.server_name()
+      |> GenServer.whereis()
+      |> send({:service_date_rollover, next_service_date})
+
+      assert_receive {:predicted_schedules, ^params,
+                      {:ok,
+                       [%PredictedSchedule{schedule: ^new_schedule, prediction: ^prediction}]}}
+    end
+
+    test "a restarted worker republishes its cached upstream predictions", %{
+      params: params,
+      prediction: prediction
+    } do
+      :ok = PredictedSchedules.subscribe(params)
+      assert_receive {:predicted_schedules, ^params, :loading}
+      PredictionsManager.publish(params, [prediction], [{"reset", [prediction]}])
+      assert_receive {:predicted_schedules, ^params, {:ok, _}}
+
+      pid = GenServer.whereis(Server.server_name(params))
+      Process.exit(pid, :kill)
+
+      assert_receive {:predicted_schedules, ^params, {:ok, [%{prediction: ^prediction}]}}
+    end
+  end
+end
