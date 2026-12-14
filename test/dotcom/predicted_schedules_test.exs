@@ -10,19 +10,29 @@ defmodule Dotcom.PredictedSchedulesTest do
 
   setup [:verify_on_exit!, :set_mox_global]
 
-  setup do
+  setup context do
     stub_with(Dotcom.Utils.DateTime.Mock, Dotcom.Utils.DateTime)
 
     %{route: route, stops: [stop], schedules: [schedule], predictions: [prediction]} =
       PredictedScheduleHelper.predicted_schedule_trip_data(stop_count: 1, vehicle_stop_index: 0)
 
-    params = %{route_id: route.id, direction_id: 0, stop_id: stop.id}
+    params =
+      case context[:route_wide] do
+        true -> %{route_id: route.id, direction_id: 0}
+        _ -> %{route_id: route.id, direction_id: 0, stop_id: stop.id}
+      end
+
     service_date = ServiceDateTime.service_date()
 
     stub(Schedules.Repo.Mock, :by_route_ids, fn [route_id], opts ->
       assert route_id == route.id
       assert opts[:direction_id] == 0
-      assert opts[:stop_ids] == [stop.id]
+
+      case params do
+        %{stop_id: stop_id} -> assert opts[:stop_ids] == [stop_id]
+        _ -> refute Keyword.has_key?(opts, :stop_ids)
+      end
+
       assert opts[:date] == service_date
       [schedule]
     end)
@@ -40,6 +50,21 @@ defmodule Dotcom.PredictedSchedulesTest do
   end
 
   describe "subscriptions" do
+    @tag route_wide: true
+    test "route-wide subscriptions fetch schedules without a stop filter", %{
+      params: params,
+      prediction: prediction,
+      schedule: schedule
+    } do
+      :ok = PredictedSchedules.subscribe(params)
+      assert_receive {:predicted_schedules, ^params, :loading}
+
+      PredictionsManager.publish(params, [prediction], [{"reset", [prediction]}])
+
+      assert_receive {:predicted_schedules, ^params,
+                      {:ok, [%PredictedSchedule{schedule: ^schedule, prediction: ^prediction}]}}
+    end
+
     test "string and integer directions share a worker and canonical snapshots", %{
       params: params,
       prediction: prediction
