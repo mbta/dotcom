@@ -20,6 +20,16 @@ defmodule DotcomWeb.CustomerSupportControllerTest do
 
     stub_with(Dotcom.Utils.DateTime.Mock, Dotcom.Utils.DateTime)
 
+    stub(Req.Mock, :post, fn _, opts ->
+      body =
+        case opts[:form][:response] do
+          "valid_response" -> %{"success" => true}
+          _ -> %{"success" => false, "error-codes" => ["invalid-input-response"]}
+        end
+
+      {:ok, %Req.Response{status: 200, body: body}}
+    end)
+
     {:ok, conn: conn}
   end
 

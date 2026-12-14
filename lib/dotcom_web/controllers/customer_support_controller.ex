@@ -361,20 +361,18 @@ defmodule DotcomWeb.CustomerSupportController do
     MIME.from_path(filename) in @allowed_attachment_types
   end
 
-  # Errors we'd expect to see from reCAPTCHA assuming no bugs in the library.
+  # Errors we'd expect to see from reCAPTCHA assuming no bugs.
   # See: https://developers.google.com/recaptcha/docs/verify#error_code_reference
   @expected_recaptcha_errors [
     :challenge_failed,
     :invalid_input_response,
     :missing_input_response,
-    :timeout_or_duplicate,
-    # https://github.com/samueljseay/recaptcha/issues/58
-    :"invalid-input-response"
+    :timeout_or_duplicate
   ]
 
   @spec validate_recaptcha(map) :: :ok | String.t()
   defp validate_recaptcha(%{"recaptcha_response" => response}) do
-    case Recaptcha.verify(response) do
+    case Dotcom.Recaptcha.verify(response) do
       {:ok, _} ->
         :ok
 

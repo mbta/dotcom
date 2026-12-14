@@ -185,7 +185,7 @@ config :dotcom, DotcomWeb.ViewHelpers,
 config :dotcom, allow_indexing: System.get_env("ALLOW_INDEXING") == "true"
 config :dotcom, google_api_key: System.get_env("GOOGLE_API_KEY")
 
-config :recaptcha,
+config :dotcom, :recaptcha,
   public_key: System.get_env("RECAPTCHA_PUBLIC_KEY"),
   secret: System.get_env("RECAPTCHA_PRIVATE_KEY", "6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe")
 
