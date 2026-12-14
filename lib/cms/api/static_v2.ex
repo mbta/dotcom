@@ -2,8 +2,11 @@ defmodule CMS.Api.StaticV2 do
   @moduledoc """
   Static responses for the upcoming v2 (multilingual) CMS API. Never calls the CMS.
 
-  Requests are expected in the v2 URL format described in `CMS.Api.LocalizedPath`:
-  views carry a language argument and nodes carry a language prefix.
+  Requests are expected in the v2 URL format, where English has no language:
+
+    * Views (anything under `/cms/`) take the language as either the last path
+      segment, e.g. `/cms/news/es`, or a `lang` param, e.g. `/cms/news?lang=es`.
+    * Nodes are prefixed with the language, e.g. `/es/news/2018/news-entry`.
 
   For each request, the language is parsed out of the URL and the English
   response is fetched from `CMS.Api.Static`, including all of its filtering,
@@ -12,7 +15,7 @@ defmodule CMS.Api.StaticV2 do
   so the English fixtures stand in for translations in every locale.
   """
 
-  alias CMS.Api.{LocalizedPath, Static}
+  alias CMS.Api.Static
   alias Dotcom.Locales
 
   @behaviour CMS.Api.Behaviour
@@ -40,7 +43,7 @@ defmodule CMS.Api.StaticV2 do
 
   @impl true
   def view(path, params) do
-    {base_path, base_params, lang} = LocalizedPath.parse(path, params)
+    {base_path, base_params, lang} = parse_locale(path, params)
     response = Static.view(base_path, base_params)
 
     if lang == Locales.default_locale_code() do
@@ -52,6 +55,48 @@ defmodule CMS.Api.StaticV2 do
 
   @impl true
   defdelegate preview(node_id, revision_id), to: Static
+
+  defp parse_locale("/cms/" <> _ = path, params) do
+    {param_lang, params} = pop_lang_param(params)
+    {rest, last_segment} = split_last_segment(path)
+
+    cond do
+      locale?(last_segment) -> {rest, params, last_segment}
+      locale?(param_lang) -> {path, params, param_lang}
+      true -> {path, params, Locales.default_locale_code()}
+    end
+  end
+
+  defp parse_locale("/" <> rest = path, params) do
+    case String.split(rest, "/", parts: 2) do
+      [lang, node_path] ->
+        if locale?(lang),
+          do: {"/" <> node_path, params, lang},
+          else: {path, params, Locales.default_locale_code()}
+
+      _ ->
+        {path, params, Locales.default_locale_code()}
+    end
+  end
+
+  defp parse_locale(path, params), do: {path, params, Locales.default_locale_code()}
+
+  defp locale?(lang), do: is_binary(lang) and Locales.locale?(lang)
+
+  defp split_last_segment(path) do
+    {rest, [last]} = path |> String.split("/") |> Enum.split(-1)
+    {Enum.join(rest, "/"), last}
+  end
+
+  defp pop_lang_param(params) when is_list(params), do: Keyword.pop(params, :lang)
+
+  defp pop_lang_param(params) when is_map(params) do
+    {string_key_lang, params} = Map.pop(params, "lang")
+    {atom_key_lang, params} = Map.pop(params, :lang)
+    {string_key_lang || atom_key_lang, params}
+  end
+
+  defp pop_lang_param(params), do: {nil, params}
 
   defp add_locale({:ok, body}, suffix), do: {:ok, add_locale_to_body(body, suffix)}
   defp add_locale(response, _suffix), do: response
