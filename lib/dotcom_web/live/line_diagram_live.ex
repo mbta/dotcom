@@ -1580,17 +1580,4 @@ defmodule DotcomWeb.LineDiagramLive do
     |> Enum.with_index()
   end
 
-  def typical_stop?({stop_id, _occurrence}, line_diagram_segments) do
-    segment =
-      line_diagram_segments
-      |> Enum.find(fn segment ->
-        segment.stops |> Enum.find(fn segment_stop -> segment_stop.stop_id == stop_id end)
-      end)
-
-    if is_nil(segment) do
-      true
-    else
-      segment.typical?
-    end
-  end
 end
