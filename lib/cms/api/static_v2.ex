@@ -12,7 +12,8 @@ defmodule CMS.Api.StaticV2 do
   response is fetched from `CMS.Api.Static`, including all of its filtering,
   redirects, and errors. For non-English requests, every title in that
   response gets the language's name appended, e.g. "Ride the T - Spanish",
-  so the English fixtures stand in for translations in every locale.
+  so the English fixtures stand in for translations in every locale. Redirects
+  point to the page in the requested language, e.g. `/es/news/date/title`.
   """
 
   alias CMS.Api.Static
@@ -49,7 +50,7 @@ defmodule CMS.Api.StaticV2 do
     if lang == Locales.default_locale_code() do
       response
     else
-      add_locale(response, " - " <> Map.get(@language_names, lang, lang))
+      add_locale(response, lang)
     end
   end
 
@@ -98,8 +99,14 @@ defmodule CMS.Api.StaticV2 do
 
   defp pop_lang_param(params), do: {nil, params}
 
-  defp add_locale({:ok, body}, suffix), do: {:ok, add_locale_to_body(body, suffix)}
-  defp add_locale(response, _suffix), do: response
+  defp add_locale({:ok, body}, lang),
+    do: {:ok, add_locale_to_body(body, " - " <> Map.get(@language_names, lang, lang))}
+
+  # Redirects point to the page in the requested language.
+  defp add_locale({:error, {:redirect, code, [to: "/" <> _ = to]}}, lang),
+    do: {:error, {:redirect, code, [to: "/" <> lang <> to]}}
+
+  defp add_locale(response, _lang), do: response
 
   # This adds the locale suffix to titles within the body of the response
   defp add_locale_to_body(map, suffix) when is_map(map) do
