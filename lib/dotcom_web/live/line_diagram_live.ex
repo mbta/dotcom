@@ -1198,12 +1198,12 @@ defmodule DotcomWeb.LineDiagramLive do
               )}
             </span>
           </div>
-          <div class="overflow-clip h-[3rem] relative group-open:hidden flex">
-            <span><.squiggle
-              route={@route}
-              style={"margin-left: calc(#{segment_indent(@next_segment_data)}px - 1.5rem)"}
-            /></span>
-            <span class="relative t-0 ml-[4rem]">
+          <div class="overflow-visible h-[3rem] relative group-open:hidden flex items-center">
+            <span class="h-full"><.squiggle route={@route} /></span>
+            <span
+              class="relative t-0"
+              style={"margin-left: calc( #{segment_indent(%{stop_lane: :left})}px + 0.5rem )"}
+            >
               {gettext(
                 "Show %{count} %{stop_label}",
                 %{
@@ -1220,7 +1220,9 @@ defmodule DotcomWeb.LineDiagramLive do
           </div>
         </:heading>
         <:content>
-          <.typical_stop_group {assigns} />
+          <div class="ml-[-1px]">
+            <.typical_stop_group {assigns} />
+          </div>
         </:content>
       </DotcomWeb.Components.unstyled_accordion>
     </li>
@@ -1228,13 +1230,14 @@ defmodule DotcomWeb.LineDiagramLive do
   end
 
   defp squiggle(assigns) do
+
     ~H"""
     <.icon
       type="icon-svg"
       aria-hidden
       name="icon-squiggle"
       class={"ml-[-0.225rem] #{route_to_stroke_class(@route)} relative top-0 h-full "}
-      style={assigns.style}
+      style={"margin-left: calc( #{segment_indent(%{stop_lane: :left})}px - 1.5rem )"}
     />
     """
   end
