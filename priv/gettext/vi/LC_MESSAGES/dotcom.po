@@ -1515,7 +1515,6 @@ msgstr "Tóm tắt sự kiện cho "
 
 #: lib/dotcom_web/controllers/event_controller.ex
 #: lib/dotcom_web/live/search_page_live.ex
-#: lib/dotcom_web/templates/event/_month.html.heex
 #: lib/dotcom_web/templates/event/index.html.heex
 #, elixir-autogen, elixir-format
 msgid "Events"
@@ -4874,8 +4873,8 @@ msgstr "Xem Lịch trình PDF trên trang web của MBTA."
 
 #: lib/dotcom_web/templates/event/_month.html.heex
 #, elixir-autogen, elixir-format
-msgid "View Previous"
-msgstr "Xem mục trước"
+msgid "View Previous %{month} Events"
+msgstr ""
 
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format

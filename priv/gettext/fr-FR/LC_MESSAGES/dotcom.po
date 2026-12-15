@@ -1522,7 +1522,6 @@ msgstr "Résumé de l’événement pour "
 
 #: lib/dotcom_web/controllers/event_controller.ex
 #: lib/dotcom_web/live/search_page_live.ex
-#: lib/dotcom_web/templates/event/_month.html.heex
 #: lib/dotcom_web/templates/event/index.html.heex
 #, elixir-autogen, elixir-format
 msgid "Events"
@@ -4884,8 +4883,8 @@ msgstr "Consultez les horaires au format PDF sur le site de la MBTA."
 
 #: lib/dotcom_web/templates/event/_month.html.heex
 #, elixir-autogen, elixir-format
-msgid "View Previous"
-msgstr "Voir les informations précédentes"
+msgid "View Previous %{month} Events"
+msgstr ""
 
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
