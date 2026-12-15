@@ -401,7 +401,9 @@ defmodule DotcomWeb.LineDiagramLive do
 
     {icon, icon_class} = icon_combo(route)
 
-    marker_stack(vehicle, popup, icon, icon_class)
+    vehicle
+    |> marker_stack(popup, icon, icon_class)
+    |> Enum.map(&Map.put(&1, :animation_group, vehicle.id))
   end
 
   defp vehicle_headsign(vehicle) do
@@ -1344,6 +1346,7 @@ defmodule DotcomWeb.LineDiagramLive do
       map_id="new-map"
       icons={@vehicle_icons}
       z_index={2}
+      animation_duration_ms={1000}
     />
 
     <MaplibreX.Components.geojson_layer
@@ -1374,11 +1377,15 @@ defmodule DotcomWeb.LineDiagramLive do
   attr :icons, :list,
     required: true,
     doc:
-      "Maps with `:coordinates`, `:type`, `:name`, and optionally `:id`, `:class`, `:anchor`, `:rotation`, `:offset_rem`, `:popup`"
+      "Maps with `:coordinates`, `:type`, `:name`, and optionally `:id`, `:class`, `:anchor`, `:rotation`, `:offset_rem`, `:popup`, `:animation_group`"
 
   attr :z_index, :integer,
     default: nil,
     doc: "Stacking order against other icon groups on the map; higher draws on top"
+
+  attr :animation_duration_ms, :integer,
+    default: nil,
+    doc: "Duration for movement of icons sharing an animation group"
 
   defp icon_markers(assigns) do
     ~H"""
@@ -1387,6 +1394,7 @@ defmodule DotcomWeb.LineDiagramLive do
       phx-hook="IconMarkers"
       data-map-id={@map_id}
       data-z-index={@z_index}
+      data-animation-duration-ms={@animation_duration_ms}
       class="hidden"
     >
       <.icon
@@ -1396,6 +1404,7 @@ defmodule DotcomWeb.LineDiagramLive do
         class={Map.get(icon, :class)}
         data-coordinates={Jason.encode!(icon.coordinates)}
         data-marker-id={Map.get(icon, :id)}
+        data-animation-group={Map.get(icon, :animation_group)}
         data-anchor={Map.get(icon, :anchor, "center")}
         data-rotation={Map.get(icon, :rotation, 0)}
         data-offset-rem={icon |> Map.get(:offset_rem) |> encode_offset()}

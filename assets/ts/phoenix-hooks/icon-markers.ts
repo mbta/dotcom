@@ -6,21 +6,33 @@ interface MarkerEntry {
   marker: maplibregl.Marker;
   popup: maplibregl.Popup | null;
   popupHtml: string | null;
+  animationGroup: string | null;
+}
+
+type Coordinates = [number, number];
+
+interface AnimationGroup {
+  position: Coordinates;
+  target: Coordinates;
+  frame: number | null;
+  markers: Set<maplibregl.Marker>;
 }
 
 interface IconMarkersHook extends ViewHook {
   markers: Map<string, MarkerEntry>;
+  animationGroups: Map<string, AnimationGroup>;
   renderMarkers(): void;
 }
 
 // Returns the entry with its popup brought in line with `popupHtml`
 function syncPopup(
-  { marker, popup, popupHtml }: MarkerEntry,
+  entry: MarkerEntry,
   newPopupHtml: string | null
 ): MarkerEntry {
+  const { marker, popup, popupHtml } = entry;
   if (!newPopupHtml) {
     if (popup) marker.setPopup(null);
-    return { marker, popup: null, popupHtml: null };
+    return { ...entry, popup: null, popupHtml: null };
   }
 
   const activePopup =
@@ -32,7 +44,57 @@ function syncPopup(
   if (!popup) marker.setPopup(activePopup);
   if (popupHtml !== newPopupHtml) activePopup.setHTML(newPopupHtml);
 
-  return { marker, popup: activePopup, popupHtml: newPopupHtml };
+  return { ...entry, popup: activePopup, popupHtml: newPopupHtml };
+}
+
+function groupPosition(
+  hook: IconMarkersHook,
+  id: string,
+  target: Coordinates,
+  duration: number
+): Coordinates {
+  let group = hook.animationGroups.get(id);
+  if (!group) {
+    group = { position: target, target, frame: null, markers: new Set() };
+    hook.animationGroups.set(id, group);
+    return target;
+  }
+
+  const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    .matches;
+  if (duration <= 0 || reducedMotion) {
+    if (group.frame !== null) cancelAnimationFrame(group.frame);
+    group.frame = null;
+    group.position = target;
+    group.target = target;
+    return target;
+  }
+
+  if (group.target[0] === target[0] && group.target[1] === target[1])
+    return group.position;
+
+  if (group.frame !== null) cancelAnimationFrame(group.frame);
+  const currentGroup = group;
+  const start = currentGroup.position;
+  const startedAt = performance.now();
+  currentGroup.target = target;
+
+  const animate = (time: number): void => {
+    const progress = Math.min(Math.max((time - startedAt) / duration, 0), 1);
+    currentGroup.position =
+      progress === 1
+        ? target
+        : [
+            start[0] + (target[0] - start[0]) * progress,
+            start[1] + (target[1] - start[1]) * progress
+          ];
+    currentGroup.markers.forEach(marker =>
+      marker.setLngLat(currentGroup.position)
+    );
+    currentGroup.frame = progress < 1 ? requestAnimationFrame(animate) : null;
+  };
+  currentGroup.frame = requestAnimationFrame(animate);
+  return currentGroup.position;
 }
 
 function markerOffset(source: Element): [number, number] {
@@ -51,13 +113,16 @@ function markerOffset(source: Element): [number, number] {
  *
  * Set `data-map-id` to the id of the map. Set `data-z-index` to control how
  * this group's markers stack against other marker groups on the same map
- * (otherwise later-added markers draw on top). Each child with a
+ * (otherwise later-added markers draw on top). `data-animation-duration-ms`
+ * optionally enables movement between coordinates. Each child with a
  * `data-coordinates` attribute (JSON `[lng, lat]`) becomes a marker, using a
  * clone of that child as the marker element. Optional attributes on each child:
  *
  *   - `data-marker-id`: stable id for the marker. When the hook updates, markers
  *     with the same id are moved in place (keeping any open popup), new ids are
  *     added, and missing ids are removed. Defaults to the child's position.
+ *   - `data-animation-group`: stable id shared by layers at the same coordinate;
+ *     enables synchronized movement even when the layers' marker ids change
  *   - `data-anchor`: marker anchor, e.g. "center" (default) or "bottom"
  *   - `data-rotation`: marker rotation in degrees
  *   - `data-offset-rem`: JSON `[x, y]` offset in rem relative to the coordinate
@@ -66,6 +131,7 @@ function markerOffset(source: Element): [number, number] {
 const IconMarkers: Partial<IconMarkersHook> = {
   mounted(this: IconMarkersHook) {
     this.markers = new Map();
+    this.animationGroups = new Map();
     this.renderMarkers();
   },
 
@@ -74,6 +140,10 @@ const IconMarkers: Partial<IconMarkersHook> = {
   },
 
   destroyed(this: IconMarkersHook) {
+    this.animationGroups.forEach(group => {
+      if (group.frame !== null) cancelAnimationFrame(group.frame);
+    });
+    this.animationGroups.clear();
     this.markers.forEach(({ marker }) => marker.remove());
     this.markers.clear();
   },
@@ -83,6 +153,8 @@ const IconMarkers: Partial<IconMarkersHook> = {
     if (!map) return;
 
     const seen = new Set<string>();
+    const seenGroups = new Set<string>();
+    const duration = Number(this.el.dataset.animationDurationMs) || 0;
 
     this.el
       .querySelectorAll("[data-coordinates]")
@@ -95,18 +167,35 @@ const IconMarkers: Partial<IconMarkersHook> = {
         const id = source.getAttribute("data-marker-id") || `index-${index}`;
         seen.add(id);
 
-        const lngLat = coordinates as [number, number];
+        const lngLat = coordinates as Coordinates;
+        const animationGroup = source.getAttribute("data-animation-group");
+        if (animationGroup) seenGroups.add(animationGroup);
+        const position = animationGroup
+          ? groupPosition(this, animationGroup, lngLat, duration)
+          : lngLat;
         const rotation = Number(source.getAttribute("data-rotation")) || 0;
         const offset = markerOffset(source);
         const popupHtml = source.getAttribute("data-popup");
         const existing = this.markers.get(id);
 
         if (existing) {
+          if (existing.animationGroup !== animationGroup) {
+            this.animationGroups
+              .get(existing.animationGroup || "")
+              ?.markers.delete(existing.marker);
+          }
+          if (animationGroup)
+            this.animationGroups
+              .get(animationGroup)
+              ?.markers.add(existing.marker);
           existing.marker
-            .setLngLat(lngLat)
+            .setLngLat(position)
             .setRotation(rotation)
             .setOffset(offset);
-          this.markers.set(id, syncPopup(existing, popupHtml));
+          this.markers.set(
+            id,
+            syncPopup({ ...existing, animationGroup }, popupHtml)
+          );
           return;
         }
 
@@ -119,19 +208,33 @@ const IconMarkers: Partial<IconMarkersHook> = {
             "center") as maplibregl.PositionAnchor,
           rotation,
           element
-        }).setLngLat(lngLat);
+        }).setLngLat(position);
 
         marker.setOffset(offset).addTo(map);
+        if (animationGroup)
+          this.animationGroups.get(animationGroup)?.markers.add(marker);
         this.markers.set(
           id,
-          syncPopup({ marker, popup: null, popupHtml: null }, popupHtml)
+          syncPopup(
+            { marker, popup: null, popupHtml: null, animationGroup },
+            popupHtml
+          )
         );
       });
 
     this.markers.forEach((entry, id) => {
       if (!seen.has(id)) {
+        this.animationGroups
+          .get(entry.animationGroup || "")
+          ?.markers.delete(entry.marker);
         entry.marker.remove();
         this.markers.delete(id);
+      }
+    });
+    this.animationGroups.forEach((group, id) => {
+      if (!seenGroups.has(id)) {
+        if (group.frame !== null) cancelAnimationFrame(group.frame);
+        this.animationGroups.delete(id);
       }
     });
   }

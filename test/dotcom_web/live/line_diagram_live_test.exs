@@ -870,11 +870,23 @@ defmodule DotcomWeb.LineDiagramLiveTest do
                view |> new_map_html() |> Floki.find("#new-map-vehicles [data-coordinates]")
 
       assert Floki.attribute(marker_bottom, "data-marker-id") == [vehicle.id <> "_bearingA"]
+
+      assert Floki.attribute(
+               new_map_html(view),
+               "#new-map-vehicles",
+               "data-animation-duration-ms"
+             ) ==
+               ["1000"]
+
+      assert Floki.attribute(new_map_html(view), "#new-map-stops", "data-animation-duration-ms") ==
+               []
+
       # The icon starts at -45 in the drawing so we add 45 to the rotation
       assert Floki.attribute(marker_bottom, "data-rotation") == ["135"]
       assert Floki.attribute(marker_bottom, "data-coordinates") == ["[-71.06,42.35]"]
 
       for marker <- [marker_bottom, marker_puck, marker_symbol] do
+        assert Floki.attribute(marker, "data-animation-group") == [vehicle.id]
         assert [encoded] = Floki.attribute(marker, "data-offset-rem")
         assert [x, y] = Jason.decode!(encoded)
         assert_in_delta x, -0.875 * :math.sqrt(2), 0.000001
