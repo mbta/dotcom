@@ -46,6 +46,12 @@ defmodule DotcomWeb.Components.Stops do
     """
   end
 
+  defp amenity_icon(%{type: :snow_removal} = assigns) do
+    ~H"""
+    <.icon aria-hidden name="snowflake" class="size-6 fill-current shrink-0" />
+    """
+  end
+
   defp amenity_icon(%{type: type} = assigns) do
     assigns =
       assign_new(assigns, :icon_name, fn ->
@@ -160,6 +166,70 @@ defmodule DotcomWeb.Components.Stops do
       </:modal_heading>
       {render_slot(@modal_content)}
     </.dialog_modal>
+    """
+  end
+
+  def snow_removal_amenity(assigns) do
+    ~H"""
+    <.base_amenity
+      amenity={@snow_removal}
+      id={"snow-removal-amenity-#{@stop.id}"}
+      open={@open}
+    >
+      <:card_title>
+        <.amenity_icon type={:snow_removal} /> {~t"Snow Removal"}
+      </:card_title>
+      <:card_content>
+        {gettext("Learn how to contact the %{owner} to request snow removal at this stop.",
+          owner:
+            ~H(<span class="font-bold">{@snow_removal.owner}</span>)
+            |> Phoenix.HTML.Safe.to_iodata()
+            |> IO.iodata_to_binary()
+        )
+        |> raw()}
+      </:card_content>
+      <:modal_heading>
+        {gettext("Snow Removal at %{name}", name: @stop.name)}
+      </:modal_heading>
+      <:modal_content>
+        <.snow_removal_contact snow_removal={@snow_removal} />
+        <.link navigate="/winter-weather/bus-service-during-winter-storms">{~t"Learn more about bus service during winter storms."}</.link>
+      </:modal_content>
+    </.base_amenity>
+    """
+  end
+
+  defp snow_removal_contact(%{snow_removal: %{owner: "MBTA"}} = assigns) do
+    ~H"""
+    <p>{~t"The MBTA is responsible for snow removal at this stop."}</p>
+    <p>
+      {gettext("Contact %{customer_support} if this stop is obstructed by snow.",
+        customer_support:
+          ~H(<.link navigate="/customer-support">{~t"Customer Support"}</.link>)
+          |> Phoenix.HTML.Safe.to_iodata()
+          |> IO.iodata_to_binary()
+      )
+      |> raw()}
+    </p>
+    <p>
+      {~t"Within 24 hours of the end of snowfall, MBTA crews clear snow and ice from stops along the Silver Line and frequent bus routes."}
+    </p>
+    """
+  end
+
+  defp snow_removal_contact(assigns) do
+    ~H"""
+    <p>{~t"To request that this bus stop be cleared of snow, contact:"}</p>
+
+    <p>
+      <span class="font-bold">{@snow_removal.owner}</span><br />
+      <.link href={@snow_removal.website}>{@snow_removal.department_name}</.link><br />
+      <.link href={"tel:#{@snow_removal.phone_number}"}>{@snow_removal.phone_number}</.link>
+    </p>
+
+    <p>
+      {~t"Most bus stops are the property owner's responsibility. In some cities and towns, the municipality can enforce snow removal on sidewalks and at bus stops."}
+    </p>
     """
   end
 end

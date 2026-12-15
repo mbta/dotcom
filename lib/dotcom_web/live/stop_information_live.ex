@@ -50,6 +50,7 @@ defmodule DotcomWeb.StopInformationLive do
       |> assign(:escalator_amenity, amenities[:escalator])
       |> assign(:accessibility_amenity, amenities[:accessibility])
       |> assign(:fare_amenity, amenities[:fare])
+      |> assign(:snow_removal, Dotcom.SnowRemoval.get(stop.id))
       |> assign(:go_redirect, params |> Map.get("utm_source", "") == "go-redirect")
 
     if socket.assigns.new_stop_page do
