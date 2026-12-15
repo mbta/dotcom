@@ -667,7 +667,7 @@ defmodule DotcomWeb.LineDiagramLive do
             vehicle_info={@vehicle_info}
           />
         </div>
-        <div class="text-sm">
+        <div class="text-sm leading-none">
           <DotcomWeb.Components.Departures.stop_label
             stop_name={@vehicle_info.stop_name}
             platform_name={@vehicle_info.platform_name}
