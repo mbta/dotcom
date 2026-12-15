@@ -1011,7 +1011,7 @@ msgstr "Elogio"
 #: lib/dotcom_web/live/upcoming_departures_live.ex
 #, elixir-autogen, elixir-format
 msgid "Connection lost"
-msgstr "Se perdió la conexión"
+msgstr "Conexión perdida"
 
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
@@ -5178,7 +5178,7 @@ msgstr "Zona %{zone}"
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
 msgid "Zone 1A"
-msgstr ""
+msgstr "Zona 1A"
 
 #: lib/fares/format.ex
 #, elixir-autogen, elixir-format
