@@ -43,14 +43,13 @@ defmodule DotcomWeb.PageController do
     |> assign(:whats_happening_items, remainder)
     |> async_assign_default(:news, &news/0, [])
     |> async_assign_default(:photo, &photo/0)
-    |> async_assign_default(
+    |> assign(
       :alerts,
       fn ->
         date_time
         |> Alerts.Repo.all()
         |> Enum.filter(&Alerts.Match.any_time_match?(&1, date_time))
-      end,
-      []
+      end
     )
     |> async_assign_default(
       :event_teasers,
