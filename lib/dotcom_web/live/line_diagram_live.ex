@@ -1312,6 +1312,12 @@ defmodule DotcomWeb.LineDiagramLive do
       class="h-96 w-full"
     />
 
+    <MaplibreX.Components.fullscreen_control
+      id="new-map-fullscreen"
+      map_id="new-map"
+      position="top-right"
+    />
+
     <MaplibreX.Components.navigation_control
       id="new-map-navigation"
       map_id="new-map"
