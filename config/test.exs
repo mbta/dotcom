@@ -61,10 +61,6 @@ config :dotcom, :secure_pipeline,
     rewrite_on: [:x_forwarded_proto]
   ]
 
-# Credentials that always show widget and pass backend validation:
-config :recaptcha,
-  http_client: Recaptcha.Http.MockClient
-
 config :tesla, adapter: Tesla.Mock
 
 config :laboratory,

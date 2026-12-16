@@ -1521,7 +1521,6 @@ msgstr "Resumo do evento para "
 
 #: lib/dotcom_web/controllers/event_controller.ex
 #: lib/dotcom_web/live/search_page_live.ex
-#: lib/dotcom_web/templates/event/_month.html.heex
 #: lib/dotcom_web/templates/event/index.html.heex
 #, elixir-autogen, elixir-format
 msgid "Events"
@@ -4888,8 +4887,8 @@ msgstr "Consulte o horário em PDF no site da MBTA."
 
 #: lib/dotcom_web/templates/event/_month.html.heex
 #, elixir-autogen, elixir-format
-msgid "View Previous"
-msgstr "Ver anterior"
+msgid "View Previous %{month} Events"
+msgstr ""
 
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
@@ -5236,6 +5235,7 @@ msgid "bus"
 msgstr "ônibus"
 
 #: lib/dotcom_web/components/trip_planner/transit_leg.ex
+#: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
 msgid "bus stop"
 msgstr "ponto de ônibus"
@@ -5412,6 +5412,7 @@ msgid "south"
 msgstr "sul"
 
 #: lib/dotcom_web/components/trip_planner/transit_leg.ex
+#: lib/dotcom_web/live/line_diagram_live.ex
 #: lib/dotcom_web/views/stop_view.ex
 #: lib/routes/route.ex
 #, elixir-autogen, elixir-format

@@ -4,12 +4,15 @@
     <div class="m-view-previous-events hidden">
       <li class="list-group-item">
         <a
+          data-testid="view-previous-events"
           tabindex="0"
           role="button"
           class="m-previous-events-button"
           data-group={"#{ render_event_month_slug(@month_number, @year) }"}
         >
-          {~t(View Previous)} {render_event_month(@month_number, @year)} {~t(Events)}
+          {gettext("View Previous %{month} Events",
+            month: render_event_month(@month_number, @year)
+          )}
           <i class="fa fa-angle-down down" aria-hidden="true"></i>
         </a>
       </li>

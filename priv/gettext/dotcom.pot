@@ -1516,7 +1516,6 @@ msgstr ""
 
 #: lib/dotcom_web/controllers/event_controller.ex
 #: lib/dotcom_web/live/search_page_live.ex
-#: lib/dotcom_web/templates/event/_month.html.heex
 #: lib/dotcom_web/templates/event/index.html.heex
 #, elixir-autogen, elixir-format
 msgid "Events"
@@ -4865,7 +4864,7 @@ msgstr ""
 
 #: lib/dotcom_web/templates/event/_month.html.heex
 #, elixir-autogen, elixir-format
-msgid "View Previous"
+msgid "View Previous %{month} Events"
 msgstr ""
 
 #: lib/dotcom_web/live/line_diagram_live.ex
@@ -5210,6 +5209,7 @@ msgid "bus"
 msgstr ""
 
 #: lib/dotcom_web/components/trip_planner/transit_leg.ex
+#: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
 msgid "bus stop"
 msgstr ""
@@ -5386,6 +5386,7 @@ msgid "south"
 msgstr ""
 
 #: lib/dotcom_web/components/trip_planner/transit_leg.ex
+#: lib/dotcom_web/live/line_diagram_live.ex
 #: lib/dotcom_web/views/stop_view.ex
 #: lib/routes/route.ex
 #, elixir-autogen, elixir-format

@@ -53,7 +53,7 @@ defmodule DotcomWeb.LineDiagramLiveTest do
     stub(RoutePatterns.Repo.Mock, :by_route_id, fn _, _ -> [pattern_a, pattern_b] end)
 
     stub(Stops.Repo.Mock, :get, fn id ->
-      Factories.Stops.Stop.build(:stop, %{id: id, name: "Stop #{id}"})
+      Factories.Stops.Stop.build(:stop, %{id: id, name: stop_name_for_id(id)})
     end)
 
     stub(Stops.Repo.Mock, :by_route, fn _, _ ->
@@ -95,6 +95,8 @@ defmodule DotcomWeb.LineDiagramLiveTest do
     |> Floki.find(".stop_list_main_result .m-schedule-diagram__stop-link")
     |> Enum.map(&(Floki.text(&1) |> String.trim()))
   end
+
+  def stop_name_for_id(stop_id), do: "Stop #{stop_id}"
 
   describe "Green Line branch URLs" do
     setup %{route: route, pattern_a: pattern_a, pattern_b: pattern_b} do
@@ -748,11 +750,22 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       assert length(stops) == length(Enum.uniq(a.stop_ids))
       assert has_element?(view, ~s|#new-map-stops[phx-hook="IconMarkers"][data-map-id="new-map"]|)
 
-      for stop <- stops do
-        assert [_] = Floki.attribute(stop, "data-marker-id")
-        assert [popup] = Floki.attribute(stop, "data-popup")
-        assert popup =~ "popup-title"
-      end
+      stop_names_in_popups =
+        stops
+        |> Enum.map(fn stop ->
+          assert [_] = Floki.attribute(stop, "data-marker-id")
+          assert [popup] = Floki.attribute(stop, "data-popup")
+
+          popup
+          |> Floki.parse_document!()
+          |> Floki.find("[data-test=\"stop-name\"]")
+          |> Floki.text()
+        end)
+
+      assert MapSet.new(stop_names_in_popups) ==
+               a.stop_ids
+               |> Enum.map(&stop_name_for_id/1)
+               |> MapSet.new()
 
       assert has_element?(view, ~s|#new-map-fit[phx-hook="FitBounds"]|)
 
@@ -893,6 +906,44 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       # The icon starts at -45 in the drawing so we add 45 to the rotation
       assert Floki.attribute(marker, "data-rotation") == ["225"]
       assert Floki.attribute(marker, "data-coordinates") == ["[-71.1,42.4]"]
+    end
+
+    test "switches vehicle subscriptions when the direction changes", %{
+      conn: conn,
+      route: route,
+      vehicle_repo: vehicle_repo
+    } do
+      route = %{route | id: "direction-test-#{System.unique_integer([:positive])}"}
+      stub(Routes.Repo.Mock, :get, fn _ -> route end)
+
+      vehicle =
+        Factories.Vehicles.Vehicle.build(:vehicle, %{
+          route_id: route.id,
+          direction_id: 1,
+          latitude: 42.35,
+          longitude: -71.06,
+          bearing: 90
+        })
+
+      {:ok, view, _html} =
+        live(conn, "/schedules/#{route.id}/line_new?schedule_direction[direction_id]=0")
+
+      view |> element("#direction-filter") |> render_click()
+      test_pid = self()
+
+      stub(Vehicles.Repo.Mock, :route, fn route_id, opts ->
+        send(test_pid, {:vehicle_snapshot, route_id, opts[:direction_id]})
+        Vehicles.Repo.route(route_id, Keyword.put(opts, :name, vehicle_repo))
+      end)
+
+      assert :ok = Vehicles.Repo.sync_send(vehicle_repo, {:add, [vehicle]})
+      assert has_element?(view, ~s|#new-map-vehicles [data-marker-id="#{vehicle.id}_bearingA"]|)
+      assert_receive {:vehicle_snapshot, _, 1}
+
+      old_direction_vehicle = %{vehicle | id: "old-direction", direction_id: 0}
+      assert :ok = Vehicles.Repo.sync_send(vehicle_repo, {:add, [old_direction_vehicle]})
+      _ = render(view)
+      refute_receive {:vehicle_snapshot, _, _}, 100
     end
 
     test "shows a different icon when a vehicle has no bearing", %{

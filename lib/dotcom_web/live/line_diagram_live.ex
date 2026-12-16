@@ -369,10 +369,23 @@ defmodule DotcomWeb.LineDiagramLive do
   end
 
   defp apply_direction_change(socket) do
+    %{route_id: route_id, direction_id: direction_id} = socket.assigns
+
+    if connected?(socket) do
+      :ok = Vehicles.Notifications.subscribe({:route, route_id, direction_id})
+    end
+
+    socket =
+      socket
+      |> assign_route_patterns()
+      |> fetch_vehicle_icons()
+      |> assign_route_stops()
+
+    if connected?(socket) do
+      :ok = Vehicles.Notifications.unsubscribe({:route, route_id, 1 - direction_id})
+    end
+
     socket
-    |> fetch_vehicle_icons()
-    |> assign_route_patterns()
-    |> assign_route_stops()
   end
 
   defp apply_variant_change(socket) do
@@ -1072,15 +1085,35 @@ defmodule DotcomWeb.LineDiagramLive do
   end
 
   defp stop_popup(assigns) do
-    ~H"""
-    <div class="popup-title">{@stop.name}</div>
+    stop_id = assigns.stop.parent_id || assigns.stop.id
 
-    <div class="popup-link">
-      <a href={
-        ~p"/departures/?route_id=#{@route.id}&direction_id=#{@direction_id}&stop_id=#{@stop.id}"
-      }>
-        {~t(View Schedule)}
-      </a>
+    assigns =
+      assigns
+      |> assign(:connections, stop_connections(stop_id, assigns.route.id))
+      |> assign(:bus_route?, assigns.route.type == 3)
+
+    ~H"""
+    <div class="bg-white text-black">
+      <div class="p-2 pr-8 border-b-xs border-b-gray-lighter flex gap-2 items-start">
+        <.stop_icon route={@route} />
+        <strong class="notranslate text-sm leading-5" data-test="stop-name">{@stop.name}</strong>
+        <div class="h-5 flex items-center shrink-0">
+          <.a11y_and_parking stop={@stop} bus_route?={@bus_route?} rounded?={true} tooltip?={false} />
+        </div>
+      </div>
+
+      <div :if={@connections != []} class="p-2 flex flex-wrap gap-1 items-center">
+        <span class="text-xs text-charcoal-30">{~t"Connections"}</span>
+        <RouteComponents.route_icon :for={route <- @connections} size="small" route={route} />
+      </div>
+
+      <div class="p-2 text-sm">
+        <a href={
+          ~p"/departures/?route_id=#{@route.id}&direction_id=#{@direction_id}&stop_id=#{@stop.id}"
+        }>
+          {~t(View Schedule)}
+        </a>
+      </div>
     </div>
     """
   end
@@ -1238,6 +1271,28 @@ defmodule DotcomWeb.LineDiagramLive do
       name="icon-squiggle"
       class={"ml-[-0.225rem] #{route_to_stroke_class(@route)} relative top-0 h-full "}
       style={"margin-left: calc( #{segment_indent(%{stop_lane: :left})}px - 1.5rem )"}
+    />
+    """
+  end
+
+  defp stop_icon(%{route: %{type: 3}} = assigns) do
+    ~H"""
+    <.icon
+      type="icon-svg"
+      aria-label={~t"bus stop"}
+      class="shrink-0 h-5 w-5"
+      name="icon-stop-default"
+    />
+    """
+  end
+
+  defp stop_icon(assigns) do
+    ~H"""
+    <.icon
+      type="icon-svg"
+      aria-label={~t"station"}
+      class="shrink-0 h-5 w-5"
+      name="icon-circle-t-default"
     />
     """
   end

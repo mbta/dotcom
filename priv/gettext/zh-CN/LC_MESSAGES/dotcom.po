@@ -1509,7 +1509,6 @@ msgstr "活动摘要 "
 
 #: lib/dotcom_web/controllers/event_controller.ex
 #: lib/dotcom_web/live/search_page_live.ex
-#: lib/dotcom_web/templates/event/_month.html.heex
 #: lib/dotcom_web/templates/event/index.html.heex
 #, elixir-autogen, elixir-format
 msgid "Events"
@@ -4858,8 +4857,8 @@ msgstr "在MBTA网站上查看PDF时刻表。"
 
 #: lib/dotcom_web/templates/event/_month.html.heex
 #, elixir-autogen, elixir-format
-msgid "View Previous"
-msgstr "查看上一页"
+msgid "View Previous %{month} Events"
+msgstr ""
 
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
@@ -5203,6 +5202,7 @@ msgid "bus"
 msgstr "巴士"
 
 #: lib/dotcom_web/components/trip_planner/transit_leg.ex
+#: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
 msgid "bus stop"
 msgstr "巴士站"
@@ -5379,6 +5379,7 @@ msgid "south"
 msgstr "南"
 
 #: lib/dotcom_web/components/trip_planner/transit_leg.ex
+#: lib/dotcom_web/live/line_diagram_live.ex
 #: lib/dotcom_web/views/stop_view.ex
 #: lib/routes/route.ex
 #, elixir-autogen, elixir-format

@@ -74,6 +74,14 @@ test.describe(`${baseURL} passes smoke test`, () => {
   test("events page, selected event, add to calendar", async ({ page }) => {
     test.slow();
     await ok(page, "/events");
+
+    const viewPrevious = page.getByTestId("view-previous-events");
+
+    // just in case there are no future events
+    if (await viewPrevious.isVisible()) {
+      await viewPrevious.click();
+    }
+
     await page.locator(".m-event__title a:visible").last().click();
     const main = page.locator("main");
     expect(main).toContainText("Meeting Info");
