@@ -646,6 +646,9 @@ defmodule DotcomWeb.LineDiagramLive do
         <div class="schedule__header-tabs">{header_tabs(assigns)}</div>
       </div>
     </div>
+    <div style="margin: 0; padding: .5rem; text-align: center; background-color: #00ffce; background-image: linear-gradient(45deg, #00ffce 25%, #FFFAE9 25%, #FFFAE9 50%, #00ffce 50%, #00ffce 75%, #fff 75%, #FFFAE9 100%); background-size: 56.57px 56.57px; font-weight: bold;">
+      <span class="bg-white p-xs">&#x1F6A7; Under Construction &#x1F6A7;</span>
+    </div>
     <div class="container grid grid-cols-12 gap-4 mt-lg">
       <div class="col-span-12 md:col-span-7">
         <div class="m-schedule-direction mb-4">
