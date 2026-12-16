@@ -1634,6 +1634,13 @@ defmodule DotcomWeb.LineDiagramLive do
         line_diagram_segments: line_diagram_segments
       }) do
     line_diagram_segments
+    |> Enum.chunk_by(& &1.typical?)
+    |> Enum.map(fn [first | _] = group ->
+      %{
+        typical?: first.typical?,
+        stops: Enum.flat_map(group, & &1.stops)
+      }
+    end)
     |> Enum.with_index()
   end
 end
