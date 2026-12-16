@@ -4870,7 +4870,7 @@ msgstr "Gade orè a an PDF sou sit entènèt MBTA a."
 #: lib/dotcom_web/templates/event/_month.html.heex
 #, elixir-autogen, elixir-format
 msgid "View Previous %{month} Events"
-msgstr ""
+msgstr "Gade %{month} evènman anvan yo"
 
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
@@ -5161,7 +5161,7 @@ msgstr "Zòn %{zone}"
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
 msgid "Zone 1A"
-msgstr ""
+msgstr "Zòn 1A"
 
 #: lib/fares/format.ex
 #, elixir-autogen, elixir-format
