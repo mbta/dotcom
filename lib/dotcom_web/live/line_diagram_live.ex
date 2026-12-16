@@ -657,6 +657,11 @@ defmodule DotcomWeb.LineDiagramLive do
     </div>
     <div class="container grid grid-cols-12 gap-4 mt-lg">
       <div class="col-span-12 md:col-span-7">
+        {DotcomWeb.AlertView.render(
+          "group.html",
+          alerts: @priority_alerts,
+          date_time: @date
+        )}
         <div class="m-schedule-direction mb-4">
           <div class="m-schedule-direction__direction">
             {Routes.Route.direction_name(@route, @direction_id)}
