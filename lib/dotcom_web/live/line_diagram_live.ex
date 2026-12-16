@@ -249,6 +249,7 @@ defmodule DotcomWeb.LineDiagramLive do
 
     {:ok,
      socket
+     |> assign(:priority_alerts, priority_alerts(socket.assigns.alerts))
      |> assign(:map_config, @map_config)
      |> assign(:route_id, route_id)
      |> assign(:route, route)
@@ -333,6 +334,11 @@ defmodule DotcomWeb.LineDiagramLive do
 
   def valid_variant?(variant, %{assigns: %{route_patterns: route_patterns}}) do
     Enum.any?(route_patterns, &(&1.id == variant))
+  end
+
+  defp priority_alerts(alerts) do
+    alerts
+    |> Enum.filter(&Dotcom.Alerts.priority_alert?/1)
   end
 
   # if route===Green but selected variant, then we need fewer vehicles
@@ -841,7 +847,9 @@ defmodule DotcomWeb.LineDiagramLive do
     socket = assign(socket, :alerts, alerts)
 
     if changed?(socket, :alerts) do
-      assign_line_diagram(socket)
+      socket
+      |> assign(:priority_alerts, priority_alerts(alerts))
+      |> assign_line_diagram()
     else
       socket
     end
