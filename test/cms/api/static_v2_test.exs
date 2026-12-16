@@ -15,12 +15,9 @@ defmodule CMS.Api.StaticV2Test do
                Static.view("/news/2018/news-entry", %{})
     end
 
-    test "reads the view language from the last path segment or a lang param" do
+    test "reads the view language from the lang param" do
       english = Static.view("/cms/news", migration_id: "multiple-records") |> titles()
       spanish = Enum.map(english, &(&1 <> " - Spanish"))
-
-      assert StaticV2.view("/cms/news/es", migration_id: "multiple-records") |> titles() ==
-               spanish
 
       assert StaticV2.view("/cms/news", migration_id: "multiple-records", lang: "es")
              |> titles() == spanish
@@ -31,13 +28,13 @@ defmodule CMS.Api.StaticV2Test do
                |> Enum.map(&(&1 <> " - French"))
     end
 
-    test "reads the node language from the path prefix" do
+    test "reads the language from any path segment" do
       {:ok, %{"title" => [%{"value" => english}]}} = Static.view("/news/2018/news-entry", %{})
 
-      assert {:ok, %{"title" => [%{"value" => spanish}]}} =
-               StaticV2.view("/es/news/2018/news-entry", %{})
-
-      assert spanish == english <> " - Spanish"
+      for path <- ["/es/news/2018/news-entry", "/news/es/2018/news-entry"] do
+        assert {:ok, %{"title" => [%{"value" => spanish}]}} = StaticV2.view(path, %{})
+        assert spanish == english <> " - Spanish"
+      end
     end
 
     test "treats unsupported languages as part of the path" do
@@ -53,7 +50,7 @@ defmodule CMS.Api.StaticV2Test do
 
     test "leaves empty titles alone" do
       {:ok, english} = Static.view("/cms/whats-happening", %{})
-      {:ok, spanish} = StaticV2.view("/cms/whats-happening/es", %{})
+      {:ok, spanish} = StaticV2.view("/cms/whats-happening", %{"lang" => "es"})
       empty_title = [Access.at(0), "field_wh_link", Access.at(0), "title"]
 
       assert get_in(english, empty_title) == ""
