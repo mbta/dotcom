@@ -6,6 +6,7 @@ defmodule DotcomWeb.LineDiagramHelpers do
   use Phoenix.Component
 
   alias GTFSRouteBranching.Segment.BranchStop
+  import CSSHelpers, only: [route_to_stroke_class: 1]
 
   @disruption_marker_size 30
 
@@ -308,6 +309,20 @@ defmodule DotcomWeb.LineDiagramHelpers do
     %{last_segment | connections: connections, stop_lane: stop_lane}
   end
 
+  defp connected_lane?(nil, next_segment, lane) do
+    next_segment.connections
+    |> Enum.any?(fn connection ->
+      connection.from_lane == lane and connection.from_vpos == :top
+    end)
+  end
+
+  defp connected_lane?(last_segment, nil, lane) do
+    last_segment.connections
+    |> Enum.any?(fn connection ->
+      connection.to_lane == lane and connection.to_vpos == :bottom
+    end)
+  end
+
   defp connected_lane?(last_segment, next_segment, lane) do
     !is_nil(
       last_segment.connections
@@ -321,6 +336,85 @@ defmodule DotcomWeb.LineDiagramHelpers do
           connection.from_lane == lane and connection.from_vpos == :top
         end)
       )
+  end
+
+  def extra_lane?(squiggle_lane, last_segment_data, next_segment_data, lane) do
+    cond do
+      squiggle_lane == lane ->
+        false
+
+      connected_lane?(last_segment_data, next_segment_data, lane) and
+        !is_nil(last_segment_data) and !is_nil(next_segment_data) ->
+        true
+
+      # heh
+      true ->
+        false
+    end
+  end
+
+  def squiggle(assigns) do
+    squiggle_lane =
+      cond do
+        connected_lane?(assigns.last_segment_data, assigns.next_segment_data, :left) -> :left
+        connected_lane?(assigns.last_segment_data, assigns.next_segment_data, :center) -> :center
+        connected_lane?(assigns.last_segment_data, assigns.next_segment_data, :right) -> :right
+        true -> :left
+      end
+
+    assigns = assigns |> assign(:squiggle_lane, squiggle_lane)
+
+    ~H"""
+    <div style="flex">
+      <MbtaMetro.Components.Icon.icon
+        type="icon-svg"
+        aria-hidden
+        name="icon-squiggle"
+        class={"ml-[-0.225rem] #{route_to_stroke_class(@route)} relative top-0 h-[48px] "}
+        style={"margin-left: calc( #{lane_to_x( dbg(@squiggle_lane) )}px - 1.5rem )"}
+      />
+      <svg
+        role="img"
+        class="line-diagram-svg pointer-events-none ml-[-2.125rem]"
+        aria-hidden
+        height="100%"
+        style="overflow-clip-margin: 1px"
+      >
+        <line
+          :if={extra_lane?(@squiggle_lane, @last_segment_data, @next_segment_data, :left)}
+          data-test="extra-connection-left"
+          x1={lane_to_x(:left)}
+          y1={vpos_to_y(:top)}
+          x2={lane_to_x(:left)}
+          y2={vpos_to_y(:bottom)}
+          stroke-width="10"
+          class="line-diagram-svg__line"
+        />
+
+        <line
+          :if={extra_lane?(@squiggle_lane, @last_segment_data, @next_segment_data, :center)}
+          data-test="extra-connection-left"
+          x1={lane_to_x(:center)}
+          y1={vpos_to_y(:top)}
+          x2={lane_to_x(:center)}
+          y2={vpos_to_y(:bottom)}
+          stroke-width="10"
+          class="line-diagram-svg__line"
+        />
+
+        <line
+          :if={extra_lane?(@squiggle_lane, @last_segment_data, @next_segment_data, :right)}
+          data-test="extra-connection-left"
+          x1={lane_to_x(:right)}
+          y1={vpos_to_y(:top)}
+          x2={lane_to_x(:right)}
+          y2={vpos_to_y(:bottom)}
+          stroke-width="10"
+          class="line-diagram-svg__line"
+        />
+      </svg>
+    </div>
+    """
   end
 
   defp disruption_pattern?(%{service_status: :shuttle}), do: true

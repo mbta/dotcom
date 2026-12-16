@@ -127,7 +127,6 @@ defmodule DotcomWeb.LineDiagramLive do
   import DotcomWeb.ModeView, only: [mode_fare_card: 1]
 
   import Routes.Route, only: [is_silver_line?: 1]
-  import CSSHelpers, only: [route_to_stroke_class: 1]
 
   import DotcomWeb.ScheduleView,
     only: [
@@ -146,7 +145,8 @@ defmodule DotcomWeb.LineDiagramLive do
       get_segments: 6,
       stop_card_segment: 1,
       segment_indent: 1,
-      interpolated_segment: 3
+      interpolated_segment: 3,
+      squiggle: 1
     ]
 
   import Fares, only: [inner_harbor_dock?: 1]
@@ -1194,13 +1194,21 @@ defmodule DotcomWeb.LineDiagramLive do
       if next_stop_key do
         assigns.stop_id_to_segment |> Map.fetch!(next_stop_key)
       else
-        segment_data
+        nil
+      end
+
+    last_segment_data =
+      if last_stop_key do
+        assigns.stop_id_to_segment |> Map.fetch!(last_stop_key)
+      else
+        nil
       end
 
     assigns =
       assigns
       |> assign(:segment_data, segment_data)
       |> assign(:next_segment_data, next_segment_data)
+      |> assign(:last_segment_data, last_segment_data)
 
     ~H"""
     <li class="w-full m-schedule-diagram__stop border-xs border-gray-lightest stop_list_main_result relative pl-0 pb-0 pr-0 pt-0">
@@ -1232,10 +1240,14 @@ defmodule DotcomWeb.LineDiagramLive do
             </span>
           </div>
           <div class="overflow-visible h-[3rem] relative group-open:hidden flex items-center">
-            <span class="h-full"><.squiggle route={@route} /></span>
+            <span class="h-full"><.squiggle
+              route={@route}
+              next_segment_data={@next_segment_data}
+              last_segment_data={@last_segment_data}
+            /></span>
             <span
               class="relative t-0"
-              style={"margin-left: calc( #{segment_indent(%{stop_lane: :left})}px + 0.5rem )"}
+              style={"margin-left: calc( #{segment_indent(%{stop_lane: :right})}px + 0.5rem )"}
             >
               {gettext(
                 "Show %{count} %{stop_label}",
@@ -1259,18 +1271,6 @@ defmodule DotcomWeb.LineDiagramLive do
         </:content>
       </DotcomWeb.Components.unstyled_accordion>
     </li>
-    """
-  end
-
-  defp squiggle(assigns) do
-    ~H"""
-    <.icon
-      type="icon-svg"
-      aria-hidden
-      name="icon-squiggle"
-      class={"ml-[-0.225rem] #{route_to_stroke_class(@route)} relative top-0 h-full "}
-      style={"margin-left: calc( #{segment_indent(%{stop_lane: :left})}px - 1.5rem )"}
-    />
     """
   end
 
