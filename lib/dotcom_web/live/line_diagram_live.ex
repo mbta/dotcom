@@ -646,8 +646,8 @@ defmodule DotcomWeb.LineDiagramLive do
         <div class="schedule__header-tabs">{header_tabs(assigns)}</div>
       </div>
     </div>
-    <div class="container">
-      <div class="col-md-7">
+    <div class="container grid grid-cols-12 gap-4 mt-lg">
+      <div class="col-span-12 md:col-span-7">
         <div class="m-schedule-direction mb-4">
           <div class="m-schedule-direction__direction">
             {Routes.Route.direction_name(@route, @direction_id)}
@@ -779,7 +779,7 @@ defmodule DotcomWeb.LineDiagramLive do
           </DotcomWeb.Components.unstyled_accordion>
         </div>
       </div>
-      <div class="col-md-5 gap-[32px] flex flex-col">
+      <div class="col-span-12 md:col-span-5 lg:col-span-4 lg:col-start-9 gap-xl flex flex-col">
         <.route_pdf_sidebar_content route_pdfs={@route_pdfs} date={@date} route={@route} />
         <div style="container-type: inline-size;" class="w-full">
           <.fare_card fare_card={@fare_card} route={@route} />
