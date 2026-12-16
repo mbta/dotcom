@@ -502,7 +502,6 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       assert stop_id_to_segment[{stop_a, 2}] == %{second_a | closure_status: :open}
     end
 
-    @tag skip: "should we expect there to be no segments?  we now segments to render our stops"
     test "renders repeated stops when there are no segments", %{
       conn: conn,
       route: route,

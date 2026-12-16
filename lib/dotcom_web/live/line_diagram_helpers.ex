@@ -247,6 +247,10 @@ defmodule DotcomWeb.LineDiagramHelpers do
   defp vpos_to_y(:center), do: "1em"
   defp vpos_to_y(:bottom), do: "100%"
 
+  def segment_indent(%Stops.Stop{}) do
+    lane_to_x(:left)
+  end
+
   def segment_indent(segment_data) do
     lane_to_x(segment_data.stop_lane)
   end
@@ -375,7 +379,7 @@ defmodule DotcomWeb.LineDiagramHelpers do
         aria-hidden
         name="icon-squiggle"
         class={"ml-[-0.225rem] #{route_to_stroke_class(@route)} relative top-[-1px] h-[48px] "}
-        style={"margin-left: calc( #{lane_to_x( dbg(@squiggle_lane) )}px - 1.5rem )"}
+        style={"margin-left: calc( #{lane_to_x( @squiggle_lane )}px - 1.5rem )"}
       />
       <svg
         role="img"

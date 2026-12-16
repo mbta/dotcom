@@ -1120,10 +1120,18 @@ defmodule DotcomWeb.LineDiagramLive do
     """
   end
 
+  defp branch_stop_to_stop_key(%Stops.Stop{id: id}, _) do
+    {id, 0}
+  end
+
   defp branch_stop_to_stop_key(branch_stop, stop_id_to_segment) do
     stop_id_to_segment
     |> Enum.find(fn {_stop_key, segment} -> segment == branch_stop end)
     |> elem(0)
+  end
+
+  defp branch_stop_to_stop(%Stops.Stop{} = stop, _) do
+    stop
   end
 
   defp branch_stop_to_stop(branch_stop, stops_by_id) do
@@ -1139,7 +1147,7 @@ defmodule DotcomWeb.LineDiagramLive do
       <% stop_key = branch_stop_to_stop_key(branch_stop, @stop_id_to_segment)
       {_stop_id, occurrence} = stop_key %>
       <.stop_card_segment
-        :if={branch_stop}
+        :if={branch_stop && is_nil(branch_stop |> Map.get(:id, nil))}
         segment_data={branch_stop}
         occurrence={occurrence}
       />
@@ -1221,7 +1229,7 @@ defmodule DotcomWeb.LineDiagramLive do
         <:heading>
           <div class="overflow-clip h-[3rem] hidden relative group-open:inline flex">
             <.stop_card_segment
-              :if={assigns.index > 0}
+              :if={assigns.index > 0 and is_nil(@segment_data |> Map.get(:id, nil))}
               segment_data={@segment_data}
               show_marker?={false}
             />
@@ -1629,6 +1637,14 @@ defmodule DotcomWeb.LineDiagramLive do
       <div>{guide.title}</div>
     </a>
     """
+  end
+
+  def stop_groups(%{
+        line_diagram_segments: [],
+        stops_with_keys: stops_with_keys
+      }) do
+    [%{typical?: true, stops: stops_with_keys |> Enum.map(fn {stop, _key} -> stop end)}]
+    |> Enum.with_index()
   end
 
   def stop_groups(%{
