@@ -158,10 +158,7 @@ defmodule DotcomWeb.Components.FareCard do
         </p>
       </div>
     </div>
-    <div class="text-sm">
-      <div>*{~t"Price based on distance traveled"}</div>
-      <.fare_note route={@route} />
-    </div>
+    <.fare_note route={@route} />
     """
   end
 
@@ -230,7 +227,7 @@ defmodule DotcomWeb.Components.FareCard do
 
   defp fare_note(assigns) do
     ~H"""
-    <div class="text-sm">
+    <div class="text-sm pt-sm">
       <div :if={rapid_silver_line?(@route)}>
         *{gettext("%{sl1}, %{sl2}, %{sl3}, and %{slw} are priced as subway fares", %{
           sl1: "SL1",
@@ -238,6 +235,9 @@ defmodule DotcomWeb.Components.FareCard do
           sl3: "SL3",
           slw: "SLW"
         })}
+      </div>
+      <div :if={@route.type == 2}>
+        *{~t"Price based on distance traveled"}
       </div>
       <div>
         <.fare_link route={@route} />
@@ -249,25 +249,25 @@ defmodule DotcomWeb.Components.FareCard do
   defp fare_link(%{route: %{type: type} = route} = assigns)
        when type in [0, 1] or is_rapid_silver_line?(route) do
     ~H"""
-    <a href="/fares/subway-fares">{~t"More subway fare options"}</a>
+    <a class="c-call-to-action" href="/fares/subway-fares">{~t"More subway fare options"}</a>
     """
   end
 
   defp fare_link(%{route: %{type: 2}} = assigns) do
     ~H"""
-    <a href="/fares/commuter-rail-fares">{~t"More Commuter Rail fare options"}</a>
+    <a class="c-call-to-action" href="/fares/commuter-rail-fares">{~t"More Commuter Rail fare options"}</a>
     """
   end
 
   defp fare_link(%{route: %{type: 3}} = assigns) do
     ~H"""
-    <a href="/fares/bus-fares">{~t"More bus fare options"}</a>
+    <a class="c-call-to-action" href="/fares/bus-fares">{~t"More bus fare options"}</a>
     """
   end
 
   defp fare_link(%{route: %{type: 4}} = assigns) do
     ~H"""
-    <a href="/fares/ferry-fares">{~t"More ferry fare options"}</a>
+    <a class="c-call-to-action" href="/fares/ferry-fares">{~t"More ferry fare options"}</a>
     """
   end
 end

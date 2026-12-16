@@ -781,7 +781,7 @@ defmodule DotcomWeb.LineDiagramLive do
       </div>
       <div class="col-span-12 md:col-span-5 lg:col-span-4 lg:col-start-9 gap-xl flex flex-col">
         <.route_pdf_sidebar_content route_pdfs={@route_pdfs} date={@date} route={@route} />
-        <div style="container-type: inline-size;" class="w-full">
+        <div class="w-full [&_.c-fare-card]:m-0 [&_.c-paragraph]:m-0">
           <.fare_card fare_card={@fare_card} route={@route} />
         </div>
         <.guides guides={@guides} />
@@ -1418,8 +1418,8 @@ defmodule DotcomWeb.LineDiagramLive do
   defp route_pdf_sidebar_content(assigns) do
     ~H"""
     <div :if={!Enum.empty?(@route_pdfs)}>
-      <h2 class="text-xl">{~t(Printable Schedules)}</h2>
-      <div class="p-1 flex items-center pb-1">
+      <h2 class="text-xl mt-0">{~t(Printable Schedules)}</h2>
+      <div class="flex items-center pb-1">
         {route_pdf_link(@route_pdfs, @route, @date)}
       </div>
     </div>
@@ -1431,11 +1431,11 @@ defmodule DotcomWeb.LineDiagramLive do
     <a
       :for={guide <- @guides}
       href={guide.link}
-      class="text-black text-lg font-bold"
+      class="text-black text-lg font-bold font-heading"
     >
       <img
         src={Util.site_path(:static_url, [guide.image])}
-        class="w-[380px] rounded-sm mb-[8px]"
+        class="w-full mb-sm"
         loading="lazy"
         alt=""
       />
