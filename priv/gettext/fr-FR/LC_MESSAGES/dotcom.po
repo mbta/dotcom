@@ -4884,7 +4884,7 @@ msgstr "Consultez les horaires au format PDF sur le site de la MBTA."
 #: lib/dotcom_web/templates/event/_month.html.heex
 #, elixir-autogen, elixir-format
 msgid "View Previous %{month} Events"
-msgstr ""
+msgstr "Voir les %{month} événements précédents"
 
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
@@ -5179,7 +5179,7 @@ msgstr "Zone %{zone}"
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
 msgid "Zone 1A"
-msgstr ""
+msgstr "Zone 1A"
 
 #: lib/fares/format.ex
 #, elixir-autogen, elixir-format
