@@ -866,13 +866,32 @@ defmodule DotcomWeb.LineDiagramLiveTest do
 
       {:ok, view, _html} = live(conn, "/schedules/#{route.id}/line_new")
 
-      assert [marker_bottom, _, _] =
+      assert [marker_bottom, marker_puck, marker_symbol] =
                view |> new_map_html() |> Floki.find("#new-map-vehicles [data-coordinates]")
 
       assert Floki.attribute(marker_bottom, "data-marker-id") == [vehicle.id <> "_bearingA"]
+
+      assert Floki.attribute(
+               new_map_html(view),
+               "#new-map-vehicles",
+               "data-animation-duration-ms"
+             ) ==
+               ["1000"]
+
+      assert Floki.attribute(new_map_html(view), "#new-map-stops", "data-animation-duration-ms") ==
+               []
+
       # The icon starts at -45 in the drawing so we add 45 to the rotation
       assert Floki.attribute(marker_bottom, "data-rotation") == ["135"]
       assert Floki.attribute(marker_bottom, "data-coordinates") == ["[-71.06,42.35]"]
+
+      for marker <- [marker_bottom, marker_puck, marker_symbol] do
+        assert Floki.attribute(marker, "data-animation-group") == [vehicle.id]
+        assert [encoded] = Floki.attribute(marker, "data-offset-rem")
+        assert [x, y] = Jason.decode!(encoded)
+        assert_in_delta x, -0.875 * :math.sqrt(2), 0.000001
+        assert_in_delta y, 0, 0.000001
+      end
     end
 
     test "updates vehicle markers when a vehicle moves", %{
@@ -906,6 +925,10 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       # The icon starts at -45 in the drawing so we add 45 to the rotation
       assert Floki.attribute(marker, "data-rotation") == ["225"]
       assert Floki.attribute(marker, "data-coordinates") == ["[-71.1,42.4]"]
+      assert [encoded] = Floki.attribute(marker, "data-offset-rem")
+      assert [x, y] = Jason.decode!(encoded)
+      assert_in_delta x, 0, 0.000001
+      assert_in_delta y, -0.875 * :math.sqrt(2), 0.000001
     end
 
     test "switches vehicle subscriptions when the direction changes", %{
@@ -967,6 +990,7 @@ defmodule DotcomWeb.LineDiagramLiveTest do
 
       assert Floki.attribute(marker, "data-marker-id") == [vehicle.id <> "_bearingNilA"]
       assert Floki.attribute(marker, "name") != ["vehicle-halo-light"]
+      assert Floki.attribute(marker, "data-offset-rem") == [""]
     end
   end
 

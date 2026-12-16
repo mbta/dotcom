@@ -414,7 +414,9 @@ defmodule DotcomWeb.LineDiagramLive do
 
     {icon, icon_class} = icon_combo(route)
 
-    marker_stack(vehicle, popup, icon, icon_class)
+    vehicle
+    |> marker_stack(popup, icon, icon_class)
+    |> Enum.map(&Map.put(&1, :animation_group, vehicle.id))
   end
 
   defp vehicle_headsign(vehicle) do
@@ -489,12 +491,15 @@ defmodule DotcomWeb.LineDiagramLive do
         }
       ]
     else
+      offset = vehicle_puck_offset(vehicle.bearing)
+
       [
         # Bottom Layer Halo (Rotates)
         %{
           id: vehicle.id <> "_bearingA",
           coordinates: [vehicle.longitude, vehicle.latitude],
           rotation: (vehicle.bearing + 45) |> Integer.mod(360) |> Integer.to_string(),
+          offset_rem: offset,
           name: "vehicle-halo-light",
           type: "icon-svg",
           class: "cursor-pointer size-9 vehicle_black"
@@ -504,6 +509,7 @@ defmodule DotcomWeb.LineDiagramLive do
           id: vehicle.id <> "_bearingB",
           coordinates: [vehicle.longitude, vehicle.latitude],
           rotation: (vehicle.bearing + 45) |> Integer.mod(360) |> Integer.to_string(),
+          offset_rem: offset,
           name: "vehicle-puck",
           type: "icon-svg",
           class: "cursor-pointer #{icon_class} size-7"
@@ -512,6 +518,7 @@ defmodule DotcomWeb.LineDiagramLive do
         %{
           id: vehicle.id,
           coordinates: [vehicle.longitude, vehicle.latitude],
+          offset_rem: offset,
           type: "icon-svg",
           name: icon,
           class: "size-6 cursor-pointer " <> other_color(icon_class),
@@ -520,6 +527,13 @@ defmodule DotcomWeb.LineDiagramLive do
         }
       ]
     end
+  end
+
+  defp vehicle_puck_offset(bearing) do
+    radians = bearing * :math.pi() / 180
+    # Half the size-7 puck's diagonal, in rem, from its center to its tip.
+    distance = 0.875 * :math.sqrt(2)
+    [-:math.sin(radians) * distance, :math.cos(radians) * distance]
   end
 
   defp other_color(icon_class) do
@@ -1311,6 +1325,12 @@ defmodule DotcomWeb.LineDiagramLive do
       class="h-96 w-full"
     />
 
+    <MaplibreX.Components.fullscreen_control
+      id="new-map-fullscreen"
+      map_id="new-map"
+      position="top-right"
+    />
+
     <MaplibreX.Components.navigation_control
       id="new-map-navigation"
       map_id="new-map"
@@ -1345,6 +1365,7 @@ defmodule DotcomWeb.LineDiagramLive do
       map_id="new-map"
       icons={@vehicle_icons}
       z_index={2}
+      animation_duration_ms={1000}
     />
 
     <MaplibreX.Components.geojson_layer
@@ -1375,11 +1396,15 @@ defmodule DotcomWeb.LineDiagramLive do
   attr :icons, :list,
     required: true,
     doc:
-      "Maps with `:coordinates`, `:type`, `:name`, and optionally `:id`, `:class`, `:anchor`, `:rotation`, `:popup`"
+      "Maps with `:coordinates`, `:type`, `:name`, and optionally `:id`, `:class`, `:anchor`, `:rotation`, `:offset_rem`, `:popup`, `:animation_group`"
 
   attr :z_index, :integer,
     default: nil,
     doc: "Stacking order against other icon groups on the map; higher draws on top"
+
+  attr :animation_duration_ms, :integer,
+    default: nil,
+    doc: "Duration for movement of icons sharing an animation group"
 
   defp icon_markers(assigns) do
     ~H"""
@@ -1388,6 +1413,7 @@ defmodule DotcomWeb.LineDiagramLive do
       phx-hook="IconMarkers"
       data-map-id={@map_id}
       data-z-index={@z_index}
+      data-animation-duration-ms={@animation_duration_ms}
       class="hidden"
     >
       <.icon
@@ -1397,13 +1423,18 @@ defmodule DotcomWeb.LineDiagramLive do
         class={Map.get(icon, :class)}
         data-coordinates={Jason.encode!(icon.coordinates)}
         data-marker-id={Map.get(icon, :id)}
+        data-animation-group={Map.get(icon, :animation_group)}
         data-anchor={Map.get(icon, :anchor, "center")}
         data-rotation={Map.get(icon, :rotation, 0)}
+        data-offset-rem={icon |> Map.get(:offset_rem) |> encode_offset()}
         data-popup={icon |> Map.get(:popup) |> render_popup()}
       />
     </div>
     """
   end
+
+  defp encode_offset(nil), do: nil
+  defp encode_offset(offset), do: Jason.encode!(offset)
 
   defp render_popup(nil), do: nil
 
