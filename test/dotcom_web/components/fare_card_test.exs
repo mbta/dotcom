@@ -1,0 +1,50 @@
+defmodule DotcomWeb.Components.FareCardTest do
+  use ExUnit.Case, async: true
+
+  import DotcomWeb.Components.FareCard
+  import Phoenix.LiveViewTest
+  import Test.Support.Factories.Routes.Route
+
+  describe "fare_card/1 for ferries" do
+    test "East Boston displays its accepted media without cash and preserves prices" do
+      html = render_ferry("Boat-EastBoston")
+      full_fare = Floki.find(html, ".c-fare-card--ferry .border-b-2")
+
+      assert full_fare |> Floki.find("p") |> Floki.text() |> String.trim() ==
+               "with mTicket App, paper ferry ticket, or contactless payment"
+
+      refute full_fare |> Floki.text() =~ "cash"
+      assert_prices_and_reduced_fare(html, "$2.40", "$1.10")
+    end
+
+    test "Winthrop displays cash among its accepted media and preserves prices" do
+      html = render_ferry("Boat-F6")
+      full_fare = Floki.find(html, ".c-fare-card--ferry .border-b-2")
+
+      assert full_fare |> Floki.find("p") |> Floki.text() |> String.trim() ==
+               "with mTicket App, paper ferry ticket, contactless payment, or cash"
+
+      assert_prices_and_reduced_fare(html, "$6.50", "$3.25")
+    end
+  end
+
+  defp render_ferry(id) do
+    route = build(:ferry_route, id: id)
+
+    render_component(&fare_card/1, %{route: route})
+    |> Floki.parse_fragment!()
+  end
+
+  defp assert_prices_and_reduced_fare(html, full_price, reduced_price) do
+    assert html |> Floki.find(".c-fare-card--ferry h4") |> Enum.map(&Floki.text/1) ==
+             [full_price, reduced_price]
+
+    reduced_fare =
+      Floki.find(html, ".c-fare-card--ferry .c-multi-column__column:not(.border-b-2)")
+
+    assert reduced_fare |> Floki.text() =~ "with reduced fare card"
+
+    assert reduced_fare |> Floki.find("a[href='/fares/reduced']") |> Floki.text() ==
+             "Learn more about reduced fares"
+  end
+end

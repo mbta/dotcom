@@ -175,7 +175,6 @@ defmodule DotcomWeb.Components.FareCard do
         name: @ferry_routes_to_fare_names |> Map.get(id)
       })
       |> List.first()
-      |> Map.get(:cents)
 
     reduced_fare =
       Fares.Repo.for_fare_class(:ferry_fare)
@@ -203,7 +202,9 @@ defmodule DotcomWeb.Components.FareCard do
       <div class="c-multi-column__column border-b-2">
         <h4 class="mt-0">{Fares.Format.price(@full_fare)}</h4>
         <p>
-          {gettext("with mTicket App, paper ferry ticket, contactless payment, or cash")}
+          {gettext("with %{media}", %{
+            media: @full_fare |> Fares.Format.media() |> IO.iodata_to_binary()
+          })}
         </p>
       </div>
       <div class="c-multi-column__column">
