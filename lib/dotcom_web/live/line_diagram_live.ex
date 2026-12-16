@@ -948,7 +948,7 @@ defmodule DotcomWeb.LineDiagramLive do
   defp assign_line_diagram(
          %{
            assigns: %{
-             alerts: alerts,
+             priority_alerts: priority_alerts,
              direction_id: direction_id,
              route: route,
              canon_stop_ids: canon_stop_ids,
@@ -964,7 +964,7 @@ defmodule DotcomWeb.LineDiagramLive do
         canon_stop_ids,
         stops_by_id,
         selected_route_patterns,
-        alerts
+        priority_alerts
       )
 
     branch_stops = Enum.flat_map(segments, & &1.stops)
