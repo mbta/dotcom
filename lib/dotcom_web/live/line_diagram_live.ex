@@ -1263,7 +1263,6 @@ defmodule DotcomWeb.LineDiagramLive do
   end
 
   defp squiggle(assigns) do
-
     ~H"""
     <.icon
       type="icon-svg"
