@@ -648,13 +648,6 @@ defmodule DotcomWeb.LineDiagramLive do
     </div>
     <div class="container">
       <div class="col-md-7">
-        <marquee
-          style="font-size:1cm;filter: drop-shadow(2px 4px 6px orange);"
-          scrollamount="2"
-          scrolldelay="60"
-        >
-          &#x1F6A7; Under Construction &#x1F6A7;
-        </marquee>
         <div class="m-schedule-direction mb-4">
           <div class="m-schedule-direction__direction">
             {Routes.Route.direction_name(@route, @direction_id)}
@@ -787,13 +780,6 @@ defmodule DotcomWeb.LineDiagramLive do
         </div>
       </div>
       <div class="col-md-5 gap-[32px] flex flex-col">
-        <marquee
-          style="font-size:1cm;filter: drop-shadow(2px 4px 6px orange);"
-          scrollamount="2"
-          scrolldelay="60"
-        >
-          &#x26A0;&#xFE0F; Watch your step &#x26A0;&#xFE0F;
-        </marquee>
         <.route_pdf_sidebar_content route_pdfs={@route_pdfs} date={@date} route={@route} />
         <div style="container-type: inline-size;" class="w-full">
           <.fare_card fare_card={@fare_card} route={@route} />
