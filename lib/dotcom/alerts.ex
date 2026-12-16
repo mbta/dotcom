@@ -97,6 +97,14 @@ defmodule Dotcom.Alerts do
   end
 
   @doc """
+  Priority alerts are service-impacting and active today
+  """
+  @spec priority_alert?(Alert.t()) :: boolean()
+  def priority_alert?(alert) do
+    service_impacting_alert?(alert) && in_effect_today?(alert)
+  end
+
+  @doc """
   Does the alert have an effect/severity that is considered service-impacting?
   """
   @spec service_impacting_alert?(Alert.t()) :: boolean()
