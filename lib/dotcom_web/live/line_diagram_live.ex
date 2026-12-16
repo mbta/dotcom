@@ -1120,7 +1120,7 @@ defmodule DotcomWeb.LineDiagramLive do
 
   defp branch_stop_to_stop_key(branch_stop, stop_id_to_segment) do
     stop_id_to_segment
-    |> Enum.find(fn {stop_key, segment} -> segment == branch_stop end)
+    |> Enum.find(fn {_stop_key, segment} -> segment == branch_stop end)
     |> elem(0)
   end
 
