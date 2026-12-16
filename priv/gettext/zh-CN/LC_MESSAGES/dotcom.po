@@ -811,6 +811,11 @@ msgstr "职业"
 msgid "Cash"
 msgstr "现金"
 
+#: lib/dotcom_web/components/fare_card.ex
+#, elixir-autogen, elixir-format
+msgid "Cash is not accepted on Hingham–Rowes Wharf boats."
+msgstr ""
+
 #: lib/dotcom_web/templates/schedule/_trip_view_filters.html.heex
 #, elixir-autogen, elixir-format
 msgid "Change Date"
@@ -1970,6 +1975,11 @@ msgstr "隐藏"
 #, elixir-autogen, elixir-format
 msgid "Hide Details"
 msgstr "隐藏详情"
+
+#: lib/fares/format.ex
+#, elixir-autogen, elixir-format
+msgid "Hingham Ferry"
+msgstr ""
 
 #: lib/fares/format.ex
 #, elixir-autogen, elixir-format
@@ -5511,6 +5521,11 @@ msgstr "使用 %{charlie_ticket}、现金或 %{mticket}"
 msgid "with %{fare_media}"
 msgstr "使用 %{fare_media}"
 
+#: lib/dotcom_web/components/fare_card.ex
+#, elixir-autogen, elixir-format
+msgid "with %{media}"
+msgstr ""
+
 #: lib/dotcom_web/templates/cms/paragraph/_fare_card.html.heex
 #, elixir-autogen, elixir-format
 msgid "with %{mticket}, %{paper_ferry}, %{contactless}, or cash"
@@ -5520,11 +5535,6 @@ msgstr "使用 %{mticket}、%{paper_ferry}、%{contactless} 或现金"
 #, elixir-autogen, elixir-format
 msgid "with CharlieTicket or mTicket App"
 msgstr "使用 CharlieTicket 或 mTicket 应用程序"
-
-#: lib/dotcom_web/components/fare_card.ex
-#, elixir-autogen, elixir-format
-msgid "with mTicket App, paper ferry ticket, contactless payment, or cash"
-msgstr "使用 mTicket 应用程序、纸质渡轮票、非接触式支付或现金"
 
 #: lib/dotcom_web/components/fare_card.ex
 #, elixir-autogen, elixir-format
