@@ -747,6 +747,7 @@ defmodule DotcomWeb.LineDiagramLive do
                 bus_route?={@bus_route?}
                 search_phrase={@search_phrase}
                 stops={stops}
+                stops_by_id={@stops_by_id}
                 stop_type_label={@stop_type_label}
                 stop_type_label_plural={@stop_type_label_plural}
               />
@@ -758,6 +759,7 @@ defmodule DotcomWeb.LineDiagramLive do
                 bus_route?={@bus_route?}
                 search_phrase={@search_phrase}
                 stops={stops}
+                stops_by_id={@stops_by_id}
                 stop_type_label={@stop_type_label}
                 stop_type_label_plural={@stop_type_label_plural}
                 segments={stop_groups(assigns)}
@@ -1124,16 +1126,15 @@ defmodule DotcomWeb.LineDiagramLive do
     |> elem(0)
   end
 
-  defp branch_stop_to_stop(branch_stop, stop_id_to_segment) do
-    {stop_id, _occurrence} = branch_stop_to_stop_key(branch_stop, stop_id_to_segment)
-    stop_id |> @stops_repo.get()
+  defp branch_stop_to_stop(branch_stop, stops_by_id) do
+    stops_by_id |> Map.get(branch_stop.stop_id)
   end
 
   defp typical_stop_group(assigns) do
     ~H"""
     <li
       :for={branch_stop <- @stops}
-      class={search_class(branch_stop_to_stop(branch_stop, @stop_id_to_segment), @search_phrase) <> " m-schedule-diagram__stop border-xs border-gray-lightest stop_list_main_result relative"}
+      class={search_class(branch_stop_to_stop(branch_stop, @stops_by_id), @search_phrase) <> " m-schedule-diagram__stop border-xs border-gray-lightest stop_list_main_result relative"}
     >
       <% stop_key = branch_stop_to_stop_key(branch_stop, @stop_id_to_segment)
       {_stop_id, occurrence} = stop_key %>
@@ -1143,7 +1144,7 @@ defmodule DotcomWeb.LineDiagramLive do
         occurrence={occurrence}
       />
       <.stop_card
-        stop={branch_stop_to_stop(branch_stop, @stop_id_to_segment)}
+        stop={branch_stop_to_stop(branch_stop, @stops_by_id)}
         occurrence={occurrence}
         bus_route?={@bus_route?}
         route={@route}

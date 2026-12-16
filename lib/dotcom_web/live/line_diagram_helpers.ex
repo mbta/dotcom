@@ -309,6 +309,10 @@ defmodule DotcomWeb.LineDiagramHelpers do
     %{last_segment | connections: connections, stop_lane: stop_lane}
   end
 
+  defp connected_lane?(nil, nil, _) do
+    false
+  end
+
   defp connected_lane?(nil, next_segment, lane) do
     next_segment.connections
     |> Enum.any?(fn connection ->
@@ -370,7 +374,7 @@ defmodule DotcomWeb.LineDiagramHelpers do
         type="icon-svg"
         aria-hidden
         name="icon-squiggle"
-        class={"ml-[-0.225rem] #{route_to_stroke_class(@route)} relative top-0 h-[48px] "}
+        class={"ml-[-0.225rem] #{route_to_stroke_class(@route)} relative top-[-1px] h-[48px] "}
         style={"margin-left: calc( #{lane_to_x( dbg(@squiggle_lane) )}px - 1.5rem )"}
       />
       <svg
