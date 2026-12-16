@@ -1,6 +1,8 @@
 defmodule Fares.RepoTest do
   use ExUnit.Case, async: true
 
+  import ExUnit.CaptureLog
+
   alias Fares.{Fare, Repo}
 
   describe "all/0" do
@@ -12,6 +14,75 @@ defmodule Fares.RepoTest do
   describe "all/1" do
     test "is the same as piping all/0 through filter/2" do
       assert Repo.all(mode: :subway) == Repo.filter(Repo.all(), mode: :subway)
+    end
+  end
+
+  describe "ferry_fare_for_route/3" do
+    test "resolves a full one-way fare for every supported ferry route" do
+      routes = [
+        {"Boat-F1", :commuter_ferry},
+        {"Boat-F2H", :commuter_ferry},
+        {"Boat-F4", :ferry_charlestown},
+        {"Boat-F6", :ferry_winthrop},
+        {"Boat-F7", :ferry_winthrop},
+        {"Boat-F8", :ferry_winthrop},
+        {"Boat-F10", :ferry_harbor_loop},
+        {"Boat-EastBoston", :ferry_east_boston},
+        {"Boat-Lynn", :ferry_lynn}
+      ]
+
+      for {route_id, name} <- routes do
+        assert {:ok, %Fare{mode: :ferry, name: ^name, duration: :single_trip, reduced: nil}} =
+                 Repo.ferry_fare_for_route(route_id, :single_trip, nil)
+      end
+    end
+
+    test "selects the requested duration rather than the first fare" do
+      assert {:ok, %Fare{duration: :round_trip, reduced: nil, cents: 480}} =
+               Repo.ferry_fare_for_route("Boat-EastBoston", :round_trip, nil)
+
+      assert {:ok, %Fare{duration: :month, reduced: :student, cents: 3000}} =
+               Repo.ferry_fare_for_route("Boat-F4", :month, :student)
+    end
+
+    test "selects the exact reduction status" do
+      for reduced <- [:any, :student, :senior_disabled] do
+        assert {:ok, %Fare{duration: :single_trip, reduced: ^reduced, cents: 110}} =
+                 Repo.ferry_fare_for_route("Boat-EastBoston", :single_trip, reduced)
+      end
+    end
+
+    test "returns an explicit error for an unsupported route" do
+      log =
+        capture_log([format: "$level $message\n", colors: [enabled: false]], fn ->
+          assert Repo.ferry_fare_for_route("Boat-Unsupported", :single_trip, nil) ==
+                   {:error, :unsupported_route}
+        end)
+
+      assert log =~
+               "warning module=Fares.Repo error=unsupported_route route=Boat-Unsupported\n"
+    end
+
+    test "returns an explicit error when no fare matches the requested product" do
+      log =
+        capture_log([format: "$level $message\n", colors: [enabled: false]], fn ->
+          assert Repo.ferry_fare_for_route("Boat-EastBoston", :month, nil) ==
+                   {:error, :fare_not_found}
+        end)
+
+      assert log =~
+               "warning module=Fares.Repo error=fare_not_found name=ferry_east_boston duration=month reduced=\n"
+    end
+
+    test "does not choose an arbitrary fare when multiple products match" do
+      log =
+        capture_log([format: "$level $message\n", colors: [enabled: false]], fn ->
+          assert Repo.ferry_fare_for_route("Boat-F4", :month, nil) ==
+                   {:error, :ambiguous_fare}
+        end)
+
+      assert log =~
+               "warning module=Fares.Repo error=ambiguous_fare name=ferry_charlestown duration=month reduced=\n"
     end
   end
 

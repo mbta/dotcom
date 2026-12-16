@@ -2,6 +2,7 @@ defmodule DotcomWeb.Components.FareCardTest do
   use ExUnit.Case, async: true
 
   import DotcomWeb.Components.FareCard
+  import ExUnit.CaptureLog
   import Phoenix.LiveViewTest
   import Test.Support.Factories.Routes.Route
 
@@ -25,6 +26,16 @@ defmodule DotcomWeb.Components.FareCardTest do
                "with mTicket App, paper ferry ticket, contactless payment, or cash"
 
       assert_prices_and_reduced_fare(html, "$6.50", "$3.25")
+    end
+
+    test "logs an unsupported ferry route and renders nothing" do
+      log =
+        capture_log([format: "$level $message\n", colors: [enabled: false]], fn ->
+          assert render_ferry("Boat-Unsupported") == []
+        end)
+
+      assert log =~
+               "warning module=Fares.Repo error=unsupported_route route=Boat-Unsupported\n"
     end
   end
 
