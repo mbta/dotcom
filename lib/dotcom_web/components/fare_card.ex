@@ -208,6 +208,9 @@ defmodule DotcomWeb.Components.FareCard do
   defp fare_note(assigns) do
     ~H"""
     <div class="text-sm">
+      <div :if={@route.id == "Boat-F2H"} class="c-fare-card__note">
+        *{~t"Cash is not accepted on Hingham–Rowes Wharf boats."}
+      </div>
       <div :if={rapid_silver_line?(@route)}>
         *{gettext("%{sl1}, %{sl2}, %{sl3}, and %{slw} are priced as subway fares", %{
           sl1: "SL1",

@@ -13,7 +13,7 @@ defmodule Fares.Repo do
   @fares Fares.FareInfo.fare_info()
 
   @ferry_routes_to_fare_names %{
-    "Boat-F1" => :commuter_ferry,
+    "Boat-F1" => :commuter_ferry_rowes,
     "Boat-F2H" => :commuter_ferry,
     "Boat-F4" => :ferry_charlestown,
     "Boat-F6" => :ferry_winthrop,
@@ -66,6 +66,9 @@ defmodule Fares.Repo do
   @doc """
   Returns the ferry fare for a route, duration, and exact reduction status.
 
+  Rowes Wharf trips use their own fares, but share the commuter ferry's monthly
+  pass products.
+
   Returns an error for unsupported routes, missing fares, or ambiguous products
   rather than selecting an arbitrary fare.
   """
@@ -74,6 +77,7 @@ defmodule Fares.Repo do
   def ferry_fare_for_route(route_id, duration, reduced) do
     case Map.fetch(@ferry_routes_to_fare_names, route_id) do
       {:ok, name} ->
+        name = ferry_fare_name(name, duration)
         args = [name: name, duration: duration, reduced: reduced]
 
         case for_fare_class(:ferry_fare, args) do
@@ -91,6 +95,9 @@ defmodule Fares.Repo do
         fare_error(:unsupported_route, route: route_id)
     end
   end
+
+  defp ferry_fare_name(:commuter_ferry_rowes, :month), do: :commuter_ferry
+  defp ferry_fare_name(name, _duration), do: name
 
   defp fare_error(value, args) do
     formatted_args =

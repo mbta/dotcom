@@ -20,7 +20,7 @@ defmodule Fares.RepoTest do
   describe "ferry_fare_for_route/3" do
     test "resolves a full one-way fare for every supported ferry route" do
       routes = [
-        {"Boat-F1", :commuter_ferry},
+        {"Boat-F1", :commuter_ferry_rowes},
         {"Boat-F2H", :commuter_ferry},
         {"Boat-F4", :ferry_charlestown},
         {"Boat-F6", :ferry_winthrop},
@@ -50,6 +50,26 @@ defmodule Fares.RepoTest do
         assert {:ok, %Fare{duration: :single_trip, reduced: ^reduced, cents: 110}} =
                  Repo.ferry_fare_for_route("Boat-EastBoston", :single_trip, reduced)
       end
+    end
+
+    test "distinguishes Rowes Wharf and Long Wharf/Hull payment media" do
+      for duration <- [:single_trip, :round_trip] do
+        assert {:ok, rowes} = Repo.ferry_fare_for_route("Boat-F1", duration, nil)
+        assert {:ok, long_wharf} = Repo.ferry_fare_for_route("Boat-F2H", duration, nil)
+        refute :cash in rowes.media
+        assert :cash in long_wharf.media
+        assert rowes.media == List.delete(long_wharf.media, :cash)
+        assert rowes.cents == long_wharf.cents
+
+        assert {:ok, rowes_reduced} = Repo.ferry_fare_for_route("Boat-F1", duration, :student)
+        assert {:ok, long_reduced} = Repo.ferry_fare_for_route("Boat-F2H", duration, :student)
+        assert rowes_reduced.cents == long_reduced.cents
+      end
+    end
+
+    test "Rowes Wharf continues to use the commuter ferry monthly products" do
+      assert {:ok, %Fare{name: :commuter_ferry, duration: :month, reduced: :student}} =
+               Repo.ferry_fare_for_route("Boat-F1", :month, :student)
     end
 
     test "returns an explicit error for an unsupported route" do

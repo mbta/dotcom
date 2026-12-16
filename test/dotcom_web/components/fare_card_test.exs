@@ -25,7 +25,32 @@ defmodule DotcomWeb.Components.FareCardTest do
       assert full_fare |> Floki.find("p") |> Floki.text() |> String.trim() ==
                "with mTicket App, paper ferry ticket, contactless payment, or cash"
 
+      refute full_fare |> Floki.text() =~ "Rowes Wharf"
       assert_prices_and_reduced_fare(html, "$6.50", "$3.25")
+    end
+
+    test "Hingham and Hull card qualifies cash acceptance for Rowes Wharf" do
+      html = render_ferry("Boat-F2H")
+      full_fare = Floki.find(html, ".c-fare-card--ferry .border-b-2")
+
+      assert full_fare |> Floki.find("p") |> Floki.text() =~
+               "with mTicket App, paper ferry ticket, contactless payment, or cash"
+
+      assert html |> Floki.find(".c-fare-card__note") |> Floki.text() =~
+               "Cash is not accepted on Hingham–Rowes Wharf boats."
+
+      assert_prices_and_reduced_fare(html, "$9.75", "$4.85")
+    end
+
+    test "Rowes Wharf fare does not advertise cash" do
+      html = render_ferry("Boat-F1")
+      full_fare = Floki.find(html, ".c-fare-card--ferry .border-b-2")
+
+      assert full_fare |> Floki.find("p") |> Floki.text() |> String.trim() ==
+               "with mTicket App, paper ferry ticket, or contactless payment"
+
+      refute full_fare |> Floki.text() =~ "cash"
+      assert_prices_and_reduced_fare(html, "$9.75", "$4.85")
     end
 
     test "logs an unsupported ferry route and renders nothing" do
