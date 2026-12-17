@@ -61,6 +61,24 @@
   z-index: 0;
 }
 
+.m-line-map__vehicle .m-line-map__puck {
+  overflow: visible;
+
+  path,
+  circle {
+    paint-order: stroke fill;
+    stroke: rgb(0 0 0 / 75%);
+  }
+
+  path {
+    stroke-width: 5;
+  }
+
+  circle {
+    stroke-width: 3;
+  }
+}
+
 .m-schedule-line__stop-popup,
 #new-map .maplibregl-popup {
   // The map wrapper is isolated, so this stays below dropdowns outside the map.
@@ -146,7 +164,7 @@
     fill: #000000;
   }
  }
- 
+
  .bearing_white {
     *{
       fill: #FFFFFF;
@@ -161,7 +179,7 @@
   .bearing_orange {
     *{
       fill: $brand-orange-line;
-    }  
+    }
   }
   .bearing_blue {
     *{

@@ -1198,13 +1198,14 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       assert %{
                "lngLat" => [-71.06, 42.35],
                "transition" => 1000,
-               "popup" => %{"html" => popup, "focusAfterOpen" => false, "offset" => 50}
+               "popup" => %{"html" => popup, "focusAfterOpen" => false, "offset" => 5}
              } = marker_config(marker)
 
       assert popup != ""
-      assert length(Floki.find(marker, ".m-line-map__vehicle-layer")) == 3
-      assert length(Floki.find(marker, ~s|[style="transform: rotate(135deg)"]|)) == 2
-      assert length(Floki.find(marker, ".m-line-map__vehicle-layer svg")) == 3
+      assert length(Floki.find(marker, ".m-line-map__vehicle-layer")) == 2
+      assert length(Floki.find(marker, ~s|[style="transform: rotate(135deg)"]|)) == 1
+      assert length(Floki.find(marker, ".m-line-map__puck path")) == 1
+      assert length(Floki.find(marker, ".m-line-map__vehicle-layer svg")) == 2
       {x, y} = vehicle_offset(marker)
       assert_in_delta x, -0.875 * :math.sqrt(2), 0.000001
       assert_in_delta y, 0, 0.000001
@@ -1238,7 +1239,7 @@ defmodule DotcomWeb.LineDiagramLiveTest do
                view |> new_map_html() |> Floki.find(~s|[id="new-map-vehicle-#{vehicle.id}"]|)
 
       assert marker_config(marker)["lngLat"] == [-71.1, 42.4]
-      assert length(Floki.find(marker, ~s|[style="transform: rotate(225deg)"]|)) == 2
+      assert length(Floki.find(marker, ~s|[style="transform: rotate(225deg)"]|)) == 1
       {x, y} = vehicle_offset(marker)
       assert_in_delta x, 0, 0.000001
       assert_in_delta y, -0.875 * :math.sqrt(2), 0.000001
@@ -1251,17 +1252,18 @@ defmodule DotcomWeb.LineDiagramLiveTest do
                view |> new_map_html() |> Floki.find(~s|[id="new-map-vehicle-#{vehicle.id}"]|)
 
       assert marker_config(marker)["lngLat"] == [-71.1, 42.4]
-      assert marker_config(marker)["popup"]["offset"] == 30
+      assert marker_config(marker)["popup"]["offset"] == 15
       [no_bearing_icon | _] = Floki.find(marker, ".m-line-map__vehicle-layer svg")
       refute no_bearing_icon == bearing_icon
+      assert length(Floki.find(marker, ".m-line-map__puck circle")) == 1
 
       assert :ok = Vehicles.Repo.sync_send(vehicle_repo, {:update, [%{updated | bearing: 0}]})
 
       assert [marker] =
                view |> new_map_html() |> Floki.find(~s|[id="new-map-vehicle-#{vehicle.id}"]|)
 
-      assert length(Floki.find(marker, ~s|[style="transform: rotate(45deg)"]|)) == 2
-      assert marker_config(marker)["popup"]["offset"] == 50
+      assert length(Floki.find(marker, ~s|[style="transform: rotate(45deg)"]|)) == 1
+      assert marker_config(marker)["popup"]["offset"] == 5
     end
 
     test "switches vehicle subscriptions when the direction changes", %{
@@ -1321,7 +1323,8 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       assert [marker] =
                view |> new_map_html() |> Floki.find(~s|[id="new-map-vehicle-#{vehicle.id}"]|)
 
-      assert length(Floki.find(marker, ".m-line-map__vehicle-layer svg")) == 3
+      assert length(Floki.find(marker, ".m-line-map__vehicle-layer svg")) == 2
+      assert length(Floki.find(marker, ".m-line-map__puck circle")) == 1
       assert Floki.find(marker, ~s|[style^="transform: rotate"]|) == []
 
       assert Floki.attribute(marker, ".m-line-map__vehicle", "style") == [
