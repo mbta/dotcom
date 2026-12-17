@@ -1092,7 +1092,7 @@ defmodule DotcomWeb.LineDiagramLiveTest do
           assert %{
                    "mapId" => "new-map",
                    "lngLat" => [_, _],
-                   "popup" => %{"html" => popup, "focusAfterOpen" => false}
+                   "popup" => %{"html" => popup, "focusAfterOpen" => false, "offset" => 10}
                  } = marker_config(stop)
 
           popup
@@ -1198,7 +1198,7 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       assert %{
                "lngLat" => [-71.06, 42.35],
                "transition" => 1000,
-               "popup" => %{"html" => popup, "focusAfterOpen" => false}
+               "popup" => %{"html" => popup, "focusAfterOpen" => false, "offset" => 50}
              } = marker_config(marker)
 
       assert popup != ""
@@ -1251,6 +1251,7 @@ defmodule DotcomWeb.LineDiagramLiveTest do
                view |> new_map_html() |> Floki.find(~s|[id="new-map-vehicle-#{vehicle.id}"]|)
 
       assert marker_config(marker)["lngLat"] == [-71.1, 42.4]
+      assert marker_config(marker)["popup"]["offset"] == 30
       [no_bearing_icon | _] = Floki.find(marker, ".m-line-map__vehicle-layer svg")
       refute no_bearing_icon == bearing_icon
 
@@ -1260,6 +1261,7 @@ defmodule DotcomWeb.LineDiagramLiveTest do
                view |> new_map_html() |> Floki.find(~s|[id="new-map-vehicle-#{vehicle.id}"]|)
 
       assert length(Floki.find(marker, ~s|[style="transform: rotate(45deg)"]|)) == 2
+      assert marker_config(marker)["popup"]["offset"] == 50
     end
 
     test "switches vehicle subscriptions when the direction changes", %{
