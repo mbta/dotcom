@@ -254,7 +254,25 @@ defmodule DotcomWeb.LineDiagramHelpers do
   end
 
   def segment_indent(segment_data) do
-    lane_to_x(segment_data.stop_lane)
+    cond do
+      !(segment_data |> Map.has_key?(:connections)) ->
+        lane_to_x(segment_data.stop_lane)
+
+      segment_data.connections
+      |> Enum.any?(fn connection ->
+        connection.from_lane == :right or connection.to_lane == :right
+      end) ->
+        lane_to_x(:right)
+
+      segment_data.connections
+      |> Enum.any?(fn connection ->
+        connection.from_lane == :center or connection.to_lane == :center
+      end) ->
+        lane_to_x(:center)
+
+      true ->
+        lane_to_x(segment_data.stop_lane)
+    end
   end
 
   def interpolated_segment(stop_id_to_segment, nil, next_stop_key) do
