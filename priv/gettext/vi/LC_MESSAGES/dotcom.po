@@ -4874,7 +4874,7 @@ msgstr "Xem Lịch trình PDF trên trang web của MBTA."
 #: lib/dotcom_web/templates/event/_month.html.heex
 #, elixir-autogen, elixir-format
 msgid "View Previous %{month} Events"
-msgstr ""
+msgstr "Xem các sự kiện %{month} trước"
 
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
@@ -5166,7 +5166,7 @@ msgstr "Khu vực %{zone}"
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
 msgid "Zone 1A"
-msgstr ""
+msgstr "Khu vực 1A"
 
 #: lib/fares/format.ex
 #, elixir-autogen, elixir-format
