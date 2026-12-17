@@ -256,6 +256,7 @@ defmodule DotcomWeb.LineDiagramLive do
 
     {:ok,
      socket
+     |> assign(:priority_alerts, priority_alerts(socket.assigns.alerts))
      |> assign(:map_config, @map_config)
      |> assign(:route_id, route_id)
      |> assign(:route, route)
@@ -340,6 +341,11 @@ defmodule DotcomWeb.LineDiagramLive do
 
   def valid_variant?(variant, %{assigns: %{route_patterns: route_patterns}}) do
     Enum.any?(route_patterns, &(&1.id == variant))
+  end
+
+  defp priority_alerts(alerts) do
+    alerts
+    |> Enum.filter(&Dotcom.Alerts.priority_alert?/1)
   end
 
   # if route===Green but selected variant, then we need fewer vehicles
@@ -672,6 +678,11 @@ defmodule DotcomWeb.LineDiagramLive do
     </div>
     <div class="container grid grid-cols-12 gap-4 mt-lg">
       <div class="col-span-12 md:col-span-7">
+        {DotcomWeb.AlertView.render(
+          "group.html",
+          alerts: @priority_alerts,
+          date_time: @date
+        )}
         <div class="m-schedule-direction mb-4">
           <div class="m-schedule-direction__direction">
             {Routes.Route.direction_name(@route, @direction_id)}
@@ -871,7 +882,9 @@ defmodule DotcomWeb.LineDiagramLive do
     socket = assign(socket, :alerts, alerts)
 
     if changed?(socket, :alerts) do
-      assign_line_diagram(socket)
+      socket
+      |> assign(:priority_alerts, priority_alerts(alerts))
+      |> assign_line_diagram()
     else
       socket
     end
@@ -970,7 +983,7 @@ defmodule DotcomWeb.LineDiagramLive do
   defp assign_line_diagram(
          %{
            assigns: %{
-             alerts: alerts,
+             priority_alerts: priority_alerts,
              direction_id: direction_id,
              route: route,
              canon_stop_ids: canon_stop_ids,
@@ -986,7 +999,7 @@ defmodule DotcomWeb.LineDiagramLive do
         canon_stop_ids,
         stops_by_id,
         selected_route_patterns,
-        alerts
+        priority_alerts
       )
 
     branch_stops = Enum.flat_map(segments, & &1.stops)

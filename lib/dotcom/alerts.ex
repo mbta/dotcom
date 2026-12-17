@@ -4,6 +4,7 @@ defmodule Dotcom.Alerts do
   """
 
   import Dotcom.Utils.DateTime, only: [in_range?: 2]
+  import Dotcom.Utils.ServiceDateTime, only: [service_range_range: 2]
 
   alias Dotcom.SystemStatus
   alias Alerts.Alert
@@ -96,6 +97,14 @@ defmodule Dotcom.Alerts do
   end
 
   @doc """
+  Priority alerts are service-impacting and active today
+  """
+  @spec priority_alert?(Alert.t()) :: boolean()
+  def priority_alert?(alert) do
+    service_impacting_alert?(alert) && in_effect_today?(alert)
+  end
+
+  @doc """
   Does the alert have an effect/severity that is considered service-impacting?
   """
   @spec service_impacting_alert?(Alert.t()) :: boolean()
@@ -110,6 +119,16 @@ defmodule Dotcom.Alerts do
   def in_effect_now?(%Alerts.Alert{active_period: active_period}) do
     now = @date_time_module.now()
     Enum.any?(active_period, &in_range?(&1, now))
+  end
+
+  @doc """
+  Is the alert active on the current service date?
+  """
+  @spec in_effect_today?(Alert.t()) :: boolean()
+  def in_effect_today?(%Alert{active_period: active_period}) do
+    Enum.any?(active_period, fn {start, stop} ->
+      :today in service_range_range(start, stop)
+    end)
   end
 
   @doc """
