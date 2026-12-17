@@ -427,9 +427,17 @@ defmodule DotcomWeb.LineDiagramLive do
 
     {icon, icon_class} = icon_combo(route)
 
-    vehicle
-    |> marker_stack(popup, icon, icon_class)
-    |> Enum.map(&Map.put(&1, :animation_group, vehicle.id))
+    %{
+      id: vehicle.id,
+      coordinates: [vehicle.longitude, vehicle.latitude],
+      bearing: vehicle.bearing,
+      offset: if(is_nil(vehicle.bearing), do: [0, 0], else: vehicle_puck_offset(vehicle.bearing)),
+      rotation:
+        if(is_nil(vehicle.bearing), do: nil, else: Integer.mod(vehicle.bearing + 45, 360)),
+      icon: icon,
+      icon_class: icon_class,
+      popup: popup
+    }
   end
 
   defp vehicle_headsign(vehicle) do
@@ -468,77 +476,6 @@ defmodule DotcomWeb.LineDiagramLive do
       route.id == "Orange" -> {"icon-subway", "bearing_orange"}
       route.id == "Blue" -> {"icon-subway", "bearing_blue"}
       true -> {"icon-subway", "bearing_silver"}
-    end
-  end
-
-  defp marker_stack(vehicle, popup, icon, icon_class) do
-    if is_nil(vehicle.bearing) do
-      # No bearing, just draw a vehicle icon with a colored circle
-      [
-        %{
-          id: vehicle.id <> "_bearingNilA",
-          coordinates: [vehicle.longitude, vehicle.latitude],
-          type: "icon-svg",
-          name: "icon-circle-semisolid",
-          class: "size-9 cursor-pointer vehicle_black",
-          popup: popup,
-          rotation: "0"
-        },
-        %{
-          id: vehicle.id <> "_bearingNilB",
-          coordinates: [vehicle.longitude, vehicle.latitude],
-          type: "icon-svg",
-          name: "icon-circle-solid",
-          class: "size-7 cursor-pointer #{icon_class}",
-          popup: popup,
-          rotation: "0"
-        },
-        %{
-          id: vehicle.id <> "_bearingNilC",
-          coordinates: [vehicle.longitude, vehicle.latitude],
-          type: "icon-svg",
-          name: icon,
-          class: "size-6 cursor-pointer " <> other_color(icon_class),
-          popup: popup,
-          rotation: "0"
-        }
-      ]
-    else
-      offset = vehicle_puck_offset(vehicle.bearing)
-
-      [
-        # Bottom Layer Halo (Rotates)
-        %{
-          id: vehicle.id <> "_bearingA",
-          coordinates: [vehicle.longitude, vehicle.latitude],
-          rotation: (vehicle.bearing + 45) |> Integer.mod(360) |> Integer.to_string(),
-          offset_rem: offset,
-          name: "vehicle-halo-light",
-          type: "icon-svg",
-          class: "cursor-pointer size-9 vehicle_black"
-        },
-        # Middle Puck with Line/Mode Color (Rotates)
-        %{
-          id: vehicle.id <> "_bearingB",
-          coordinates: [vehicle.longitude, vehicle.latitude],
-          rotation: (vehicle.bearing + 45) |> Integer.mod(360) |> Integer.to_string(),
-          offset_rem: offset,
-          name: "vehicle-puck",
-          type: "icon-svg",
-          class: "cursor-pointer #{icon_class} size-7"
-        },
-        # Top layer vehicle Icon (Static)
-        %{
-          id: vehicle.id,
-          coordinates: [vehicle.longitude, vehicle.latitude],
-          offset_rem: offset,
-          type: "icon-svg",
-          name: icon,
-          class: "size-6 cursor-pointer " <> other_color(icon_class),
-          popup: popup,
-          rotation: "0"
-        }
-      ]
     end
   end
 
@@ -727,7 +664,7 @@ defmodule DotcomWeb.LineDiagramLive do
             route_color={"##{@route.color}"}
             map_icons={@map_icons}
             fog_poly_data={@fog_poly_data}
-            vehicle_icons={Map.values(@vehicle_icons) |> List.flatten()}
+            vehicle_icons={Map.values(@vehicle_icons)}
           />
         </div>
         <form id="stop_search_form">
@@ -1084,6 +1021,7 @@ defmodule DotcomWeb.LineDiagramLive do
   defp assign_map_icons(%{assigns: %{stops: stops}} = socket) do
     map_icons =
       stops
+      |> Enum.uniq_by(& &1.id)
       |> Enum.map(
         &%{
           id: &1.id,
@@ -1538,15 +1476,67 @@ defmodule DotcomWeb.LineDiagramLive do
       layout={%{"line-cap" => "round", "line-join" => "round"}}
     />
 
-    <.icon_markers id="new-map-stops" map_id="new-map" icons={@map_icons} z_index={1} />
+    <div id="new-map-stops">
+      <MaplibreX.Components.marker
+        :for={icon <- @map_icons}
+        id={"new-map-stop-#{icon.id}"}
+        map_id="new-map"
+        lng_lat={icon.coordinates}
+        popup_html={render_popup(icon.popup)}
+        popup_focus_after_open={false}
+      >
+        <span class="m-line-map__stop">
+          <.icon type={icon.type} name={icon.name} class={icon.class} />
+        </span>
+      </MaplibreX.Components.marker>
+    </div>
 
-    <.icon_markers
-      id="new-map-vehicles"
-      map_id="new-map"
-      icons={@vehicle_icons}
-      z_index={2}
-      animation_duration_ms={1000}
-    />
+    <div id="new-map-vehicles">
+      <MaplibreX.Components.marker
+        :for={vehicle <- @vehicle_icons}
+        id={"new-map-vehicle-#{vehicle.id}"}
+        map_id="new-map"
+        lng_lat={vehicle.coordinates}
+        transition={1000}
+        popup_html={render_popup(vehicle.popup)}
+        popup_focus_after_open={false}
+      >
+        <div
+          class="m-line-map__vehicle"
+          style={"transform: translate(#{Enum.at(vehicle.offset, 0)}rem, #{Enum.at(vehicle.offset, 1)}rem)"}
+        >
+          <div
+            class="m-line-map__vehicle-layer"
+            style={if vehicle.rotation, do: "transform: rotate(#{vehicle.rotation}deg)"}
+          >
+            <.icon
+              type="icon-svg"
+              name={
+                if is_nil(vehicle.bearing), do: "icon-circle-semisolid", else: "vehicle-halo-light"
+              }
+              class="size-9 cursor-pointer vehicle_black"
+            />
+          </div>
+          <div
+            class="m-line-map__vehicle-layer"
+            style={if vehicle.rotation, do: "transform: rotate(#{vehicle.rotation}deg)"}
+          >
+            <.icon
+              type="icon-svg"
+              name={if is_nil(vehicle.bearing), do: "icon-circle-solid", else: "vehicle-puck"}
+              class={"size-7 cursor-pointer #{vehicle.icon_class}"}
+            />
+          </div>
+          <div class="m-line-map__vehicle-layer">
+            <.icon
+              type="icon-svg"
+              name={vehicle.icon}
+              class={"size-6 cursor-pointer #{other_color(vehicle.icon_class)}"}
+            />
+          </div>
+        </div>
+      </MaplibreX.Components.marker>
+    </div>
 
     <MaplibreX.Components.geojson_layer
       id="new-map-fog"
@@ -1570,61 +1560,11 @@ defmodule DotcomWeb.LineDiagramLive do
     [[Enum.min(lngs), Enum.min(lats)], [Enum.max(lngs), Enum.max(lats)]]
   end
 
-  attr :id, :string, required: true
-  attr :map_id, :string, required: true, doc: "The id of the MaplibreX map to add the icons to"
-
-  attr :icons, :list,
-    required: true,
-    doc:
-      "Maps with `:coordinates`, `:type`, `:name`, and optionally `:id`, `:class`, `:anchor`, `:rotation`, `:offset_rem`, `:popup`, `:animation_group`"
-
-  attr :z_index, :integer,
-    default: nil,
-    doc: "Stacking order against other icon groups on the map; higher draws on top"
-
-  attr :animation_duration_ms, :integer,
-    default: nil,
-    doc: "Duration for movement of icons sharing an animation group"
-
-  defp icon_markers(assigns) do
-    ~H"""
-    <div
-      id={@id}
-      phx-hook="IconMarkers"
-      data-map-id={@map_id}
-      data-z-index={@z_index}
-      data-animation-duration-ms={@animation_duration_ms}
-      class="hidden"
-    >
-      <.icon
-        :for={icon <- @icons}
-        type={icon.type}
-        name={icon.name}
-        class={Map.get(icon, :class)}
-        data-coordinates={Jason.encode!(icon.coordinates)}
-        data-marker-id={Map.get(icon, :id)}
-        data-animation-group={Map.get(icon, :animation_group)}
-        data-anchor={Map.get(icon, :anchor, "center")}
-        data-rotation={Map.get(icon, :rotation, 0)}
-        data-offset-rem={icon |> Map.get(:offset_rem) |> encode_offset()}
-        data-popup={icon |> Map.get(:popup) |> render_popup()}
-      />
-    </div>
-    """
-  end
-
-  defp encode_offset(nil), do: nil
-  defp encode_offset(offset), do: Jason.encode!(offset)
-
-  defp render_popup(nil), do: nil
-
   defp render_popup(%Phoenix.LiveView.Rendered{} = heex) do
     heex
     |> Phoenix.HTML.Safe.to_iodata()
     |> IO.iodata_to_binary()
   end
-
-  defp render_popup(html), do: html
 
   defp map_shapes_to_feature_collection(shapes) do
     %{
