@@ -1579,10 +1579,9 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       {:ok, view, _html} = live(conn, "/schedules/#{route.id}/line_new")
       html = new_map_html(view)
 
-      assert [outline] = Floki.attribute(html, "#new-map-lines-outline", "data-config")
+      assert [outline] = Floki.attribute(html, "#new-map-lines-outline", "data-geojson")
 
-      assert %{"source" => %{"data" => %{"type" => "FeatureCollection", "features" => features}}} =
-               Jason.decode!(outline)
+      assert %{"type" => "FeatureCollection", "features" => features} = Jason.decode!(outline)
 
       assert Enum.all?(features, &(&1["geometry"]["type"] == "LineString"))
 
@@ -1739,8 +1738,8 @@ defmodule DotcomWeb.LineDiagramLiveTest do
 
   describe "variant map updates" do
     defp outline_features(html) do
-      [config] = Floki.attribute(html, "#new-map-lines-outline", "data-config")
-      Jason.decode!(config)["source"]["data"]["features"]
+      [data] = Floki.attribute(html, "#new-map-lines-outline", "data-geojson")
+      Jason.decode!(data)["features"]
     end
 
     test "reuses loaded stops when switching variants", %{
