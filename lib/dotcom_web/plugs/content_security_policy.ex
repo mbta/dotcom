@@ -52,6 +52,7 @@ defmodule DotcomWeb.Plugs.ContentSecurityPolicy do
         *.google.com
         *.googleapis.com
         cdn.mbta.com
+        mbta.sharepoint.com
         data:
         i.ytimg.com
         fonts.gstatic.com
