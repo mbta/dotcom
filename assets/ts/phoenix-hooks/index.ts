@@ -1,7 +1,5 @@
 import AlgoliaAutocomplete from "./algolia-autocomplete";
-import FitBounds from "./fit-bounds";
 import IconMarkers from "./icon-markers";
-import MapHook from "./map";
 import MBTAGoCTABanner from "./mbta-go-cta-banner";
 import MenuButton from "./menu-button";
 import PageVisibility from "./page-visibility";
@@ -22,9 +20,7 @@ import TripPlannerDatePicker from "../../js/trip-planner/datepicker";
  */
 const Hooks = {
   AlgoliaAutocomplete,
-  FitBounds,
   IconMarkers,
-  MapHook,
   MBTAGoCTABanner,
   MenuButton,
   PageVisibility,

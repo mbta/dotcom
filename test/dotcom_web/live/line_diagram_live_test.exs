@@ -1083,12 +1083,11 @@ defmodule DotcomWeb.LineDiagramLiveTest do
                |> Enum.map(&stop_name_for_id/1)
                |> MapSet.new()
 
-      assert has_element?(view, ~s|#new-map-fit[phx-hook="FitBounds"]|)
-
-      assert_push_event(view, "fit-bounds", %{
-        map_id: "new-map",
+      assert_push_event(view, "map:fit_bounds", %{
+        id: "new-map",
         bounds: [[_, _], [_, _]],
-        padding: 50
+        padding: 50,
+        maxZoom: 16
       })
     end
 
@@ -1116,7 +1115,7 @@ defmodule DotcomWeb.LineDiagramLiveTest do
           "/schedules/#{route.id}/line_new?schedule_direction[direction_id]=0&variant=#{a.id}"
         )
 
-      assert_push_event(view, "fit-bounds", %{})
+      assert_push_event(view, "map:fit_bounds", %{})
 
       assert :ok =
                Vehicles.Repo.sync_send(vehicle_repo, {
@@ -1125,13 +1124,13 @@ defmodule DotcomWeb.LineDiagramLiveTest do
                })
 
       render(view)
-      refute_push_event(view, "fit-bounds", %{}, 50)
+      refute_push_event(view, "map:fit_bounds", %{}, 50)
 
       view
       |> element(~s|#variant-menu-menu li[phx-value-option="#{b.id}"]|)
       |> render_click()
 
-      assert_push_event(view, "fit-bounds", %{map_id: "new-map"})
+      assert_push_event(view, "map:fit_bounds", %{id: "new-map"})
     end
 
     test "stacks vehicle markers above stop markers", %{conn: conn, route: route} do

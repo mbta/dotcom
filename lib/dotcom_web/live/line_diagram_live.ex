@@ -898,11 +898,11 @@ defmodule DotcomWeb.LineDiagramLive do
 
   # re-fit the map to the newly selected variant or direction
   defp push_fit_bounds(%{assigns: %{map_icons: [_ | _] = map_icons}} = socket) do
-    push_event(socket, "fit-bounds", %{
-      map_id: "new-map",
+    push_event(socket, "map:fit_bounds", %{
+      id: "new-map",
       bounds: icons_to_bounds(map_icons),
       padding: 50,
-      max_zoom: 16
+      maxZoom: 16
     })
   end
 
@@ -1519,9 +1519,6 @@ defmodule DotcomWeb.LineDiagramLive do
       map_id="new-map"
       position="top-left"
     />
-
-    <%!-- Receives the "fit-bounds" event pushed when the direction or variant changes --%>
-    <div id="new-map-fit" phx-hook="FitBounds" />
 
     <MaplibreX.Components.geojson_layer
       id="new-map-lines-outline"
