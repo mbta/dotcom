@@ -88,6 +88,29 @@ defmodule DotcomWeb.PageViewTest do
     alias Alerts.Alert
     alias Alerts.InformedEntitySet, as: IESet
 
+    test "loads alerts only when the rendered tab is not cached" do
+      cache = Application.fetch_env!(:dotcom, :cache)
+      locale = "alerts-cache-test"
+      key = {"homepage|alerts-tab", locale}
+      cache.delete(key)
+      on_exit(fn -> cache.delete(key) end)
+      test_pid = self()
+
+      load_alerts = fn ->
+        send(test_pid, :alerts_loaded)
+        []
+      end
+
+      first = PageView.alerts(%{alerts: load_alerts, locale: locale})
+      assert_receive :alerts_loaded
+      assert PageView.alerts(%{alerts: load_alerts, locale: locale}) == first
+      refute_receive :alerts_loaded
+
+      cache.delete(key)
+      assert PageView.alerts(%{alerts: load_alerts, locale: locale}) == first
+      assert_receive :alerts_loaded
+    end
+
     @tag :external
     test "renders properly" do
       alerts = [
@@ -124,7 +147,7 @@ defmodule DotcomWeb.PageViewTest do
       ]
 
       rendered =
-        PageView.alerts(%{alerts: alerts, locale: "en-us"})
+        PageView.alerts(%{alerts: fn -> alerts end, locale: "en-us"})
         |> Phoenix.HTML.Safe.to_iodata()
         |> IO.iodata_to_binary()
 

@@ -21,9 +21,12 @@ defmodule DotcomWeb.PageView do
               opts: [ttl: :timer.minutes(1)],
               key: {"homepage|alerts-tab", locale}
             )
-  @spec alerts(%{alerts: [Alerts.Alert.t()], locale: String.t()}) :: Phoenix.HTML.Safe.t()
-  def alerts(%{alerts: alerts, locale: locale}) do
+  @spec alerts(%{alerts: (-> [Alerts.Alert.t()]), locale: String.t()}) :: Phoenix.HTML.Safe.t()
+  def alerts(%{alerts: load_alerts, locale: locale}) do
     _ = locale
+
+    alerts_task = Task.async(load_alerts)
+    %{alerts: alerts} = Util.yield_or_default_many(%{alerts_task => {:alerts, []}}, __MODULE__)
 
     [routes, stops] =
       [
