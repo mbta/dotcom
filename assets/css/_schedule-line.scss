@@ -57,6 +57,8 @@
 .m-line-map__vehicle-layer {
   display: flex;
   grid-area: 1 / 1;
+  // Rotated layers create stacking contexts; keep all layers in DOM order.
+  z-index: 0;
 }
 
 .m-schedule-line__stop-popup,
