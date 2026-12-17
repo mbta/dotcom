@@ -667,15 +667,11 @@ defmodule DotcomWeb.LineDiagramLive do
         <div class="schedule__header-tabs">{header_tabs(assigns)}</div>
       </div>
     </div>
-    <div class="container">
-      <div class="col-md-7">
-        <marquee
-          style="font-size:1cm;filter: drop-shadow(2px 4px 6px orange);"
-          scrollamount="2"
-          scrolldelay="60"
-        >
-          &#x1F6A7; Under Construction &#x1F6A7;
-        </marquee>
+    <div style="margin: 0; padding: .5rem; text-align: center; background-color: #00ffce; background-image: linear-gradient(45deg, #00ffce 25%, #FFFAE9 25%, #FFFAE9 50%, #00ffce 50%, #00ffce 75%, #fff 75%, #FFFAE9 100%); background-size: 56.57px 56.57px; font-weight: bold;">
+      <span class="bg-white p-xs">&#x1F6A7; Under Construction &#x1F6A7;</span>
+    </div>
+    <div class="container grid grid-cols-12 gap-4 mt-lg">
+      <div class="col-span-12 md:col-span-7">
         <div class="m-schedule-direction mb-4">
           <div class="m-schedule-direction__direction">
             {Routes.Route.direction_name(@route, @direction_id)}
@@ -816,16 +812,9 @@ defmodule DotcomWeb.LineDiagramLive do
           </DotcomWeb.Components.unstyled_accordion>
         </div>
       </div>
-      <div class="col-md-5 gap-[32px] flex flex-col">
-        <marquee
-          style="font-size:1cm;filter: drop-shadow(2px 4px 6px orange);"
-          scrollamount="2"
-          scrolldelay="60"
-        >
-          &#x26A0;&#xFE0F; Watch your step &#x26A0;&#xFE0F;
-        </marquee>
+      <div class="col-span-12 md:col-span-5 lg:col-span-4 lg:col-start-9 gap-xl flex flex-col">
         <.route_pdf_sidebar_content route_pdfs={@route_pdfs} date={@date} route={@route} />
-        <div style="container-type: inline-size;" class="w-full">
+        <div class="w-full [&_.c-fare-card]:m-0 [&_.c-paragraph]:m-0">
           <.fare_card fare_card={@fare_card} route={@route} />
         </div>
         <.guides guides={@guides} />
@@ -1644,8 +1633,8 @@ defmodule DotcomWeb.LineDiagramLive do
   defp route_pdf_sidebar_content(assigns) do
     ~H"""
     <div :if={!Enum.empty?(@route_pdfs)}>
-      <h2 class="text-xl">{~t(Printable Schedules)}</h2>
-      <div class="p-1 flex items-center pb-1">
+      <h2 class="text-xl mt-0">{~t(Printable Schedules)}</h2>
+      <div class="flex items-center pb-1">
         {route_pdf_link(@route_pdfs, @route, @date)}
       </div>
     </div>
@@ -1657,11 +1646,11 @@ defmodule DotcomWeb.LineDiagramLive do
     <a
       :for={guide <- @guides}
       href={guide.link}
-      class="text-black text-lg font-bold"
+      class="text-black text-lg font-bold font-heading"
     >
       <img
         src={Util.site_path(:static_url, [guide.image])}
-        class="w-[380px] rounded-sm mb-[8px]"
+        class="w-full mb-sm"
         loading="lazy"
         alt=""
       />
