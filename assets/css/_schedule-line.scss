@@ -116,6 +116,8 @@
 }
 
 .m-schedule-line__stop-popup.maplibregl-popup-anchor-bottom,
+#new-map .maplibregl-popup-anchor-bottom-left,
+#new-map .maplibregl-popup-anchor-bottom-right,
 #new-map .maplibregl-popup-anchor-bottom {
   .maplibregl-popup-tip {
     border-top-color: $black;
@@ -123,6 +125,8 @@
 }
 
 .m-schedule-line__stop-popup.maplibregl-popup-anchor-top,
+#new-map .maplibregl-popup-anchor-top-left,
+#new-map .maplibregl-popup-anchor-top-right,
 #new-map .maplibregl-popup-anchor-top {
   .maplibregl-popup-tip {
     border-bottom-color: $black;
