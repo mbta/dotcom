@@ -85,26 +85,24 @@
   z-index: $z-index-map-popup;
 
   .maplibregl-popup-content {
-    background-color: $black;
+    background-color: $white;
+    border: 2px $black solid;
+    border-radius: 0px;
     color: $white;
     a {
-      color: $white;
+      color: $black;
       text-decoration: underline;
     }
-    padding: 0.25rem;
-
-    &:has(.bg-white) a {
-      color: $black;
-    }
+    padding: 0;
 
     // Vehicle and stop popups: put a black "x" inside the white body, past the content padding
-    &:has(.bg-white) .maplibregl-popup-close-button {
+    .maplibregl-popup-close-button {
       color: $black;
       font-size: 1.25rem;
       line-height: 1;
       padding: 0;
-      right: 1rem;
-      top: 0.75rem;
+      right: 0.5rem;
+      top: 0.25rem;
     }
   }
 

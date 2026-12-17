@@ -496,11 +496,11 @@ defmodule DotcomWeb.LineDiagramLive do
 
   def vehicle_popup(assigns) do
     ~H"""
-    <div class="bg-white text-black">
+    <div class="text-black">
       <div class="p-2 pr-8 border-b-xs border-b-gray-lighter">
-        <div class="flex gap-1 items-center">
+        <div class="flex gap-2 items-center">
           <RouteComponents.route_icon size="small" route={@route} class="shrink-0" />
-          <span class="text-sm">{@headsign}</span>
+          <span class="text-sm leading-tight">{@headsign}</span>
         </div>
         <div :if={@route.type == 4} class="italic text-xs">{@vehicle_info.vehicle_name}</div>
         <div :if={@route.type == 2}>
@@ -1049,7 +1049,7 @@ defmodule DotcomWeb.LineDiagramLive do
       |> assign(:bus_route?, assigns.route.type == 3)
 
     ~H"""
-    <div class="bg-white text-black">
+    <div class="text-black">
       <div class="p-2 pr-8 border-b-xs border-b-gray-lighter flex gap-2 items-start">
         <.stop_icon route={@route} />
         <strong class="notranslate text-sm leading-5" data-test="stop-name">{@stop.name}</strong>
