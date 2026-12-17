@@ -1604,20 +1604,8 @@ defmodule DotcomWeb.LineDiagramLive do
           >
             <.icon
               type="icon-svg"
-              name={
-                if is_nil(vehicle.bearing), do: "icon-circle-semisolid", else: "vehicle-halo-light"
-              }
-              class="size-9 cursor-pointer vehicle_black"
-            />
-          </div>
-          <div
-            class="m-line-map__vehicle-layer"
-            style={if vehicle.rotation, do: "transform: rotate(#{vehicle.rotation}deg)"}
-          >
-            <.icon
-              type="icon-svg"
               name={if is_nil(vehicle.bearing), do: "icon-circle-solid", else: "vehicle-puck"}
-              class={"size-7 cursor-pointer #{vehicle.icon_class}"}
+              class={"size-7 cursor-pointer m-line-map__puck #{vehicle.icon_class}"}
             />
           </div>
           <div class="m-line-map__vehicle-layer">
