@@ -242,10 +242,12 @@ defmodule DotcomWeb.LineDiagramHelpers do
   defp lane_to_x(:left), do: 10
   defp lane_to_x(:center), do: 40
   defp lane_to_x(:right), do: 70
+  defp lane_to_x(_), do: 10
 
   defp vpos_to_y(:top), do: 0
   defp vpos_to_y(:center), do: "1em"
   defp vpos_to_y(:bottom), do: "100%"
+  defp vpos_to_y(_), do: "1em"
 
   def segment_indent(%Stops.Stop{}) do
     lane_to_x(:left)

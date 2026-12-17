@@ -1120,14 +1120,14 @@ defmodule DotcomWeb.LineDiagramLive do
     """
   end
 
-  defp branch_stop_to_stop_key(%Stops.Stop{id: id}, _) do
-    {id, 0}
-  end
-
   defp branch_stop_to_stop_key(branch_stop, stop_id_to_segment) do
-    stop_id_to_segment
-    |> Enum.find(fn {_stop_key, segment} -> segment == branch_stop end)
-    |> elem(0)
+    if Enum.empty?(stop_id_to_segment) do
+      {branch_stop.stop_id, System.unique_integer([:positive])}
+    else
+      stop_id_to_segment
+      |> Enum.find(fn {_stop_key, segment} -> segment == branch_stop end)
+      |> elem(0)
+    end
   end
 
   defp branch_stop_to_stop(%Stops.Stop{} = stop, _) do
@@ -1147,7 +1147,7 @@ defmodule DotcomWeb.LineDiagramLive do
       <% stop_key = branch_stop_to_stop_key(branch_stop, @stop_id_to_segment)
       {_stop_id, occurrence} = stop_key %>
       <.stop_card_segment
-        :if={branch_stop && is_nil(branch_stop |> Map.get(:id, nil))}
+        :if={branch_stop && !Enum.empty?(@stop_id_to_segment)}
         segment_data={branch_stop}
         occurrence={occurrence}
       />
@@ -1643,7 +1643,16 @@ defmodule DotcomWeb.LineDiagramLive do
         line_diagram_segments: [],
         stops_with_keys: stops_with_keys
       }) do
-    [%{typical?: true, stops: stops_with_keys |> Enum.map(fn {stop, _key} -> stop end)}]
+    [
+      %{
+        typical?: true,
+        stops:
+          stops_with_keys
+          |> Enum.map(fn {stop, _key} ->
+            %GTFSRouteBranching.Segment.BranchStop{stop_id: stop.id, connections: []}
+          end)
+      }
+    ]
     |> Enum.with_index()
   end
 
