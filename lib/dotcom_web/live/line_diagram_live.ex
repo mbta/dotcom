@@ -1575,6 +1575,7 @@ defmodule DotcomWeb.LineDiagramLive do
         lng_lat={icon.coordinates}
         popup_html={render_popup(icon.popup)}
         popup_focus_after_open={false}
+        popup_offset={10}
       >
         <span class="m-line-map__stop">
           <.icon type={icon.type} name={icon.name} class={icon.class} />
@@ -1591,6 +1592,7 @@ defmodule DotcomWeb.LineDiagramLive do
         transition={1000}
         popup_html={render_popup(vehicle.popup)}
         popup_focus_after_open={false}
+        popup_offset={if is_nil(vehicle.bearing), do: 15, else: 5}
       >
         <div
           class="m-line-map__vehicle"
