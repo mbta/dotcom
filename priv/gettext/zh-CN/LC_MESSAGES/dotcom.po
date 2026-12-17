@@ -999,7 +999,7 @@ msgstr "赞扬"
 #: lib/dotcom_web/live/upcoming_departures_live.ex
 #, elixir-autogen, elixir-format
 msgid "Connection lost"
-msgstr "连接已断开"
+msgstr "连接丢失"
 
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
@@ -4848,7 +4848,7 @@ msgstr "在MBTA网站上查看PDF时刻表。"
 #: lib/dotcom_web/templates/event/_month.html.heex
 #, elixir-autogen, elixir-format
 msgid "View Previous %{month} Events"
-msgstr ""
+msgstr "查看过往 %{month} 个活动"
 
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
@@ -5137,7 +5137,7 @@ msgstr "区域%{zone}"
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
 msgid "Zone 1A"
-msgstr ""
+msgstr "1A 区"
 
 #: lib/fares/format.ex
 #, elixir-autogen, elixir-format
