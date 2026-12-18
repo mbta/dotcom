@@ -197,7 +197,7 @@ defmodule DotcomWeb.Components.Stops do
       </:modal_heading>
       <:modal_content>
         <.snow_removal_contact snow_removal={@snow_removal} />
-        <.link navigate="/winter-weather/bus-service-during-winter-storms">{~t"Learn more about bus service during winter storms."}</.link>
+        <.link class="c-call-to-action" navigate="/winter-weather/bus-service-during-winter-storms">{~t"Learn more about bus service during winter storms."}</.link>
       </:modal_content>
     </.base_amenity>
     """
@@ -224,13 +224,17 @@ defmodule DotcomWeb.Components.Stops do
 
   defp snow_removal_department(assigns) do
     ~H"""
-    <.link href={@snow_removal.website} data-test="snow-removal:department">{@snow_removal.department_name}</.link><br />
+    <.link class="c-call-to-action" href={@snow_removal.website} data-test="snow-removal:department">{@snow_removal.department_name}</.link><br />
     """
   end
 
   defp snow_removal_phone(assigns) do
     ~H"""
-    <.link href={"tel:#{@snow_removal.phone_number}"} data-test="snow-removal:phone">{@snow_removal.phone_number}</.link>
+    <.link
+      class="c-call-to-action"
+      href={"tel:#{@snow_removal.phone_number}"}
+      data-test="snow-removal:phone"
+    >{@snow_removal.phone_number}</.link>
     """
   end
 
