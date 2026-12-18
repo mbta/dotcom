@@ -184,8 +184,8 @@ defmodule DotcomWeb.Components.Stops do
         <.amenity_icon type={:snow_removal} /> {~t"Snow Removal"}
       </:card_title>
       <:card_content>
-        {gettext("Learn how to contact the %{owner} about snow removal at this stop.",
-          owner:
+        {gettext("Learn how to contact the %{contact_name} about snow removal at this stop.",
+          contact_name:
             ~H[<span class="font-bold">{owner_name(@snow_removal)}</span>]
             |> Phoenix.HTML.Safe.to_iodata()
             |> IO.iodata_to_binary()
@@ -203,20 +203,23 @@ defmodule DotcomWeb.Components.Stops do
     """
   end
 
-  defp snow_removal_fallback_if_needed(nil), do: SnowRemoval.Entity.mbta_contact()
+  defp snow_removal_fallback_if_needed(nil), do: SnowRemoval.Contact.mbta_contact()
 
-  defp snow_removal_fallback_if_needed(%SnowRemoval.Entity{department_name: nil, owner: nil}),
-    do: SnowRemoval.Entity.mbta_contact()
+  defp snow_removal_fallback_if_needed(%SnowRemoval.Contact{
+         department_name: nil,
+         contact_name: nil
+       }),
+       do: SnowRemoval.Contact.mbta_contact()
 
-  defp snow_removal_fallback_if_needed(%SnowRemoval.Entity{phone_number: nil, website: nil}),
-    do: SnowRemoval.Entity.mbta_contact()
+  defp snow_removal_fallback_if_needed(%SnowRemoval.Contact{phone_number: nil, website: nil}),
+    do: SnowRemoval.Contact.mbta_contact()
 
   defp snow_removal_fallback_if_needed(snow_removal), do: snow_removal
 
-  defp owner_name(%SnowRemoval.Entity{owner: nil, department_name: department_name}),
+  defp owner_name(%SnowRemoval.Contact{contact_name: nil, department_name: department_name}),
     do: department_name
 
-  defp owner_name(%SnowRemoval.Entity{owner: owner}), do: owner
+  defp owner_name(%SnowRemoval.Contact{contact_name: contact_name}), do: contact_name
 
   defp snow_removal_contact(assigns) do
     ~H"""
@@ -235,12 +238,21 @@ defmodule DotcomWeb.Components.Stops do
   end
 
   defp snow_removal_contact_name(
-         %{snow_removal: %SnowRemoval.Entity{department_name: department_name, owner: owner}} =
+         %{
+           snow_removal: %SnowRemoval.Contact{
+             department_name: department_name,
+             contact_name: contact_name
+           }
+         } =
            assigns
        )
-       when department_name == nil or owner == nil do
+       when department_name == nil or contact_name == nil do
     ~H"""
-    <.link class="c-call-to-action" href={@snow_removal.website} data-test="snow-removal:owner-name">
+    <.link
+      class="c-call-to-action"
+      href={@snow_removal.website}
+      data-test="snow-removal:contact-name"
+    >
       {owner_name(@snow_removal)}
     </.link>
     """
@@ -248,18 +260,23 @@ defmodule DotcomWeb.Components.Stops do
 
   defp snow_removal_contact_name(assigns) do
     ~H"""
-    <span data-test="snow-removal:owner-name">{owner_name(@snow_removal)}</span>
+    <span data-test="snow-removal:contact-name">{owner_name(@snow_removal)}</span>
     """
   end
 
   defp snow_removal_department(
-         %{snow_removal: %SnowRemoval.Entity{department_name: department_name, owner: owner}} =
+         %{
+           snow_removal: %SnowRemoval.Contact{
+             department_name: department_name,
+             contact_name: contact_name
+           }
+         } =
            assigns
        )
-       when department_name == nil or owner == nil,
+       when department_name == nil or contact_name == nil,
        do: ~H""
 
-  defp snow_removal_department(%{snow_removal: %SnowRemoval.Entity{website: nil}} = assigns) do
+  defp snow_removal_department(%{snow_removal: %SnowRemoval.Contact{website: nil}} = assigns) do
     ~H"""
     <span data-test="snow-removal:department">{@snow_removal.department_name}</span>
     """
@@ -271,7 +288,7 @@ defmodule DotcomWeb.Components.Stops do
     """
   end
 
-  defp snow_removal_phone(%{snow_removal: %SnowRemoval.Entity{phone_number: nil}} = assigns),
+  defp snow_removal_phone(%{snow_removal: %SnowRemoval.Contact{phone_number: nil}} = assigns),
     do: ~H""
 
   defp snow_removal_phone(assigns) do

@@ -1,10 +1,10 @@
-defmodule Dotcom.SnowRemoval.Entity do
-  defstruct [:department_name, :owner, :mbta_responsible?, :phone_number, :website]
+defmodule Dotcom.SnowRemoval.Contact do
+  defstruct [:contact_name, :department_name, :mbta_responsible?, :phone_number, :website]
 
   @type t() :: %__MODULE__{
+          contact_name: String.t() | nil,
           department_name: String.t() | nil,
           mbta_responsible?: boolean(),
-          owner: String.t() | nil,
           phone_number: String.t() | nil,
           website: String.t() | nil
         }
@@ -20,13 +20,13 @@ defmodule Dotcom.SnowRemoval.Entity do
         "Bus stop ID" => bus_stop_id,
         "Department Name" => department_name,
         "Phone Number" => phone_number,
-        "Snow Removal Owner" => owner,
+        "Snow Removal Owner" => contact_name,
         "Website" => website
       }) do
     {bus_stop_id,
      %__MODULE__{
        department_name: department_name |> nil_if_empty(),
-       owner: owner |> nil_if_empty(),
+       contact_name: contact_name |> nil_if_empty(),
        mbta_responsible?: false,
        phone_number: phone_number |> nil_if_empty(),
        website: website |> nil_if_empty()
@@ -41,7 +41,7 @@ defmodule Dotcom.SnowRemoval.Entity do
 
     %__MODULE__{
       department_name: "Customer Service",
-      owner: "MBTA",
+      contact_name: "MBTA",
       mbta_responsible?: mbta_responsible?,
       phone_number: "617-222-3200",
       website: "/customer-support"

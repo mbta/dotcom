@@ -4,7 +4,7 @@ defmodule Dotcom.SnowRemoval do
   application startup into `:persistent_term`.
   """
 
-  alias Dotcom.SnowRemoval.Entity
+  alias Dotcom.SnowRemoval.Contact
 
   @filename "snow-removal.csv"
   @key {__MODULE__, :rows}
@@ -22,7 +22,7 @@ defmodule Dotcom.SnowRemoval do
       |> Path.join(@filename)
       |> File.stream!()
       |> CSV.decode!(headers: true)
-      |> Map.new(&Entity.from_csv_row/1)
+      |> Map.new(&Contact.from_csv_row/1)
 
     :persistent_term.put(@key, rows)
   end
@@ -30,7 +30,7 @@ defmodule Dotcom.SnowRemoval do
   @doc """
   The snow removal record for the given stop ID, if any.
   """
-  @spec get(String.t()) :: Entity.t() | nil
+  @spec get(String.t()) :: Contact.t() | nil
   def get(stop_id) do
     @key
     |> :persistent_term.get(%{})
