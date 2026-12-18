@@ -1,4 +1,11 @@
 defmodule Dotcom.SnowRemoval.Contact do
+  @moduledoc """
+  A struct representing the information parsed from the snow removal
+  spreadsheet. Keeps track of what entity (e.g. "City of Boston",
+  "Town of Arlington", "MBTA") is responsible for snow-clearing
+  per-bus-stop, and a bunch of contact info for those entities.
+  """
+
   defstruct [:contact_name, :department_name, :mbta_responsible?, :phone_number, :website]
 
   @type t() :: %__MODULE__{
