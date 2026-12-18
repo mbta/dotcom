@@ -172,7 +172,7 @@ defmodule DotcomWeb.Components.Stops do
 
   def snow_removal_amenity(assigns) do
     assigns =
-      assigns |> assign(:snow_removal, assigns.snow_removal || SnowRemoval.Entity.mbta_contact())
+      assigns |> assign(:snow_removal, snow_removal_fallback_if_needed(assigns.snow_removal))
 
     ~H"""
     <.base_amenity
@@ -184,7 +184,7 @@ defmodule DotcomWeb.Components.Stops do
         <.amenity_icon type={:snow_removal} /> {~t"Snow Removal"}
       </:card_title>
       <:card_content>
-        {gettext("Learn how to contact the %{owner} to request snow removal at this stop.",
+        {gettext("Learn how to contact the %{owner} about snow removal at this stop.",
           owner:
             ~H[<span class="font-bold">{owner_name(@snow_removal)}</span>]
             |> Phoenix.HTML.Safe.to_iodata()
@@ -197,13 +197,25 @@ defmodule DotcomWeb.Components.Stops do
       </:modal_heading>
       <:modal_content>
         <.snow_removal_contact snow_removal={@snow_removal} />
-        <.link class="c-call-to-action" navigate="/winter-weather/bus-service-during-winter-storms">{~t"Learn more about bus service during winter storms."}</.link>
+        <.link class="c-call-to-action" navigate="/winter-weather/bus-service-during-winter-storms">{~t"Learn more about bus service during winter storms"}</.link>
       </:modal_content>
     </.base_amenity>
     """
   end
 
-  defp owner_name(nil), do: "zug"
+  defp snow_removal_fallback_if_needed(nil), do: SnowRemoval.Entity.mbta_contact()
+
+  defp snow_removal_fallback_if_needed(%SnowRemoval.Entity{department_name: "", owner: ""}),
+    do: SnowRemoval.Entity.mbta_contact()
+
+  defp snow_removal_fallback_if_needed(%SnowRemoval.Entity{phone_number: "", website: ""}),
+    do: SnowRemoval.Entity.mbta_contact()
+
+  defp snow_removal_fallback_if_needed(snow_removal), do: snow_removal
+
+  defp owner_name(%SnowRemoval.Entity{owner: "", department_name: department_name}),
+    do: department_name
+
   defp owner_name(%SnowRemoval.Entity{owner: owner}), do: owner
 
   defp snow_removal_contact(assigns) do
@@ -211,9 +223,9 @@ defmodule DotcomWeb.Components.Stops do
     <p>{~t"If this bus stop is blocked by snow, you can report it to:"}</p>
 
     <p>
-      <span class="font-bold" data-test="snow-removal:owner-name">{owner_name(@snow_removal)}</span><br />
-      <.snow_removal_department snow_removal={@snow_removal} />
-      <.snow_removal_phone snow_removal={@snow_removal} />
+      <div class="font-bold"><.snow_removal_contact_name snow_removal={@snow_removal} /></div>
+      <div><.snow_removal_department snow_removal={@snow_removal} /></div>
+      <div><.snow_removal_phone snow_removal={@snow_removal} /></div>
     </p>
 
     <p data-test="snow-removal:responsibility">
@@ -222,11 +234,45 @@ defmodule DotcomWeb.Components.Stops do
     """
   end
 
-  defp snow_removal_department(assigns) do
+  defp snow_removal_contact_name(
+         %{snow_removal: %SnowRemoval.Entity{department_name: department_name, owner: owner}} =
+           assigns
+       )
+       when department_name == "" or owner == "" do
     ~H"""
-    <.link class="c-call-to-action" href={@snow_removal.website} data-test="snow-removal:department">{@snow_removal.department_name}</.link><br />
+    <.link class="c-call-to-action" href={@snow_removal.website} data-test="snow-removal:owner-name">
+      {owner_name(@snow_removal)}
+    </.link>
     """
   end
+
+  defp snow_removal_contact_name(assigns) do
+    ~H"""
+    <span data-test="snow-removal:owner-name">{owner_name(@snow_removal)}</span>
+    """
+  end
+
+  defp snow_removal_department(
+         %{snow_removal: %SnowRemoval.Entity{department_name: department_name, owner: owner}} =
+           assigns
+       )
+       when department_name == "" or owner == "",
+       do: ~H""
+
+  defp snow_removal_department(%{snow_removal: %SnowRemoval.Entity{website: ""}} = assigns) do
+    ~H"""
+    <span data-test="snow-removal:department">{@snow_removal.department_name}</span>
+    """
+  end
+
+  defp snow_removal_department(assigns) do
+    ~H"""
+    <.link class="c-call-to-action" href={@snow_removal.website} data-test="snow-removal:department">{@snow_removal.department_name}</.link>
+    """
+  end
+
+  defp snow_removal_phone(%{snow_removal: %SnowRemoval.Entity{phone_number: ""}} = assigns),
+    do: ~H""
 
   defp snow_removal_phone(assigns) do
     ~H"""
