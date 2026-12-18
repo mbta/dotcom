@@ -669,6 +669,22 @@ defmodule Fares.FareInfo do
       },
       %Fare{
         mode: :ferry,
+        name: :commuter_ferry_rowes,
+        duration: :single_trip,
+        media: [:mticket, :paper_ferry, :contactless_payment],
+        reduced: nil,
+        cents: dollars_to_cents(commuter_ferry_price)
+      },
+      %Fare{
+        mode: :ferry,
+        name: :commuter_ferry_rowes,
+        duration: :round_trip,
+        media: [:mticket, :paper_ferry, :contactless_payment],
+        reduced: nil,
+        cents: dollars_to_cents(commuter_ferry_price) * 2
+      },
+      %Fare{
+        mode: :ferry,
         name: :commuter_ferry_logan,
         duration: :single_trip,
         media: [:mticket, :paper_ferry, :contactless_payment, :cash],

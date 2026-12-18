@@ -820,6 +820,11 @@ msgstr "Karyè"
 msgid "Cash"
 msgstr "Lajan kach"
 
+#: lib/dotcom_web/components/fare_card.ex
+#, elixir-autogen, elixir-format
+msgid "Cash is not accepted on Hingham–Rowes Wharf boats."
+msgstr ""
+
 #: lib/dotcom_web/templates/schedule/_trip_view_filters.html.heex
 #, elixir-autogen, elixir-format
 msgid "Change Date"
@@ -1976,10 +1981,20 @@ msgstr "Adwat nèt sou %{street_name}"
 msgid "Hide"
 msgstr "Kache"
 
+#: lib/dotcom_web/live/line_diagram_live.ex
+#, elixir-autogen, elixir-format
+msgid "Hide %{count} %{stop_label}"
+msgstr "Kache %{count} %{stop_label}"
+
 #: lib/dotcom_web/components/trip_planner/transit_leg.ex
 #, elixir-autogen, elixir-format
 msgid "Hide Details"
 msgstr "Kache detay yo"
+
+#: lib/fares/format.ex
+#, elixir-autogen, elixir-format
+msgid "Hingham Ferry"
+msgstr ""
 
 #: lib/fares/format.ex
 #, elixir-autogen, elixir-format
@@ -3892,6 +3907,11 @@ msgstr "Vwayaj ki pi kout"
 msgid "Show"
 msgstr "Montre"
 
+#: lib/dotcom_web/live/line_diagram_live.ex
+#, elixir-autogen, elixir-format
+msgid "Show %{count} %{stop_label}"
+msgstr "Montre %{count} %{stop_label}"
+
 #: lib/dotcom_web/live/schedule_finder_live.ex
 #, elixir-autogen, elixir-format
 msgid "Show %{n} more dates"
@@ -5535,6 +5555,11 @@ msgstr "avèk %{charlie_ticket}, lajan kach, oswa %{mticket}"
 msgid "with %{fare_media}"
 msgstr "avèk %{fare_media}"
 
+#: lib/dotcom_web/components/fare_card.ex
+#, elixir-autogen, elixir-format
+msgid "with %{media}"
+msgstr ""
+
 #: lib/dotcom_web/templates/cms/paragraph/_fare_card.html.heex
 #, elixir-autogen, elixir-format
 msgid "with %{mticket}, %{paper_ferry}, %{contactless}, or cash"
@@ -5544,11 +5569,6 @@ msgstr "avèk %{mticket}, %{paper_ferry}, %{contactless}, oswa lajan kach"
 #, elixir-autogen, elixir-format
 msgid "with CharlieTicket or mTicket App"
 msgstr "avèk CharlieTicket oswa aplikasyon mTicket la"
-
-#: lib/dotcom_web/components/fare_card.ex
-#, elixir-autogen, elixir-format
-msgid "with mTicket App, paper ferry ticket, contactless payment, or cash"
-msgstr "avèk aplikasyon mTicket la, tikè bato an papye, pèman san kontak, oswa lajan kach"
 
 #: lib/dotcom_web/components/fare_card.ex
 #, elixir-autogen, elixir-format

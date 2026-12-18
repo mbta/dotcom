@@ -8,6 +8,7 @@ defmodule Dotcom.AlertsTest do
     only: [random_date_time: 0, random_time_range_date_time: 1]
 
   alias Test.Support.Factories
+  alias Dotcom.Utils.ServiceDateTime
 
   @service_impacting_effects service_impacting_effects() |> Enum.map(fn {effect, _} -> effect end)
   @non_service_effects Alerts.Alert.all_types() -- @service_impacting_effects
@@ -72,6 +73,55 @@ defmodule Dotcom.AlertsTest do
     test "returns a list of the alert effects as keywords" do
       # Exercise/Verify
       assert Keyword.keyword?(service_impacting_effects())
+    end
+  end
+
+  describe "in_effect_today?/1" do
+    test "returns true when the alert is active now" do
+      now = set_current_service_time()
+
+      alert =
+        Factories.Alerts.Alert.build(:alert,
+          active_period: [{DateTime.add(now, -1, :hour), DateTime.add(now, 1, :hour)}]
+        )
+
+      assert in_effect_today?(alert)
+    end
+
+    test "returns true when the alert will become active later today" do
+      now = set_current_service_time()
+      start = DateTime.add(now, 1, :hour)
+      stop = ServiceDateTime.end_of_service_day(now)
+      alert = Factories.Alerts.Alert.build(:alert, active_period: [{start, stop}])
+
+      refute Dotcom.Alerts.in_effect_now?(alert)
+      assert in_effect_today?(alert)
+    end
+
+    test "returns false when the alert is only active on another service date" do
+      now = set_current_service_time()
+
+      yesterday = DateTime.add(now, -30, :hour)
+      tomorrow = DateTime.add(now, 30, :hour)
+
+      yesterday_alert =
+        Factories.Alerts.Alert.build(:alert,
+          active_period: [{DateTime.add(yesterday, -1, :hour), DateTime.add(yesterday, 1, :hour)}]
+        )
+
+      tomorrow_alert =
+        Factories.Alerts.Alert.build(:alert,
+          active_period: [{DateTime.add(tomorrow, -1, :hour), DateTime.add(tomorrow, 1, :hour)}]
+        )
+
+      refute in_effect_today?(yesterday_alert)
+      refute in_effect_today?(tomorrow_alert)
+    end
+
+    test "returns false when the alert has no active periods" do
+      alert = Factories.Alerts.Alert.build(:alert, active_period: [])
+
+      refute in_effect_today?(alert)
     end
   end
 
@@ -616,5 +666,14 @@ defmodule Dotcom.AlertsTest do
       stops_by_effect = stops_with_access_alerts_by_effect(alerts)
       assert stops_by_effect == [elevator_closure: [], escalator_closure: [], access_issue: []]
     end
+  end
+
+  defp set_current_service_time do
+    now =
+      ServiceDateTime.beginning_of_service_day()
+      |> DateTime.add(9, :hour)
+
+    stub(Dotcom.Utils.DateTime.Mock, :now, fn -> now end)
+    now
   end
 end

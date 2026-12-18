@@ -815,6 +815,11 @@ msgstr "Việc làm"
 msgid "Cash"
 msgstr "Tiền mặt"
 
+#: lib/dotcom_web/components/fare_card.ex
+#, elixir-autogen, elixir-format
+msgid "Cash is not accepted on Hingham–Rowes Wharf boats."
+msgstr ""
+
 #: lib/dotcom_web/templates/schedule/_trip_view_filters.html.heex
 #, elixir-autogen, elixir-format
 msgid "Change Date"
@@ -1972,10 +1977,20 @@ msgstr "Rẽ gấp sang phải vào %{street_name}"
 msgid "Hide"
 msgstr "Ẩn"
 
+#: lib/dotcom_web/live/line_diagram_live.ex
+#, elixir-autogen, elixir-format
+msgid "Hide %{count} %{stop_label}"
+msgstr "Ẩn %{count} %{stop_label}"
+
 #: lib/dotcom_web/components/trip_planner/transit_leg.ex
 #, elixir-autogen, elixir-format
 msgid "Hide Details"
 msgstr "Ẩn chi tiết"
+
+#: lib/fares/format.ex
+#, elixir-autogen, elixir-format
+msgid "Hingham Ferry"
+msgstr ""
 
 #: lib/fares/format.ex
 #, elixir-autogen, elixir-format
@@ -3896,6 +3911,11 @@ msgstr "Chuyến đi ngắn nhất"
 msgid "Show"
 msgstr "Hiển thị"
 
+#: lib/dotcom_web/live/line_diagram_live.ex
+#, elixir-autogen, elixir-format
+msgid "Show %{count} %{stop_label}"
+msgstr "Hiển thị %{count} %{stop_label}"
+
 #: lib/dotcom_web/live/schedule_finder_live.ex
 #, elixir-autogen, elixir-format
 msgid "Show %{n} more dates"
@@ -5540,6 +5560,11 @@ msgstr "bằng %{charlie_ticket}, tiền mặt hoặc %{mticket}"
 msgid "with %{fare_media}"
 msgstr "với %{fare_media}"
 
+#: lib/dotcom_web/components/fare_card.ex
+#, elixir-autogen, elixir-format
+msgid "with %{media}"
+msgstr ""
+
 #: lib/dotcom_web/templates/cms/paragraph/_fare_card.html.heex
 #, elixir-autogen, elixir-format
 msgid "with %{mticket}, %{paper_ferry}, %{contactless}, or cash"
@@ -5549,11 +5574,6 @@ msgstr "bằng %{mticket}, %{paper_ferry}, %{contactless} hoặc tiền mặt"
 #, elixir-autogen, elixir-format
 msgid "with CharlieTicket or mTicket App"
 msgstr "bằng CharlieTicket hoặc ứng dụng mTicket"
-
-#: lib/dotcom_web/components/fare_card.ex
-#, elixir-autogen, elixir-format
-msgid "with mTicket App, paper ferry ticket, contactless payment, or cash"
-msgstr "bằng ứng dụng mTicket, vé phà giấy, thanh toán không tiếp xúc hoặc tiền mặt"
 
 #: lib/dotcom_web/components/fare_card.ex
 #, elixir-autogen, elixir-format

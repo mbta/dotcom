@@ -811,6 +811,11 @@ msgstr "职业"
 msgid "Cash"
 msgstr "现金"
 
+#: lib/dotcom_web/components/fare_card.ex
+#, elixir-autogen, elixir-format
+msgid "Cash is not accepted on Hingham–Rowes Wharf boats."
+msgstr ""
+
 #: lib/dotcom_web/templates/schedule/_trip_view_filters.html.heex
 #, elixir-autogen, elixir-format
 msgid "Change Date"
@@ -1966,10 +1971,20 @@ msgstr "向右急转驶入 %{street_name}"
 msgid "Hide"
 msgstr "隐藏"
 
+#: lib/dotcom_web/live/line_diagram_live.ex
+#, elixir-autogen, elixir-format
+msgid "Hide %{count} %{stop_label}"
+msgstr "隐藏 %{count} %{stop_label}"
+
 #: lib/dotcom_web/components/trip_planner/transit_leg.ex
 #, elixir-autogen, elixir-format
 msgid "Hide Details"
 msgstr "隐藏详情"
+
+#: lib/fares/format.ex
+#, elixir-autogen, elixir-format
+msgid "Hingham Ferry"
+msgstr ""
 
 #: lib/fares/format.ex
 #, elixir-autogen, elixir-format
@@ -3875,6 +3890,11 @@ msgstr "最短行程"
 msgid "Show"
 msgstr "显示"
 
+#: lib/dotcom_web/live/line_diagram_live.ex
+#, elixir-autogen, elixir-format
+msgid "Show %{count} %{stop_label}"
+msgstr "显示 %{count} %{stop_label}"
+
 #: lib/dotcom_web/live/schedule_finder_live.ex
 #, elixir-autogen, elixir-format
 msgid "Show %{n} more dates"
@@ -4848,7 +4868,7 @@ msgstr "在MBTA网站上查看PDF时刻表。"
 #: lib/dotcom_web/templates/event/_month.html.heex
 #, elixir-autogen, elixir-format
 msgid "View Previous %{month} Events"
-msgstr "查看之前的 %{month} 个活动"
+msgstr "查看过往 %{month} 个活动"
 
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
@@ -5511,6 +5531,11 @@ msgstr "使用 %{charlie_ticket}、现金或 %{mticket}"
 msgid "with %{fare_media}"
 msgstr "使用 %{fare_media}"
 
+#: lib/dotcom_web/components/fare_card.ex
+#, elixir-autogen, elixir-format
+msgid "with %{media}"
+msgstr ""
+
 #: lib/dotcom_web/templates/cms/paragraph/_fare_card.html.heex
 #, elixir-autogen, elixir-format
 msgid "with %{mticket}, %{paper_ferry}, %{contactless}, or cash"
@@ -5520,11 +5545,6 @@ msgstr "使用 %{mticket}、%{paper_ferry}、%{contactless} 或现金"
 #, elixir-autogen, elixir-format
 msgid "with CharlieTicket or mTicket App"
 msgstr "使用 CharlieTicket 或 mTicket 应用程序"
-
-#: lib/dotcom_web/components/fare_card.ex
-#, elixir-autogen, elixir-format
-msgid "with mTicket App, paper ferry ticket, contactless payment, or cash"
-msgstr "使用 mTicket 应用程序、纸质渡轮票、非接触式支付或现金"
 
 #: lib/dotcom_web/components/fare_card.ex
 #, elixir-autogen, elixir-format

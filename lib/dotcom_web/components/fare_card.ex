@@ -8,17 +8,6 @@ defmodule DotcomWeb.Components.FareCard do
   import Routes.Route, only: [is_rapid_silver_line?: 1, rapid_silver_line?: 1]
 
   @dialyzer {:nowarn_function, fare_card: 1}
-  @ferry_routes_to_fare_names %{
-    "Boat-F1" => :commuter_ferry,
-    "Boat-F2H" => :commuter_ferry,
-    "Boat-F4" => :ferry_charlestown,
-    "Boat-F6" => :ferry_winthrop,
-    "Boat-F7" => :ferry_winthrop,
-    "Boat-F8" => :ferry_winthrop,
-    "Boat-F10" => :ferry_harbor_loop,
-    "Boat-EastBoston" => :ferry_east_boston,
-    "Boat-Lynn" => :ferry_lynn
-  }
 
   # Free fare card (for free bus routes)
   def fare_card(%{route: %{fare_class: :free_fare}} = assigns) do
@@ -158,66 +147,51 @@ defmodule DotcomWeb.Components.FareCard do
         </p>
       </div>
     </div>
-    <div class="text-sm">
-      <div>*{~t"Price based on distance traveled"}</div>
-      <.fare_note route={@route} />
-    </div>
+    <.fare_note route={@route} />
     """
   end
 
   # Ferry Fare cards that vary depending on the route
   def fare_card(%{route: %{type: 4, id: id}} = assigns) do
-    full_fare =
-      Fares.Repo.for_fare_class(:ferry_fare)
-      |> Fares.Repo.filter(%{
-        duration: :single_trip,
-        includes_media: :paper_ferry,
-        name: @ferry_routes_to_fare_names |> Map.get(id)
-      })
-      |> List.first()
-      |> Map.get(:cents)
+    with {:ok, full_fare} <- Fares.Repo.ferry_fare_for_route(id, :single_trip, nil),
+         {:ok, reduced_fare} <- Fares.Repo.ferry_fare_for_route(id, :single_trip, :student) do
+      assigns = assigns |> assign(:full_fare, full_fare) |> assign(:reduced_fare, reduced_fare)
 
-    reduced_fare =
-      Fares.Repo.for_fare_class(:ferry_fare)
-      |> Fares.Repo.filter(%{
-        duration: :single_trip,
-        includes_media: :student_card,
-        name: @ferry_routes_to_fare_names |> Map.get(id)
-      })
-      |> List.first()
-      |> Map.get(:cents)
-
-    assigns = assigns |> assign(:full_fare, full_fare) |> assign(:reduced_fare, reduced_fare)
-
-    ~H"""
-    <div class="c-fare-card--ferry c-fare-card--grouped c-fare-card">
-      <div class="c-fare-card__header">
-        <div class="c-fare-card__icon">
-          <DotcomWeb.Components.RouteSymbols.route_icon
-            route={%Routes.Route{type: 4}}
-            class="c-svg__icon"
-          />
-        </div>
-        <h3 class="c-fare-card__name">{gettext("%{route} One-Way", %{route: @route.long_name})}</h3>
-      </div>
-      <div class="c-multi-column__column border-b-2">
-        <h4 class="mt-0">{Fares.Format.price(@full_fare)}</h4>
-        <p>
-          {gettext("with mTicket App, paper ferry ticket, contactless payment, or cash")}
-        </p>
-      </div>
-      <div class="c-multi-column__column">
-        <h4 class="mt-0">{Fares.Format.price(@reduced_fare)}</h4>
-        <p>
-          {gettext("with reduced fare card")}
-          <div class="c-fare-card__note">
-            <a href="/fares/reduced">{~t"Learn more about reduced fares"}</a>
+      ~H"""
+      <div class="c-fare-card--ferry c-fare-card--grouped c-fare-card">
+        <div class="c-fare-card__header">
+          <div class="c-fare-card__icon">
+            <DotcomWeb.Components.RouteSymbols.route_icon
+              route={%Routes.Route{type: 4}}
+              class="c-svg__icon"
+            />
           </div>
-        </p>
+          <h3 class="c-fare-card__name">{gettext("%{route} One-Way", %{route: @route.long_name})}</h3>
+        </div>
+        <div class="c-multi-column__column border-b-2">
+          <h4 class="mt-0">{Fares.Format.price(@full_fare)}</h4>
+          <p>
+            {gettext("with %{media}", %{
+              media: @full_fare |> Fares.Format.media() |> IO.iodata_to_binary()
+            })}
+          </p>
+        </div>
+        <div class="c-multi-column__column">
+          <h4 class="mt-0">{Fares.Format.price(@reduced_fare)}</h4>
+          <p>
+            {gettext("with reduced fare card")}
+            <div class="c-fare-card__note">
+              <a href="/fares/reduced">{~t"Learn more about reduced fares"}</a>
+            </div>
+          </p>
+        </div>
       </div>
-    </div>
-    <.fare_note route={@route} />
-    """
+      <.fare_note route={@route} />
+      """
+    else
+      {:error, _} ->
+        ~H""
+    end
   end
 
   # Stock CMS fare cards already in use on the site
@@ -230,7 +204,10 @@ defmodule DotcomWeb.Components.FareCard do
 
   defp fare_note(assigns) do
     ~H"""
-    <div class="text-sm">
+    <div class="text-sm pt-sm">
+      <div :if={@route.id == "Boat-F2H"} class="c-fare-card__note">
+        *{~t"Cash is not accepted on Hingham–Rowes Wharf boats."}
+      </div>
       <div :if={rapid_silver_line?(@route)}>
         *{gettext("%{sl1}, %{sl2}, %{sl3}, and %{slw} are priced as subway fares", %{
           sl1: "SL1",
@@ -238,6 +215,9 @@ defmodule DotcomWeb.Components.FareCard do
           sl3: "SL3",
           slw: "SLW"
         })}
+      </div>
+      <div :if={@route.type == 2}>
+        *{~t"Price based on distance traveled"}
       </div>
       <div>
         <.fare_link route={@route} />
@@ -249,25 +229,25 @@ defmodule DotcomWeb.Components.FareCard do
   defp fare_link(%{route: %{type: type} = route} = assigns)
        when type in [0, 1] or is_rapid_silver_line?(route) do
     ~H"""
-    <a href="/fares/subway-fares">{~t"More subway fare options"}</a>
+    <a class="c-call-to-action" href="/fares/subway-fares">{~t"More subway fare options"}</a>
     """
   end
 
   defp fare_link(%{route: %{type: 2}} = assigns) do
     ~H"""
-    <a href="/fares/commuter-rail-fares">{~t"More Commuter Rail fare options"}</a>
+    <a class="c-call-to-action" href="/fares/commuter-rail-fares">{~t"More Commuter Rail fare options"}</a>
     """
   end
 
   defp fare_link(%{route: %{type: 3}} = assigns) do
     ~H"""
-    <a href="/fares/bus-fares">{~t"More bus fare options"}</a>
+    <a class="c-call-to-action" href="/fares/bus-fares">{~t"More bus fare options"}</a>
     """
   end
 
   defp fare_link(%{route: %{type: 4}} = assigns) do
     ~H"""
-    <a href="/fares/ferry-fares">{~t"More ferry fare options"}</a>
+    <a class="c-call-to-action" href="/fares/ferry-fares">{~t"More ferry fare options"}</a>
     """
   end
 end

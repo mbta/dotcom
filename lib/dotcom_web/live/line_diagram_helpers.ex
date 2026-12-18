@@ -6,6 +6,7 @@ defmodule DotcomWeb.LineDiagramHelpers do
   use Phoenix.Component
 
   alias GTFSRouteBranching.Segment.BranchStop
+  import CSSHelpers, only: [route_to_stroke_class: 1]
 
   @disruption_marker_size 30
 
@@ -136,6 +137,7 @@ defmodule DotcomWeb.LineDiagramHelpers do
 
   attr :segment_data, BranchStop, required: true
   attr :occurrence, :integer, default: 1
+  attr :show_marker?, :boolean, default: true
 
   def stop_card_segment(assigns) do
     pattern_id =
@@ -151,7 +153,7 @@ defmodule DotcomWeb.LineDiagramHelpers do
     <svg
       xmlns="http://www.w3.org/2000/svg"
       role="img"
-      class="line-diagram-svg"
+      class="line-diagram-svg pointer-events-none"
       aria-hidden
       height="100%"
       style={"overflow-clip-margin: #{max(1, ceil(@marker_size / 2 - lane_to_x(:left)))}px"}
@@ -183,53 +185,55 @@ defmodule DotcomWeb.LineDiagramHelpers do
           class="line-diagram-svg__line"
         />
       <% end %>
-      <%= if @marker_type == :normal do %>
-        <circle
-          cx={lane_to_x(@segment_data.stop_lane)}
-          cy="1em"
-          r="4"
-          class="line-diagram-svg__stop"
-          data-stop-id={@segment_data.stop_id}
-          data-marker={@marker_type}
-        />
-      <% else %>
-        <svg
-          x={lane_to_x(@segment_data.stop_lane) - @marker_size / 2}
-          y="1em"
-          width={@marker_size}
-          height={@marker_size}
-          viewBox="-2 -2 52 52"
-          transform={"translate(0 #{-@marker_size / 2})"}
-          class="line-diagram-svg__marker"
-          data-stop-id={@segment_data.stop_id}
-          data-marker={@marker_type}
-        >
-          <%= if @marker_type == :shuttle do %>
-            <circle class="line-diagram-svg__marker-background" cx="24" cy="24" r="21" />
-            <svg x="10" y="10" width="28" height="28" viewBox="0 0 48 48">
-              <MbtaMetro.Components.Icon.icon
-                type="icon-svg"
-                name="icon-bus-default"
-                class="line-diagram-svg__marker-symbol"
-              />
-            </svg>
-          <% else %>
-            <svg
-              x="3"
-              y="3"
-              width="42"
-              height="42"
-              viewBox="0 0 48 48"
-              class="line-diagram-svg__marker-cancelled-viewport"
-            >
-              <MbtaMetro.Components.Icon.icon
-                type="icon-svg"
-                name="icon-cancelled-default"
-                class="line-diagram-svg__marker-cancelled"
-              />
-            </svg>
-          <% end %>
-        </svg>
+      <%= if @show_marker? do %>
+        <%= if @marker_type == :normal do %>
+          <circle
+            cx={lane_to_x(@segment_data.stop_lane)}
+            cy="1em"
+            r="4"
+            class="line-diagram-svg__stop"
+            data-stop-id={@segment_data.stop_id}
+            data-marker={@marker_type}
+          />
+        <% else %>
+          <svg
+            x={lane_to_x(@segment_data.stop_lane) - @marker_size / 2}
+            y="1em"
+            width={@marker_size}
+            height={@marker_size}
+            viewBox="-2 -2 52 52"
+            transform={"translate(0 #{-@marker_size / 2})"}
+            class="line-diagram-svg__marker"
+            data-stop-id={@segment_data.stop_id}
+            data-marker={@marker_type}
+          >
+            <%= if @marker_type == :shuttle do %>
+              <circle class="line-diagram-svg__marker-background" cx="24" cy="24" r="21" />
+              <svg x="10" y="10" width="28" height="28" viewBox="0 0 48 48">
+                <MbtaMetro.Components.Icon.icon
+                  type="icon-svg"
+                  name="icon-bus-default"
+                  class="line-diagram-svg__marker-symbol"
+                />
+              </svg>
+            <% else %>
+              <svg
+                x="3"
+                y="3"
+                width="42"
+                height="42"
+                viewBox="0 0 48 48"
+                class="line-diagram-svg__marker-cancelled-viewport"
+              >
+                <MbtaMetro.Components.Icon.icon
+                  type="icon-svg"
+                  name="icon-cancelled-default"
+                  class="line-diagram-svg__marker-cancelled"
+                />
+              </svg>
+            <% end %>
+          </svg>
+        <% end %>
       <% end %>
     </svg>
     """
@@ -238,10 +242,208 @@ defmodule DotcomWeb.LineDiagramHelpers do
   defp lane_to_x(:left), do: 10
   defp lane_to_x(:center), do: 40
   defp lane_to_x(:right), do: 70
+  defp lane_to_x(_), do: 10
 
   defp vpos_to_y(:top), do: 0
   defp vpos_to_y(:center), do: "1em"
   defp vpos_to_y(:bottom), do: "100%"
+  defp vpos_to_y(_), do: "1em"
+
+  def segment_indent(%Stops.Stop{}) do
+    lane_to_x(:left)
+  end
+
+  def segment_indent(segment_data) do
+    cond do
+      !(segment_data |> Map.has_key?(:connections)) ->
+        lane_to_x(segment_data.stop_lane)
+
+      segment_data.connections
+      |> Enum.any?(fn connection ->
+        connection.from_lane == :right or connection.to_lane == :right
+      end) ->
+        lane_to_x(:right)
+
+      segment_data.connections
+      |> Enum.any?(fn connection ->
+        connection.from_lane == :center or connection.to_lane == :center
+      end) ->
+        lane_to_x(:center)
+
+      true ->
+        lane_to_x(segment_data.stop_lane)
+    end
+  end
+
+  def interpolated_segment(stop_id_to_segment, nil, next_stop_key) do
+    next_segment = stop_id_to_segment |> Map.fetch!(next_stop_key)
+    %{next_segment | connections: [], stop_lane: :left}
+  end
+
+  def interpolated_segment(stop_id_to_segment, last_stop_key, next_stop_key) do
+    last_segment = stop_id_to_segment |> Map.fetch!(last_stop_key)
+    next_segment = stop_id_to_segment |> Map.fetch!(next_stop_key)
+
+    connections =
+      [
+        if connected_lane?(last_segment, next_segment, :left) do
+          %{
+            from_lane: :left,
+            from_vpos: :top,
+            to_lane: :left,
+            to_vpos: :bottom,
+            service_status: nil
+          }
+        end,
+        if connected_lane?(last_segment, next_segment, :center) do
+          %{
+            from_lane: :center,
+            from_vpos: :top,
+            to_lane: :center,
+            to_vpos: :bottom,
+            service_status: nil
+          }
+        end,
+        if connected_lane?(last_segment, next_segment, :right) do
+          %{
+            from_lane: :right,
+            from_vpos: :top,
+            to_lane: :right,
+            to_vpos: :bottom,
+            service_status: nil
+          }
+        end
+      ]
+      |> Enum.reject(fn connection -> is_nil(connection) end)
+
+    stop_lane =
+      cond do
+        connections |> Enum.any?(fn connection -> connection.to_lane == :right end) and
+            connections |> Enum.any?(fn connection -> connection.from_lane == :right end) ->
+          :right
+
+        connections |> Enum.any?(fn connection -> connection.to_lane == :center end) and
+            connections |> Enum.any?(fn connection -> connection.from_lane == :center end) ->
+          :center
+
+        true ->
+          :left
+      end
+
+    %{last_segment | connections: connections, stop_lane: stop_lane}
+  end
+
+  defp connected_lane?(nil, nil, _) do
+    false
+  end
+
+  defp connected_lane?(nil, next_segment, lane) do
+    next_segment.connections
+    |> Enum.any?(fn connection ->
+      connection.from_lane == lane and connection.from_vpos == :top
+    end)
+  end
+
+  defp connected_lane?(last_segment, nil, lane) do
+    last_segment.connections
+    |> Enum.any?(fn connection ->
+      connection.to_lane == lane and connection.to_vpos == :bottom
+    end)
+  end
+
+  defp connected_lane?(last_segment, next_segment, lane) do
+    !is_nil(
+      last_segment.connections
+      |> Enum.find(fn connection ->
+        connection.to_lane == lane and connection.to_vpos == :bottom
+      end)
+    ) and
+      !is_nil(
+        next_segment.connections
+        |> Enum.find(fn connection ->
+          connection.from_lane == lane and connection.from_vpos == :top
+        end)
+      )
+  end
+
+  def extra_lane?(squiggle_lane, last_segment_data, next_segment_data, lane) do
+    cond do
+      squiggle_lane == lane ->
+        false
+
+      connected_lane?(last_segment_data, next_segment_data, lane) and
+        !is_nil(last_segment_data) and !is_nil(next_segment_data) ->
+        true
+
+      # heh
+      true ->
+        false
+    end
+  end
+
+  def squiggle(assigns) do
+    squiggle_lane =
+      cond do
+        connected_lane?(assigns.last_segment_data, assigns.next_segment_data, :left) -> :left
+        connected_lane?(assigns.last_segment_data, assigns.next_segment_data, :center) -> :center
+        connected_lane?(assigns.last_segment_data, assigns.next_segment_data, :right) -> :right
+        true -> :left
+      end
+
+    assigns = assigns |> assign(:squiggle_lane, squiggle_lane)
+
+    ~H"""
+    <div style="flex">
+      <MbtaMetro.Components.Icon.icon
+        type="icon-svg"
+        aria-hidden
+        name="icon-squiggle"
+        class={"ml-[-0.225rem] #{route_to_stroke_class(@route)} relative top-[-1px] h-[48px] "}
+        style={"margin-left: calc( #{lane_to_x( @squiggle_lane )}px - 1.5rem )"}
+      />
+      <svg
+        role="img"
+        class="line-diagram-svg pointer-events-none ml-[-2.125rem]"
+        aria-hidden
+        height="100%"
+        style="overflow-clip-margin: 1px"
+      >
+        <line
+          :if={extra_lane?(@squiggle_lane, @last_segment_data, @next_segment_data, :left)}
+          data-test="extra-connection-left"
+          x1={lane_to_x(:left)}
+          y1={vpos_to_y(:top)}
+          x2={lane_to_x(:left)}
+          y2={vpos_to_y(:bottom)}
+          stroke-width="10"
+          class="line-diagram-svg__line"
+        />
+
+        <line
+          :if={extra_lane?(@squiggle_lane, @last_segment_data, @next_segment_data, :center)}
+          data-test="extra-connection-left"
+          x1={lane_to_x(:center)}
+          y1={vpos_to_y(:top)}
+          x2={lane_to_x(:center)}
+          y2={vpos_to_y(:bottom)}
+          stroke-width="10"
+          class="line-diagram-svg__line"
+        />
+
+        <line
+          :if={extra_lane?(@squiggle_lane, @last_segment_data, @next_segment_data, :right)}
+          data-test="extra-connection-left"
+          x1={lane_to_x(:right)}
+          y1={vpos_to_y(:top)}
+          x2={lane_to_x(:right)}
+          y2={vpos_to_y(:bottom)}
+          stroke-width="10"
+          class="line-diagram-svg__line"
+        />
+      </svg>
+    </div>
+    """
+  end
 
   defp disruption_pattern?(%{service_status: :shuttle}), do: true
   defp disruption_pattern?(%{service_status: :suspension}), do: true
