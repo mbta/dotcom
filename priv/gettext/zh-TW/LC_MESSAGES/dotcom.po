@@ -1969,7 +1969,7 @@ msgstr "隱藏"
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
 msgid "Hide %{count} %{stop_label}"
-msgstr ""
+msgstr "隱藏 %{count} %{stop_label}"
 
 #: lib/dotcom_web/components/trip_planner/transit_leg.ex
 #, elixir-autogen, elixir-format
@@ -3883,7 +3883,7 @@ msgstr "顯示"
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
 msgid "Show %{count} %{stop_label}"
-msgstr ""
+msgstr "顯示 %{count} %{stop_label}"
 
 #: lib/dotcom_web/live/schedule_finder_live.ex
 #, elixir-autogen, elixir-format
@@ -4858,7 +4858,7 @@ msgstr "查看 MBTA 網站上的 PDF 時刻表。"
 #: lib/dotcom_web/templates/event/_month.html.heex
 #, elixir-autogen, elixir-format
 msgid "View Previous %{month} Events"
-msgstr ""
+msgstr "查看上一個%{month}的活動"
 
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
@@ -5147,7 +5147,7 @@ msgstr "%{zone} 區"
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
 msgid "Zone 1A"
-msgstr ""
+msgstr "1A 區"
 
 #: lib/fares/format.ex
 #, elixir-autogen, elixir-format
