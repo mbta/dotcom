@@ -1984,6 +1984,11 @@ msgstr "Virage serré à droite sur %{street_name}"
 msgid "Hide"
 msgstr "Masquer"
 
+#: lib/dotcom_web/live/line_diagram_live.ex
+#, elixir-autogen, elixir-format
+msgid "Hide %{count} %{stop_label}"
+msgstr "Masquer %{count} %{stop_label}"
+
 #: lib/dotcom_web/components/trip_planner/transit_leg.ex
 #, elixir-autogen, elixir-format
 msgid "Hide Details"
@@ -3916,6 +3921,11 @@ msgstr "Trajet le plus court"
 msgid "Show"
 msgstr "Afficher"
 
+#: lib/dotcom_web/live/line_diagram_live.ex
+#, elixir-autogen, elixir-format
+msgid "Show %{count} %{stop_label}"
+msgstr "Afficher %{count} %{stop_label}"
+
 #: lib/dotcom_web/live/schedule_finder_live.ex
 #, elixir-autogen, elixir-format
 msgid "Show %{n} more dates"
@@ -4894,7 +4904,7 @@ msgstr "Consultez les horaires au format PDF sur le site de la MBTA."
 #: lib/dotcom_web/templates/event/_month.html.heex
 #, elixir-autogen, elixir-format
 msgid "View Previous %{month} Events"
-msgstr ""
+msgstr "Voir les événements précédents pour %{month}"
 
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
@@ -5189,7 +5199,7 @@ msgstr "Zone %{zone}"
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
 msgid "Zone 1A"
-msgstr ""
+msgstr "Zone 1A"
 
 #: lib/fares/format.ex
 #, elixir-autogen, elixir-format

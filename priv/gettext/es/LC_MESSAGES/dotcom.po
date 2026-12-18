@@ -1016,7 +1016,7 @@ msgstr "Elogio"
 #: lib/dotcom_web/live/upcoming_departures_live.ex
 #, elixir-autogen, elixir-format
 msgid "Connection lost"
-msgstr "Se perdió la conexión"
+msgstr "Conexión perdida"
 
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
@@ -1983,6 +1983,11 @@ msgstr "Gire bruscamente a la derecha en %{street_name}"
 #, elixir-autogen, elixir-format
 msgid "Hide"
 msgstr "Ocultar"
+
+#: lib/dotcom_web/live/line_diagram_live.ex
+#, elixir-autogen, elixir-format
+msgid "Hide %{count} %{stop_label}"
+msgstr "Ocultar %{count} %{stop_label}"
 
 #: lib/dotcom_web/components/trip_planner/transit_leg.ex
 #, elixir-autogen, elixir-format
@@ -3915,6 +3920,11 @@ msgstr "Viaje más corto"
 msgid "Show"
 msgstr "Mostrar"
 
+#: lib/dotcom_web/live/line_diagram_live.ex
+#, elixir-autogen, elixir-format
+msgid "Show %{count} %{stop_label}"
+msgstr "Mostrar %{count} %{stop_label}"
+
 #: lib/dotcom_web/live/schedule_finder_live.ex
 #, elixir-autogen, elixir-format
 msgid "Show %{n} more dates"
@@ -4894,7 +4904,7 @@ msgstr "Consulte el horario en PDF en el sitio web de la MBTA."
 #: lib/dotcom_web/templates/event/_month.html.heex
 #, elixir-autogen, elixir-format
 msgid "View Previous %{month} Events"
-msgstr ""
+msgstr "Ver los %{month} eventos anteriores"
 
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
@@ -5187,7 +5197,7 @@ msgstr "Zona %{zone}"
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
 msgid "Zone 1A"
-msgstr ""
+msgstr "Zona 1A"
 
 #: lib/fares/format.ex
 #, elixir-autogen, elixir-format

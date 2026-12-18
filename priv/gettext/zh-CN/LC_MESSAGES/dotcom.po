@@ -1004,7 +1004,7 @@ msgstr "赞扬"
 #: lib/dotcom_web/live/upcoming_departures_live.ex
 #, elixir-autogen, elixir-format
 msgid "Connection lost"
-msgstr "连接已断开"
+msgstr "连接丢失"
 
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
@@ -1970,6 +1970,11 @@ msgstr "向右急转驶入 %{street_name}"
 #, elixir-autogen, elixir-format
 msgid "Hide"
 msgstr "隐藏"
+
+#: lib/dotcom_web/live/line_diagram_live.ex
+#, elixir-autogen, elixir-format
+msgid "Hide %{count} %{stop_label}"
+msgstr "隐藏 %{count} %{stop_label}"
 
 #: lib/dotcom_web/components/trip_planner/transit_leg.ex
 #, elixir-autogen, elixir-format
@@ -3885,6 +3890,11 @@ msgstr "最短行程"
 msgid "Show"
 msgstr "显示"
 
+#: lib/dotcom_web/live/line_diagram_live.ex
+#, elixir-autogen, elixir-format
+msgid "Show %{count} %{stop_label}"
+msgstr "显示 %{count} %{stop_label}"
+
 #: lib/dotcom_web/live/schedule_finder_live.ex
 #, elixir-autogen, elixir-format
 msgid "Show %{n} more dates"
@@ -4858,7 +4868,7 @@ msgstr "在MBTA网站上查看PDF时刻表。"
 #: lib/dotcom_web/templates/event/_month.html.heex
 #, elixir-autogen, elixir-format
 msgid "View Previous %{month} Events"
-msgstr ""
+msgstr "查看过往 %{month} 个活动"
 
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
@@ -5147,7 +5157,7 @@ msgstr "区域%{zone}"
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
 msgid "Zone 1A"
-msgstr ""
+msgstr "1A 区"
 
 #: lib/fares/format.ex
 #, elixir-autogen, elixir-format

@@ -128,6 +128,49 @@ defmodule DotcomWeb.LineDiagramLiveTest do
         end
       end)
 
+      segments_a = [
+        %GTFSRouteBranching.Segment{
+          typical?: true,
+          stops:
+            pattern_a.stop_ids
+            |> Enum.map(fn stop_id ->
+              %GTFSRouteBranching.Segment.BranchStop{
+                stop_id: stop_id,
+                stop_lane: :left,
+                connections: []
+              }
+            end)
+        }
+      ]
+
+      segments_b = [
+        %GTFSRouteBranching.Segment{
+          typical?: true,
+          stops:
+            pattern_b.stop_ids
+            |> Enum.map(fn stop_id ->
+              %GTFSRouteBranching.Segment.BranchStop{
+                stop_id: stop_id,
+                stop_lane: :left,
+                connections: []
+              }
+            end)
+        }
+      ]
+
+      stub(
+        GTFSRouteBranching.Mock,
+        :calculate,
+        fn _route, direction_id, _canon_stop_ids, _system_data ->
+          {nil, nil,
+           if direction_id == 1 do
+             segments_a
+           else
+             segments_b
+           end}
+        end
+      )
+
       %{inbound: inbound, outbound: outbound}
     end
 
@@ -235,6 +278,29 @@ defmodule DotcomWeb.LineDiagramLiveTest do
         end
       end)
 
+      segments = [
+        %GTFSRouteBranching.Segment{
+          typical?: true,
+          stops:
+            inbound.stop_ids
+            |> Enum.map(fn stop_id ->
+              %GTFSRouteBranching.Segment.BranchStop{
+                stop_id: stop_id,
+                stop_lane: :left,
+                connections: []
+              }
+            end)
+        }
+      ]
+
+      stub(
+        GTFSRouteBranching.Mock,
+        :calculate,
+        fn _route, _direction_id, _canon_stop_ids, _system_data ->
+          {nil, nil, segments}
+        end
+      )
+
       {:ok, view, _html} =
         live(conn, "/schedules/Green/line_new?direction_id=1&variant=#{inbound.id}")
 
@@ -266,6 +332,29 @@ defmodule DotcomWeb.LineDiagramLiveTest do
 
         [other, pattern]
       end)
+
+      segments = [
+        %GTFSRouteBranching.Segment{
+          typical?: true,
+          stops:
+            inbound.stop_ids
+            |> Enum.map(fn stop_id ->
+              %GTFSRouteBranching.Segment.BranchStop{
+                stop_id: stop_id,
+                stop_lane: :left,
+                connections: []
+              }
+            end)
+        }
+      ]
+
+      stub(
+        GTFSRouteBranching.Mock,
+        :calculate,
+        fn _route, _direction_id, _canon_stop_ids, _system_data ->
+          {nil, nil, segments}
+        end
+      )
 
       {:ok, view, _html} =
         live(conn, "/schedules/Green/line_new?direction_id=1&variant=#{inbound.id}")
@@ -384,8 +473,8 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       }
 
       segments = [
-        %GTFSRouteBranching.Segment{stops: [first_a, first_b]},
-        %GTFSRouteBranching.Segment{stops: [second_a]}
+        %GTFSRouteBranching.Segment{typical?: true, stops: [first_a, first_b]},
+        %GTFSRouteBranching.Segment{typical?: true, stops: [second_a]}
       ]
 
       stub(GTFSRouteBranching.Mock, :calculate, fn _, _, _, _ -> {nil, nil, segments} end)
@@ -422,6 +511,14 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       pattern = %{pattern | stop_ids: [stop_a, stop_b, stop_a]}
       stub(RoutePatterns.Repo.Mock, :by_route_id, fn _, _ -> [pattern] end)
 
+      stub(
+        GTFSRouteBranching.Mock,
+        :calculate,
+        fn _route, _direction_id, _canon_stop_ids, _system_data ->
+          {nil, nil, []}
+        end
+      )
+
       {:ok, view, _html} = live(conn, "/schedules/#{route.id}/line_new?variant=#{pattern.id}")
 
       assert stop_names(view) == ["Stop #{stop_a}", "Stop #{stop_b}", "Stop #{stop_a}"]
@@ -448,6 +545,7 @@ defmodule DotcomWeb.LineDiagramLiveTest do
 
       segments = [
         %GTFSRouteBranching.Segment{
+          typical?: true,
           stops: [
             %GTFSRouteBranching.Segment.BranchStop{
               stop_id: from_stop,
@@ -554,6 +652,7 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       pattern_a: pattern
     } do
       stop_id = hd(pattern.stop_ids)
+
       parent = Factories.Stops.Stop.build(:stop, %{parking_lots: [%Stops.Stop.ParkingLot{}]})
 
       stub(Stops.Repo.Mock, :by_route, fn _, _ ->
@@ -564,6 +663,29 @@ defmodule DotcomWeb.LineDiagramLiveTest do
         ^stop_id -> Factories.Stops.Stop.build(:stop, %{id: stop_id, parent_id: parent.id})
         id -> Factories.Stops.Stop.build(:stop, %{id: id, name: "Stop #{id}", parking_lots: []})
       end)
+
+      segments = [
+        %GTFSRouteBranching.Segment{
+          typical?: true,
+          stops:
+            [parent.id]
+            |> Enum.map(fn stop_id ->
+              %GTFSRouteBranching.Segment.BranchStop{
+                stop_id: stop_id,
+                stop_lane: :left,
+                connections: []
+              }
+            end)
+        }
+      ]
+
+      stub(
+        GTFSRouteBranching.Mock,
+        :calculate,
+        fn _route, _direction_id, _canon_stop_ids, _system_data ->
+          {nil, nil, segments}
+        end
+      )
 
       {:ok, view, _html} = live(conn, "/schedules/#{route.id}/line_new?variant=#{pattern.id}")
 
@@ -585,6 +707,29 @@ defmodule DotcomWeb.LineDiagramLiveTest do
           Factories.Stops.Stop.build(:stop, %{id: id, name: "Stop #{id}"})
       end)
 
+      segments = [
+        %GTFSRouteBranching.Segment{
+          typical?: true,
+          stops:
+            [stop_id]
+            |> Enum.map(fn stop_id ->
+              %GTFSRouteBranching.Segment.BranchStop{
+                stop_id: stop_id,
+                stop_lane: :left,
+                connections: []
+              }
+            end)
+        }
+      ]
+
+      stub(
+        GTFSRouteBranching.Mock,
+        :calculate,
+        fn _route, _direction_id, _canon_stop_ids, _system_data ->
+          {nil, nil, segments}
+        end
+      )
+
       {:ok, view, _html} = live(conn, "/schedules/#{route.id}/line_new?variant=#{pattern.id}")
 
       assert has_element?(view, ~s|[title="Accessible"]|)
@@ -595,6 +740,29 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       route: route,
       pattern_a: pattern
     } do
+      segments = [
+        %GTFSRouteBranching.Segment{
+          typical?: true,
+          stops:
+            pattern.stop_ids
+            |> Enum.map(fn stop_id ->
+              %GTFSRouteBranching.Segment.BranchStop{
+                stop_id: stop_id,
+                stop_lane: :left,
+                connections: []
+              }
+            end)
+        }
+      ]
+
+      stub(
+        GTFSRouteBranching.Mock,
+        :calculate,
+        fn _route, _direction_id, _canon_stop_ids, _system_data ->
+          {nil, nil, segments}
+        end
+      )
+
       {:ok, view, _html} = live(conn, "/schedules/#{route.id}/line_new?variant=#{pattern.id}")
 
       assert has_element?(view, ~s|[title="Accessible"]|)
@@ -610,6 +778,29 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       stub(RoutePatterns.Repo.Mock, :by_route_id, fn _, _ -> [canonical_pattern] end)
 
       {:ok, view, _html} = live(conn, "/schedules/#{route.id}/line_new?variant=#{pattern.id}")
+
+      segments = [
+        %GTFSRouteBranching.Segment{
+          typical?: true,
+          stops:
+            pattern.stop_ids
+            |> Enum.map(fn stop_id ->
+              %GTFSRouteBranching.Segment.BranchStop{
+                stop_id: stop_id,
+                stop_lane: :left,
+                connections: []
+              }
+            end)
+        }
+      ]
+
+      stub(
+        GTFSRouteBranching.Mock,
+        :calculate,
+        fn _route, _direction_id, _canon_stop_ids, _system_data ->
+          {nil, nil, segments}
+        end
+      )
 
       refute has_element?(view, ~s|[title="Accessible"]|)
     end
@@ -644,6 +835,41 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       pattern_a: a,
       pattern_b: b
     } do
+      segments = [
+        %GTFSRouteBranching.Segment{
+          typical?: true,
+          stops:
+            a.stop_ids
+            |> Enum.map(fn stop_id ->
+              %GTFSRouteBranching.Segment.BranchStop{
+                stop_id: stop_id,
+                stop_lane: :left,
+                connections: []
+              }
+            end)
+        },
+        %GTFSRouteBranching.Segment{
+          typical?: true,
+          stops:
+            b.stop_ids
+            |> Enum.map(fn stop_id ->
+              %GTFSRouteBranching.Segment.BranchStop{
+                stop_id: stop_id,
+                stop_lane: :left,
+                connections: []
+              }
+            end)
+        }
+      ]
+
+      stub(
+        GTFSRouteBranching.Mock,
+        :calculate,
+        fn _route, _direction_id, _canon_stop_ids, _system_data ->
+          {nil, nil, segments}
+        end
+      )
+
       {:ok, view, _html} = live(conn, "/schedules/#{route.id}/line_new")
 
       assert label(view) =~ "All variants"
@@ -683,6 +909,49 @@ defmodule DotcomWeb.LineDiagramLiveTest do
         end
       end)
 
+      segments_a = [
+        %GTFSRouteBranching.Segment{
+          typical?: true,
+          stops:
+            pattern_a.stop_ids
+            |> Enum.map(fn stop_id ->
+              %GTFSRouteBranching.Segment.BranchStop{
+                stop_id: stop_id,
+                stop_lane: :left,
+                connections: []
+              }
+            end)
+        }
+      ]
+
+      segments_b = [
+        %GTFSRouteBranching.Segment{
+          typical?: true,
+          stops:
+            pattern_b.stop_ids
+            |> Enum.map(fn stop_id ->
+              %GTFSRouteBranching.Segment.BranchStop{
+                stop_id: stop_id,
+                stop_lane: :left,
+                connections: []
+              }
+            end)
+        }
+      ]
+
+      stub(
+        GTFSRouteBranching.Mock,
+        :calculate,
+        fn _route, direction_id, _canon_stop_ids, _system_data ->
+          {nil, nil,
+           if direction_id do
+             segments_a
+           else
+             segments_a ++ segments_b
+           end}
+        end
+      )
+
       {:ok, view, _html} =
         live(conn, "/schedules/#{route.id}/line_new?schedule_direction[direction_id]=0")
 
@@ -698,11 +967,58 @@ defmodule DotcomWeb.LineDiagramLiveTest do
     test "updates stop list when variant is changed", %{
       conn: conn,
       route: route,
-      pattern_a: a
+      pattern_a: a,
+      pattern_b: b
     } do
+      segments_a = [
+        %GTFSRouteBranching.Segment{
+          typical?: true,
+          stops:
+            a.stop_ids
+            |> Enum.map(fn stop_id ->
+              %GTFSRouteBranching.Segment.BranchStop{
+                stop_id: stop_id,
+                stop_lane: :left,
+                connections: []
+              }
+            end)
+        }
+      ]
+
+      segments_all = [
+        %GTFSRouteBranching.Segment{
+          typical?: true,
+          stops:
+            (a.stop_ids ++ b.stop_ids)
+            |> Enum.map(fn stop_id ->
+              %GTFSRouteBranching.Segment.BranchStop{
+                stop_id: stop_id,
+                stop_lane: :left,
+                connections: []
+              }
+            end)
+        }
+      ]
+
+      stub(
+        GTFSRouteBranching.Mock,
+        :calculate,
+        fn _route, _direction_id, _canon_stop_ids, _system_data ->
+          {nil, nil, segments_all}
+        end
+      )
+
       {:ok, view, _html} = live(conn, "/schedules/#{route.id}/line_new")
 
       initial_stop_names = stop_names(view)
+
+      stub(
+        GTFSRouteBranching.Mock,
+        :calculate,
+        fn _route, _direction_id, _canon_stop_ids, _system_data ->
+          {nil, nil, segments_a}
+        end
+      )
 
       view
       |> element(~s|#variant-menu-menu li[phx-value-option="#{a.id}"]|)
@@ -1037,11 +1353,72 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       pattern_a: a,
       pattern_b: b
     } do
+      segments_a = [
+        %GTFSRouteBranching.Segment{
+          typical?: true,
+          stops:
+            a.stop_ids
+            |> Enum.map(fn stop_id ->
+              %GTFSRouteBranching.Segment.BranchStop{
+                stop_id: stop_id,
+                stop_lane: :left,
+                connections: []
+              }
+            end)
+        }
+      ]
+
+      segments_b = [
+        %GTFSRouteBranching.Segment{
+          typical?: true,
+          stops:
+            b.stop_ids
+            |> Enum.map(fn stop_id ->
+              %GTFSRouteBranching.Segment.BranchStop{
+                stop_id: stop_id,
+                stop_lane: :left,
+                connections: []
+              }
+            end)
+        }
+      ]
+
+      stub(
+        GTFSRouteBranching.Mock,
+        :calculate,
+        fn _route, _direction_id, _canon_stop_ids, _system_data ->
+          {nil, nil, segments_a ++ segments_b}
+        end
+      )
+
       {:ok, view, _html} = live(conn, "/schedules/#{route.id}/line_new?variant=#{b.id}")
 
       expect(Stops.Repo.Mock, :get, 0, fn _ -> flunk("stops should already be loaded") end)
 
       for pattern <- [a, b, a] do
+        segments = [
+          %GTFSRouteBranching.Segment{
+            typical?: true,
+            stops:
+              pattern.stop_ids
+              |> Enum.map(fn stop_id ->
+                %GTFSRouteBranching.Segment.BranchStop{
+                  stop_id: stop_id,
+                  stop_lane: :left,
+                  connections: []
+                }
+              end)
+          }
+        ]
+
+        stub(
+          GTFSRouteBranching.Mock,
+          :calculate,
+          fn _route, _direction_id, _canon_stop_ids, _system_data ->
+            {nil, nil, segments}
+          end
+        )
+
         view
         |> element(~s|#variant-menu-menu li[phx-value-option="#{pattern.id}"]|)
         |> render_click()
@@ -1057,6 +1434,14 @@ defmodule DotcomWeb.LineDiagramLiveTest do
         assert length(Floki.find(html, "#new-map-stops [data-coordinates]")) ==
                  length(Enum.uniq(pattern.stop_ids))
       end
+
+      stub(
+        GTFSRouteBranching.Mock,
+        :calculate,
+        fn _route, _direction_id, _canon_stop_ids, _system_data ->
+          {nil, nil, segments_a ++ segments_b}
+        end
+      )
 
       view
       |> element("#variant-menu-menu li:not([phx-value-option])")
