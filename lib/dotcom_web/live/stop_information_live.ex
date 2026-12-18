@@ -42,6 +42,7 @@ defmodule DotcomWeb.StopInformationLive do
       |> assign_new(:amenity_param, fn -> nil end)
       |> assign_new(:date_time, fn -> @date_time_module.now() end)
       |> assign_new(:new_stop_page, fn -> false end)
+      |> assign_new(:snow_removal_cards, fn -> false end)
       |> assign(:accessible?, accessible?(stop, routes_by_stop))
       |> assign(:one_way_fares, one_way_ranges(routes_by_stop))
       |> assign(:parking_amenity, amenities[:parking])
