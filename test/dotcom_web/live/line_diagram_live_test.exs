@@ -614,6 +614,37 @@ defmodule DotcomWeb.LineDiagramLiveTest do
     end
   end
 
+  describe "ferry fare card" do
+    test "does not advertise cash on the Hingham–Rowes Wharf route", %{conn: conn, route: route} do
+      route = %{route | id: "Boat-F1", type: 4, fare_class: :ferry_fare}
+      stub(Routes.Repo.Mock, :get, fn _ -> route end)
+
+      {:ok, view, _html} = live(conn, "/schedules/Boat-F1/line_new")
+
+      assert has_element?(view, ".c-fare-card--ferry", "contactless payment")
+      refute has_element?(view, ".c-fare-card--ferry", "cash")
+      refute has_element?(view, ".c-fare-card--ferry", "Cash")
+    end
+
+    test "qualifies cash acceptance on the combined Hingham and Hull route", %{
+      conn: conn,
+      route: route
+    } do
+      route = %{route | id: "Boat-F2H", type: 4, fare_class: :ferry_fare}
+      stub(Routes.Repo.Mock, :get, fn _ -> route end)
+
+      {:ok, view, _html} = live(conn, "/schedules/Boat-F2H/line_new")
+
+      assert has_element?(view, ".c-fare-card--ferry .border-b-2", "or cash")
+
+      assert has_element?(
+               view,
+               ".c-fare-card__note",
+               "Cash is not accepted on Hingham–Rowes Wharf boats."
+             )
+    end
+  end
+
   describe "accessibility and parking icons" do
     test "shows parking when the parent station has parking and child does not", %{
       conn: conn,

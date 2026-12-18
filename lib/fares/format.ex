@@ -96,6 +96,7 @@ defmodule Fares.Format do
   def name(:ferry_george), do: ~t"Georges Island"
   def name(:inner_harbor_1a), do: ~t"Inner Harbor Zone 1A"
   def name(:commuter_ferry), do: ~t"Hingham/Hull Ferry"
+  def name(:commuter_ferry_rowes), do: ~t"Hingham Ferry"
   def name(:commuter_ferry_logan), do: ~t"Commuter Ferry to Logan Airport"
   def name({:zone, zone}), do: gettext("Zone %{zone}", zone: zone)
   def name({:interzone, zone}), do: gettext("Interzone %{zone}", zone: zone)

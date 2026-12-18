@@ -822,6 +822,11 @@ msgstr "Carrières"
 msgid "Cash"
 msgstr "Espèces"
 
+#: lib/dotcom_web/components/fare_card.ex
+#, elixir-autogen, elixir-format
+msgid "Cash is not accepted on Hingham–Rowes Wharf boats."
+msgstr ""
+
 #: lib/dotcom_web/templates/schedule/_trip_view_filters.html.heex
 #, elixir-autogen, elixir-format
 msgid "Change Date"
@@ -1988,6 +1993,11 @@ msgstr "Masquer %{count} %{stop_label}"
 #, elixir-autogen, elixir-format
 msgid "Hide Details"
 msgstr "Masquer les détails"
+
+#: lib/fares/format.ex
+#, elixir-autogen, elixir-format
+msgid "Hingham Ferry"
+msgstr ""
 
 #: lib/fares/format.ex
 #, elixir-autogen, elixir-format
@@ -5563,6 +5573,11 @@ msgstr "avec %{charlie_ticket}, en espèces ou %{mticket}"
 msgid "with %{fare_media}"
 msgstr "avec %{fare_media}"
 
+#: lib/dotcom_web/components/fare_card.ex
+#, elixir-autogen, elixir-format
+msgid "with %{media}"
+msgstr ""
+
 #: lib/dotcom_web/templates/cms/paragraph/_fare_card.html.heex
 #, elixir-autogen, elixir-format
 msgid "with %{mticket}, %{paper_ferry}, %{contactless}, or cash"
@@ -5572,11 +5587,6 @@ msgstr "avec %{mticket}, %{paper_ferry}, %{contactless} ou en espèces"
 #, elixir-autogen, elixir-format
 msgid "with CharlieTicket or mTicket App"
 msgstr "avec un CharlieTicket ou l’application mTicket"
-
-#: lib/dotcom_web/components/fare_card.ex
-#, elixir-autogen, elixir-format
-msgid "with mTicket App, paper ferry ticket, contactless payment, or cash"
-msgstr "avec l’application mTicket, un billet de ferry papier, le paiement sans contact ou en espèces"
 
 #: lib/dotcom_web/components/fare_card.ex
 #, elixir-autogen, elixir-format
