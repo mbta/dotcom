@@ -54,6 +54,7 @@ defmodule Dotcom.ScheduleFinder.TripDetails do
       :crowding,
       :departure_time,
       :platform_name,
+      :prediction_status,
       :status,
       :stop_id,
       :stop_name,
@@ -69,6 +70,7 @@ defmodule Dotcom.ScheduleFinder.TripDetails do
             crowding: Vehicles.Vehicle.crowding(),
             departure_time: TripDetails.time_t(),
             platform_name: nil | String.t(),
+            prediction_status: nil | String.t(),
             status: trip_vehicle_status_t(),
             stop_id: Stops.Stop.id_t(),
             stop_name: String.t(),
@@ -241,6 +243,7 @@ defmodule Dotcom.ScheduleFinder.TripDetails do
            %PredictedSchedule{
              prediction: %Prediction{
                arrival_time: nil,
+               status: prediction_status,
                trip: %Trip{id: prediction_trip_id}
              }
            } = ps
@@ -254,6 +257,7 @@ defmodule Dotcom.ScheduleFinder.TripDetails do
       crowding: crowding,
       departure_time: trip_stop_time(ps),
       platform_name: platform_name(ps),
+      prediction_status: prediction_status,
       status: :waiting_to_depart,
       stop_id: stop.parent_id || stop.id,
       stop_name: stop.name,
@@ -270,7 +274,12 @@ defmodule Dotcom.ScheduleFinder.TripDetails do
            trip_id: vehicle_trip_id
          },
          [
-           %PredictedSchedule{prediction: %Prediction{trip: %Trip{id: prediction_trip_id}}} = ps
+           %PredictedSchedule{
+             prediction: %Prediction{
+               status: prediction_status,
+               trip: %Trip{id: prediction_trip_id}
+             }
+           } = ps
            | _
          ]
        )
@@ -280,6 +289,7 @@ defmodule Dotcom.ScheduleFinder.TripDetails do
     %VehicleInfo{
       crowding: crowding,
       platform_name: platform_name(ps),
+      prediction_status: prediction_status,
       status: status,
       stop_id: stop.parent_id || stop.id,
       stop_name: stop.name,
