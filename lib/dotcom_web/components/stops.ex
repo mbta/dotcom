@@ -205,15 +205,15 @@ defmodule DotcomWeb.Components.Stops do
 
   defp snow_removal_fallback_if_needed(nil), do: SnowRemoval.Entity.mbta_contact()
 
-  defp snow_removal_fallback_if_needed(%SnowRemoval.Entity{department_name: "", owner: ""}),
+  defp snow_removal_fallback_if_needed(%SnowRemoval.Entity{department_name: nil, owner: nil}),
     do: SnowRemoval.Entity.mbta_contact()
 
-  defp snow_removal_fallback_if_needed(%SnowRemoval.Entity{phone_number: "", website: ""}),
+  defp snow_removal_fallback_if_needed(%SnowRemoval.Entity{phone_number: nil, website: nil}),
     do: SnowRemoval.Entity.mbta_contact()
 
   defp snow_removal_fallback_if_needed(snow_removal), do: snow_removal
 
-  defp owner_name(%SnowRemoval.Entity{owner: "", department_name: department_name}),
+  defp owner_name(%SnowRemoval.Entity{owner: nil, department_name: department_name}),
     do: department_name
 
   defp owner_name(%SnowRemoval.Entity{owner: owner}), do: owner
@@ -238,7 +238,7 @@ defmodule DotcomWeb.Components.Stops do
          %{snow_removal: %SnowRemoval.Entity{department_name: department_name, owner: owner}} =
            assigns
        )
-       when department_name == "" or owner == "" do
+       when department_name == nil or owner == nil do
     ~H"""
     <.link class="c-call-to-action" href={@snow_removal.website} data-test="snow-removal:owner-name">
       {owner_name(@snow_removal)}
@@ -256,10 +256,10 @@ defmodule DotcomWeb.Components.Stops do
          %{snow_removal: %SnowRemoval.Entity{department_name: department_name, owner: owner}} =
            assigns
        )
-       when department_name == "" or owner == "",
+       when department_name == nil or owner == nil,
        do: ~H""
 
-  defp snow_removal_department(%{snow_removal: %SnowRemoval.Entity{website: ""}} = assigns) do
+  defp snow_removal_department(%{snow_removal: %SnowRemoval.Entity{website: nil}} = assigns) do
     ~H"""
     <span data-test="snow-removal:department">{@snow_removal.department_name}</span>
     """
@@ -271,7 +271,7 @@ defmodule DotcomWeb.Components.Stops do
     """
   end
 
-  defp snow_removal_phone(%{snow_removal: %SnowRemoval.Entity{phone_number: ""}} = assigns),
+  defp snow_removal_phone(%{snow_removal: %SnowRemoval.Entity{phone_number: nil}} = assigns),
     do: ~H""
 
   defp snow_removal_phone(assigns) do

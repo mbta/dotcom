@@ -25,13 +25,16 @@ defmodule Dotcom.SnowRemoval.Entity do
       }) do
     {bus_stop_id,
      %__MODULE__{
-       department_name: department_name,
-       owner: owner,
+       department_name: department_name |> nil_if_empty(),
+       owner: owner |> nil_if_empty(),
        mbta_responsible?: false,
-       phone_number: phone_number,
-       website: website
+       phone_number: phone_number |> nil_if_empty(),
+       website: website |> nil_if_empty()
      }}
   end
+
+  defp nil_if_empty(""), do: nil
+  defp nil_if_empty(str), do: str
 
   def mbta_contact(opts \\ []) do
     mbta_responsible? = opts |> Keyword.get(:responsible?, false)
