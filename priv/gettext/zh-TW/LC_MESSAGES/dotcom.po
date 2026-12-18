@@ -529,6 +529,11 @@ msgstr "抵達時間為 %{time}"
 msgid "At fare vending machines, you can"
 msgstr "您可以在自動售票機"
 
+#: lib/dotcom_web/components/stops.ex
+#, elixir-autogen, elixir-format
+msgid "At most bus stops, the city or town is responsible for either clearing snow or enforcing snow removal."
+msgstr ""
+
 #: lib/dotcom_web/templates/schedule/_timetable_icon_key.html.heex
 #, elixir-autogen, elixir-format
 msgid "At stations with multiple tracks outside of North, South, Back Bay, and Ruggles Stations, inbound trains board from Track 2, and outbound trains board from Track 1 unless otherwise specified. Scheduled track changes will be denoted by the %{icon} symbol. Check %{t_alerts_link} for real-time track changes."
@@ -2029,6 +2034,11 @@ msgstr "圖示說明"
 msgid "If applicable, please make sure to include the time and date of the incident, the route, and the vehicle number."
 msgstr "如適用，請務必提供事件發生的日期與時間、路線及車輛編號。"
 
+#: lib/dotcom_web/components/stops.ex
+#, elixir-autogen, elixir-format
+msgid "If this bus stop is blocked by snow, you can report it to:"
+msgstr ""
+
 #: lib/dotcom_web/templates/customer_support/index.html.heex
 #, elixir-autogen, elixir-format
 msgid "If you provided your contact info, check your email for a confirmation with an incident number. If you don't receive a confirmation within 10 minutes, try submitting your feedback again or call us at"
@@ -2174,6 +2184,11 @@ msgstr "稍後是%{vehicle_name}"
 msgid "Leadership"
 msgstr "管理團隊"
 
+#: lib/dotcom_web/components/stops.ex
+#, elixir-autogen, elixir-format
+msgid "Learn how to contact the %{owner} about snow removal at this stop."
+msgstr ""
+
 #: lib/dotcom_web/templates/fare/retail_sales_locations.html.heex
 #, elixir-autogen, elixir-format
 msgid "Learn more about CharlieCard"
@@ -2208,6 +2223,11 @@ msgstr "進一步瞭解 Commuter Rail 的自行車搭乘規定"
 #, elixir-autogen, elixir-format
 msgid "Learn more about bus accessibility"
 msgstr "進一步瞭解巴士無障礙服務"
+
+#: lib/dotcom_web/components/stops.ex
+#, elixir-autogen, elixir-format
+msgid "Learn more about bus service during winter storms"
+msgstr ""
 
 #: lib/dotcom_web/templates/fare/retail_sales_locations.html.heex
 #, elixir-autogen, elixir-format
@@ -4028,6 +4048,16 @@ msgstr "靠左進入%{street_name}"
 msgid "Slightly right onto %{street_name}"
 msgstr "靠右進入%{street_name}"
 
+#: lib/dotcom_web/components/stops.ex
+#, elixir-autogen, elixir-format
+msgid "Snow Removal"
+msgstr ""
+
+#: lib/dotcom_web/components/stops.ex
+#, elixir-autogen, elixir-format
+msgid "Snow Removal at %{name}"
+msgstr ""
+
 #: lib/alerts/alert.ex
 #, elixir-autogen, elixir-format
 msgid "Snow Route"
@@ -5077,10 +5107,20 @@ msgstr "在 Downtown Crossing 進行無障礙輪椅轉乘時，可能需要離�
 msgid "When"
 msgstr "當"
 
+#: lib/dotcom_web/live/stop_information_live.html.heex
+#, elixir-autogen, elixir-format
+msgid "Winter weather"
+msgstr ""
+
 #: lib/fares/format.ex
 #, elixir-autogen, elixir-format
 msgid "Winthrop and Quincy Ferry"
 msgstr "Winthrop 與 Quincy Ferry"
+
+#: lib/dotcom_web/components/stops.ex
+#, elixir-autogen, elixir-format
+msgid "Within 24 hours of the end of snowfall, MBTA crews clear snow and ice from stops along the Silver Line and frequent bus routes."
+msgstr ""
 
 #: lib/dotcom_web/templates/layout/_footer_links.html.heex
 #, elixir-autogen, elixir-format

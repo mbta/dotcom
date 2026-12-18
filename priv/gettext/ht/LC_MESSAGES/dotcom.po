@@ -536,6 +536,11 @@ msgstr "Ap rive anvan %{time}"
 msgid "At fare vending machines, you can"
 msgstr "Nan machin pou vann biyè yo, ou ka"
 
+#: lib/dotcom_web/components/stops.ex
+#, elixir-autogen, elixir-format
+msgid "At most bus stops, the city or town is responsible for either clearing snow or enforcing snow removal."
+msgstr ""
+
 #: lib/dotcom_web/templates/schedule/_timetable_icon_key.html.heex
 #, elixir-autogen, elixir-format
 msgid "At stations with multiple tracks outside of North, South, Back Bay, and Ruggles Stations, inbound trains board from Track 2, and outbound trains board from Track 1 unless otherwise specified. Scheduled track changes will be denoted by the %{icon} symbol. Check %{t_alerts_link} for real-time track changes."
@@ -2039,6 +2044,11 @@ msgstr "Kle ikon"
 msgid "If applicable, please make sure to include the time and date of the incident, the route, and the vehicle number."
 msgstr "Si sa aplikab, tanpri asire w mete lè ak dat ensidan an, liy lan, ak nimewo machin nan."
 
+#: lib/dotcom_web/components/stops.ex
+#, elixir-autogen, elixir-format
+msgid "If this bus stop is blocked by snow, you can report it to:"
+msgstr ""
+
 #: lib/dotcom_web/templates/customer_support/index.html.heex
 #, elixir-autogen, elixir-format
 msgid "If you provided your contact info, check your email for a confirmation with an incident number. If you don't receive a confirmation within 10 minutes, try submitting your feedback again or call us at"
@@ -2185,6 +2195,11 @@ msgstr "Pita %{vehicle_name}"
 msgid "Leadership"
 msgstr "Lidèchip"
 
+#: lib/dotcom_web/components/stops.ex
+#, elixir-autogen, elixir-format
+msgid "Learn how to contact the %{owner} about snow removal at this stop."
+msgstr ""
+
 #: lib/dotcom_web/templates/fare/retail_sales_locations.html.heex
 #, elixir-autogen, elixir-format
 msgid "Learn more about CharlieCard"
@@ -2219,6 +2234,11 @@ msgstr "Aprann plis sou bisiklèt nan Commuter Rail"
 #, elixir-autogen, elixir-format
 msgid "Learn more about bus accessibility"
 msgstr "Aprann plis sou aksesibilite bis yo"
+
+#: lib/dotcom_web/components/stops.ex
+#, elixir-autogen, elixir-format
+msgid "Learn more about bus service during winter storms"
+msgstr ""
 
 #: lib/dotcom_web/templates/fare/retail_sales_locations.html.heex
 #, elixir-autogen, elixir-format
@@ -4045,6 +4065,16 @@ msgstr "Yon ti kras agoch sou %{street_name}"
 msgid "Slightly right onto %{street_name}"
 msgstr "Yon ti kras adwat sou %{street_name}"
 
+#: lib/dotcom_web/components/stops.ex
+#, elixir-autogen, elixir-format
+msgid "Snow Removal"
+msgstr ""
+
+#: lib/dotcom_web/components/stops.ex
+#, elixir-autogen, elixir-format
+msgid "Snow Removal at %{name}"
+msgstr ""
+
 #: lib/alerts/alert.ex
 #, elixir-autogen, elixir-format
 msgid "Snow Route"
@@ -5101,10 +5131,20 @@ msgstr "Transfè ki aksesib pou chèz woulant nan Downtown Crossing ka mande pou
 msgid "When"
 msgstr "Lè"
 
+#: lib/dotcom_web/live/stop_information_live.html.heex
+#, elixir-autogen, elixir-format
+msgid "Winter weather"
+msgstr ""
+
 #: lib/fares/format.ex
 #, elixir-autogen, elixir-format
 msgid "Winthrop and Quincy Ferry"
 msgstr "Winthrop ak Quincy Ferry"
+
+#: lib/dotcom_web/components/stops.ex
+#, elixir-autogen, elixir-format
+msgid "Within 24 hours of the end of snowfall, MBTA crews clear snow and ice from stops along the Silver Line and frequent bus routes."
+msgstr ""
 
 #: lib/dotcom_web/templates/layout/_footer_links.html.heex
 #, elixir-autogen, elixir-format

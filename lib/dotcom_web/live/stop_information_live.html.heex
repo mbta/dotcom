@@ -96,6 +96,16 @@
           />
         </div>
       </div>
+      <div :if={@stop.vehicle_type == 3} class="my-lg">
+        <h3 class="text-lg">{~t"Winter weather"}</h3>
+        <div class="flex *:flex-1">
+          <.snow_removal_amenity
+            stop={@stop}
+            open={@amenity_param == :snow_removal}
+            snow_removal={@snow_removal}
+          />
+        </div>
+      </div>
       <div class="my-lg">
         <h3 class="text-lg">{~t"Purchase your fare"}</h3>
         <div class="flex *:flex-1">
