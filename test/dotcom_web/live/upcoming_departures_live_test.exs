@@ -259,6 +259,9 @@ defmodule DotcomWeb.Live.UpcomingDeparturesLiveTest do
     stop_id_param = FactoryHelpers.build(:id)
     direction_id = FactoryHelpers.build(:direction_id)
 
+    params = %{route_id: route_id_param, direction_id: direction_id, stop_id: stop_id_param}
+    start_supervised!({Test.Support.PredictionsManager, params})
+
     expect(Routes.Repo.Mock, :get, 3, fn route_id ->
       assert route_id == route_id_param
       Factories.Routes.Route.build(:route)
@@ -270,6 +273,17 @@ defmodule DotcomWeb.Live.UpcomingDeparturesLiveTest do
     end)
 
     {:ok, view, _} = start_live_view(conn, route_id_param, direction_id, stop_id_param)
+
+    departures_pid = GenServer.whereis(Dotcom.UpcomingDepartures.Server.server_name(params))
+    _ = :sys.get_state(departures_pid)
+    feed_pid = GenServer.whereis(Dotcom.PredictedSchedules.Server.server_name(params))
+    _ = :sys.get_state(feed_pid)
+
+    on_exit(fn ->
+      for pid <- [departures_pid, feed_pid], Process.alive?(pid) do
+        GenServer.stop(pid)
+      end
+    end)
 
     assert render(view) =~ "Connection lost"
   end

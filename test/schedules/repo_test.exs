@@ -111,6 +111,19 @@ defmodule Schedules.RepoTest do
     end
   end
 
+  describe "route-wide schedules" do
+    test "expands Green branches without restricting stops" do
+      expect(MBTA.Api.Mock, :get_json, fn "/schedules/", args ->
+        assert String.split(args[:route], ",") == GreenLine.branch_ids()
+        assert args[:direction_id] == "0"
+        refute Keyword.has_key?(args, :stop)
+        %JsonApi{data: []}
+      end)
+
+      assert [] = by_route_ids(["Green"], direction_id: 0)
+    end
+  end
+
   describe "schedule_for_trip/2" do
     test "uses trip argument" do
       trip_id = FactoryHelpers.build(:id)

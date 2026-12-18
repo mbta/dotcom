@@ -4,7 +4,11 @@ defmodule DotcomWeb.LineDiagramLiveTest do
   import Mox
   import Phoenix.LiveViewTest
 
-  alias Test.Support.Factories
+  alias Dotcom.PredictedSchedules
+  alias Dotcom.PredictedSchedules.Server, as: PredictedSchedulesServer
+  alias DotcomWeb.LineDiagramLive
+  alias Phoenix.LiveView.AsyncResult
+  alias Test.Support.{Factories, PredictedScheduleHelper, PredictionsManager}
 
   setup_all do
     _ = start_supervised({Phoenix.PubSub, name: Vehicles.PubSub})
@@ -47,6 +51,8 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       })
 
     stub_with(Dotcom.Utils.DateTime.Mock, Dotcom.Utils.DateTime)
+    stub(Dotcom.PredictedSchedules.Mock, :subscribe, fn _ -> :ok end)
+    stub(Dotcom.PredictedSchedules.Mock, :unsubscribe, fn _ -> :ok end)
     stub(Routes.Repo.Mock, :get, fn _ -> route end)
     stub(Routes.Repo.Mock, :by_stop, fn _, _ -> [route] end)
 
@@ -97,6 +103,396 @@ defmodule DotcomWeb.LineDiagramLiveTest do
   end
 
   def stop_name_for_id(stop_id), do: "Stop #{stop_id}"
+
+  describe "predicted-schedules subscriptions" do
+    setup do
+      %{schedules: schedules, predictions: predictions} =
+        PredictedScheduleHelper.predicted_schedule_trip_data()
+
+      predicted_schedules =
+        Enum.zip_with(schedules, predictions, fn schedule, prediction ->
+          %PredictedSchedule{schedule: schedule, prediction: prediction}
+        end)
+
+      %{predicted_schedules: predicted_schedules}
+    end
+
+    test "does not subscribe during the disconnected render", %{conn: conn, route: route} do
+      expect(Dotcom.PredictedSchedules.Mock, :subscribe, 0, fn _ -> :ok end)
+      conn = get(conn, "/schedules/#{route.id}/line_new")
+      assert html_response(conn, 200)
+    end
+
+    test "variant changes reuse the feed and retain the full snapshot", %{
+      conn: conn,
+      route: route,
+      pattern_a: pattern,
+      predicted_schedules: predicted_schedules
+    } do
+      scope = %{route_id: route.id, direction_id: 0}
+
+      predicted_schedules =
+        predicted_schedules
+        |> Enum.with_index()
+        |> Enum.map(fn {%{schedule: schedule, prediction: prediction}, index} ->
+          trip = %{prediction.trip | id: "trip-#{index}"}
+
+          %PredictedSchedule{
+            schedule: %{schedule | trip: trip},
+            prediction: %{prediction | trip: trip, trip_id: trip.id, arrival_time: nil}
+          }
+        end)
+
+      vehicles =
+        predicted_schedules
+        |> Enum.with_index()
+        |> Enum.map(fn {%{prediction: prediction}, index} ->
+          Factories.Vehicles.Vehicle.build(:vehicle, %{
+            id: "vehicle-#{index}",
+            route_id: route.id,
+            trip_id: prediction.trip_id,
+            stop_id: prediction.platform_stop_id,
+            stop_sequence: prediction.stop_sequence,
+            status: :stopped,
+            bearing: 90
+          })
+        end)
+
+      stub(Vehicles.Repo.Mock, :route, fn _, _ -> vehicles end)
+
+      expect(Dotcom.PredictedSchedules.Mock, :subscribe, fn ^scope ->
+        send(self(), {:predicted_schedules, scope, {:ok, predicted_schedules}})
+        :ok
+      end)
+
+      expect(Dotcom.PredictedSchedules.Mock, :unsubscribe, 0, fn _ -> :ok end)
+
+      {:ok, view, _html} =
+        live(conn, "/schedules/#{route.id}/line_new?schedule_direction[direction_id]=0")
+
+      for vehicle <- vehicles do
+        assert has_element?(
+                 view,
+                 ~s|#new-map-vehicles [data-marker-id="#{vehicle.id}"][data-popup*="Waiting to depart"]|
+               )
+      end
+
+      view
+      |> element(~s|#variant-menu-menu li[phx-value-option="#{pattern.id}"]|)
+      |> render_click()
+
+      assert stop_names(view) == Enum.map(pattern.stop_ids, &"Stop #{&1}")
+
+      for vehicle <- vehicles do
+        assert has_element?(
+                 view,
+                 ~s|#new-map-vehicles [data-marker-id="#{vehicle.id}"][data-popup*="Waiting to depart"]|
+               )
+      end
+    end
+
+    test "stores full snapshots and distinguishes loading from a loaded empty list", %{
+      route: route,
+      predicted_schedules: predicted_schedules
+    } do
+      scope = %{route_id: route.id, direction_id: 0}
+
+      socket = %Phoenix.LiveView.Socket{
+        assigns: %{
+          __changed__: %{},
+          route: route,
+          direction_id: 0,
+          predicted_schedules_subscription: scope,
+          predicted_schedules: AsyncResult.loading()
+        }
+      }
+
+      assert {:noreply, socket} =
+               LineDiagramLive.handle_info(
+                 {:predicted_schedules, scope, {:ok, predicted_schedules}},
+                 socket
+               )
+
+      assert %AsyncResult{ok?: true, result: ^predicted_schedules} =
+               socket.assigns.predicted_schedules
+
+      assert {:noreply, socket} =
+               LineDiagramLive.handle_info({:predicted_schedules, scope, :loading}, socket)
+
+      assert %AsyncResult{ok?: false, loading: loading, result: nil} =
+               socket.assigns.predicted_schedules
+
+      assert loading
+
+      assert {:noreply, socket} =
+               LineDiagramLive.handle_info({:predicted_schedules, scope, {:ok, []}}, socket)
+
+      assert %AsyncResult{ok?: true, result: []} = socket.assigns.predicted_schedules
+    end
+
+    test "rebuilds vehicle popups when predictions change without refitting the map", %{
+      conn: conn,
+      route: route,
+      vehicle_repo: vehicle_repo,
+      predicted_schedules: [predicted_schedule | _]
+    } do
+      prediction = predicted_schedule.prediction
+      scope = %{route_id: route.id, direction_id: 0}
+
+      vehicle =
+        Factories.Vehicles.Vehicle.build(:vehicle, %{
+          route_id: route.id,
+          direction_id: 0,
+          trip_id: prediction.trip_id,
+          stop_id: prediction.platform_stop_id,
+          stop_sequence: prediction.stop_sequence,
+          status: :stopped,
+          bearing: 90
+        })
+
+      assert :ok = Vehicles.Repo.sync_send(vehicle_repo, {:add, [vehicle]})
+
+      {:ok, view, _html} =
+        live(conn, "/schedules/#{route.id}/line_new?schedule_direction[direction_id]=0")
+
+      marker = ~s|#new-map-vehicles [data-marker-id="#{vehicle.id}"]|
+      assert has_element?(view, marker <> ~s|[data-popup*="Now at"]|)
+      assert_push_event(view, "fit-bounds", %{})
+
+      send(view.pid, {:predicted_schedules, scope, {:ok, [predicted_schedule]}})
+      assert has_element?(view, marker <> ~s|[data-popup*="Waiting to depart"]|)
+
+      arrived = %{
+        predicted_schedule
+        | prediction: %{prediction | arrival_time: prediction.departure_time}
+      }
+
+      send(view.pid, {:predicted_schedules, scope, {:ok, [arrived]}})
+      assert has_element?(view, marker <> ~s|[data-popup*="Now at"]|)
+
+      for reset <- [{:ok, []}, :loading] do
+        send(view.pid, {:predicted_schedules, scope, {:ok, [predicted_schedule]}})
+        assert has_element?(view, marker <> ~s|[data-popup*="Waiting to depart"]|)
+
+        send(view.pid, {:predicted_schedules, scope, reset})
+        assert has_element?(view, marker <> ~s|[data-popup*="Now at"]|)
+      end
+
+      refute_push_event(view, "fit-bounds", %{}, 50)
+    end
+
+    test "clears old-direction data and ignores stale snapshots", %{
+      conn: conn,
+      route: route,
+      predicted_schedules: [predicted_schedule | _]
+    } do
+      outbound = %{route_id: route.id, direction_id: 0}
+      inbound = %{outbound | direction_id: 1}
+      prediction = predicted_schedule.prediction
+      snapshot = [predicted_schedule]
+
+      vehicle =
+        Factories.Vehicles.Vehicle.build(:vehicle, %{
+          route_id: route.id,
+          trip_id: prediction.trip_id,
+          stop_id: prediction.platform_stop_id,
+          stop_sequence: prediction.stop_sequence,
+          status: :stopped,
+          bearing: 90
+        })
+
+      stub(Vehicles.Repo.Mock, :route, fn _, _ -> [vehicle] end)
+
+      stub(Dotcom.PredictedSchedules.Mock, :subscribe, fn
+        ^outbound ->
+          send(self(), {:predicted_schedules, outbound, {:ok, snapshot}})
+          :ok
+
+        ^inbound ->
+          :ok
+      end)
+
+      {:ok, view, _html} =
+        live(conn, "/schedules/#{route.id}/line_new?schedule_direction[direction_id]=0")
+
+      marker = ~s|#new-map-vehicles [data-marker-id="#{vehicle.id}"]|
+      waiting = marker <> ~s|[data-popup*="Waiting to depart"]|
+      now_at = marker <> ~s|[data-popup*="Now at"]|
+      assert has_element?(view, waiting)
+
+      view |> element("#direction-filter") |> render_click()
+      # Refresh the marker to observe the cleared prediction state.
+      send(view.pid, {:vehicles_changed, []})
+      assert has_element?(view, now_at)
+
+      send(view.pid, {:predicted_schedules, outbound, {:ok, snapshot}})
+      assert has_element?(view, now_at)
+
+      send(view.pid, {:predicted_schedules, inbound, {:ok, snapshot}})
+      assert has_element?(view, waiting)
+
+      send(view.pid, {:predicted_schedules, outbound, :loading})
+      assert has_element?(view, waiting)
+
+      send(view.pid, {:predicted_schedules, %{inbound | route_id: "another-route"}, {:ok, []}})
+      assert has_element?(view, waiting)
+    end
+
+    test "records and logs subscription failures", %{conn: conn, route: route} do
+      expect(Dotcom.PredictedSchedules.Mock, :subscribe, fn _ -> {:error, :unavailable} end)
+
+      log =
+        ExUnit.CaptureLog.capture_log(fn ->
+          {:ok, view, _html} = live(conn, "/schedules/#{route.id}/line_new")
+          assigns = :sys.get_state(view.pid).socket.assigns
+
+          assert %AsyncResult{ok?: false, failed: :unavailable} = assigns.predicted_schedules
+          assert assigns.predicted_schedules_subscription == nil
+        end)
+
+      assert log =~ "predicted_schedules_subscription_failed"
+      assert log =~ "unavailable"
+    end
+
+    test "subscribes to the route and direction after connecting", %{conn: conn, route: route} do
+      test_pid = self()
+      scope = %{route_id: route.id, direction_id: 0}
+
+      expect(Dotcom.PredictedSchedules.Mock, :subscribe, fn params ->
+        send(test_pid, {:subscribed, params})
+        :ok
+      end)
+
+      {:ok, view, _html} =
+        live(conn, "/schedules/#{route.id}/line_new?schedule_direction[direction_id]=0")
+
+      assert_receive {:subscribed, ^scope}
+
+      send(view.pid, %Phoenix.Socket.Broadcast{
+        topic: Dotcom.PredictedSchedules.topic_name(scope),
+        event: "presence_diff",
+        payload: %{}
+      })
+
+      assert has_element?(view, "#direction-filter")
+    end
+
+    test "replaces the subscription when direction changes", %{conn: conn, route: route} do
+      test_pid = self()
+      outbound = %{route_id: route.id, direction_id: 0}
+      inbound = %{outbound | direction_id: 1}
+
+      stub(Dotcom.PredictedSchedules.Mock, :subscribe, fn params ->
+        send(test_pid, {:subscribed, params})
+        :ok
+      end)
+
+      expect(Dotcom.PredictedSchedules.Mock, :unsubscribe, fn params ->
+        send(test_pid, {:unsubscribed, params})
+        :ok
+      end)
+
+      {:ok, view, _html} =
+        live(conn, "/schedules/#{route.id}/line_new?schedule_direction[direction_id]=0")
+
+      assert_receive {:subscribed, ^outbound}
+      view |> element("#direction-filter") |> render_click()
+      assert_receive {:unsubscribed, ^outbound}
+      assert_receive {:subscribed, ^inbound}
+    end
+  end
+
+  describe "predicted-schedules feed integration" do
+    test "receives every stop from the shared feed and releases it on disconnect", %{
+      conn: conn,
+      pattern_a: pattern,
+      vehicle_repo: vehicle_repo
+    } do
+      %{route: route, stops: stops, schedules: schedules, predictions: predictions} =
+        PredictedScheduleHelper.predicted_schedule_trip_data(route_factory_types: [:bus_route])
+
+      scope = %{route_id: route.id, direction_id: 0}
+      pattern = %{pattern | route_id: route.id, stop_ids: Enum.map(stops, & &1.id)}
+      [first_prediction | _] = predictions
+
+      vehicle =
+        Factories.Vehicles.Vehicle.build(:vehicle, %{
+          route_id: route.id,
+          direction_id: 0,
+          trip_id: first_prediction.trip_id,
+          stop_id: first_prediction.platform_stop_id,
+          stop_sequence: first_prediction.stop_sequence,
+          status: :stopped,
+          bearing: 90
+        })
+
+      assert :ok = Vehicles.Repo.sync_send(vehicle_repo, {:add, [vehicle]})
+
+      stub(Routes.Repo.Mock, :get, fn _ -> route end)
+      stub(Routes.Repo.Mock, :by_stop, fn _, _ -> [route] end)
+      stub(RoutePatterns.Repo.Mock, :by_route_id, fn _, _ -> [pattern] end)
+      stub(Stops.Repo.Mock, :by_route, fn _, _ -> stops end)
+
+      expect(Schedules.Repo.Mock, :by_route_ids, fn [route_id], opts ->
+        assert route_id == route.id
+        assert opts[:direction_id] == 0
+        refute Keyword.has_key?(opts, :stop_ids)
+        schedules
+      end)
+
+      feed_pid = fn -> GenServer.whereis(PredictedSchedulesServer.server_name(scope)) end
+      allow(Schedules.Repo.Mock, self(), feed_pid)
+      allow(Dotcom.Utils.DateTime.Mock, self(), feed_pid)
+      start_supervised!({PredictionsManager, scope})
+
+      expect(Dotcom.PredictedSchedules.Mock, :subscribe, fn ^scope ->
+        PredictedSchedules.subscribe(scope)
+      end)
+
+      on_exit(fn ->
+        case feed_pid.() do
+          nil -> :ok
+          pid -> GenServer.stop(pid)
+        end
+      end)
+
+      {:ok, view, _html} =
+        live(conn, "/schedules/#{route.id}/line_new?schedule_direction[direction_id]=0")
+
+      marker = ~s|#new-map-vehicles [data-marker-id="#{vehicle.id}"]|
+      assert has_element?(view, marker <> ~s|[data-popup*="Now at"]|)
+      assert 1 = :erlang.trace(view.pid, true, [:receive])
+
+      PredictionsManager.publish(scope, predictions, [{"reset", predictions}])
+
+      expected =
+        Enum.zip_with(schedules, predictions, fn schedule, prediction ->
+          %PredictedSchedule{schedule: schedule, prediction: prediction}
+        end)
+
+      view_pid = view.pid
+
+      assert_receive {:trace, ^view_pid, :receive,
+                      {:predicted_schedules, ^scope, {:ok, predicted_schedules}}},
+                     1_000
+
+      assert 1 = :erlang.trace(view.pid, false, [:receive])
+      assert MapSet.new(predicted_schedules) == MapSet.new(expected)
+      assert has_element?(view, marker <> ~s|[data-popup*="Waiting to depart"]|)
+
+      assert has_element?(view, "#direction-filter")
+      pid = feed_pid.()
+      ref = Process.monitor(pid)
+      GenServer.stop(view.pid)
+
+      Dotcom.Assertions.wait_until(fn ->
+        assert DotcomWeb.Presence.list(PredictedSchedules.topic_name(scope)) == %{}
+      end)
+
+      send(pid, :check_subscribers)
+      assert_receive {:DOWN, ^ref, :process, ^pid, :normal}
+    end
+  end
 
   describe "Green Line branch URLs" do
     setup %{route: route, pattern_a: pattern_a, pattern_b: pattern_b} do

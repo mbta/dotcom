@@ -9,6 +9,7 @@ defmodule Dotcom.UpcomingDepartures.Server do
   use GenServer, restart: :transient
 
   alias Dotcom.PredictedSchedules
+  alias Dotcom.Predictions.Subscription
 
   @refresh_interval_ms 5000
   @routes_repo Application.compile_env!(:dotcom, :repo_modules)[:routes]
@@ -24,6 +25,7 @@ defmodule Dotcom.UpcomingDepartures.Server do
 
   @impl true
   def init(params) do
+    params = Subscription.normalize(params)
     send(self(), :refresh)
 
     topic = Dotcom.UpcomingDepartures.topic_name(params)

@@ -1,16 +1,22 @@
 defmodule DotcomWeb.LineDiagramLive do
   @moduledoc """
   The primary view for looking up stops, maps, and schedules for a particular line
+
+  Predicted schedules use a shared route/direction subscription, independent of
+  the selected variant. The `predicted_schedules` assign is an `AsyncResult`
+  containing the full route/direction list, before any display-specific filtering.
   """
 
   use DotcomWeb, :live_view
   require Logger
   alias DotcomWeb.RouteComponents
+  alias Phoenix.LiveView.AsyncResult
   alias Schedules.Trip
   alias Vehicles.Vehicle
 
   @date_time_module Application.compile_env!(:dotcom, :date_time_module)
   @map_config Application.compile_env(:mbta_metro, :map)
+  @predicted_schedules_module Application.compile_env!(:dotcom, :predicted_schedules_module)
   @route_patterns_repo Application.compile_env!(:dotcom, :repo_modules)[:route_patterns]
   @routes_repo Application.compile_env!(:dotcom, :repo_modules)[:routes]
   @schedules_repo Application.compile_env!(:dotcom, :repo_modules)[:schedules]
@@ -260,6 +266,8 @@ defmodule DotcomWeb.LineDiagramLive do
      |> assign(:map_config, @map_config)
      |> assign(:route_id, route_id)
      |> assign(:route, route)
+     |> assign(:predicted_schedules_subscription, nil)
+     |> assign(:predicted_schedules, AsyncResult.loading())
      |> assign(:stop_type_label, Routes.Route.stop_type_label(route))
      |> assign(:stop_type_label_plural, Routes.Route.stop_type_label_plural(route))
      |> fetch_vehicle_icons()
@@ -294,7 +302,50 @@ defmodule DotcomWeb.LineDiagramLive do
      |> assign_other_direction_path()
      |> assign_route_data()
      |> push_fit_bounds()
-     |> assign_other_stops()}
+     |> assign_other_stops()
+     |> sync_predicted_schedules_subscription()}
+  end
+
+  defp sync_predicted_schedules_subscription(socket) do
+    if connected?(socket) do
+      params = Map.take(socket.assigns, [:route_id, :direction_id])
+
+      case socket.assigns.predicted_schedules_subscription do
+        ^params ->
+          socket
+
+        previous ->
+          :ok = unsubscribe_predicted_schedules(previous)
+
+          socket
+          |> assign(:predicted_schedules_subscription, nil)
+          |> assign(:predicted_schedules, AsyncResult.loading())
+          |> subscribe_predicted_schedules(params)
+      end
+    else
+      socket
+    end
+  end
+
+  defp unsubscribe_predicted_schedules(nil), do: :ok
+
+  defp unsubscribe_predicted_schedules(params),
+    do: @predicted_schedules_module.unsubscribe(params)
+
+  defp subscribe_predicted_schedules(socket, params) do
+    case @predicted_schedules_module.subscribe(params) do
+      :ok ->
+        assign(socket, :predicted_schedules_subscription, params)
+
+      {:error, reason} ->
+        Logger.error(%{
+          event: :predicted_schedules_subscription_failed,
+          params: params,
+          reason: inspect(reason)
+        })
+
+        update(socket, :predicted_schedules, &AsyncResult.failed(&1, reason))
+    end
   end
 
   defp direction_from_params(params, current_direction) do
@@ -313,6 +364,33 @@ defmodule DotcomWeb.LineDiagramLive do
   def handle_info(%{event: "alerts_updated"}, socket) do
     {:noreply, assign_alerts(socket)}
   end
+
+  def handle_info(
+        {:predicted_schedules, params, :loading},
+        %{assigns: %{predicted_schedules_subscription: params}} = socket
+      ) do
+    {:noreply,
+     socket
+     |> assign(:predicted_schedules, AsyncResult.loading())
+     |> fetch_vehicle_icons()
+     |> assign(:move_map, false)}
+  end
+
+  def handle_info(
+        {:predicted_schedules, params, {:ok, predicted_schedules}},
+        %{assigns: %{predicted_schedules_subscription: params}} = socket
+      ) do
+    {:noreply,
+     socket
+     |> update(:predicted_schedules, &AsyncResult.ok(&1, predicted_schedules))
+     |> fetch_vehicle_icons()
+     |> assign(:move_map, false)}
+  end
+
+  def handle_info({:predicted_schedules, _params, _result}, socket), do: {:noreply, socket}
+
+  def handle_info(%Phoenix.Socket.Broadcast{event: "presence_diff"}, socket),
+    do: {:noreply, socket}
 
   @impl true
   def handle_async("route_pdfs", {:ok, route_pdfs}, socket) do
@@ -359,18 +437,19 @@ defmodule DotcomWeb.LineDiagramLive do
          } = socket
        )
        when variant != nil do
-    %{direction_id: direction_id} = socket.assigns
+    %{direction_id: direction_id, predicted_schedules: predicted_schedules} = socket.assigns
 
     @vehicles_repo.route(branch_id, direction_id: direction_id)
-    |> Map.new(&{&1.id, to_vehicle_marker(&1, route)})
+    |> Map.new(&{&1.id, to_vehicle_marker(&1, route, predicted_schedules)})
     |> then(&assign(socket, :vehicle_icons, &1))
   end
 
   defp fetch_vehicle_icons(socket) do
-    %{route: route, direction_id: direction_id} = socket.assigns
+    %{route: route, direction_id: direction_id, predicted_schedules: predicted_schedules} =
+      socket.assigns
 
     @vehicles_repo.route(route.id, direction_id: direction_id)
-    |> Map.new(&{&1.id, to_vehicle_marker(&1, route)})
+    |> Map.new(&{&1.id, to_vehicle_marker(&1, route, predicted_schedules)})
     |> then(&assign(socket, :vehicle_icons, &1))
   end
 
@@ -409,10 +488,18 @@ defmodule DotcomWeb.LineDiagramLive do
     end)
   end
 
-  defp to_vehicle_marker(vehicle, route) do
+  defp to_vehicle_marker(vehicle, route, predicted_schedules) do
+    ps =
+      if predicted_schedules.ok? do
+        predicted_schedules.result
+        |> Enum.filter(&(PredictedSchedule.trip_id(&1) == vehicle.trip_id))
+      else
+        []
+      end
+
     %{stops: _, vehicle_info: vehicle_info} =
       Dotcom.ScheduleFinder.TripDetails.trip_details(%{
-        predicted_schedules: [],
+        predicted_schedules: ps,
         trip_vehicle: vehicle
       })
 
@@ -580,7 +667,7 @@ defmodule DotcomWeb.LineDiagramLive do
             vehicle_info={@vehicle_info}
           />
         </div>
-        <div class="text-sm">
+        <div class="text-sm leading-none">
           <DotcomWeb.Components.Departures.stop_label
             stop_name={@vehicle_info.stop_name}
             platform_name={@vehicle_info.platform_name}
