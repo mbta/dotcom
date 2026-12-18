@@ -104,7 +104,7 @@
       fares={@one_way_fares}
     />
     <.snow_removal_amenity
-      :if={@snow_removal && @snow_removal_cards}
+      :if={@snow_removal_cards && @stop.vehicle_type == 3}
       stop={@stop}
       open={@amenity_param == :snow_removal}
       snow_removal={@snow_removal}
