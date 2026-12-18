@@ -1,4 +1,4 @@
-defmodule DotcomWeb.Components.Stops.HeaderTest do
+defmodule DotcomWeb.Components.StopsTest do
   use ExUnit.Case
 
   import Phoenix.LiveViewTest
