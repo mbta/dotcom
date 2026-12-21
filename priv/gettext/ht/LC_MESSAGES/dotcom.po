@@ -823,7 +823,7 @@ msgstr "Lajan kach"
 #: lib/dotcom_web/components/fare_card.ex
 #, elixir-autogen, elixir-format
 msgid "Cash is not accepted on Hingham–Rowes Wharf boats."
-msgstr ""
+msgstr "Yo pa aksepte lajan kach sou bato Hingham–Rowes Wharf yo."
 
 #: lib/dotcom_web/templates/schedule/_trip_view_filters.html.heex
 #, elixir-autogen, elixir-format
@@ -1994,7 +1994,7 @@ msgstr "Kache detay yo"
 #: lib/fares/format.ex
 #, elixir-autogen, elixir-format
 msgid "Hingham Ferry"
-msgstr ""
+msgstr "Bato Hingham"
 
 #: lib/fares/format.ex
 #, elixir-autogen, elixir-format
@@ -5558,7 +5558,7 @@ msgstr "avèk %{fare_media}"
 #: lib/dotcom_web/components/fare_card.ex
 #, elixir-autogen, elixir-format
 msgid "with %{media}"
-msgstr ""
+msgstr "avèk %{media}"
 
 #: lib/dotcom_web/templates/cms/paragraph/_fare_card.html.heex
 #, elixir-autogen, elixir-format
