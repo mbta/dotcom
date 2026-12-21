@@ -2185,7 +2185,7 @@ msgstr "Liderança"
 
 #: lib/dotcom_web/components/stops.ex
 #, elixir-autogen, elixir-format
-msgid "Learn how to contact the %{owner} about snow removal at this stop."
+msgid "Learn how to contact the %{contact_name} about snow removal at this stop."
 msgstr ""
 
 #: lib/dotcom_web/templates/fare/retail_sales_locations.html.heex
