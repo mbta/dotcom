@@ -825,7 +825,7 @@ msgstr "Espèces"
 #: lib/dotcom_web/components/fare_card.ex
 #, elixir-autogen, elixir-format
 msgid "Cash is not accepted on Hingham–Rowes Wharf boats."
-msgstr ""
+msgstr "Les espèces ne sont pas acceptées à bord des bateaux Hingham–Rowes Wharf."
 
 #: lib/dotcom_web/templates/schedule/_trip_view_filters.html.heex
 #, elixir-autogen, elixir-format
@@ -1997,7 +1997,7 @@ msgstr "Masquer les détails"
 #: lib/fares/format.ex
 #, elixir-autogen, elixir-format
 msgid "Hingham Ferry"
-msgstr ""
+msgstr "Hingham Ferry"
 
 #: lib/fares/format.ex
 #, elixir-autogen, elixir-format
@@ -5576,7 +5576,7 @@ msgstr "avec %{fare_media}"
 #: lib/dotcom_web/components/fare_card.ex
 #, elixir-autogen, elixir-format
 msgid "with %{media}"
-msgstr ""
+msgstr "avec %{media}"
 
 #: lib/dotcom_web/templates/cms/paragraph/_fare_card.html.heex
 #, elixir-autogen, elixir-format
