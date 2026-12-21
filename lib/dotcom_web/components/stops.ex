@@ -249,7 +249,7 @@ defmodule DotcomWeb.Components.Stops do
        when department_name == nil or contact_name == nil do
     ~H"""
     <.link
-      class="c-call-to-action"
+      class="c-call-to-action font-bold"
       href={@snow_removal.website}
       data-test="snow-removal:contact-name"
     >
