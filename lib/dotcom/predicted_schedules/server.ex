@@ -24,7 +24,9 @@ defmodule Dotcom.PredictedSchedules.Server do
   end
 
   @doc """
-  Requests an initial snapshot for the calling subscriber.
+  Subscribes the caller to future updates, creating a new server if needed. If
+  data already exists for the parameters specified, then the server sends a
+  snapshot to any new subscribers.
   """
   def subscribe(server) do
     GenServer.cast(server, {:subscribe, self()})
