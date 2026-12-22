@@ -156,7 +156,6 @@ defmodule DotcomWeb.LineDiagramHelpers do
       class={svg_utility_classes()}
       aria-hidden
       height="100%"
-      style={"overflow-clip-margin: #{max(1, ceil(@marker_size / 2 - lane_to_x(:left)))}px"}
     >
       <defs>
         <pattern
@@ -240,11 +239,12 @@ defmodule DotcomWeb.LineDiagramHelpers do
   end
 
   defp lane_to_x(:left), do: 15
-  defp lane_to_x(:center), do: 15 # Keep trunk left
   defp lane_to_x(:right), do: 35
+  # Keep trunk left
+  defp lane_to_x(:center), do: 15
   defp lane_to_x(_), do: 15
 
-  defp vpos_to_y(:top), do: -3 # For smoother transition into squiggle
+  defp vpos_to_y(:top), do: -1
   defp vpos_to_y(:center), do: "1.5em"
   defp vpos_to_y(:bottom), do: "100%"
   defp vpos_to_y(_), do: "1.5em"
@@ -408,7 +408,6 @@ defmodule DotcomWeb.LineDiagramHelpers do
         class={svg_utility_classes() <> " ml-[-2.125rem]"}
         aria-hidden
         height="100%"
-        style="overflow-clip-margin: 1px"
       >
         <line
           :if={extra_lane?(@squiggle_lane, @last_segment_data, @next_segment_data, :left)}
