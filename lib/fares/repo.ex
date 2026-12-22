@@ -3,12 +3,26 @@ defmodule Fares.Repo do
 
   use Nebulex.Caching.Decorators
 
+  require Logger
+
   alias Fares.Fare
 
   @cache Application.compile_env!(:dotcom, :cache)
   @ttl :timer.hours(24)
 
   @fares Fares.FareInfo.fare_info()
+
+  @ferry_routes_to_fare_names %{
+    "Boat-F1" => :commuter_ferry_rowes,
+    "Boat-F2H" => :commuter_ferry,
+    "Boat-F4" => :ferry_charlestown,
+    "Boat-F6" => :ferry_winthrop,
+    "Boat-F7" => :ferry_winthrop,
+    "Boat-F8" => :ferry_winthrop,
+    "Boat-F10" => :ferry_harbor_loop,
+    "Boat-EastBoston" => :ferry_east_boston,
+    "Boat-Lynn" => :ferry_lynn
+  }
 
   @spec all() :: [Fare.t()]
   @spec all(Keyword.t()) :: [Fare.t()]
@@ -47,6 +61,52 @@ defmodule Fares.Repo do
     opts = Keyword.merge(opts, fare_class_opts(fare_class))
 
     all(opts)
+  end
+
+  @doc """
+  Returns the ferry fare for a route, duration, and exact reduction status.
+
+  Rowes Wharf trips use their own fares, but share the commuter ferry's monthly
+  pass products.
+
+  Returns an error for unsupported routes, missing fares, or ambiguous products
+  rather than selecting an arbitrary fare.
+  """
+  @spec ferry_fare_for_route(Routes.Route.id_t(), Fare.duration(), Fare.reduced()) ::
+          {:ok, Fare.t()} | {:error, :unsupported_route | :fare_not_found | :ambiguous_fare}
+  def ferry_fare_for_route(route_id, duration, reduced) do
+    case Map.fetch(@ferry_routes_to_fare_names, route_id) do
+      {:ok, name} ->
+        name = ferry_fare_name(name, duration)
+        args = [name: name, duration: duration, reduced: reduced]
+
+        case for_fare_class(:ferry_fare, args) do
+          [fare] ->
+            {:ok, fare}
+
+          [] ->
+            fare_error(:fare_not_found, args)
+
+          [_ | _] ->
+            fare_error(:ambiguous_fare, args)
+        end
+
+      :error ->
+        fare_error(:unsupported_route, route: route_id)
+    end
+  end
+
+  defp ferry_fare_name(:commuter_ferry_rowes, :month), do: :commuter_ferry
+  defp ferry_fare_name(name, _duration), do: name
+
+  defp fare_error(value, args) do
+    formatted_args =
+      Enum.map_join(args, " ", fn {key, value} -> Enum.join([key, value], "=") end)
+
+    _ =
+      Logger.warning(~s(module=Fares.Repo error=#{value} #{formatted_args}))
+
+    {:error, value}
   end
 
   def fare_class_opts(:free_fare), do: [name: :free_fare]

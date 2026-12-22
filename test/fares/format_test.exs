@@ -60,6 +60,7 @@ defmodule Fares.FormatTest do
       assert name(%Fare{name: :ferry_lynn}) == "Lynn Ferry"
       assert name(%Fare{name: :ferry_winthrop}) == "Winthrop and Quincy Ferry"
       assert name(%Fare{name: :commuter_ferry}) == "Hingham/Hull Ferry"
+      assert name(%Fare{name: :commuter_ferry_rowes}) == "Hingham Ferry"
     end
 
     test "gives a descriptive name for free fares" do
