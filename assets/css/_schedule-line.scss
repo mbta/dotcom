@@ -75,29 +75,23 @@
   }
 }
 
-.m-schedule-line__stop-popup.maplibregl-popup-anchor-bottom {
-    .maplibregl-popup-tip {
-      border-top-color: $black;
-    }
+.m-schedule-line__stop-popup {
+  &[class*="maplibregl-popup-anchor-bottom"] .maplibregl-popup-tip {
+    border-top-color: $black;
   }
 
-  .m-schedule-line__stop-popup.maplibregl-popup-anchor-top {
-    .maplibregl-popup-tip {
-      border-bottom-color: $black;
-    }
+  &[class*="maplibregl-popup-anchor-top"] .maplibregl-popup-tip {
+    border-bottom-color: $black;
   }
 
-  .m-schedule-line__stop-popup.maplibregl-popup-anchor-right {
-    .maplibregl-popup-tip {
-      border-left-color: $black;
-    }
+  &.maplibregl-popup-anchor-right .maplibregl-popup-tip {
+    border-left-color: $black;
   }
 
-  .m-schedule-line__stop-popup.maplibregl-popup-anchor-left {
-    .maplibregl-popup-tip {
-      border-right-color: $black;
-    }
+  &.maplibregl-popup-anchor-left .maplibregl-popup-tip {
+    border-right-color: $black;
   }
+}
 
   .connections {
     svg {
@@ -120,7 +114,7 @@
     fill: #000000;
   }
  }
- 
+
  .bearing_white {
     *{
       fill: #FFFFFF;
@@ -135,7 +129,7 @@
   .bearing_orange {
     *{
       fill: $brand-orange-line;
-    }  
+    }
   }
   .bearing_blue {
     *{
