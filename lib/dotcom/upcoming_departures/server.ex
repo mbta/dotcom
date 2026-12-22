@@ -62,7 +62,7 @@ defmodule Dotcom.UpcomingDepartures.Server do
     end
   end
 
-  def handle_info({:predicted_schedules, params, predicted_schedules}, %{params: params} = state) do
+  def handle_info({:predicted_schedules, _params, predicted_schedules}, state) do
     {:noreply,
      state
      |> Map.put(:predicted_schedules, predicted_schedules)
