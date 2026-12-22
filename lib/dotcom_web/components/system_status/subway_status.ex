@@ -25,7 +25,12 @@ defmodule DotcomWeb.Components.SystemStatus.SubwayStatus do
           href={~p"/alerts/subway"}
           class="px-xs flex items-center gap-2 mb-sm font-heading font-bold text-gray-dark no-underline"
         >
-          <.icon type="icon-svg" name="icon-mode-subway-default" class="shrink-0 h-7 w-7" aria-hidden="true" />
+          <.icon
+            type="icon-svg"
+            name="icon-mode-subway-default"
+            class="shrink-0 h-7 w-7"
+            aria-hidden="true"
+          />
           {~t"Subway Status"}
         </a>
       </:heading>
