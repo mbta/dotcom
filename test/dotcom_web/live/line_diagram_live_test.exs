@@ -494,6 +494,39 @@ defmodule DotcomWeb.LineDiagramLiveTest do
     end
   end
 
+  describe "stop groups" do
+    test "only collapses less-common bus stops when other stops remain visible", %{route: route} do
+      common = %GTFSRouteBranching.Segment.BranchStop{stop_id: "common"}
+      uncommon = %GTFSRouteBranching.Segment.BranchStop{stop_id: "uncommon"}
+
+      segments = [
+        %GTFSRouteBranching.Segment{typical?: true, stops: [common]},
+        %GTFSRouteBranching.Segment{typical?: false, stops: [uncommon]}
+      ]
+
+      assert [
+               {%{typical?: true, stops: [^common]}, 0},
+               {%{typical?: false, stops: [^uncommon]}, 1}
+             ] =
+               DotcomWeb.LineDiagramLive.stop_groups(%{
+                 route: route,
+                 line_diagram_segments: segments
+               })
+
+      assert [{%{typical?: true, stops: [^common, ^uncommon]}, 0}] =
+               DotcomWeb.LineDiagramLive.stop_groups(%{
+                 route: %{route | id: "CR-Newburyport", type: 2},
+                 line_diagram_segments: segments
+               })
+
+      assert [{%{typical?: true, stops: [^uncommon]}, 0}] =
+               DotcomWeb.LineDiagramLive.stop_groups(%{
+                 route: route,
+                 line_diagram_segments: [List.last(segments)]
+               })
+    end
+  end
+
   describe "Green Line branch URLs" do
     setup %{route: route, pattern_a: pattern_a, pattern_b: pattern_b} do
       branch = %{route | id: "Green-C", type: 0}

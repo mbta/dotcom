@@ -1781,13 +1781,19 @@ defmodule DotcomWeb.LineDiagramLive do
   end
 
   def stop_groups(%{
-        line_diagram_segments: line_diagram_segments
+        line_diagram_segments: line_diagram_segments,
+        route: route
       }) do
+    collapse? =
+      route.type == 3 and
+        Enum.any?(line_diagram_segments, &(&1.typical? and &1.stops != []))
+
     line_diagram_segments
-    |> Enum.chunk_by(& &1.typical?)
+    |> Enum.reject(&(&1.stops == []))
+    |> Enum.chunk_by(&(collapse? and &1.typical? == false))
     |> Enum.map(fn [first | _] = group ->
       %{
-        typical?: first.typical?,
+        typical?: not collapse? or first.typical?,
         stops: Enum.flat_map(group, & &1.stops)
       }
     end)
