@@ -239,15 +239,15 @@ defmodule DotcomWeb.LineDiagramHelpers do
     """
   end
 
-  defp lane_to_x(:left), do: 10
-  defp lane_to_x(:center), do: 10 # Keep trunk left
-  defp lane_to_x(:right), do: 30
-  defp lane_to_x(_), do: 10
+  defp lane_to_x(:left), do: 15
+  defp lane_to_x(:center), do: 15 # Keep trunk left
+  defp lane_to_x(:right), do: 35
+  defp lane_to_x(_), do: 15
 
   defp vpos_to_y(:top), do: -3 # For smoother transition into squiggle
   defp vpos_to_y(:center), do: "1.5em"
   defp vpos_to_y(:bottom), do: "100%"
-  defp vpos_to_y(_), do: "1em"
+  defp vpos_to_y(_), do: "1.5em"
 
   defp svg_utility_classes(), do: "line-diagram-svg overflow-visible pointer-events-none"
 
