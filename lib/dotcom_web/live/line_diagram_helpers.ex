@@ -153,7 +153,7 @@ defmodule DotcomWeb.LineDiagramHelpers do
     <svg
       xmlns="http://www.w3.org/2000/svg"
       role="img"
-      class="line-diagram-svg pointer-events-none"
+      class={svg_utility_classes()}
       aria-hidden
       height="100%"
       style={"overflow-clip-margin: #{max(1, ceil(@marker_size / 2 - lane_to_x(:left)))}px"}
@@ -189,7 +189,7 @@ defmodule DotcomWeb.LineDiagramHelpers do
         <%= if @marker_type == :normal do %>
           <circle
             cx={lane_to_x(@segment_data.stop_lane)}
-            cy="1em"
+            cy={vpos_to_y(:center)}
             r="4"
             class="line-diagram-svg__stop"
             data-stop-id={@segment_data.stop_id}
@@ -240,14 +240,16 @@ defmodule DotcomWeb.LineDiagramHelpers do
   end
 
   defp lane_to_x(:left), do: 10
-  defp lane_to_x(:center), do: 40
-  defp lane_to_x(:right), do: 70
+  defp lane_to_x(:center), do: 10 # Keep trunk left
+  defp lane_to_x(:right), do: 30
   defp lane_to_x(_), do: 10
 
-  defp vpos_to_y(:top), do: 0
-  defp vpos_to_y(:center), do: "1em"
+  defp vpos_to_y(:top), do: -3 # For smoother transition into squiggle
+  defp vpos_to_y(:center), do: "1.5em"
   defp vpos_to_y(:bottom), do: "100%"
   defp vpos_to_y(_), do: "1em"
+
+  defp svg_utility_classes(), do: "line-diagram-svg overflow-visible pointer-events-none"
 
   def segment_indent(%Stops.Stop{}) do
     lane_to_x(:left)
@@ -403,7 +405,7 @@ defmodule DotcomWeb.LineDiagramHelpers do
       />
       <svg
         role="img"
-        class="line-diagram-svg pointer-events-none ml-[-2.125rem]"
+        class={svg_utility_classes() <> " ml-[-2.125rem]"}
         aria-hidden
         height="100%"
         style="overflow-clip-margin: 1px"

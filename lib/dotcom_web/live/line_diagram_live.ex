@@ -1359,10 +1359,10 @@ defmodule DotcomWeb.LineDiagramLive do
     <section
       id={"stop_card-#{@stop.id}#{if @occurrence > 1, do: "-occurrence-#{@occurrence}"}"}
       class="m-schedule-diagram__content flex justify-between p-1 stop_card"
-      style={"margin-left: calc( #{@stop_x}px + 2rem )"}
+      style={"margin-left: calc( #{@stop_x}px + 1rem )"}
     >
       <div data-id="wrapper" class="w-full flex flex-row justify-between">
-        <div data-id="left" class="flex flex-col w-full" style="width: calc( 100% - 2rem )">
+        <div data-id="left" class="flex flex-col w-full" style="width: calc( 100% - 1rem )">
           <div data-id="top" class="flex flex-row w-full justify-between mb-1">
             <.link
               class="w-full flex flex-row"
