@@ -483,17 +483,17 @@ defmodule DotcomWeb.LineDiagramLiveTest do
 
       assert has_element?(
                view,
-               ~s|.stop_list_main_result:nth-child(1) circle[data-stop-id="#{stop_a}"][cx="10"]|
+               ~s|.stop_list_main_result:nth-child(1) circle[data-stop-id="#{stop_a}"][cx="15"]|
              )
 
       assert has_element?(
                view,
-               ~s|.stop_list_main_result:nth-child(2) circle[data-stop-id="#{stop_b}"][cx="40"]|
+               ~s|.stop_list_main_result:nth-child(2) circle[data-stop-id="#{stop_b}"][cx="15"]|
              )
 
       assert has_element?(
                view,
-               ~s|.stop_list_main_result:nth-child(3) circle[data-stop-id="#{stop_a}"][cx="70"]|
+               ~s|.stop_list_main_result:nth-child(3) circle[data-stop-id="#{stop_a}"][cx="35"]|
              )
 
       stop_id_to_segment = :sys.get_state(view.pid).socket.assigns.stop_id_to_segment
