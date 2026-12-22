@@ -49,29 +49,6 @@ defmodule Dotcom.PhoneNumber do
   end
 
   @doc """
-  Format read by screenreaders in a nicer manner
-  Inspired by https://jhalabi.com/blog/accessibility-phone-number-formatting
-  """
-  def aria_format(nil), do: nil
-
-  def aria_format(number) do
-    case parse_phone_number(number) do
-      {nil, nil, line} ->
-        line |> String.split("", trim: true) |> Enum.join(" ")
-
-      {area_code, prefix, line} ->
-        [area_code, prefix, line]
-        |> Enum.map_join(". ", fn num ->
-          String.split(num, "", trim: true)
-          |> Enum.join(" ")
-        end)
-
-      nil ->
-        nil
-    end
-  end
-
-  @doc """
   Parses out the phone number of the string
   Supports 10 (optional leading 1) and 3 digit phone numbers.
   Does not support 3 digit phone numbers if the leading number is 1 (I don't think these exist)
