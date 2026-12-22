@@ -1,17 +1,17 @@
 defmodule Dotcom.UpcomingDepartures.Server do
   @moduledoc """
-  Worker process that manages fetching upcoming departures and broadcasting them via PubSub for a given route/direction/stop.
+  Consumes predicted schedules and broadcasts upcoming departures for a route/direction/stop.
+  Departures are also refreshed periodically as their display changes with time.
   """
 
   require Logger
 
   use GenServer, restart: :transient
 
-  alias Dotcom.Utils.ServiceDateTime
+  alias Dotcom.PredictedSchedules
 
   @refresh_interval_ms 5000
   @routes_repo Application.compile_env!(:dotcom, :repo_modules)[:routes]
-  @schedules_repo Application.compile_env!(:dotcom, :repo_modules)[:schedules]
   @upcoming_departures_module Application.compile_env!(:dotcom, :upcoming_departures_module)
 
   def start_link(params) do
@@ -22,55 +22,34 @@ defmodule Dotcom.UpcomingDepartures.Server do
     {:global, {__MODULE__, params}}
   end
 
-  @impl GenServer
+  @impl true
   def init(params) do
-    %{route_id: route_id, direction_id: direction_id, stop_id: stop_id} = params
-    route = @routes_repo.get(route_id)
-
-    _ = Dotcom.ServiceDateRollover.subscribe()
-    _ = Dotcom.Predictions.Manager.subscribe(params)
-
-    schedules_fn = fn date ->
-      @schedules_repo.by_route_ids([route_id],
-        direction_id: direction_id,
-        date: date,
-        stop_ids: [stop_id]
-      )
-    end
-
-    upcoming_departures_fn = fn predicted_schedules ->
-      predicted_schedules
-      |> @upcoming_departures_module.upcoming_departures(%{route: route})
-    end
-
     send(self(), :refresh)
 
     topic = Dotcom.UpcomingDepartures.topic_name(params)
     Logger.debug("Starting server for #{topic}.")
 
-    predicted_schedules =
-      ServiceDateTime.service_date()
-      |> schedules_fn.()
-      |> PredictedSchedule.Collection.new()
-
     {:ok,
      %{
-       predictions_loaded?: false,
-       predicted_schedules: predicted_schedules,
-       schedules_fn: schedules_fn,
-       topic: topic,
-       unsubscribe_fn: fn -> _ = Dotcom.Predictions.Manager.unsubscribe(params) end,
-       upcoming_departures_fn: upcoming_departures_fn
-     }}
+       params: params,
+       route: nil,
+       predicted_schedules: :loading,
+       topic: topic
+     }, {:continue, :subscribe}}
   end
 
-  @impl GenServer
-  def handle_info(:refresh, %{topic: topic, unsubscribe_fn: unsubscribe_fn} = state) do
+  @impl true
+  def handle_continue(:subscribe, state) do
+    route = @routes_repo.get(state.params.route_id)
+    :ok = PredictedSchedules.subscribe(state.params)
+    {:noreply, %{state | route: route}}
+  end
+
+  @impl true
+  def handle_info(:refresh, %{topic: topic} = state) do
     case topic_subscriber_count(topic) do
       0 ->
         Logger.debug("No more subscribers for #{topic}, closing server.")
-
-        unsubscribe_fn.()
 
         {:stop, :normal, state}
 
@@ -83,68 +62,26 @@ defmodule Dotcom.UpcomingDepartures.Server do
     end
   end
 
-  def handle_info({:predictions_update, %{events: events}}, state) do
+  def handle_info({:predicted_schedules, _params, predicted_schedules}, state) do
     {:noreply,
      state
-     |> Map.put(:predictions_loaded?, true)
-     |> process_events(events)
-     |> broadcast_departures()}
-  end
-
-  def handle_info({:service_date_rollover, new_service_date}, state) do
-    Logger.debug("Date change - Re-sending departures for #{state.topic}")
-
-    {:noreply,
-     state
-     |> update_service_date(new_service_date)
+     |> Map.put(:predicted_schedules, predicted_schedules)
      |> broadcast_departures()}
   end
 
   def handle_info(_, state), do: {:noreply, state}
 
-  @impl GenServer
+  @impl true
   def handle_cast({:subscribe, caller_pid}, state) do
     Logger.debug("subscribing #{inspect(caller_pid)} to #{state.topic}")
     send(caller_pid, {:upcoming_departures, compute_upcoming_departures(state)})
     {:noreply, state}
   end
 
-  @impl GenServer
+  @impl true
   def terminate(_reason, state) do
+    :ok = PredictedSchedules.unsubscribe(state.params)
     :ok = DotcomWeb.Endpoint.broadcast(state.topic, "upcoming_departures", :terminated)
-  end
-
-  defp process_events(state, events) do
-    %{
-      state
-      | predicted_schedules:
-          events
-          |> Enum.reduce(state.predicted_schedules, &process_event/2)
-    }
-  end
-
-  defp process_event({"reset", predictions}, predicted_schedules) do
-    reset_predicted_schedules =
-      predicted_schedules |> PredictedSchedule.Collection.clear_predictions()
-
-    predictions
-    |> Enum.reduce(reset_predicted_schedules, fn prediction, predicted_schedules ->
-      predicted_schedules |> PredictedSchedule.Collection.put_prediction(prediction)
-    end)
-  end
-
-  defp process_event({event_type, prediction}, predicted_schedules)
-       when event_type in ["add", "update"] do
-    predicted_schedules |> PredictedSchedule.Collection.put_prediction(prediction)
-  end
-
-  defp process_event({"remove", prediction}, predicted_schedules) when not is_nil(prediction) do
-    predicted_schedules |> PredictedSchedule.Collection.delete_prediction(prediction)
-  end
-
-  defp process_event(event, predicted_schedules) do
-    _ = Logger.debug("unknown event: #{inspect(event)}")
-    predicted_schedules
   end
 
   defp broadcast_departures(state) do
@@ -158,23 +95,11 @@ defmodule Dotcom.UpcomingDepartures.Server do
     state
   end
 
-  defp update_service_date(state, new_service_date) do
-    new_schedules =
-      new_service_date
-      |> state.schedules_fn.()
-
-    %{
-      state
-      | predicted_schedules:
-          state.predicted_schedules
-          |> PredictedSchedule.Collection.update_schedules(new_schedules)
-    }
-  end
-
-  defp compute_upcoming_departures(%{predictions_loaded?: true} = state) do
-    state.predicted_schedules
-    |> PredictedSchedule.Collection.to_list()
-    |> state.upcoming_departures_fn.()
+  defp compute_upcoming_departures(%{
+         predicted_schedules: {:ok, predicted_schedules},
+         route: route
+       }) do
+    @upcoming_departures_module.upcoming_departures(predicted_schedules, %{route: route})
   end
 
   defp compute_upcoming_departures(_), do: :loading
