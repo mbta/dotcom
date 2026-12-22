@@ -9,6 +9,7 @@ defmodule Dotcom.PredictedSchedules.Server do
 
   alias Dotcom.PredictedSchedules
   alias Dotcom.Predictions.Manager
+  alias Dotcom.Predictions.Subscription
   alias Dotcom.Utils.ServiceDateTime
   alias PredictedSchedule.Collection
 
@@ -16,11 +17,12 @@ defmodule Dotcom.PredictedSchedules.Server do
   @schedules_repo Application.compile_env!(:dotcom, :repo_modules)[:schedules]
 
   def start_link(params) do
+    params = Subscription.normalize(params)
     GenServer.start_link(__MODULE__, params, name: server_name(params))
   end
 
   def server_name(params) do
-    {:global, {__MODULE__, params}}
+    {:global, {__MODULE__, Subscription.normalize(params)}}
   end
 
   @doc """
@@ -34,13 +36,18 @@ defmodule Dotcom.PredictedSchedules.Server do
 
   @impl true
   def init(params) do
-    %{route_id: route_id, direction_id: direction_id, stop_id: stop_id} = params
+    %{route_id: route_id, direction_id: direction_id} = params
+
+    stop_opts =
+      case params do
+        %{stop_id: stop_id} -> [stop_ids: [stop_id]]
+        _ -> []
+      end
 
     schedules_fn = fn date ->
-      @schedules_repo.by_route_ids([route_id],
-        direction_id: direction_id,
-        date: date,
-        stop_ids: [stop_id]
+      @schedules_repo.by_route_ids(
+        [route_id],
+        [direction_id: direction_id, date: date] ++ stop_opts
       )
     end
 
