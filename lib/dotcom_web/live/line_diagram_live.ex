@@ -662,10 +662,14 @@ defmodule DotcomWeb.LineDiagramLive do
 
       <div class="p-2">
         <div class="text-xs text-charcoal-30">
-          <DotcomWeb.Live.UpcomingDeparturesLive.vehicle_status
-            route={@route}
-            vehicle_info={@vehicle_info}
-          />
+          <%= if @route.type == 2 && @vehicle_info.prediction_status do %>
+            {@vehicle_info.prediction_status}
+          <% else %>
+            <DotcomWeb.Live.UpcomingDeparturesLive.vehicle_status
+              route={@route}
+              vehicle_info={@vehicle_info}
+            />
+          <% end %>
         </div>
         <div class="text-sm leading-none">
           <DotcomWeb.Components.Departures.stop_label
