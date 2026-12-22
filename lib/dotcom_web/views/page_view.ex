@@ -117,7 +117,7 @@ defmodule DotcomWeb.PageView do
     content_tag(
       :a,
       [
-        id |> shortcut_svg_name() |> svg(),
+        content_tag(:span, id |> shortcut_svg_name() |> svg(), aria_hidden: true),
         content_tag(:div, shortcut_text(id), class: "m-homepage__shortcut-text")
       ],
       href: shortcut_link(id),
