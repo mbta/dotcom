@@ -1,8 +1,13 @@
 defmodule CMS.ApiTest do
+
   @moduledoc false
   use ExUnit.Case, async: true
 
+  import Mox
+
   alias CMS.Api
+
+  setup :verify_on_exit!
 
   describe "set_redirect_options/1" do
     test "does not re-encode spaces to plus signs" do

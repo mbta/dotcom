@@ -5,6 +5,8 @@ defmodule CMS.Api do
 
   @behaviour CMS.Api.Behaviour
 
+  alias Dotcom.Locales
+
   @req Application.compile_env(:dotcom, :req_module)
 
   @impl CMS.Api.Behaviour
@@ -22,14 +24,14 @@ defmodule CMS.Api do
   end
 
   @impl CMS.Api.Behaviour
-  def view(path, params) do
+  def view(path, params, locale \\ Locales.default_locale_code()) do
     params = [
       {"_format", "json"}
       | Enum.reduce(params, [], &stringify_params/2)
     ]
 
     client()
-    |> @req.get(url: path, params: params, decode_body: false, redirect: false)
+    |> @req.get(url: localized_path(path, locale), params: params, decode_body: false, redirect: false)
     |> handle_response()
   end
 
@@ -183,5 +185,13 @@ defmodule CMS.Api do
   # Drop entire param (key[subkey]=val) completely
   defp list_to_params(_, acc, _) do
     acc
+  end
+
+  defp localized_path(path, locale) do
+    if locale == Locales.default_locale_code() or not Locales.locale?(locale) do
+      path
+    else
+      "/#{locale}#{path}"
+    end
   end
 end
