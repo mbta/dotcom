@@ -257,7 +257,7 @@ defmodule DotcomWeb.LineDiagramLiveTest do
 
       marker = ~s|#new-map-vehicles [data-marker-id="#{vehicle.id}"]|
       assert has_element?(view, marker <> ~s|[data-popup*="Now at"]|)
-      assert_push_event(view, "fit-bounds", %{})
+      assert_push_event(view, "map:fit_bounds", %{})
 
       send(view.pid, {:predicted_schedules, scope, {:ok, [predicted_schedule]}})
       assert has_element?(view, marker <> ~s|[data-popup*="Waiting to depart"]|)
@@ -278,7 +278,7 @@ defmodule DotcomWeb.LineDiagramLiveTest do
         assert has_element?(view, marker <> ~s|[data-popup*="Now at"]|)
       end
 
-      refute_push_event(view, "fit-bounds", %{}, 50)
+      refute_push_event(view, "map:fit_bounds", %{}, 50)
     end
 
     test "clears old-direction data and ignores stale snapshots", %{
