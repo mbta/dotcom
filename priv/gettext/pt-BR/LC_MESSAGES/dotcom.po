@@ -537,6 +537,11 @@ msgstr "Chegar até %{time}"
 msgid "At fare vending machines, you can"
 msgstr "Nas máquinas de venda de passagens, você pode"
 
+#: lib/dotcom_web/components/stops.ex
+#, elixir-autogen, elixir-format
+msgid "At most bus stops, the city or town is responsible for either clearing snow or enforcing snow removal."
+msgstr "Na maioria dos pontos de ônibus, a cidade ou o município é responsável por limpar a neve ou fazer cumprir a remoção de neve."
+
 #: lib/dotcom_web/templates/schedule/_timetable_icon_key.html.heex
 #, elixir-autogen, elixir-format
 msgid "At stations with multiple tracks outside of North, South, Back Bay, and Ruggles Stations, inbound trains board from Track 2, and outbound trains board from Track 1 unless otherwise specified. Scheduled track changes will be denoted by the %{icon} symbol. Check %{t_alerts_link} for real-time track changes."
@@ -2041,6 +2046,11 @@ msgstr "Legenda de ícones"
 msgid "If applicable, please make sure to include the time and date of the incident, the route, and the vehicle number."
 msgstr "Se aplicável, inclua a data e o horário do incidente, a rota e o número do veículo."
 
+#: lib/dotcom_web/components/stops.ex
+#, elixir-autogen, elixir-format
+msgid "If this bus stop is blocked by snow, you can report it to:"
+msgstr "Se este ponto de ônibus estiver com acesso bloqueado pela neve, você pode informar a:"
+
 #: lib/dotcom_web/templates/customer_support/index.html.heex
 #, elixir-autogen, elixir-format
 msgid "If you provided your contact info, check your email for a confirmation with an incident number. If you don't receive a confirmation within 10 minutes, try submitting your feedback again or call us at"
@@ -2188,6 +2198,11 @@ msgstr "Mais tarde %{vehicle_name}"
 msgid "Leadership"
 msgstr "Liderança"
 
+#: lib/dotcom_web/components/stops.ex
+#, elixir-autogen, elixir-format
+msgid "Learn how to contact the %{contact_name} about snow removal at this stop."
+msgstr "Saiba como entrar em contato com %{contact_name} sobre a remoção de neve neste ponto de ônibus."
+
 #: lib/dotcom_web/templates/fare/retail_sales_locations.html.heex
 #, elixir-autogen, elixir-format
 msgid "Learn more about CharlieCard"
@@ -2222,6 +2237,11 @@ msgstr "Saiba mais sobre viajar com bicicletas no Commuter Rail"
 #, elixir-autogen, elixir-format
 msgid "Learn more about bus accessibility"
 msgstr "Saiba mais sobre a acessibilidade nos ônibus"
+
+#: lib/dotcom_web/components/stops.ex
+#, elixir-autogen, elixir-format
+msgid "Learn more about bus service during winter storms"
+msgstr "Saiba mais sobre o serviço de ônibus durante tempestades de neve"
 
 #: lib/dotcom_web/templates/fare/retail_sales_locations.html.heex
 #, elixir-autogen, elixir-format
@@ -4053,6 +4073,16 @@ msgstr "Vire ligeiramente à esquerda na %{street_name}"
 msgid "Slightly right onto %{street_name}"
 msgstr "Vire ligeiramente à direita na %{street_name}"
 
+#: lib/dotcom_web/components/stops.ex
+#, elixir-autogen, elixir-format
+msgid "Snow Removal"
+msgstr "Remoção de neve"
+
+#: lib/dotcom_web/components/stops.ex
+#, elixir-autogen, elixir-format
+msgid "Snow Removal at %{name}"
+msgstr "Remoção de neve em %{name}"
+
 #: lib/alerts/alert.ex
 #, elixir-autogen, elixir-format
 msgid "Snow Route"
@@ -5110,10 +5140,21 @@ msgstr "Para fazer baldeações acessíveis para cadeirantes em Downtown Crossin
 msgid "When"
 msgstr "Quando"
 
+#: lib/dotcom_web/live/stop_information_live.html.heex
+#, elixir-autogen, elixir-format
+msgid "Winter weather"
+msgstr "Clima de inverno"
+
 #: lib/fares/format.ex
 #, elixir-autogen, elixir-format
 msgid "Winthrop and Quincy Ferry"
 msgstr "Winthrop e Quincy Ferry"
+
+#: lib/dotcom_web/components/stops.ex
+#, elixir-autogen, elixir-format
+msgid "Within 24 hours of the end of snowfall, MBTA crews clear snow and ice from stops along the Silver Line and frequent bus routes."
+msgstr "Em até 24 horas após o término da nevasca, as equipes da MBTA removem a neve e o gelo dos pontos de ônibus ao longo da Silver Line e das rotas de ônibus"
+" frequentes."
 
 #: lib/dotcom_web/templates/layout/_footer_links.html.heex
 #, elixir-autogen, elixir-format

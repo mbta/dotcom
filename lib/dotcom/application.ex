@@ -69,6 +69,7 @@ defmodule Dotcom.Application do
     :ok = Logster.attach_phoenix_logger()
 
     _ = Dotcom.Cache.PersistentTermWarmer.warm_homepage()
+    :ok = Dotcom.SnowRemoval.load()
 
     opts = [strategy: :one_for_one, name: Dotcom.Supervisor]
 

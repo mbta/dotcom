@@ -5,6 +5,7 @@ defmodule DotcomWeb.Components.Stops do
 
   use DotcomWeb, :component
 
+  alias Dotcom.SnowRemoval
   alias DotcomWeb.StopView
 
   embed_templates "stops/*"
@@ -43,6 +44,12 @@ defmodule DotcomWeb.Components.Stops do
   defp amenity_icon(%{type: :parking} = assigns) do
     ~H"""
     <.icon aria-hidden name="square-parking" class="size-6 fill-current shrink-0" />
+    """
+  end
+
+  defp amenity_icon(%{type: :snow_removal} = assigns) do
+    ~H"""
+    <.icon aria-hidden name="snowflake" class="size-6 fill-current shrink-0" />
     """
   end
 
@@ -162,4 +169,143 @@ defmodule DotcomWeb.Components.Stops do
     </.dialog_modal>
     """
   end
+
+  def snow_removal_amenity(assigns) do
+    assigns =
+      assigns |> assign(:snow_removal, snow_removal_fallback_if_needed(assigns.snow_removal))
+
+    ~H"""
+    <.base_amenity
+      amenity={@snow_removal}
+      id={"snow-removal-amenity-#{@stop.id}"}
+      open={@open}
+    >
+      <:card_title>
+        <.amenity_icon type={:snow_removal} /> {~t"Snow Removal"}
+      </:card_title>
+      <:card_content>
+        {gettext("Learn how to contact the %{contact_name} about snow removal at this stop.",
+          contact_name:
+            ~H[<span class="font-bold">{owner_name(@snow_removal)}</span>]
+            |> Phoenix.HTML.Safe.to_iodata()
+            |> IO.iodata_to_binary()
+        )
+        |> raw()}
+      </:card_content>
+      <:modal_heading>
+        {gettext("Snow Removal at %{name}", name: @stop.name)}
+      </:modal_heading>
+      <:modal_content>
+        <.snow_removal_contact snow_removal={@snow_removal} />
+        <.link class="c-call-to-action" navigate="/winter-weather/bus-service-during-winter-storms">{~t"Learn more about bus service during winter storms"}</.link>
+      </:modal_content>
+    </.base_amenity>
+    """
+  end
+
+  defp snow_removal_fallback_if_needed(nil), do: SnowRemoval.Contact.mbta_contact()
+
+  defp snow_removal_fallback_if_needed(%SnowRemoval.Contact{
+         department_name: nil,
+         contact_name: nil
+       }),
+       do: SnowRemoval.Contact.mbta_contact()
+
+  defp snow_removal_fallback_if_needed(%SnowRemoval.Contact{phone_number: nil, website: nil}),
+    do: SnowRemoval.Contact.mbta_contact()
+
+  defp snow_removal_fallback_if_needed(snow_removal), do: snow_removal
+
+  defp owner_name(%SnowRemoval.Contact{contact_name: nil, department_name: department_name}),
+    do: department_name
+
+  defp owner_name(%SnowRemoval.Contact{contact_name: contact_name}), do: contact_name
+
+  defp snow_removal_contact(assigns) do
+    ~H"""
+    <p>{~t"If this bus stop is blocked by snow, you can report it to:"}</p>
+
+    <p>
+      <div class="font-bold"><.snow_removal_contact_name snow_removal={@snow_removal} /></div>
+      <div><.snow_removal_department snow_removal={@snow_removal} /></div>
+      <div><.snow_removal_phone snow_removal={@snow_removal} /></div>
+    </p>
+
+    <p data-test="snow-removal:responsibility">
+      {snow_removal_responsibility_message(@snow_removal.mbta_responsible?)}
+    </p>
+    """
+  end
+
+  defp snow_removal_contact_name(
+         %{
+           snow_removal: %SnowRemoval.Contact{
+             department_name: department_name,
+             contact_name: contact_name
+           }
+         } =
+           assigns
+       )
+       when department_name == nil or contact_name == nil do
+    ~H"""
+    <.link
+      class="c-call-to-action font-bold"
+      href={@snow_removal.website}
+      data-test="snow-removal:contact-name"
+    >
+      {owner_name(@snow_removal)}
+    </.link>
+    """
+  end
+
+  defp snow_removal_contact_name(assigns) do
+    ~H"""
+    <span data-test="snow-removal:contact-name">{owner_name(@snow_removal)}</span>
+    """
+  end
+
+  defp snow_removal_department(
+         %{
+           snow_removal: %SnowRemoval.Contact{
+             department_name: department_name,
+             contact_name: contact_name
+           }
+         } =
+           assigns
+       )
+       when department_name == nil or contact_name == nil,
+       do: ~H""
+
+  defp snow_removal_department(%{snow_removal: %SnowRemoval.Contact{website: nil}} = assigns) do
+    ~H"""
+    <span data-test="snow-removal:department">{@snow_removal.department_name}</span>
+    """
+  end
+
+  defp snow_removal_department(assigns) do
+    ~H"""
+    <.link class="c-call-to-action" href={@snow_removal.website} data-test="snow-removal:department">{@snow_removal.department_name}</.link>
+    """
+  end
+
+  defp snow_removal_phone(%{snow_removal: %SnowRemoval.Contact{phone_number: nil}} = assigns),
+    do: ~H""
+
+  defp snow_removal_phone(assigns) do
+    ~H"""
+    <.link
+      class="c-call-to-action"
+      href={"tel:#{@snow_removal.phone_number}"}
+      data-test="snow-removal:phone"
+    >{@snow_removal.phone_number}</.link>
+    """
+  end
+
+  defp snow_removal_responsibility_message(false),
+    do:
+      ~t"At most bus stops, the city or town is responsible for either clearing snow or enforcing snow removal."
+
+  defp snow_removal_responsibility_message(true),
+    do:
+      ~t"Within 24 hours of the end of snowfall, MBTA crews clear snow and ice from stops along the Silver Line and frequent bus routes."
 end
