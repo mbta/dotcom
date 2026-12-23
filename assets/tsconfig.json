@@ -20,7 +20,7 @@
     "downlevelIteration": true /* Provide full support for iterables in 'for-of', spread, and destructuring when targeting 'ES5' or 'ES3'. */,
     // "isolatedModules": true,               /* Transpile each file as a separate module (similar to 'ts.transpileModule'). */
     // This fixes an issue with @types/core-js, see thread https://github.com/DefinitelyTyped/DefinitelyTyped/issues/15140 -  MH
-    "lib": ["es2017", "dom", "dom.iterable"],
+    "lib": ["es2017", "es2022", "dom", "dom.iterable"],
     /* Strict Type-Checking Options */
     "strict": true /* Enable all strict type-checking options. */,
     "allowUnreachableCode": false,
@@ -40,7 +40,11 @@
     // "moduleResolution": "node",            /* Specify module resolution strategy: 'node' (Node.js) or 'classic' (TypeScript pre-1.6). */
     // "baseUrl": "./",                       /* Base directory to resolve non-absolute module names. */
     // MaplibreX ships TypeScript sources under deps/, so its imports must resolve against our node_modules
-    "paths": { "*": ["./node_modules/*"] },
+    "paths": {
+      "maplibrex": ["./ts/types/maplibrex.d.ts"],
+      "maplibrex/*": ["./ts/types/maplibrex.d.ts"],
+      "*": ["./node_modules/*"]
+    },
     // "rootDirs": [],                        /* List of root folders whose combined content represents the structure of the project at runtime. */
     // "typeRoots": [],                       /* List of folders to include type definitions from. */
     // "types": [],                           /* Type declaration files to be included in compilation. */
@@ -55,7 +59,8 @@
     /* Experimental Options */
     // "experimentalDecorators": true,        /* Enables experimental support for ES7 decorators. */
     // "emitDecoratorMetadata": true,         /* Enables experimental support for emitting type metadata for decorators. */
-    "resolveJsonModule": true
+    "resolveJsonModule": true,
+    "skipLibCheck": true
   },
   "include": ["ts/**/*"],
   "exclude": ["node_modules", "vendor/", "ts/ts-build/"]

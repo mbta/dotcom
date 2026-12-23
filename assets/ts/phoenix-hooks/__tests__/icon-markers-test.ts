@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-var-requires */
-import { MapManager } from "maplibrex";
+import MapManager from "maplibrex";
 
 const mockCreated: MockMarker[] = [];
 
