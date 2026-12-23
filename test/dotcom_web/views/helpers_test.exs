@@ -26,8 +26,7 @@ defmodule DotcomWeb.ViewHelpersTest do
       assert tel_link("617-222-3200") ==
                content_tag(:a, "617-222-3200",
                  href: "tel:+1-617-222-3200",
-                 class: "no-wrap",
-                 aria: [label: "6 1 7. 2 2 2. 3 2 0 0"]
+                 class: "no-wrap"
                )
     end
 
@@ -35,8 +34,7 @@ defmodule DotcomWeb.ViewHelpersTest do
       assert tel_link("311") ==
                content_tag(:a, "311",
                  href: "tel:311",
-                 class: "no-wrap",
-                 aria: [label: "3 1 1"]
+                 class: "no-wrap"
                )
     end
 
