@@ -1,5 +1,5 @@
 import maplibregl from "maplibre-gl";
-import MapManager from "maplibrex";
+import { MapManager } from "maplibrex";
 import { ViewHook } from "phoenix_live_view";
 
 interface MarkerEntry {
