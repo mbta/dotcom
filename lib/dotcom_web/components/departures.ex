@@ -87,11 +87,17 @@ defmodule DotcomWeb.Components.Departures do
 
   attr :stop_name, :string, required: true
   attr :platform_name, :string, default: nil
+  attr :current_stop?, :boolean, default: false
 
   def stop_label(assigns) do
     ~H"""
     <div class="notranslate grow flex flex-wrap gap-x-2 items-center">
-      <div class="leading-tight">{@stop_name}</div>
+      <div class="leading-tight">
+        {@stop_name}
+        <span :if={@current_stop?} class="sr-only">
+          {~t"(current stop)"}
+        </span>
+      </div>
       <div :if={@platform_name} class="text-sm">
         {@platform_name}
       </div>
@@ -151,6 +157,7 @@ defmodule DotcomWeb.Components.Departures do
 
   attr :background, :string, default: "white", values: ["white", "charcoal-90"]
   attr :class, :string, default: ""
+  attr :current_stop?, :boolean, default: false
   attr :highlight, :boolean, default: false
   attr :route, Routes.Route, required: true
   attr :trip_stop, TripStop, required: true
@@ -170,6 +177,7 @@ defmodule DotcomWeb.Components.Departures do
     >
       <div class={["grow", @highlight && "font-bold", @trip_stop.cancelled? && "line-through"]}>
         <.stop_label
+          current_stop?={@current_stop?}
           stop_name={@trip_stop.stop_name}
           platform_name={@trip_stop.platform_name}
         />

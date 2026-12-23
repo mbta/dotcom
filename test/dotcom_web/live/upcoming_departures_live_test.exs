@@ -408,6 +408,49 @@ defmodule DotcomWeb.Live.UpcomingDeparturesLiveTest do
     refute text =~ "Stop after return"
   end
 
+  test "adds '(current stop)' to the selected trip stop" do
+    route = Factories.Routes.Route.build(:bus_route)
+    viewed_stop_id = FactoryHelpers.build(:id)
+
+    departure =
+      Factories.UpcomingDepartures.build(:upcoming_departure,
+        route: route,
+        stop_sequence: 2
+      )
+
+    trip_details = %UpcomingTripDetails{
+      stops_before: [trip_stop(viewed_stop_id, "Earlier occurrence", 1)],
+      stop: trip_stop(viewed_stop_id, "Selected stop", departure.stop_sequence),
+      stops_after: [trip_stop(FactoryHelpers.build(:id), "Next stop", 3)],
+      vehicle_info: %VehicleInfo{status: :location_unavailable}
+    }
+
+    document = render_trip_details(route, departure, trip_details, viewed_stop_id)
+    labels = Floki.find(document, ".notranslate") |> Enum.map(&Floki.text/1)
+
+    assert Enum.any?(labels, &(&1 =~ "Selected stop" and &1 =~ "(current stop)"))
+    refute Enum.any?(labels, &(&1 =~ "Earlier occurrence" and &1 =~ "(current stop)"))
+    refute Enum.any?(labels, &(&1 =~ "Next stop" and &1 =~ "(current stop)"))
+  end
+
+  test "does not add '(current stop)' to other stops" do
+    route = Factories.Routes.Route.build(:bus_route)
+    viewed_stop_id = FactoryHelpers.build(:id)
+    departure = Factories.UpcomingDepartures.build(:upcoming_departure, route: route)
+
+    trip_details = %UpcomingTripDetails{
+      stops_before: [
+        trip_stop(viewed_stop_id, "Different occurrence", departure.stop_sequence + 1)
+      ],
+      stop: nil,
+      stops_after: [],
+      vehicle_info: %VehicleInfo{status: :location_unavailable}
+    }
+
+    document = render_trip_details(route, departure, trip_details, viewed_stop_id)
+    refute Floki.find(document, ".notranslate .sr-only") |> Floki.text() =~ "(current stop)"
+  end
+
   defp start_live_view(conn, route_id \\ nil, direction_id \\ nil, stop_id \\ nil) do
     route_id = route_id || FactoryHelpers.build(:id)
     direction_id = direction_id || FactoryHelpers.build(:direction_id)
@@ -422,5 +465,28 @@ defmodule DotcomWeb.Live.UpcomingDeparturesLiveTest do
       },
       on_error: :warn
     )
+  end
+
+  defp trip_stop(stop_id, name, sequence) do
+    %TripStop{
+      cancelled?: false,
+      stop_id: stop_id,
+      stop_name: name,
+      stop_sequence: sequence,
+      time: {:time, ~U[2026-10-07 16:30:00Z]}
+    }
+  end
+
+  defp render_trip_details(route, departure, trip_details, viewed_stop_id) do
+    render_component(&UpcomingDeparturesLive.upcoming_departures_section/1,
+      upcoming_departures: [departure],
+      loaded_upcoming_trips: %{
+        {departure.trip_id, departure.stop_sequence} => AsyncResult.ok(trip_details)
+      },
+      route: route,
+      stop: Factories.Stops.Stop.build(:stop, id: viewed_stop_id),
+      last_trip_time: nil
+    )
+    |> Floki.parse_document!()
   end
 end
