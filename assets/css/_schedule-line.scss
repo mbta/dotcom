@@ -39,9 +39,49 @@
   padding-left: 0;
 }
 
-.m-schedule-line__stop-popup {
-  // Must stay above the z-index set on marker groups (see `z_index` on `icon_markers`).
-  // The map wrapper is `isolate`d so this can't overlap dropdowns outside the map.
+#new-map .maplibregl-marker:has(.m-line-map__stop) {
+  z-index: 1;
+}
+
+#new-map .maplibregl-marker:has(.m-line-map__vehicle) {
+  z-index: 2;
+}
+
+.m-line-map__vehicle {
+  display: grid;
+  height: 2.25rem;
+  place-items: center;
+  width: 2.25rem;
+}
+
+.m-line-map__vehicle-layer {
+  display: flex;
+  grid-area: 1 / 1;
+  // Rotated layers create stacking contexts; keep all layers in DOM order.
+  z-index: 0;
+}
+
+.m-line-map__vehicle .m-line-map__puck {
+  overflow: visible;
+
+  path,
+  circle {
+    paint-order: stroke fill;
+    stroke: rgb(0 0 0 / 75%);
+  }
+
+  path {
+    stroke-width: 8;
+  }
+
+  circle {
+    stroke-width: 5;
+  }
+}
+
+.m-schedule-line__stop-popup,
+#new-map .maplibregl-popup {
+  // The map wrapper is isolated, so this stays below dropdowns outside the map.
   z-index: $z-index-map-popup;
 
   .maplibregl-popup-content {
@@ -91,7 +131,6 @@
   &.maplibregl-popup-anchor-left .maplibregl-popup-tip {
     border-right-color: $black;
   }
-}
 
   .connections {
     svg {
@@ -161,3 +200,4 @@
       fill: $brand-ferry;
     }
   }
+}
