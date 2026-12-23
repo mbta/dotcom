@@ -197,7 +197,7 @@ defmodule DotcomWeb.LineDiagramHelpersTest do
 
     test "centers disruption markers on each lane" do
       for status <- [:shuttle, :suspension],
-          {lane, center_x} <- [left: 10, center: 40, right: 70] do
+          {lane, center_x} <- [left: 15, center: 15, right: 35] do
         connection = %StickConnection{
           service_status: status,
           from_lane: :center,
@@ -273,7 +273,7 @@ defmodule DotcomWeb.LineDiagramHelpersTest do
     end
 
     test "renders stop at different lanes" do
-      for {lane, expected_x} <- [left: "10", center: "40", right: "70"] do
+      for {lane, expected_x} <- [left: "15", center: "15", right: "35"] do
         segment_data = %BranchStop{
           stop_id: "test_stop",
           stop_lane: lane,
@@ -323,16 +323,16 @@ defmodule DotcomWeb.LineDiagramHelpersTest do
 
       # First connection: left top to center center
       first_line = Enum.at(lines, 0)
-      assert Floki.attribute(first_line, "x1") == ["10"]
-      assert Floki.attribute(first_line, "y1") == ["0"]
-      assert Floki.attribute(first_line, "x2") == ["40"]
-      assert Floki.attribute(first_line, "y2") == ["1em"]
+      assert Floki.attribute(first_line, "x1") == ["15"]
+      assert Floki.attribute(first_line, "y1") == ["-1"]
+      assert Floki.attribute(first_line, "x2") == ["15"]
+      assert Floki.attribute(first_line, "y2") == ["1.5em"]
 
       # Second connection: center center to right bottom
       second_line = Enum.at(lines, 1)
-      assert Floki.attribute(second_line, "x1") == ["40"]
-      assert Floki.attribute(second_line, "y1") == ["1em"]
-      assert Floki.attribute(second_line, "x2") == ["70"]
+      assert Floki.attribute(second_line, "x1") == ["15"]
+      assert Floki.attribute(second_line, "y1") == ["1.5em"]
+      assert Floki.attribute(second_line, "x2") == ["35"]
       assert Floki.attribute(second_line, "y2") == ["100%"]
     end
   end
