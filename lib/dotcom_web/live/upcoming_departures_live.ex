@@ -512,6 +512,7 @@ defmodule DotcomWeb.Live.UpcomingDeparturesLive do
 
       <Departures.trip_stop
         :if={@trip_details.stop}
+        current_stop?
         highlight
         route={@route}
         trip_stop={@trip_details.stop}

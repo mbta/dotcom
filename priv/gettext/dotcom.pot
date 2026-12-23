@@ -205,6 +205,11 @@ msgstr ""
 msgid "%{y} of %{x} working"
 msgstr ""
 
+#: lib/dotcom_web/components/departures.ex
+#, elixir-autogen, elixir-format
+msgid "(current stop)"
+msgstr ""
+
 #: lib/vehicle_helpers.ex
 #, elixir-autogen, elixir-format
 msgid ", "
