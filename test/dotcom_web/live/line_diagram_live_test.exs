@@ -257,7 +257,7 @@ defmodule DotcomWeb.LineDiagramLiveTest do
 
       marker = ~s|#new-map-vehicles [data-marker-id="#{vehicle.id}"]|
       assert has_element?(view, marker <> ~s|[data-popup*="Now at"]|)
-      assert_push_event(view, "fit-bounds", %{})
+      assert_push_event(view, "map:fit_bounds", %{})
 
       send(view.pid, {:predicted_schedules, scope, {:ok, [predicted_schedule]}})
       assert has_element?(view, marker <> ~s|[data-popup*="Waiting to depart"]|)
@@ -278,7 +278,7 @@ defmodule DotcomWeb.LineDiagramLiveTest do
         assert has_element?(view, marker <> ~s|[data-popup*="Now at"]|)
       end
 
-      refute_push_event(view, "fit-bounds", %{}, 50)
+      refute_push_event(view, "map:fit_bounds", %{}, 50)
     end
 
     test "clears old-direction data and ignores stale snapshots", %{
@@ -1510,12 +1510,11 @@ defmodule DotcomWeb.LineDiagramLiveTest do
                |> Enum.map(&stop_name_for_id/1)
                |> MapSet.new()
 
-      assert has_element?(view, ~s|#new-map-fit[phx-hook="FitBounds"]|)
-
-      assert_push_event(view, "fit-bounds", %{
-        map_id: "new-map",
+      assert_push_event(view, "map:fit_bounds", %{
+        id: "new-map",
         bounds: [[_, _], [_, _]],
-        padding: 50
+        padding: 50,
+        maxZoom: 16
       })
     end
 
@@ -1543,7 +1542,7 @@ defmodule DotcomWeb.LineDiagramLiveTest do
           "/schedules/#{route.id}/line_new?schedule_direction[direction_id]=0&variant=#{a.id}"
         )
 
-      assert_push_event(view, "fit-bounds", %{})
+      assert_push_event(view, "map:fit_bounds", %{})
 
       assert :ok =
                Vehicles.Repo.sync_send(vehicle_repo, {
@@ -1552,13 +1551,13 @@ defmodule DotcomWeb.LineDiagramLiveTest do
                })
 
       render(view)
-      refute_push_event(view, "fit-bounds", %{}, 50)
+      refute_push_event(view, "map:fit_bounds", %{}, 50)
 
       view
       |> element(~s|#variant-menu-menu li[phx-value-option="#{b.id}"]|)
       |> render_click()
 
-      assert_push_event(view, "fit-bounds", %{map_id: "new-map"})
+      assert_push_event(view, "map:fit_bounds", %{id: "new-map"})
     end
 
     test "stacks vehicle markers above stop markers", %{conn: conn, route: route} do
@@ -1579,10 +1578,9 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       {:ok, view, _html} = live(conn, "/schedules/#{route.id}/line_new")
       html = new_map_html(view)
 
-      assert [outline] = Floki.attribute(html, "#new-map-lines-outline", "data-config")
+      assert [outline] = Floki.attribute(html, "#new-map-lines-outline", "data-geojson")
 
-      assert %{"source" => %{"data" => %{"type" => "FeatureCollection", "features" => features}}} =
-               Jason.decode!(outline)
+      assert %{"type" => "FeatureCollection", "features" => features} = Jason.decode!(outline)
 
       assert Enum.all?(features, &(&1["geometry"]["type"] == "LineString"))
 
@@ -1739,8 +1737,8 @@ defmodule DotcomWeb.LineDiagramLiveTest do
 
   describe "variant map updates" do
     defp outline_features(html) do
-      [config] = Floki.attribute(html, "#new-map-lines-outline", "data-config")
-      Jason.decode!(config)["source"]["data"]["features"]
+      [data] = Floki.attribute(html, "#new-map-lines-outline", "data-geojson")
+      Jason.decode!(data)["features"]
     end
 
     test "reuses loaded stops when switching variants", %{
