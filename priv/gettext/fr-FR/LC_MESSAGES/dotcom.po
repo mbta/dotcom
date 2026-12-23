@@ -541,7 +541,7 @@ msgstr "Aux distributeurs de titres de transport, vous pouvez"
 #: lib/dotcom_web/components/stops.ex
 #, elixir-autogen, elixir-format
 msgid "At most bus stops, the city or town is responsible for either clearing snow or enforcing snow removal."
-msgstr ""
+msgstr "Dans la plupart des arrêts de bus, la ville ou la commune est chargée soit de déblayer la neige, soit de faire respecter les règles de déneigement."
 
 #: lib/dotcom_web/templates/schedule/_timetable_icon_key.html.heex
 #, elixir-autogen, elixir-format
@@ -2035,7 +2035,7 @@ msgstr "Le cas échéant, veuillez indiquer la date et l’heure de l’incident
 #: lib/dotcom_web/components/stops.ex
 #, elixir-autogen, elixir-format
 msgid "If this bus stop is blocked by snow, you can report it to:"
-msgstr ""
+msgstr "Si cet arrêt de bus est bloqué par la neige, vous pouvez le signaler à :"
 
 #: lib/dotcom_web/templates/customer_support/index.html.heex
 #, elixir-autogen, elixir-format
@@ -2188,7 +2188,7 @@ msgstr "Direction"
 #: lib/dotcom_web/components/stops.ex
 #, elixir-autogen, elixir-format
 msgid "Learn how to contact the %{contact_name} about snow removal at this stop."
-msgstr ""
+msgstr "Découvrez comment contacter %{contact_name} au sujet du déneigement à cet arrêt."
 
 #: lib/dotcom_web/templates/fare/retail_sales_locations.html.heex
 #, elixir-autogen, elixir-format
@@ -2228,7 +2228,7 @@ msgstr "En savoir plus sur l’accessibilité des bus"
 #: lib/dotcom_web/components/stops.ex
 #, elixir-autogen, elixir-format
 msgid "Learn more about bus service during winter storms"
-msgstr ""
+msgstr "En savoir plus sur le service de bus pendant les tempêtes hivernales"
 
 #: lib/dotcom_web/templates/fare/retail_sales_locations.html.heex
 #, elixir-autogen, elixir-format
@@ -4062,12 +4062,12 @@ msgstr "Légèrement à droite sur %{street_name}"
 #: lib/dotcom_web/components/stops.ex
 #, elixir-autogen, elixir-format
 msgid "Snow Removal"
-msgstr ""
+msgstr "Déneigement"
 
 #: lib/dotcom_web/components/stops.ex
 #, elixir-autogen, elixir-format
 msgid "Snow Removal at %{name}"
-msgstr ""
+msgstr "Déneigement à %{name}"
 
 #: lib/alerts/alert.ex
 #, elixir-autogen, elixir-format
@@ -4914,7 +4914,7 @@ msgstr "Consultez les horaires au format PDF sur le site de la MBTA."
 #: lib/dotcom_web/templates/event/_month.html.heex
 #, elixir-autogen, elixir-format
 msgid "View Previous %{month} Events"
-msgstr ""
+msgstr "Voir les événements précédents pour %{month}"
 
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
@@ -5131,7 +5131,7 @@ msgstr "Quand"
 #: lib/dotcom_web/live/stop_information_live.html.heex
 #, elixir-autogen, elixir-format
 msgid "Winter weather"
-msgstr ""
+msgstr "Météo hivernale"
 
 #: lib/fares/format.ex
 #, elixir-autogen, elixir-format
@@ -5141,7 +5141,8 @@ msgstr "Winthrop et Quincy Ferry"
 #: lib/dotcom_web/components/stops.ex
 #, elixir-autogen, elixir-format
 msgid "Within 24 hours of the end of snowfall, MBTA crews clear snow and ice from stops along the Silver Line and frequent bus routes."
-msgstr ""
+msgstr "Dans les 24 heures suivant la fin des chutes de neige, les équipes de la MBTA déblaient la neige et la glace des arrêts le long de la Silver Line et des"
+" lignes de bus fréquentes."
 
 #: lib/dotcom_web/templates/layout/_footer_links.html.heex
 #, elixir-autogen, elixir-format
@@ -5219,7 +5220,7 @@ msgstr "Zone %{zone}"
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
 msgid "Zone 1A"
-msgstr ""
+msgstr "Zone 1A"
 
 #: lib/fares/format.ex
 #, elixir-autogen, elixir-format

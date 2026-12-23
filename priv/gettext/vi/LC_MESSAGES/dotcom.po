@@ -534,7 +534,7 @@ msgstr "Tại các máy bán vé tự động, quý vị có thể"
 #: lib/dotcom_web/components/stops.ex
 #, elixir-autogen, elixir-format
 msgid "At most bus stops, the city or town is responsible for either clearing snow or enforcing snow removal."
-msgstr ""
+msgstr "Tại hầu hết các trạm xe buýt, thành phố hoặc thị trấn chịu trách nhiệm dọn tuyết hoặc thực thi việc dọn tuyết."
 
 #: lib/dotcom_web/templates/schedule/_timetable_icon_key.html.heex
 #, elixir-autogen, elixir-format
@@ -2028,7 +2028,7 @@ msgstr "Nếu phù hợp, vui lòng cung cấp ngày giờ xảy ra sự cố, t
 #: lib/dotcom_web/components/stops.ex
 #, elixir-autogen, elixir-format
 msgid "If this bus stop is blocked by snow, you can report it to:"
-msgstr ""
+msgstr "Nếu trạm xe buýt này bị tuyết chặn, có thể báo cáo cho:"
 
 #: lib/dotcom_web/templates/customer_support/index.html.heex
 #, elixir-autogen, elixir-format
@@ -2180,7 +2180,7 @@ msgstr "Lãnh đạo"
 #: lib/dotcom_web/components/stops.ex
 #, elixir-autogen, elixir-format
 msgid "Learn how to contact the %{contact_name} about snow removal at this stop."
-msgstr ""
+msgstr "Tìm hiểu cách liên hệ với %{contact_name} về việc dọn tuyết tại điểm dừng này."
 
 #: lib/dotcom_web/templates/fare/retail_sales_locations.html.heex
 #, elixir-autogen, elixir-format
@@ -2220,7 +2220,7 @@ msgstr "Tìm hiểu thêm về khả năng tiếp cận trên xe buýt"
 #: lib/dotcom_web/components/stops.ex
 #, elixir-autogen, elixir-format
 msgid "Learn more about bus service during winter storms"
-msgstr ""
+msgstr "Tìm hiểu thêm về dịch vụ xe buýt trong bão tuyết"
 
 #: lib/dotcom_web/templates/fare/retail_sales_locations.html.heex
 #, elixir-autogen, elixir-format
@@ -4052,12 +4052,12 @@ msgstr "Rẽ nhánh bên phải vào %{street_name}"
 #: lib/dotcom_web/components/stops.ex
 #, elixir-autogen, elixir-format
 msgid "Snow Removal"
-msgstr ""
+msgstr "Dọn tuyết"
 
 #: lib/dotcom_web/components/stops.ex
 #, elixir-autogen, elixir-format
 msgid "Snow Removal at %{name}"
-msgstr ""
+msgstr "Dọn tuyết tại %{name}"
 
 #: lib/alerts/alert.ex
 #, elixir-autogen, elixir-format
@@ -4904,7 +4904,7 @@ msgstr "Xem Lịch trình PDF trên trang web của MBTA."
 #: lib/dotcom_web/templates/event/_month.html.heex
 #, elixir-autogen, elixir-format
 msgid "View Previous %{month} Events"
-msgstr ""
+msgstr "Xem các sự kiện %{month} trước"
 
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
@@ -5119,7 +5119,7 @@ msgstr "Khi"
 #: lib/dotcom_web/live/stop_information_live.html.heex
 #, elixir-autogen, elixir-format
 msgid "Winter weather"
-msgstr ""
+msgstr "Thời tiết mùa đông"
 
 #: lib/fares/format.ex
 #, elixir-autogen, elixir-format
@@ -5129,7 +5129,8 @@ msgstr "Tuyến phà Winthrop và Quincy"
 #: lib/dotcom_web/components/stops.ex
 #, elixir-autogen, elixir-format
 msgid "Within 24 hours of the end of snowfall, MBTA crews clear snow and ice from stops along the Silver Line and frequent bus routes."
-msgstr ""
+msgstr "Trong vòng 24 giờ sau khi tuyết ngừng rơi, đội ngũ của MBTA sẽ dọn tuyết và băng tại các điểm dừng dọc theo tuyến Silver Line và các tuyến xe buýt có tần"
+" suất cao."
 
 #: lib/dotcom_web/templates/layout/_footer_links.html.heex
 #, elixir-autogen, elixir-format
@@ -5206,7 +5207,7 @@ msgstr "Khu vực %{zone}"
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
 msgid "Zone 1A"
-msgstr ""
+msgstr "Khu vực 1A"
 
 #: lib/fares/format.ex
 #, elixir-autogen, elixir-format

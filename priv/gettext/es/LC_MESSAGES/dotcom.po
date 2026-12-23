@@ -541,7 +541,7 @@ msgstr "En las máquinas expendedoras de boletos, puede"
 #: lib/dotcom_web/components/stops.ex
 #, elixir-autogen, elixir-format
 msgid "At most bus stops, the city or town is responsible for either clearing snow or enforcing snow removal."
-msgstr ""
+msgstr "En la mayoría de las paradas de autobús, la ciudad o el pueblo es responsable de quitar la nieve o de hacer que la nieve si retire."
 
 #: lib/dotcom_web/templates/schedule/_timetable_icon_key.html.heex
 #, elixir-autogen, elixir-format
@@ -1016,7 +1016,7 @@ msgstr "Elogio"
 #: lib/dotcom_web/live/upcoming_departures_live.ex
 #, elixir-autogen, elixir-format
 msgid "Connection lost"
-msgstr "Se perdió la conexión"
+msgstr "Conexión perdida"
 
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
@@ -2035,7 +2035,7 @@ msgstr "Si corresponde, asegúrese de incluir la hora y la fecha del incidente, 
 #: lib/dotcom_web/components/stops.ex
 #, elixir-autogen, elixir-format
 msgid "If this bus stop is blocked by snow, you can report it to:"
-msgstr ""
+msgstr "Si esta parada de autobús está bloqueada por la nieve, puede informarlo a:"
 
 #: lib/dotcom_web/templates/customer_support/index.html.heex
 #, elixir-autogen, elixir-format
@@ -2187,7 +2187,7 @@ msgstr "Liderazgo"
 #: lib/dotcom_web/components/stops.ex
 #, elixir-autogen, elixir-format
 msgid "Learn how to contact the %{contact_name} about snow removal at this stop."
-msgstr ""
+msgstr "Conozca cómo comunicarse con %{contact_name} para que se retire la nieve de esta parada."
 
 #: lib/dotcom_web/templates/fare/retail_sales_locations.html.heex
 #, elixir-autogen, elixir-format
@@ -2227,7 +2227,7 @@ msgstr "Obtenga más información sobre la accesibilidad de los autobuses"
 #: lib/dotcom_web/components/stops.ex
 #, elixir-autogen, elixir-format
 msgid "Learn more about bus service during winter storms"
-msgstr ""
+msgstr "Obtenga más información sobre el servicio de autobuses durante las tormentas de invierno"
 
 #: lib/dotcom_web/templates/fare/retail_sales_locations.html.heex
 #, elixir-autogen, elixir-format
@@ -4061,12 +4061,12 @@ msgstr "Gire ligeramente a la derecha en %{street_name}"
 #: lib/dotcom_web/components/stops.ex
 #, elixir-autogen, elixir-format
 msgid "Snow Removal"
-msgstr ""
+msgstr "Retiro de nieve"
 
 #: lib/dotcom_web/components/stops.ex
 #, elixir-autogen, elixir-format
 msgid "Snow Removal at %{name}"
-msgstr ""
+msgstr "Retiro de nieve en %{name}"
 
 #: lib/alerts/alert.ex
 #, elixir-autogen, elixir-format
@@ -4914,7 +4914,7 @@ msgstr "Consulte el horario en PDF en el sitio web de la MBTA."
 #: lib/dotcom_web/templates/event/_month.html.heex
 #, elixir-autogen, elixir-format
 msgid "View Previous %{month} Events"
-msgstr ""
+msgstr "Ver los %{month} eventos anteriores"
 
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
@@ -5129,7 +5129,7 @@ msgstr "Cuándo"
 #: lib/dotcom_web/live/stop_information_live.html.heex
 #, elixir-autogen, elixir-format
 msgid "Winter weather"
-msgstr ""
+msgstr "Clima invernal"
 
 #: lib/fares/format.ex
 #, elixir-autogen, elixir-format
@@ -5139,7 +5139,8 @@ msgstr "Winthrop y Quincy Ferry"
 #: lib/dotcom_web/components/stops.ex
 #, elixir-autogen, elixir-format
 msgid "Within 24 hours of the end of snowfall, MBTA crews clear snow and ice from stops along the Silver Line and frequent bus routes."
-msgstr ""
+msgstr "Dentro de las 24 horas posteriores al fin de la nevada, los equipos de MBTA quitan la nieve y el hielo de las paradas a lo largo de la Silver Line y de"
+" las rutas de autobús frecuentes."
 
 #: lib/dotcom_web/templates/layout/_footer_links.html.heex
 #, elixir-autogen, elixir-format
@@ -5217,7 +5218,7 @@ msgstr "Zona %{zone}"
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
 msgid "Zone 1A"
-msgstr ""
+msgstr "Zona 1A"
 
 #: lib/fares/format.ex
 #, elixir-autogen, elixir-format
