@@ -138,9 +138,7 @@ config :laboratory,
     {:line_diagram, "New Line Diagram",
      "Adds a tab to the schedules page for the new line diagram"},
     {:new_stop_page, "New Stop Page Layout",
-     "Reconfigures the stop page and replaces the React view"},
-    {:snow_removal_cards, "Snow Removal Cards",
-     "Show snow removal amenity cards on the stop pages"}
+     "Reconfigures the stop page and replaces the React view"}
   ],
   cookie: [
     # one month,
