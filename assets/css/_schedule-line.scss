@@ -108,96 +108,96 @@
     }
   }
 
-
   .popup-title {
     margin-top: -0.25rem;
     margin-right: 1rem;
   }
 }
 
-.m-schedule-line__stop-popup {
-  &[class*="maplibregl-popup-anchor-bottom"] .maplibregl-popup-tip {
+#new-map {
+  [class*="maplibregl-popup-anchor-bottom"] .maplibregl-popup-tip {
     border-top-color: $black;
   }
 
-  &[class*="maplibregl-popup-anchor-top"] .maplibregl-popup-tip {
+  [class*="maplibregl-popup-anchor-top"] .maplibregl-popup-tip {
     border-bottom-color: $black;
   }
 
-  &.maplibregl-popup-anchor-right .maplibregl-popup-tip {
+  .maplibregl-popup-anchor-right .maplibregl-popup-tip {
     border-left-color: $black;
   }
 
-  &.maplibregl-popup-anchor-left .maplibregl-popup-tip {
+  .maplibregl-popup-anchor-left .maplibregl-popup-tip {
     border-right-color: $black;
   }
+}
 
-  .connections {
-    svg {
-      margin-top: 0.2rem;
-      margin-left: 0.1rem;
-      height: 1.25rem;
-      &[aria-label="commuter rail"], &[aria-label="ferry"] {
-        scale: 1.25;
-      }
+.connections {
+  svg {
+    margin-top: 0.2rem;
+    margin-left: 0.1rem;
+    height: 1.25rem;
+    &[aria-label="commuter rail"],
+    &[aria-label="ferry"] {
+      scale: 1.25;
     }
   }
+}
 
- .vehicle_white {
-  *{
-    fill: #FFFFFF;
+.vehicle_white {
+  * {
+    fill: #ffffff;
   }
- }
- .vehicle_black {
-  *{
+}
+.vehicle_black {
+  * {
     fill: #000000;
   }
- }
+}
 
- .bearing_white {
-    *{
-      fill: #FFFFFF;
-      opacity: 0.9;
-    }
+.bearing_white {
+  * {
+    fill: #ffffff;
+    opacity: 0.9;
   }
-  .bearing_red {
-    *{
-      fill: $brand-red-line;
-    }
+}
+.bearing_red {
+  * {
+    fill: $brand-red-line;
   }
-  .bearing_orange {
-    *{
-      fill: $brand-orange-line;
-    }
+}
+.bearing_orange {
+  * {
+    fill: $brand-orange-line;
   }
-  .bearing_blue {
-    *{
-      fill: $brand-blue-line;
-    }
+}
+.bearing_blue {
+  * {
+    fill: $brand-blue-line;
   }
-  .bearing_green {
-   *{
-      fill: $brand-green-line;
-    }
+}
+.bearing_green {
+  * {
+    fill: $brand-green-line;
   }
-  .bearing_silver {
-    *{
-      fill: $brand-silver-line;
-    }
+}
+.bearing_silver {
+  * {
+    fill: $brand-silver-line;
   }
-  .bearing_bus {
-    *{
-      fill: $brand-bus;
-    }
+}
+.bearing_bus {
+  * {
+    fill: $brand-bus;
   }
-  .bearing_cr {
-    *{
-      fill: $brand-commuter-rail;
-    }
+}
+.bearing_cr {
+  * {
+    fill: $brand-commuter-rail;
   }
-  .bearing_ferry {
-    *{
-      fill: $brand-ferry;
-    }
+}
+.bearing_ferry {
+  * {
+    fill: $brand-ferry;
   }
 }
