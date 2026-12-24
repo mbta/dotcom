@@ -114,20 +114,20 @@
   }
 }
 
-.m-schedule-line__stop-popup {
-  &[class*="maplibregl-popup-anchor-bottom"] .maplibregl-popup-tip {
+#new-map {
+  [class*="maplibregl-popup-anchor-bottom"] .maplibregl-popup-tip {
     border-top-color: $black;
   }
 
-  &[class*="maplibregl-popup-anchor-top"] .maplibregl-popup-tip {
+  [class*="maplibregl-popup-anchor-top"] .maplibregl-popup-tip {
     border-bottom-color: $black;
   }
 
-  &.maplibregl-popup-anchor-right .maplibregl-popup-tip {
+  .maplibregl-popup-anchor-right .maplibregl-popup-tip {
     border-left-color: $black;
   }
 
-  &.maplibregl-popup-anchor-left .maplibregl-popup-tip {
+  .maplibregl-popup-anchor-left .maplibregl-popup-tip {
     border-right-color: $black;
   }
 }
