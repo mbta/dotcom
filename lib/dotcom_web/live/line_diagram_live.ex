@@ -1208,6 +1208,34 @@ defmodule DotcomWeb.LineDiagramLive do
     """
   end
 
+  defp atypical_stop_group(%{stops: [single_stop]} = assigns) do
+    {_stop_id, occurrence} = branch_stop_to_stop_key(single_stop, assigns.stop_id_to_segment)
+
+    assigns =
+      assigns
+      |> assign(:branch_stop, single_stop)
+      |> assign(:occurrence, occurrence)
+
+    ~H"""
+    <li class={search_class(branch_stop_to_stop(@branch_stop, @stops_by_id), @search_phrase) <> " m-schedule-diagram__stop stop_list_main_result relative"}>
+      <.stop_card_segment
+        :if={@branch_stop && !Enum.empty?(@stop_id_to_segment)}
+        segment_data={@branch_stop}
+        occurrence={@occurrence}
+      />
+      <.stop_card
+        stop={branch_stop_to_stop(@branch_stop, @stops_by_id)}
+        bus_route?={@bus_route?}
+        route={@route}
+        direction_id={@direction_id}
+        search_phrase={@search_phrase}
+        stop_x={segment_indent(@branch_stop)}
+        occurrence={@occurrence}
+      />
+    </li>
+    """
+  end
+
   defp atypical_stop_group(assigns) do
     last_stop_key =
       if assigns.index > 0 do
@@ -1281,13 +1309,8 @@ defmodule DotcomWeb.LineDiagramLive do
               {gettext(
                 "Hide %{count} %{stop_label}",
                 %{
-                  count: assigns.stops |> Enum.count(),
-                  stop_label:
-                    if assigns.stops |> Enum.count() > 1 do
-                      assigns.stop_type_label_plural
-                    else
-                      assigns.stop_type_label
-                    end
+                  count: Enum.count(@stops),
+                  stop_label: @stop_type_label_plural
                 }
               )}
             </span>
@@ -1305,13 +1328,8 @@ defmodule DotcomWeb.LineDiagramLive do
               {gettext(
                 "Show %{count} %{stop_label}",
                 %{
-                  count: assigns.stops |> Enum.count(),
-                  stop_label:
-                    if assigns.stops |> Enum.count() > 1 do
-                      assigns.stop_type_label_plural
-                    else
-                      assigns.stop_type_label
-                    end
+                  count: Enum.count(@stops),
+                  stop_label: @stop_type_label_plural
                 }
               )}
             </span>
@@ -1356,6 +1374,7 @@ defmodule DotcomWeb.LineDiagramLive do
   attr :search_phrase, :string, default: ""
   attr :stop_x, :integer, default: 50
   attr :occurrence, :integer, default: 1
+  attr :annotation, :string, default: nil
 
   defp stop_card(assigns) do
     stop_id = assigns.stop.parent_id || assigns.stop.id
@@ -1371,6 +1390,7 @@ defmodule DotcomWeb.LineDiagramLive do
       search_phrase={@search_phrase}
       stop_x={@stop_x}
       occurrence={@occurrence}
+      annotation={@annotation}
     />
     """
   end
