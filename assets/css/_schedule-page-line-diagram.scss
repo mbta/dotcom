@@ -32,9 +32,10 @@
   display: flex;
   padding: calc(#{$base-spacing} / 2);
 
-  &:last-child {
-    border-bottom: $border;
-  }
+}
+
+.m-schedule-diagram > :last-child {
+  border-bottom: $border;
 }
 
 .line-diagram-svg {
