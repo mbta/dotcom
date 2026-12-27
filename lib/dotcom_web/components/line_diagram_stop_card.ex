@@ -16,6 +16,7 @@ defmodule DotcomWeb.Components.LineDiagramStopCard do
   attr :search_phrase, :string, default: ""
   attr :stop_x, :integer, default: 50
   attr :occurrence, :integer, default: 1
+  attr :annotation, :string, default: nil
 
   def stop_card(assigns) do
     stop_name_parts =
@@ -34,6 +35,9 @@ defmodule DotcomWeb.Components.LineDiagramStopCard do
     >
       <div data-id="wrapper" class="w-full flex flex-row justify-between">
         <div data-id="left" class="flex flex-col w-full" style="width: calc( 100% - 1rem )">
+          <span :if={@annotation} class="text-sm">
+            {@annotation}
+          </span>
           <div data-id="top" class="flex flex-row w-full justify-between mb-1">
             <.link
               class="w-full flex flex-row"

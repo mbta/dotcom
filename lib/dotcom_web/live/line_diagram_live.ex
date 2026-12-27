@@ -1231,6 +1231,7 @@ defmodule DotcomWeb.LineDiagramLive do
         search_phrase={@search_phrase}
         stop_x={segment_indent(@branch_stop)}
         occurrence={@occurrence}
+        annotation={~t(Less common stop)}
       />
     </li>
     """
