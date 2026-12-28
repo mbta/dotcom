@@ -119,9 +119,7 @@ defmodule Schedules.Repo do
       {:ok, value} ->
         value
 
-      {:error, error} ->
-        Logger.error("fetch_trip for ID #{trip_id}: #{inspect(error)}")
-
+      {:error, _error} ->
         nil
     end
   end
