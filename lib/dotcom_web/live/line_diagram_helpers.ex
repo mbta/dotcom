@@ -197,7 +197,7 @@ defmodule DotcomWeb.LineDiagramHelpers do
         <% else %>
           <svg
             x={lane_to_x(@segment_data.stop_lane) - @marker_size / 2}
-            y="1em"
+            y={vpos_to_y(:center)}
             width={@marker_size}
             height={@marker_size}
             viewBox="-2 -2 52 52"
