@@ -2329,7 +2329,7 @@ msgstr "À gauche sur %{street_name}"
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
 msgid "Less common stop"
-msgstr ""
+msgstr "Less common stop"
 
 #: lib/dotcom_web/templates/fare/proposed_sales_locations.html.heex
 #, elixir-autogen, elixir-format
