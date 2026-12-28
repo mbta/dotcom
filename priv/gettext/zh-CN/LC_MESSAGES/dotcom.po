@@ -208,7 +208,7 @@ msgstr "正在运行：%{y}/%{x}"
 #: lib/dotcom_web/components/departures.ex
 #, elixir-autogen, elixir-format
 msgid "(current stop)"
-msgstr ""
+msgstr "（当前车站）"
 
 #: lib/vehicle_helpers.ex
 #, elixir-autogen, elixir-format
