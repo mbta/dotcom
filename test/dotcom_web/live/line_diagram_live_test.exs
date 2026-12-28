@@ -610,6 +610,7 @@ defmodule DotcomWeb.LineDiagramLiveTest do
 
         assigns = :sys.get_state(view.pid).socket.assigns
         groups = DotcomWeb.LineDiagramLive.stop_groups(assigns)
+
         visible_ids =
           for {%{typical?: true, stops: stops}, _} <- groups,
               stop <- stops,
@@ -627,6 +628,7 @@ defmodule DotcomWeb.LineDiagramLiveTest do
 
         assigns = :sys.get_state(view.pid).socket.assigns
         groups = DotcomWeb.LineDiagramLive.stop_groups(assigns)
+
         assert length(groups |> Enum.flat_map(fn {group, _} -> group.stops end)) ==
                  length(Enum.flat_map(assigns.line_diagram_segments, & &1.stops))
 
@@ -664,6 +666,7 @@ defmodule DotcomWeb.LineDiagramLiveTest do
                    Floki.attribute(detail, "summary svg[style*='margin-left: calc']", "style")
 
           assert style =~ "calc( #{lane_x}px - 1.5rem )"
+
           assert [_] =
                    Floki.find(
                      detail,
