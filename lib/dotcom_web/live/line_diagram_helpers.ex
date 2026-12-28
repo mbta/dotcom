@@ -395,17 +395,17 @@ defmodule DotcomWeb.LineDiagramHelpers do
     assigns = assigns |> assign(:squiggle_lane, squiggle_lane)
 
     ~H"""
-    <div style="flex">
+    <div>
       <MbtaMetro.Components.Icon.icon
         type="icon-svg"
         aria-hidden
-        name="icon-squiggle"
-        class={"ml-[-0.225rem] #{route_to_stroke_class(@route)} relative top-[-1px] h-[48px] "}
-        style={"margin-left: calc( #{lane_to_x( @squiggle_lane )}px - 1.5rem )"}
+        name="icon-squiggle-compact"
+        class={"block h-full w-[31px] overflow-visible #{route_to_stroke_class(@route)}"}
+        style={"margin-left: #{lane_to_x(@squiggle_lane) - 15}px"}
       />
       <svg
         role="img"
-        class={svg_utility_classes() <> " ml-[-2.125rem]"}
+        class={svg_utility_classes() <> " left-0"}
         aria-hidden
         height="100%"
       >

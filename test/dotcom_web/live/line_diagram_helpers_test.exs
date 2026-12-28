@@ -42,6 +42,46 @@ defmodule DotcomWeb.LineDiagramHelpersTest do
     end
   end
 
+  describe "squiggle/1" do
+    test "aligns the compact icon and passing lines with the diagram lanes" do
+      route = Factories.Routes.Route.build(:route, %{id: "1", type: 3})
+
+      for {lanes, expected_left, passing_x} <- [
+            {[:left, :right], "margin-left: 0px", ["35"]},
+            {[:right], "margin-left: 20px", []}
+          ] do
+        connections =
+          for lane <- lanes do
+            %StickConnection{
+              from_lane: lane,
+              from_vpos: :top,
+              to_lane: lane,
+              to_vpos: :bottom
+            }
+          end
+
+        segment = %BranchStop{stop_id: "stop", connections: connections}
+
+        html =
+          render_component(&squiggle/1, %{
+            route: route,
+            last_segment_data: segment,
+            next_segment_data: segment
+          })
+          |> Floki.parse_fragment!()
+
+        [icon] = Floki.find(html, "svg:not(.line-diagram-svg)")
+        assert Floki.attribute(icon, "style") == [expected_left]
+        assert Floki.attribute(icon, "class") |> hd() |> String.contains?("overflow-visible")
+
+        assert Floki.attribute(html, "line[data-test='extra-connection-left']", "x1") ==
+                 passing_x
+
+        assert [_] = Floki.find(html, "svg.line-diagram-svg.left-0")
+      end
+    end
+  end
+
   describe "get_segments/6" do
     setup do
       stops_by_id =

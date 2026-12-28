@@ -1268,7 +1268,7 @@ defmodule DotcomWeb.LineDiagramLive do
     <li class="w-full m-schedule-diagram__stop border-xs border-gray-lightest stop_list_main_result relative pl-0 pb-0 pr-0 pt-0">
       <DotcomWeb.Components.unstyled_accordion
         class="w-full"
-        summary_class="ml-2"
+        summary_class="ml-2 block"
         chevron_class="absolute right-[1rem] top-[0.5rem]"
       >
         <:heading>
@@ -1294,7 +1294,7 @@ defmodule DotcomWeb.LineDiagramLive do
             </span>
           </div>
           <div class="overflow-visible h-[3rem] relative group-open:hidden flex items-center">
-            <span class="h-full"><.squiggle
+            <span class="h-full w-0"><.squiggle
               route={@route}
               next_segment_data={@next_segment_data}
               last_segment_data={@last_segment_data}
