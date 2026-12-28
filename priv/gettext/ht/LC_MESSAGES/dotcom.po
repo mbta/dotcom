@@ -1021,7 +1021,7 @@ msgstr "Konpliman"
 msgid "Connection lost"
 msgstr "Koneksyon an pèdi"
 
-#: lib/dotcom_web/components/line_diagram_stop_card.ex
+#: lib/dotcom_web/components/line_diagram/stop_card.ex
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
 msgid "Connections"
@@ -1677,7 +1677,7 @@ msgid "Featured Projects"
 msgstr "Pwojè ki an vedèt"
 
 #: lib/dotcom/trip_plan/input_form.ex
-#: lib/dotcom_web/components/line_diagram_stop_card.ex
+#: lib/dotcom_web/components/line_diagram/stop_card.ex
 #: lib/dotcom_web/components/route_symbols.ex
 #: lib/dotcom_web/controllers/mode/ferry.ex
 #: lib/dotcom_web/controllers/schedule/route_breadcrumbs.ex
@@ -3635,7 +3635,7 @@ msgstr "Ale retou"
 msgid "Route %{name}"
 msgstr "Wout %{name}"
 
-#: lib/dotcom_web/components/line_diagram_stop_card.ex
+#: lib/dotcom_web/components/line_diagram/stop_card.ex
 #, elixir-autogen, elixir-format
 msgid "Route %{num}"
 msgstr "Wout %{num}"
@@ -5217,14 +5217,14 @@ msgstr "Biwo vòt ou"
 msgid "Zone"
 msgstr "Zòn"
 
-#: lib/dotcom_web/components/line_diagram_stop_card.ex
+#: lib/dotcom_web/components/line_diagram/stop_card.ex
 #: lib/dotcom_web/components/transit_icons.ex
 #: lib/fares/format.ex
 #, elixir-autogen, elixir-format
 msgid "Zone %{zone}"
 msgstr "Zòn %{zone}"
 
-#: lib/dotcom_web/components/line_diagram_stop_card.ex
+#: lib/dotcom_web/components/line_diagram/stop_card.ex
 #, elixir-autogen, elixir-format
 msgid "Zone 1A"
 msgstr "Zòn 1A"
