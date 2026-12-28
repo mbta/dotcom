@@ -1018,6 +1018,7 @@ msgstr ""
 msgid "Connection lost"
 msgstr ""
 
+#: lib/dotcom_web/components/line_diagram_stop_card.ex
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
 msgid "Connections"
@@ -1673,10 +1674,10 @@ msgid "Featured Projects"
 msgstr ""
 
 #: lib/dotcom/trip_plan/input_form.ex
+#: lib/dotcom_web/components/line_diagram_stop_card.ex
 #: lib/dotcom_web/components/route_symbols.ex
 #: lib/dotcom_web/controllers/mode/ferry.ex
 #: lib/dotcom_web/controllers/schedule/route_breadcrumbs.ex
-#: lib/dotcom_web/live/line_diagram_live.ex
 #: lib/dotcom_web/live/projects_page_live.ex
 #: lib/dotcom_web/views/customer_support_view.ex
 #: lib/dotcom_web/views/helpers.ex
@@ -2314,6 +2315,11 @@ msgstr ""
 #: lib/dotcom_web/components/trip_planner/helpers.ex
 #, elixir-autogen, elixir-format
 msgid "Left onto %{street_name}"
+msgstr ""
+
+#: lib/dotcom_web/live/line_diagram_live.ex
+#, elixir-autogen, elixir-format
+msgid "Less common stop"
 msgstr ""
 
 #: lib/dotcom_web/templates/fare/proposed_sales_locations.html.heex
@@ -3620,7 +3626,7 @@ msgstr ""
 msgid "Route %{name}"
 msgstr ""
 
-#: lib/dotcom_web/live/line_diagram_live.ex
+#: lib/dotcom_web/components/line_diagram_stop_card.ex
 #, elixir-autogen, elixir-format
 msgid "Route %{num}"
 msgstr ""
@@ -5194,14 +5200,14 @@ msgstr ""
 msgid "Zone"
 msgstr ""
 
+#: lib/dotcom_web/components/line_diagram_stop_card.ex
 #: lib/dotcom_web/components/transit_icons.ex
-#: lib/dotcom_web/live/line_diagram_live.ex
 #: lib/fares/format.ex
 #, elixir-autogen, elixir-format
 msgid "Zone %{zone}"
 msgstr ""
 
-#: lib/dotcom_web/live/line_diagram_live.ex
+#: lib/dotcom_web/components/line_diagram_stop_card.ex
 #, elixir-autogen, elixir-format
 msgid "Zone 1A"
 msgstr ""
