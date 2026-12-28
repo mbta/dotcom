@@ -711,42 +711,14 @@ defmodule DotcomWeb.LineDiagramLive do
           alerts: @priority_alerts,
           date_time: @date
         )}
-        <div class="m-schedule-direction mb-4">
-          <div class="m-schedule-direction__direction">
-            {Routes.Route.direction_name(@route, @direction_id)}
-          </div>
-          <div
-            :if={@show_variant_picker?}
-            class="-ml-[0.375rem]"
-          >
-            <.variant_picker
-              route={@route}
-              route_patterns={@route_patterns}
-              selected_variant={@selected_variant}
-            />
-          </div>
-          <div
-            :if={!@show_variant_picker?}
-            class="m-schedule-direction__route-pattern"
-          >
-            {Routes.Route.direction_destination(@route, @direction_id)}
-          </div>
-          <.link
-            :if={Routes.Route.direction_name(@route, 1 - @direction_id)}
-            id="direction-filter"
-            patch={@other_direction_path}
-            class="m-schedule-direction__button btn btn-primary"
-            replace
-          >
-            <.icon
-              type="icon-svg"
-              aria-hidden
-              name="icon-change-direction"
-              class="size-4 mr-0.5 fill-current"
-            />
-            {~t(Change Direction)}
-          </.link>
-        </div>
+        <.direction_and_variant_switcher
+          direction_id={@direction_id}
+          other_direction_path={@other_direction_path}
+          route={@route}
+          route_patterns={@route_patterns}
+          selected_variant={@selected_variant}
+          show_variant_picker?={@show_variant_picker?}
+        />
 
         <div class="flex flex-col gap-2 isolate">
           <.map
@@ -1161,6 +1133,47 @@ defmodule DotcomWeb.LineDiagramLive do
           {~t(View Schedule)}
         </a>
       </div>
+    </div>
+    """
+  end
+
+  defp direction_and_variant_switcher(assigns) do
+    ~H"""
+    <div class="m-schedule-direction mb-4">
+      <div class="m-schedule-direction__direction">
+        {Routes.Route.direction_name(@route, @direction_id)}
+      </div>
+      <div
+        :if={@show_variant_picker?}
+        class="-ml-[0.375rem]"
+      >
+        <.variant_picker
+          route={@route}
+          route_patterns={@route_patterns}
+          selected_variant={@selected_variant}
+        />
+      </div>
+      <div
+        :if={!@show_variant_picker?}
+        class="m-schedule-direction__route-pattern"
+      >
+        {Routes.Route.direction_destination(@route, @direction_id)}
+      </div>
+      <.link
+        :if={Routes.Route.direction_name(@route, 1 - @direction_id)}
+        id="direction-filter"
+        patch={@other_direction_path}
+        class="m-schedule-direction__button btn btn-primary"
+        replace
+      >
+        <.icon
+          type="icon-svg"
+          aria-hidden
+          name="icon-change-direction"
+          class="size-4 mr-0.5 fill-current"
+        />
+        {~t(Change Direction)}
+      </.link>
     </div>
     """
   end
