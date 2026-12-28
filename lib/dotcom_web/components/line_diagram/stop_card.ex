@@ -1,4 +1,4 @@
-defmodule DotcomWeb.Components.LineDiagramStopCard do
+defmodule DotcomWeb.Components.LineDiagram.StopCard do
   @moduledoc """
   A stop and its connections in the line diagram.
   """

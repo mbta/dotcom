@@ -1382,7 +1382,7 @@ defmodule DotcomWeb.LineDiagramLive do
     assigns = assign(assigns, :connections, stop_connections(stop_id, assigns.route.id))
 
     ~H"""
-    <DotcomWeb.Components.LineDiagramStopCard.stop_card
+    <DotcomWeb.Components.LineDiagram.StopCard.stop_card
       stop={@stop}
       bus_route?={@bus_route?}
       route={@route}

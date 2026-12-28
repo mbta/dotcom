@@ -1,13 +1,13 @@
-defmodule DotcomWeb.Components.LineDiagramStopCardTest do
+defmodule DotcomWeb.Components.LineDiagram.StopCardTest do
   use ExUnit.Case, async: true
 
   import Phoenix.LiveViewTest
 
-  alias DotcomWeb.Components.LineDiagramStopCard
+  alias DotcomWeb.Components.LineDiagram.StopCard
   alias Test.Support.Factories
 
   defp render_card(attrs) do
-    render_component(&LineDiagramStopCard.stop_card/1, attrs)
+    render_component(&StopCard.stop_card/1, attrs)
     |> Floki.parse_fragment!()
   end
 
