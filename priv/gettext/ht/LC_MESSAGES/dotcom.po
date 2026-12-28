@@ -208,7 +208,7 @@ msgstr "%{y} sou %{x} k ap fonksyone"
 #: lib/dotcom_web/components/departures.ex
 #, elixir-autogen, elixir-format
 msgid "(current stop)"
-msgstr ""
+msgstr "(arè aktyèl)"
 
 #: lib/vehicle_helpers.ex
 #, elixir-autogen, elixir-format

@@ -208,7 +208,7 @@ msgstr "%{y} de %{x} em funcionamento"
 #: lib/dotcom_web/components/departures.ex
 #, elixir-autogen, elixir-format
 msgid "(current stop)"
-msgstr ""
+msgstr "(parada atual)"
 
 #: lib/vehicle_helpers.ex
 #, elixir-autogen, elixir-format
