@@ -358,7 +358,7 @@ nav.m-menu--mobile {
 
 .header--new .c-search-bar__autocomplete {
   // stylelint-disable-next-line declaration-no-important
-  z-index: calc(#{$z-index-modal} + 1) !important; // = 102. overwrites the 100 value added by autocomplete.js
+  z-index: calc(#{$z-index-desktop-menu} + 1) !important; //  overwrites the 100 value added by autocomplete.js
 }
 
 %hide-button {
