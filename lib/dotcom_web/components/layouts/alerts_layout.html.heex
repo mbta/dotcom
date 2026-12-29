@@ -3,13 +3,7 @@
     <h1>{~t"Alerts"}</h1>
   </div>
   <div class="row">
-    <div class="col-lg-3">
-      {if(assigns[:sidebar_top], do: render_slot(@sidebar_top))}
-      <div :if={@sidebar_bottom} class="hidden-md-down">
-        {render_slot(@sidebar_bottom)}
-      </div>
-    </div>
-    <div class="col-lg-8 col-lg-offset-1">
+    <div class="col-lg-8">
       <nav aria-label="alert mode tabs" class="m-alerts__mode-buttons mb-lg">
         <a
           :for={mode <- [:subway, :bus, :commuter_rail, :ferry, :access]}
@@ -29,7 +23,13 @@
 
       {render_slot(@main_section)}
 
-      <div :if={@sidebar_bottom} class="hidden-lg-up">
+      <div :if={@sidebar_bottom} class="hidden-lg-up m-alerts-ad-container">
+        {render_slot(@sidebar_bottom)}
+      </div>
+    </div>
+    <div class="col-lg-3 col-lg-offset-1">
+      {if(assigns[:sidebar_top], do: render_slot(@sidebar_top))}
+      <div :if={@sidebar_bottom} class="hidden-md-down">
         {render_slot(@sidebar_bottom)}
       </div>
     </div>

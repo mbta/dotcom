@@ -65,8 +65,12 @@
   </div>
   <div class="m-homepage__alerts-footer">
     <div class="buttons">
-      <a class="btn btn-secondary" href="https://alerts.mbta.com">
-        {~t(Sign up for alert notifications)}
+      <%!-- TODO: link/campaign tracking --%>
+      <a class="btn btn-secondary" href="/goapp">
+        {gettext("Get <strong>%{app_name}</strong> for live notifications",
+          app_name: "MBTA Go"
+        )
+        |> raw()}
       </a>
       <a class="btn btn-primary" href="/alerts">
         {~t(See all service alerts)}

@@ -1,16 +1,7 @@
-<p>{~t(Receive notifications of MBTA service alerts by email or text.)}</p>
+<p>{~t(Get live notifications and arrival times for the routes you care about.)}</p>
 <p>
-  <a class="c-call-to-action" href="https://alerts.mbta.com" target="mbta_new_tab">
-    {~t(Sign up for T-Alerts)}
-  </a>
-</p>
-<p>
-  <a class="c-call-to-action" href="https://twitter.com/MBTA" target="mbta_new_tab">
-    {~t(Follow @MBTA on Twitter)}
-  </a>
-</p>
-<p>
-  <a class="c-call-to-action" href="https://twitter.com/MBTA_CR" target="mbta_new_tab">
-    {~t(Follow @MBTA_CR on Twitter)}
+  <%!-- TODO: link/campaign tracking --%>
+  <a class="c-call-to-action" href="/goapp" target="mbta_new_tab">
+    {gettext("Get the %{app_name} app", app_name: "MBTA Go")}
   </a>
 </p>

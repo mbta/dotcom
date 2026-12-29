@@ -62,7 +62,7 @@ defmodule DotcomWeb.SubwayAlertsLive do
     <div class="container">
       <.alerts_layout mode={:subway}>
         <:sidebar_bottom>
-          {DotcomWeb.AlertView.render("_t-alerts.html")}
+          {DotcomWeb.AlertView.render("_mbta-go.html")}
         </:sidebar_bottom>
         <:main_section>
           <section class="mb-lg">

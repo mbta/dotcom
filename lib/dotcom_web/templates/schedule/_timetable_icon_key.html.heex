@@ -126,16 +126,17 @@ cr_track_change_icon =
   )
   |> safe_to_string()
 
-t_alerts_link =
-  content_tag(:a, "T-Alerts", href: "https://alerts.mbta.com", class: "c-call-to-action")
+# TODO: link/campaign tracking 
+mbta_go_link =
+  content_tag(:a, "MBTA Go", href: "/goapp", class: "c-call-to-action")
   |> safe_to_string()
 
 cr_track_boarding_change_key = %{
   content: [
     gettext(
-      "At stations with multiple tracks outside of North, South, Back Bay, and Ruggles Stations, inbound trains board from Track 2, and outbound trains board from Track 1 unless otherwise specified. Scheduled track changes will be denoted by the %{icon} symbol. Check %{t_alerts_link} for real-time track changes.",
+      "At stations with multiple tracks outside of North, South, Back Bay, and Ruggles Stations, inbound trains board from Track 2, and outbound trains board from Track 1 unless otherwise specified. Scheduled track changes will be denoted by the %{icon} symbol. Get %{mbta_go_link} for real-time track changes.",
       icon: cr_track_change_icon,
-      t_alerts_link: t_alerts_link
+      mbta_go_link: mbta_go_link
     )
     |> raw()
   ],
