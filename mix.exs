@@ -21,6 +21,16 @@ defmodule Dotcom.Mixfile do
         flags: [:no_opaque, :unmatched_returns]
       ],
       deps: deps(),
+      hex: [
+        ignore_advisories: [
+          # A vulnerability in a feature that we're not using in the
+          # `mail` library. We currently keep `mail` pinned to `0.3.1`
+          # because of a bug that we found in a later version. We can
+          # remove this ignore statement once we figure out how to
+          # upgrade `mail`.
+          "CVE-2026-150248"
+        ]
+      ],
       gettext: [write_reference_line_numbers: false, sort_by_msgid: :case_sensitive],
       listeners: [Phoenix.CodeReloader],
       # docs
@@ -164,7 +174,7 @@ defmodule Dotcom.Mixfile do
       {:phoenix_live_view, "1.2.18", override: true},
       {:phoenix_pubsub, "2.4.1"},
       {:phoenix_view, "2.0.4"},
-      {:plug, "1.20.6"},
+      {:plug, "1.21.0"},
       {:plug_cowboy, "2.9.0"},
       {:polyline, "1.6.0"},
       {:progress_bar, "3.1.0"},

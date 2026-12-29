@@ -531,6 +531,322 @@ defmodule DotcomWeb.LineDiagramLiveTest do
                  route: route,
                  line_diagram_segments: [List.last(segments)]
                })
+
+      assert [{%{typical?: true, stops: [^uncommon]}, 0}] =
+               DotcomWeb.LineDiagramLive.stop_groups(%{
+                 route: %{route | id: "CR-Newburyport", type: 2},
+                 line_diagram_segments: [List.last(segments)]
+               })
+    end
+  end
+
+  describe "consolidated Green Line stop groups" do
+    setup %{route: route} do
+      green = %{route | id: "Green", type: 0}
+
+      patterns =
+        for direction <- [0, 1], do: Test.Support.LineDiagramFixtures.green_patterns(direction)
+
+      stops = Test.Support.LineDiagramFixtures.green_stops()
+      by_id = Map.new(stops, &{&1.id, &1})
+
+      stop_order =
+        ~w(place-mdftf place-balsq place-gilmn place-unsqu place-lech place-gover place-coecl place-prmnl place-symcl place-hsmnl place-kencl place-fenwy place-longw place-river place-smary place-hwsst place-clmnl place-bland place-buest place-lake)
+
+      stub(Routes.Repo.Mock, :get, fn _ -> green end)
+
+      stub(RoutePatterns.Repo.Mock, :by_route_id, fn "Green", opts ->
+        Enum.at(patterns, Keyword.fetch!(opts, :direction_id))
+      end)
+
+      stub(Stops.Repo.Mock, :get, &Map.get(by_id, &1))
+
+      stub(Stops.Repo.Mock, :by_route, fn _, direction ->
+        ids = if direction == 0, do: stop_order, else: Enum.reverse(stop_order)
+        Enum.map(ids, &Map.fetch!(by_id, &1))
+      end)
+
+      stub(GTFSRouteBranching.Mock, :calculate, &GTFSRouteBranching.calculate/4)
+
+      %{patterns: patterns, stops_by_id: by_id}
+    end
+
+    test "keeps five separate branch groups in both directions", %{conn: conn} do
+      expected =
+        MapSet.new(
+          [
+            ~w(place-bland place-buest),
+            ~w(place-smary place-hwsst),
+            ~w(place-fenwy place-longw),
+            ~w(place-prmnl place-symcl),
+            ~w(place-balsq place-gilmn)
+          ],
+          &MapSet.new/1
+        )
+
+      for direction <- [0, 1] do
+        {:ok, view, _html} =
+          live(recycle(conn), "/schedules/Green/line_new?direction_id=#{direction}")
+
+        assigns = :sys.get_state(view.pid).socket.assigns
+        groups = DotcomWeb.LineDiagramLive.stop_groups(assigns)
+
+        collapsed =
+          for {%{typical?: false, stops: stops}, _} <- groups, into: MapSet.new() do
+            MapSet.new(stops, & &1.stop_id)
+          end
+
+        assert collapsed == expected
+      end
+    end
+
+    test "keeps branch boundaries visible in both directions", %{conn: conn} do
+      boundaries =
+        ~w(place-kencl place-coecl place-lech place-lake place-clmnl place-river place-hsmnl place-mdftf)
+
+      for direction <- [0, 1] do
+        {:ok, view, _html} =
+          live(recycle(conn), "/schedules/Green/line_new?direction_id=#{direction}")
+
+        assigns = :sys.get_state(view.pid).socket.assigns
+        groups = DotcomWeb.LineDiagramLive.stop_groups(assigns)
+
+        visible_ids =
+          for {%{typical?: true, stops: stops}, _} <- groups,
+              stop <- stops,
+              into: MapSet.new(),
+              do: stop.stop_id
+
+        assert Enum.all?(boundaries, &MapSet.member?(visible_ids, &1))
+      end
+    end
+
+    test "renders one detail per collapsed branch in both directions", %{conn: conn} do
+      for direction <- [0, 1] do
+        {:ok, view, _html} =
+          live(recycle(conn), "/schedules/Green/line_new?direction_id=#{direction}")
+
+        assigns = :sys.get_state(view.pid).socket.assigns
+        groups = DotcomWeb.LineDiagramLive.stop_groups(assigns)
+
+        assert length(groups |> Enum.flat_map(fn {group, _} -> group.stops end)) ==
+                 length(Enum.flat_map(assigns.line_diagram_segments, & &1.stops))
+
+        details =
+          view
+          |> element(".m-schedule-diagram ol")
+          |> render()
+          |> Floki.parse_fragment!()
+          |> Floki.find("details")
+
+        assert length(details) == 5
+      end
+    end
+
+    test "renders collapsed branch summaries in their branch lanes", %{conn: conn} do
+      for direction <- [0, 1] do
+        {:ok, view, _html} =
+          live(recycle(conn), "/schedules/Green/line_new?direction_id=#{direction}")
+
+        assigns = :sys.get_state(view.pid).socket.assigns
+        groups = DotcomWeb.LineDiagramLive.stop_groups(assigns)
+        collapsed_groups = for {%{typical?: false, stops: stops}, _} <- groups, do: stops
+
+        details =
+          view
+          |> element(".m-schedule-diagram ol")
+          |> render()
+          |> Floki.parse_fragment!()
+          |> Floki.find("details")
+
+        for {detail, [first | _]} <- Enum.zip(details, collapsed_groups) do
+          lane_x = %{left: 15, center: 35, right: 55}[first.stop_lane]
+
+          assert [style] =
+                   Floki.attribute(detail, "summary svg[style*='margin-left:']", "style")
+
+          assert style == "margin-left: #{lane_x - 15}px"
+
+          assert [_] =
+                   Floki.find(
+                     detail,
+                     "summary .relative.flex.h-full > svg.line-diagram-svg.left-0"
+                   )
+
+          assert [_] = Floki.find(detail, "summary.block")
+          assert [_] = Floki.find(detail, ~s|summary [class~="group-open:flex"]|)
+        end
+      end
+    end
+
+    test "renders passing lanes for collapsed branches", %{conn: conn} do
+      for direction <- [0, 1] do
+        {:ok, view, _html} =
+          live(recycle(conn), "/schedules/Green/line_new?direction_id=#{direction}")
+
+        assigns = :sys.get_state(view.pid).socket.assigns
+        groups = DotcomWeb.LineDiagramLive.stop_groups(assigns)
+        collapsed_groups = for {%{typical?: false, stops: stops}, _} <- groups, do: stops
+
+        details =
+          view
+          |> element(".m-schedule-diagram ol")
+          |> render()
+          |> Floki.parse_fragment!()
+          |> Floki.find("details")
+
+        for {detail, [first | _] = stops} <- Enum.zip(details, collapsed_groups) do
+          expected_passing_lanes =
+            for {lane, x} <- [left: 15, center: 35, right: 55],
+                lane != first.stop_lane,
+                Enum.any?(first.connections, &(&1.from_lane == lane and &1.from_vpos == :top)),
+                Enum.any?(
+                  List.last(stops).connections,
+                  &(&1.to_lane == lane and &1.to_vpos == :bottom)
+                ),
+                do: Integer.to_string(x)
+
+          actual_passing_lanes =
+            Floki.attribute(detail, "summary line[data-test='extra-connection-left']", "x1")
+
+          assert Enum.sort(actual_passing_lanes) == Enum.sort(expected_passing_lanes)
+        end
+      end
+    end
+
+    test "retains selected variants and groups only their branch", %{
+      conn: conn,
+      patterns: patterns
+    } do
+      [_, _, _, e_pattern] = Enum.at(patterns, 0)
+
+      {:ok, view, _html} =
+        live(conn, "/schedules/Green/line_new?direction_id=0&variant=#{e_pattern.id}")
+
+      assigns = :sys.get_state(view.pid).socket.assigns
+      assert Enum.map(assigns.selected_route_patterns, & &1.id) == [e_pattern.id]
+
+      assert Enum.count(DotcomWeb.LineDiagramLive.stop_groups(assigns), fn {group, _} ->
+               not group.typical?
+             end) == 2
+
+      refute has_element?(view, ~s|circle[data-stop-id="place-lake"]|)
+      assert has_element?(view, ~s|circle[data-stop-id="place-hsmnl"]|)
+      assert has_element?(view, ~s|circle[data-stop-id="place-mdftf"]|)
+
+      [b_pattern | _] = Enum.at(patterns, 0)
+
+      view
+      |> element(~s|#variant-menu-menu li[phx-value-option="#{b_pattern.id}"]|)
+      |> render_click()
+
+      assert has_element?(view, ~s|circle[data-stop-id="place-lake"]|)
+      refute has_element?(view, ~s|circle[data-stop-id="place-hsmnl"]|)
+
+      assert length(
+               Floki.find(Floki.parse_document!(render(view)), ".m-schedule-diagram ol details")
+             ) == 1
+
+      view |> element("#variant-menu-menu li:not([phx-value-option])") |> render_click()
+
+      assert length(
+               Floki.find(Floki.parse_document!(render(view)), ".m-schedule-diagram ol details")
+             ) == 5
+    end
+
+    test "does not collapse a partial branch without both boundaries", %{
+      conn: conn,
+      patterns: patterns
+    } do
+      [_, _, _, e_pattern] = Enum.at(patterns, 0)
+
+      partial = %{
+        e_pattern
+        | stop_ids: Enum.reject(e_pattern.stop_ids, &(&1 == "platform-place-hsmnl"))
+      }
+
+      stub(RoutePatterns.Repo.Mock, :by_route_id, fn "Green", _ -> [partial] end)
+
+      {:ok, view, _html} = live(conn, "/schedules/Green/line_new?direction_id=0")
+      groups = :sys.get_state(view.pid).socket.assigns.stop_groups
+
+      assert [%{stops: stops}] = for({%{typical?: false} = group, _} <- groups, do: group)
+      assert MapSet.new(stops, & &1.stop_id) == MapSet.new(~w(place-balsq place-gilmn))
+
+      assert has_element?(
+               view,
+               ~s|.m-schedule-diagram ol > div > li circle[data-stop-id="place-prmnl"]|
+             )
+    end
+
+    test "preserves repeated stop occurrences inside a branch", %{
+      conn: conn,
+      patterns: patterns,
+      stops_by_id: stops_by_id
+    } do
+      [b_pattern | _] = Enum.at(patterns, 0)
+
+      repeated_stops =
+        ~w(place-gover place-coecl place-kencl place-bland place-buest place-bland place-lake)
+
+      b_pattern = %{b_pattern | stop_ids: Enum.map(repeated_stops, &"platform-#{&1}")}
+      stub(RoutePatterns.Repo.Mock, :by_route_id, fn "Green", _ -> [b_pattern] end)
+
+      stub(Stops.Repo.Mock, :by_route, fn _, _ ->
+        repeated_stops |> Enum.uniq() |> Enum.map(&Map.fetch!(stops_by_id, &1))
+      end)
+
+      {:ok, view, _html} = live(conn, "/schedules/Green/line_new?direction_id=0")
+      assigns = :sys.get_state(view.pid).socket.assigns
+      assert Map.has_key?(assigns.stop_id_to_segment, {"place-bland", 1})
+      assert Map.has_key?(assigns.stop_id_to_segment, {"place-bland", 2})
+      assert has_element?(view, ~s|#diagonalHatch-place-bland|)
+      assert has_element?(view, ~s|#diagonalHatch-place-bland-occurrence-2|)
+
+      assert [%{stops: stops}] =
+               for({%{typical?: false} = group, _} <- assigns.stop_groups, do: group)
+
+      assert Enum.map(stops, & &1.stop_id) == ~w(place-bland place-buest place-bland)
+    end
+
+    test "keeps named boundaries visible even if a pattern visits one inside another range", %{
+      conn: conn,
+      patterns: patterns,
+      stops_by_id: stops_by_id
+    } do
+      [b_pattern | _] = Enum.at(patterns, 0)
+
+      stop_ids =
+        ~w(place-gover place-coecl place-kencl place-bland place-mdftf place-buest place-lake)
+
+      b_pattern = %{b_pattern | stop_ids: Enum.map(stop_ids, &"platform-#{&1}")}
+      stub(RoutePatterns.Repo.Mock, :by_route_id, fn "Green", _ -> [b_pattern] end)
+
+      stub(Stops.Repo.Mock, :by_route, fn _, _ ->
+        Enum.map(stop_ids, &Map.fetch!(stops_by_id, &1))
+      end)
+
+      {:ok, view, _html} = live(conn, "/schedules/Green/line_new?direction_id=0")
+      groups = :sys.get_state(view.pid).socket.assigns.stop_groups
+
+      assert Enum.any?(groups, fn {group, _} ->
+               group.typical? and Enum.any?(group.stops, &(&1.stop_id == "place-mdftf"))
+             end)
+    end
+
+    test "keeps fallback stops visible when branching data is unavailable", %{
+      conn: conn,
+      patterns: patterns
+    } do
+      [_, _, _, e_pattern] = Enum.at(patterns, 0)
+      stub(GTFSRouteBranching.Mock, :calculate, fn _, _, _, _ -> {nil, nil, []} end)
+
+      {:ok, view, _html} =
+        live(conn, "/schedules/Green/line_new?direction_id=0&variant=#{e_pattern.id}")
+
+      refute has_element?(view, ".m-schedule-diagram ol details")
+      assert has_element?(view, ~s|#stop_card-platform-place-balsq|)
+      assert has_element?(view, ~s|#stop_card-platform-place-hsmnl|)
     end
   end
 

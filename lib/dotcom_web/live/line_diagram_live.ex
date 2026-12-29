@@ -150,12 +150,11 @@ defmodule DotcomWeb.LineDiagramLive do
       route_to_diagram_class: 1,
       get_segments: 6,
       stop_card_segment: 1,
-      segment_indent: 1,
+      segment_indent: 2,
       interpolated_segment: 3,
       squiggle: 1
     ]
 
-  import Fares, only: [inner_harbor_dock?: 1]
   on_mount DotcomWeb.Hooks.AssignRoute
   on_mount {DotcomWeb.Hooks.Alerts, :line_page}
   on_mount {DotcomWeb.Hooks.Breadcrumbs, :schedule_page}
@@ -787,7 +786,7 @@ defmodule DotcomWeb.LineDiagramLive do
         </form>
         <div class={"m-schedule-diagram #{route_to_diagram_class(@route)} my-4"}>
           <ol>
-            <div :for={{%{typical?: typical?, stops: stops} = segment, index} <- stop_groups(assigns)}>
+            <div :for={{%{typical?: typical?, stops: stops} = segment, index} <- @stop_groups}>
               <.typical_stop_group
                 :if={typical?}
                 stop_id_to_segment={@stop_id_to_segment}
@@ -796,6 +795,7 @@ defmodule DotcomWeb.LineDiagramLive do
                 bus_route?={@bus_route?}
                 search_phrase={@search_phrase}
                 stops={stops}
+                stop_keys={segment.stop_keys}
                 stops_by_id={@stops_by_id}
                 stop_type_label={@stop_type_label}
                 stop_type_label_plural={@stop_type_label_plural}
@@ -808,10 +808,11 @@ defmodule DotcomWeb.LineDiagramLive do
                 bus_route?={@bus_route?}
                 search_phrase={@search_phrase}
                 stops={stops}
+                stop_keys={segment.stop_keys}
                 stops_by_id={@stops_by_id}
                 stop_type_label={@stop_type_label}
                 stop_type_label_plural={@stop_type_label_plural}
-                segments={stop_groups(assigns)}
+                segments={@stop_groups}
                 index={index}
               />
             </div>
@@ -1057,6 +1058,7 @@ defmodule DotcomWeb.LineDiagramLive do
     |> assign(:stops_with_keys, Enum.zip(ordered_stops, ordered_stop_keys))
     |> assign(:line_diagram_segments, segments)
     |> assign(:stop_id_to_segment, stop_id_to_segment)
+    |> then(&assign(&1, :stop_groups, stop_groups(&1.assigns)))
   end
 
   defp assign_other_stops(%{assigns: %{search_phrase: ""}} = socket) do
@@ -1165,16 +1167,6 @@ defmodule DotcomWeb.LineDiagramLive do
     """
   end
 
-  defp branch_stop_to_stop_key(branch_stop, stop_id_to_segment) do
-    if Enum.empty?(stop_id_to_segment) do
-      {branch_stop.stop_id, System.unique_integer([:positive])}
-    else
-      stop_id_to_segment
-      |> Enum.find(fn {_stop_key, segment} -> segment == branch_stop end)
-      |> elem(0)
-    end
-  end
-
   defp branch_stop_to_stop(%Stops.Stop{} = stop, _) do
     stop
   end
@@ -1186,15 +1178,14 @@ defmodule DotcomWeb.LineDiagramLive do
   defp typical_stop_group(assigns) do
     ~H"""
     <li
-      :for={branch_stop <- @stops}
+      :for={{branch_stop, {_stop_id, occurrence}} <- Enum.zip(@stops, @stop_keys)}
       class={search_class(branch_stop_to_stop(branch_stop, @stops_by_id), @search_phrase) <> " m-schedule-diagram__stop border-xs border-gray-lightest stop_list_main_result relative"}
     >
-      <% stop_key = branch_stop_to_stop_key(branch_stop, @stop_id_to_segment)
-      {_stop_id, occurrence} = stop_key %>
       <.stop_card_segment
-        :if={branch_stop && !Enum.empty?(@stop_id_to_segment)}
+        :if={!Enum.empty?(@stop_id_to_segment)}
         segment_data={branch_stop}
         occurrence={occurrence}
+        route={@route}
       />
       <.stop_card
         stop={branch_stop_to_stop(branch_stop, @stops_by_id)}
@@ -1203,7 +1194,36 @@ defmodule DotcomWeb.LineDiagramLive do
         route={@route}
         direction_id={@direction_id}
         search_phrase={@search_phrase}
-        stop_x={segment_indent(branch_stop)}
+        stop_x={segment_indent(branch_stop, @route)}
+      />
+    </li>
+    """
+  end
+
+  defp atypical_stop_group(%{stops: [single_stop]} = assigns) do
+    {_stop_id, occurrence} = List.first(assigns.stop_keys)
+
+    assigns =
+      assigns
+      |> assign(:branch_stop, single_stop)
+      |> assign(:occurrence, occurrence)
+
+    ~H"""
+    <li class={search_class(branch_stop_to_stop(@branch_stop, @stops_by_id), @search_phrase) <> " m-schedule-diagram__stop stop_list_main_result relative"}>
+      <.stop_card_segment
+        :if={@branch_stop && !Enum.empty?(@stop_id_to_segment)}
+        segment_data={@branch_stop}
+        occurrence={@occurrence}
+      />
+      <.stop_card
+        stop={branch_stop_to_stop(@branch_stop, @stops_by_id)}
+        bus_route?={@bus_route?}
+        route={@route}
+        direction_id={@direction_id}
+        search_phrase={@search_phrase}
+        stop_x={segment_indent(@branch_stop, @route)}
+        occurrence={@occurrence}
+        annotation={~t(Less common stop)}
       />
     </li>
     """
@@ -1215,9 +1235,8 @@ defmodule DotcomWeb.LineDiagramLive do
         assigns.segments
         |> Enum.at(assigns.index - 1)
         |> elem(0)
-        |> Map.get(:stops, [])
+        |> Map.fetch!(:stop_keys)
         |> List.last()
-        |> branch_stop_to_stop_key(assigns.stop_id_to_segment)
       else
         nil
       end
@@ -1227,20 +1246,13 @@ defmodule DotcomWeb.LineDiagramLive do
         assigns.segments
         |> Enum.at(assigns.index + 1)
         |> elem(0)
-        |> Map.get(:stops, [])
+        |> Map.fetch!(:stop_keys)
         |> List.first()
-        |> branch_stop_to_stop_key(assigns.stop_id_to_segment)
       else
         nil
       end
 
-    this_stop_key =
-      assigns.segments
-      |> Enum.at(assigns.index)
-      |> elem(0)
-      |> Map.get(:stops, [])
-      |> List.first()
-      |> branch_stop_to_stop_key(assigns.stop_id_to_segment)
+    this_stop_key = List.first(assigns.stop_keys)
 
     segment_data = interpolated_segment(assigns.stop_id_to_segment, last_stop_key, this_stop_key)
 
@@ -1272,23 +1284,20 @@ defmodule DotcomWeb.LineDiagramLive do
         chevron_class="absolute right-[1rem] top-[0.5rem]"
       >
         <:heading>
-          <div class="overflow-clip h-[3rem] hidden relative group-open:inline flex">
+          <div class="overflow-clip h-[3rem] hidden relative group-open:flex">
             <.stop_card_segment
               :if={assigns.index > 0 and is_nil(@segment_data |> Map.get(:id, nil))}
               segment_data={@segment_data}
               show_marker?={false}
+              id_suffix={"-group-#{@index}"}
+              route={@route}
             />
-            <span style={"margin-left: calc( #{segment_indent(@segment_data)}px + 1rem )"}>
+            <span style={"margin-left: calc( #{segment_indent(@segment_data, @route)}px + 1rem )"}>
               {gettext(
                 "Hide %{count} %{stop_label}",
                 %{
-                  count: assigns.stops |> Enum.count(),
-                  stop_label:
-                    if assigns.stops |> Enum.count() > 1 do
-                      assigns.stop_type_label_plural
-                    else
-                      assigns.stop_type_label
-                    end
+                  count: Enum.count(@stops),
+                  stop_label: @stop_type_label_plural
                 }
               )}
             </span>
@@ -1298,21 +1307,17 @@ defmodule DotcomWeb.LineDiagramLive do
               route={@route}
               next_segment_data={@next_segment_data}
               last_segment_data={@last_segment_data}
+              collapsed_stops={if @route.id == "Green", do: @stops, else: []}
             /></span>
             <span
               class="relative t-0"
-              style={"margin-left: calc( #{segment_indent(%{stop_lane: :right})}px + 0.5rem )"}
+              style={"margin-left: calc( #{segment_indent(%{stop_lane: :right}, @route)}px + #{if @route.id == "Green", do: "1.5rem", else: "0.5rem"} )"}
             >
               {gettext(
                 "Show %{count} %{stop_label}",
                 %{
-                  count: assigns.stops |> Enum.count(),
-                  stop_label:
-                    if assigns.stops |> Enum.count() > 1 do
-                      assigns.stop_type_label_plural
-                    else
-                      assigns.stop_type_label
-                    end
+                  count: Enum.count(@stops),
+                  stop_label: @stop_type_label_plural
                 }
               )}
             </span>
@@ -1351,142 +1356,31 @@ defmodule DotcomWeb.LineDiagramLive do
   end
 
   attr :stop, Stops.Stop, required: true
-  attr :bus_route?, :integer, required: true
+  attr :bus_route?, :boolean, required: true
   attr :route, Routes.Route, required: true
-  attr :direction_id, :string, required: true
+  attr :direction_id, :any, required: true
   attr :search_phrase, :string, default: ""
   attr :stop_x, :integer, default: 50
   attr :occurrence, :integer, default: 1
+  attr :annotation, :string, default: nil
 
   defp stop_card(assigns) do
-    stop_id =
-      if assigns.stop.parent_id do
-        assigns.stop.parent_id
-      else
-        assigns.stop.id
-      end
-
-    stop_name_parts =
-      Regex.named_captures(
-        ~r/^(?<start>.*)(?<match>#{assigns.search_phrase})(?<end>.*)$/iU,
-        assigns.stop.name
-      )
-
-    assigns =
-      assigns
-      |> assign(:connections, stop_connections(stop_id, assigns.route.id))
-      |> assign(
-        :stop_name_parts,
-        if is_nil(stop_name_parts) do
-          %{"start" => assigns.stop.name, "match" => "", "end" => ""}
-        else
-          stop_name_parts
-        end
-      )
+    stop_id = assigns.stop.parent_id || assigns.stop.id
+    assigns = assign(assigns, :connections, stop_connections(stop_id, assigns.route.id))
 
     ~H"""
-    <section
-      id={"stop_card-#{@stop.id}#{if @occurrence > 1, do: "-occurrence-#{@occurrence}"}"}
-      class="m-schedule-diagram__content flex justify-between p-1 stop_card"
-      style={"margin-left: calc( #{@stop_x}px + 1rem )"}
-    >
-      <div data-id="wrapper" class="w-full flex flex-row justify-between">
-        <div data-id="left" class="flex flex-col w-full" style="width: calc( 100% - 1rem )">
-          <div data-id="top" class="flex flex-row w-full justify-between mb-1">
-            <.link
-              class="w-full flex flex-row"
-              navigate={
-                ~p"/departures?route_id=#{@route.id}&stop_id=#{@stop.id}&direction_id=#{@direction_id}"
-              }
-            >
-              <h4 class="m-schedule-diagram__stop-link notranslate mr-2">
-                {@stop_name_parts |> Map.get("start")}<span class="u-highlight strong">{@stop_name_parts |> Map.get("match")}</span>{@stop_name_parts
-                |> Map.get("end")}
-              </h4>
-              <.a11y_and_parking
-                stop={@stop}
-                bus_route?={@bus_route?}
-                tooltip_placement={:bottom}
-                rounded?={true}
-              />
-            </.link>
-            <div data-id="right" class="flex flex-row m-schedule-diagram__features">
-              <span
-                :if={!is_nil(@stop.zone) and @route.type == 2}
-                class="c-icon__cr-zone h-[1.25rem]"
-              >
-                {gettext("Zone %{zone}", %{zone: @stop.zone})}
-              </span>
-              <span
-                :if={@route.type == 4 and inner_harbor_dock?(@stop)}
-                class="c-icon__cr-zone h-[1.25rem]"
-              >
-                {~t"Zone 1A"}
-              </span>
-            </div>
-          </div>
-          <div
-            :if={
-              !is_nil(@stop.platform_name) and
-                Dotcom.ScheduleFinder.Platforms.has_platforms?(
-                  @route.type,
-                  if(@stop.parent_id, do: @stop.parent_id, else: @stop.id)
-                )
-            }
-            data-id="middle"
-            class="platform_name mt-[-0.25rem] mb-1 font-semibold"
-          >
-            {@stop.platform_name}
-          </div>
-          <div
-            data-id="bottom"
-            class="connections flex flex-row w-full flex-wrap mt-1"
-            aria-label={~t"Connections"}
-          >
-            <.link
-              :for={route <- @connections}
-              class="mr-1"
-              navigate={~p"/schedules/#{route.id}/line"}
-            >
-              <.tooltip title={connection_route_name(route)} placement={:top}>
-                <DotcomWeb.RouteComponents.route_icon
-                  size="small"
-                  route={route}
-                />
-              </.tooltip>
-            </.link>
-          </div>
-        </div>
-        <div data-id="right" class="flex-col content-center">
-          <.link navigate={
-            ~p"/departures?route_id=#{@route.id}&stop_id=#{@stop.id}&direction_id=#{@direction_id}"
-          }>
-            <.icon
-              name="chevron-right"
-              class="h-3 w-2 fill-gray-dark ml-3 mr-2 shrink-0"
-              aria-label={connection_route_name(@route)}
-            />
-          </.link>
-        </div>
-      </div>
-    </section>
+    <DotcomWeb.Components.LineDiagram.StopCard.stop_card
+      stop={@stop}
+      bus_route?={@bus_route?}
+      route={@route}
+      direction_id={@direction_id}
+      connections={@connections}
+      search_phrase={@search_phrase}
+      stop_x={@stop_x}
+      occurrence={@occurrence}
+      annotation={@annotation}
+    />
     """
-  end
-
-  defp connection_route_name(%{type: 2} = _route) do
-    "Commuter Rail"
-  end
-
-  defp connection_route_name(%{type: 4} = _route) do
-    ~t"Ferry"
-  end
-
-  defp connection_route_name(%{type: 3, name: name} = _route) do
-    gettext("Route %{num}", %{num: name})
-  end
-
-  defp connection_route_name(%{name: name} = _route) do
-    name
   end
 
   defp stop_connections(stop_id, route_id) do
@@ -1704,7 +1598,28 @@ defmodule DotcomWeb.LineDiagramLive do
           end)
       }
     ]
-    |> Enum.with_index()
+    |> with_stop_keys()
+  end
+
+  def stop_groups(%{
+        route: %{id: "Green"},
+        line_diagram_segments: segments,
+        selected_route_patterns: patterns,
+        stops_by_id: stops_by_id
+      }) do
+    group_by_stop = green_group_by_stop(patterns, stops_by_id)
+
+    segments
+    |> Enum.flat_map(& &1.stops)
+    |> Enum.map(fn stop ->
+      stop_station_id = station_id(stop.stop_id, stops_by_id)
+      {Map.get(group_by_stop, stop_station_id), stop}
+    end)
+    |> Enum.chunk_by(&elem(&1, 0))
+    |> Enum.map(fn [{group, _} | _] = stops ->
+      %{typical?: is_nil(group), stops: Enum.map(stops, &elem(&1, 1))}
+    end)
+    |> with_stop_keys()
   end
 
   def stop_groups(%{
@@ -1724,6 +1639,94 @@ defmodule DotcomWeb.LineDiagramLive do
         stops: Enum.flat_map(group, & &1.stops)
       }
     end)
-    |> Enum.with_index()
+    |> with_stop_keys()
+  end
+
+  defp with_stop_keys(groups) do
+    {groups, _counts} =
+      Enum.map_reduce(groups, %{}, fn group, counts ->
+        {keys, counts} =
+          Enum.map_reduce(group.stops, counts, fn stop, acc ->
+            occurrence = Map.get(acc, stop.stop_id, 0) + 1
+            {{stop.stop_id, occurrence}, Map.put(acc, stop.stop_id, occurrence)}
+          end)
+
+        {Map.put(group, :stop_keys, keys), counts}
+      end)
+
+    Enum.with_index(groups)
+  end
+
+  # Collapse only the interior of each range; keep junctions and termini visible.
+  @green_collapse_ranges [
+    {"Green-B", "place-kencl", "place-lake"},
+    {"Green-C", "place-kencl", "place-clmnl"},
+    {"Green-D", "place-kencl", "place-river"},
+    {"Green-E", "place-coecl", "place-hsmnl"},
+    {"Green-E", "place-lech", "place-mdftf"}
+  ]
+  @green_collapse_boundaries @green_collapse_ranges
+                             |> Enum.flat_map(fn {_, first, last} -> [first, last] end)
+                             |> MapSet.new()
+
+  defp green_group_by_stop(patterns, stops_by_id) do
+    groups_by_station =
+      Enum.reduce(patterns, %{}, fn pattern, groups_by_station ->
+        Enum.reduce(
+          @green_collapse_ranges,
+          groups_by_station,
+          &add_green_range_group(&1, pattern.route_id, pattern.stop_ids, stops_by_id, &2)
+        )
+      end)
+
+    # Leave stations assigned to multiple ranges visible rather than choosing a branch.
+    Enum.reduce(groups_by_station, %{}, fn {stop_id, groups}, acc ->
+      case MapSet.to_list(groups) do
+        [group] -> Map.put(acc, stop_id, group)
+        _ -> acc
+      end
+    end)
+  end
+
+  defp add_green_range_group(
+         {route_id, first, last} = range,
+         route_id,
+         pattern_stop_ids,
+         stops_by_id,
+         groups_by_station
+       ) do
+    stop_ids = Enum.map(pattern_stop_ids, &station_id(&1, stops_by_id))
+
+    case {Enum.find_index(stop_ids, &(&1 == first)), Enum.find_index(stop_ids, &(&1 == last))} do
+      {nil, _} ->
+        groups_by_station
+
+      {_, nil} ->
+        groups_by_station
+
+      {first_index, last_index} ->
+        stop_ids
+        |> Enum.slice(min(first_index, last_index) + 1, abs(last_index - first_index) - 1)
+        |> Enum.reject(&MapSet.member?(@green_collapse_boundaries, &1))
+        |> Enum.reduce(groups_by_station, fn stop_id, station_groups ->
+          Map.update(station_groups, stop_id, MapSet.new([range]), &MapSet.put(&1, range))
+        end)
+    end
+  end
+
+  defp add_green_range_group(
+         _range,
+         _route_id,
+         _pattern_stop_ids,
+         _stops_by_id,
+         groups_by_station
+       ),
+       do: groups_by_station
+
+  defp station_id(stop_id, stops_by_id) do
+    case Map.fetch!(stops_by_id, stop_id) do
+      %{parent_id: parent_id} when not is_nil(parent_id) -> parent_id
+      _ -> stop_id
+    end
   end
 end

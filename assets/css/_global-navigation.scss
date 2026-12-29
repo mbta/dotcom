@@ -52,7 +52,7 @@ header {
   }
 
   .top-tier-header {
-    z-index: $z-index-desktop-menu;
+    z-index: calc(#{$z-index-desktop-menu} + 1);
   }
 }
 
@@ -168,7 +168,7 @@ nav.m-top-tier-menu--dropdown {
   position: absolute;
   right: 0;
   top: $header-navbar-height-new;
-  z-index: 102;
+  z-index: $z-index-desktop-menu;
 
   // opened
   .m-menu--dropdown__toggle[aria-expanded='true'] + & {
