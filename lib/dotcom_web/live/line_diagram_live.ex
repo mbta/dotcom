@@ -1245,11 +1245,12 @@ defmodule DotcomWeb.LineDiagramLive do
     <li class="w-full m-schedule-diagram__stop border-xs border-gray-lightest stop_list_main_result relative pl-0 pb-0 pr-0 pt-0">
       <DotcomWeb.Components.unstyled_accordion
         class="w-full"
-        summary_class="ml-2 inline-flex w-full"
+        summary_class="ml-2 flex w-full min-h-[48px]"
         chevron_class="hidden"
+        data-test="collapsed-stop-group"
       >
         <:heading>
-          <div class="hidden group-open:block">
+          <div class="relative hidden group-open:block" data-test="expanded-stop-connections">
             <.stop_card_segment
               :if={assigns.index > 0 and is_nil(@segment_data |> Map.get(:id, nil))}
               segment_data={@segment_data}
@@ -1258,7 +1259,10 @@ defmodule DotcomWeb.LineDiagramLive do
               route={@route}
             />
           </div>
-          <span class={["group-open:opacity-0", @route.id == "Green" && "w-0"]}>
+          <span
+            class={["self-stretch group-open:opacity-0", @route.id == "Green" && "w-0"]}
+            data-test="collapsed-stop-squiggle"
+          >
             <.squiggle
               route={@route}
               next_segment_data={@next_segment_data}
@@ -1267,7 +1271,11 @@ defmodule DotcomWeb.LineDiagramLive do
             />
           </span>
           <div
-            class={["flex gap-sm items-baseline", @route.id != "Green" && "ml-md"]}
+            class={[
+              "flex gap-sm items-baseline",
+              if(@route.id == "Green", do: "self-center", else: "ml-md")
+            ]}
+            data-test="collapsed-stop-label"
             style={
               if @route.id == "Green",
                 do: "margin-left: calc(#{segment_indent(%{stop_lane: :right}, @route)}px + 1.5rem)"

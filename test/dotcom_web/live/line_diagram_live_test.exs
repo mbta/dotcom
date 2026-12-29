@@ -10,6 +10,10 @@ defmodule DotcomWeb.LineDiagramLiveTest do
   alias Phoenix.LiveView.AsyncResult
   alias Test.Support.{Factories, PredictedScheduleHelper, PredictionsManager}
 
+  defp element_classes(html, selector) do
+    html |> Floki.attribute(selector, "class") |> hd() |> String.split()
+  end
+
   setup_all do
     _ = start_supervised({Phoenix.PubSub, name: Vehicles.PubSub})
 
@@ -533,8 +537,37 @@ defmodule DotcomWeb.LineDiagramLiveTest do
 
       {:ok, view, _html} = live(conn, "/schedules/#{route.id}/line_new?variant=#{pattern.id}")
 
-      assert has_element?(view, "details summary", "2 less common stops")
-      assert has_element?(view, "details summary", "Only served at certain times of day")
+      assert has_element?(view, "[data-test='collapsed-stop-label']", "2 less common stops")
+
+      assert has_element?(
+               view,
+               "[data-test='collapsed-stop-label']",
+               "Only served at certain times of day"
+             )
+
+      assert has_element?(
+               view,
+               "[data-test='collapsed-stop-squiggle'] [data-test='squiggle-connection']"
+             )
+
+      summary =
+        view
+        |> element("[data-test='collapsed-stop-group'] summary")
+        |> render()
+        |> Floki.parse_fragment!()
+
+      summary_classes = element_classes(summary, "summary")
+      assert "flex" in summary_classes
+      assert "min-h-[48px]" in summary_classes
+
+      label_classes = element_classes(summary, "[data-test='collapsed-stop-label']")
+      refute "self-center" in label_classes
+
+      squiggle_classes = element_classes(summary, "[data-test='collapsed-stop-squiggle']")
+      assert "self-stretch" in squiggle_classes
+
+      container_classes = element_classes(summary, "[data-test='squiggle']")
+      assert Enum.all?(["relative", "flex", "h-full"], &(&1 in container_classes))
     end
 
     test "only collapses less-common bus stops when other stops remain visible", %{route: route} do
@@ -689,23 +722,40 @@ defmodule DotcomWeb.LineDiagramLiveTest do
 
         details =
           view
-          |> element(".m-schedule-diagram ol")
           |> render()
           |> Floki.parse_fragment!()
-          |> Floki.find("details")
+          |> Floki.find("[data-test='collapsed-stop-group']")
 
-        for {detail, [_ | _] = stops} <- Enum.zip(details, collapsed_groups) do
-          assert [_] =
-                   Floki.find(
-                     detail,
-                     "summary .relative.flex.h-full > svg.line-diagram-svg.left-0"
-                   )
+        assert length(details) == length(collapsed_groups)
+        assert details != []
 
-          assert [_] = Floki.find(detail, "summary.inline-flex")
-          assert [_] = Floki.find(detail, ~s|summary [class~="group-open:block"]|)
+        for {detail, [first | _] = stops} <- Enum.zip(details, collapsed_groups) do
+          assert [_] = Floki.find(detail, "[data-test='squiggle-lines']")
+
+          line_classes = element_classes(detail, "[data-test='squiggle-lines']")
+          assert Enum.all?(["line-diagram-svg", "left-0"], &(&1 in line_classes))
+
+          summary_classes = element_classes(detail, "summary")
+          assert "flex" in summary_classes
+
+          label_classes = element_classes(detail, "[data-test='collapsed-stop-label']")
+          assert "self-center" in label_classes
+
+          expanded_classes = element_classes(detail, "[data-test='expanded-stop-connections']")
+          assert "relative" in expanded_classes
+          assert "group-open:block" in expanded_classes
+
+          squiggle_classes = element_classes(detail, "[data-test='collapsed-stop-squiggle']")
+          assert "self-stretch" in squiggle_classes
+
+          container_classes = element_classes(detail, "[data-test='squiggle']")
+          assert Enum.all?(["relative", "flex", "h-full"], &(&1 in container_classes))
 
           assert ["margin-left: calc(55px + 1.5rem)"] =
-                   Floki.attribute(detail, "summary div.items-baseline", "style")
+                   Floki.attribute(detail, "[data-test='collapsed-stop-label']", "style")
+
+          lane_x = %{left: "15", center: "35", right: "55"}[first.stop_lane]
+          assert [^lane_x] = Floki.attribute(detail, "[data-test='squiggle-connection']", "x1")
 
           assert detail |> Floki.find("summary") |> Floki.text() |> String.trim() ==
                    "#{length(stops)} stops"
