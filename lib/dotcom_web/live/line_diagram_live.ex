@@ -1149,7 +1149,7 @@ defmodule DotcomWeb.LineDiagramLive do
         </div>
         <div
           :if={@show_variant_picker?}
-          class=""
+          data-test="variant-picker"
         >
           <.variant_picker
             route={@route}
@@ -1159,6 +1159,7 @@ defmodule DotcomWeb.LineDiagramLive do
         </div>
         <div
           :if={!@show_variant_picker?}
+          data-test="variant-label"
           class="ml-1 text-[1.3125rem] font-bold"
         >
           {Routes.Route.direction_destination(@route, @direction_id)}

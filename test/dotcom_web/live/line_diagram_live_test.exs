@@ -1653,7 +1653,7 @@ defmodule DotcomWeb.LineDiagramLiveTest do
 
       assert has_element?(
                view,
-               ".m-schedule-direction__route-pattern",
+               "[data-test=\"variant-picker\"]",
                Routes.Route.direction_destination(route, 0)
              )
     end
