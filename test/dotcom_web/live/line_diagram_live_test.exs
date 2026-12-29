@@ -1451,7 +1451,7 @@ defmodule DotcomWeb.LineDiagramLiveTest do
 
       {:ok, view, _html} = live(conn, "/schedules/#{route.id}/line_new?variant=#{pattern.id}")
 
-      assert has_element?(view, ~s|[title="Parking available"]|)
+      assert has_element?(view, ~s|[data-original-title="Parking available"]|)
     end
 
     test "shows accessibility for accessible stops", %{
@@ -1494,7 +1494,7 @@ defmodule DotcomWeb.LineDiagramLiveTest do
 
       {:ok, view, _html} = live(conn, "/schedules/#{route.id}/line_new?variant=#{pattern.id}")
 
-      assert has_element?(view, ~s|[title="Accessible"]|)
+      assert has_element?(view, ~s|[data-original-title="Accessible"]|)
     end
 
     test "shows accessibility for bus stops by default", %{
@@ -1527,7 +1527,7 @@ defmodule DotcomWeb.LineDiagramLiveTest do
 
       {:ok, view, _html} = live(conn, "/schedules/#{route.id}/line_new?variant=#{pattern.id}")
 
-      assert has_element?(view, ~s|[title="Accessible"]|)
+      assert has_element?(view, ~s|[data-original-title="Accessible"]|)
     end
 
     test "does not assume non-bus stops are accessible", %{
@@ -1538,8 +1538,6 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       stub(Routes.Repo.Mock, :get, fn _ -> %{route | type: 2} end)
       canonical_pattern = %{pattern | canonical: true}
       stub(RoutePatterns.Repo.Mock, :by_route_id, fn _, _ -> [canonical_pattern] end)
-
-      {:ok, view, _html} = live(conn, "/schedules/#{route.id}/line_new?variant=#{pattern.id}")
 
       segments = [
         %GTFSRouteBranching.Segment{
@@ -1564,7 +1562,10 @@ defmodule DotcomWeb.LineDiagramLiveTest do
         end
       )
 
-      refute has_element?(view, ~s|[title="Accessible"]|)
+      {:ok, view, _html} = live(conn, "/schedules/#{route.id}/line_new?variant=#{pattern.id}")
+
+      assert has_element?(view, ".stop_card")
+      refute has_element?(view, ~s|[data-original-title="Accessible"]|)
     end
   end
 

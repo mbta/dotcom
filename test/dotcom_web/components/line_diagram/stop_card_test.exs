@@ -22,7 +22,14 @@ defmodule DotcomWeb.Components.LineDiagram.StopCardTest do
         })
 
       route = Factories.Routes.Route.build(:route, %{id: "1", type: 3})
-      connection = Factories.Routes.Route.build(:route, %{id: "Red", type: 1})
+
+      connection =
+        Factories.Routes.Route.build(:route, %{
+          id: "Red",
+          name: "Red Line",
+          type: 1,
+          description: :rapid_transit
+        })
 
       html =
         render_card(%{
@@ -46,7 +53,11 @@ defmodule DotcomWeb.Components.LineDiagram.StopCardTest do
                "Upper Busway"
 
       assert length(Floki.find(html, ~s|a[href^="/departures?"]|)) == 2
-      assert Floki.find(html, ~s|.connections a[href="/schedules/Red/line"]|) != []
+
+      assert Floki.find(
+               html,
+               ~s|[aria-label="Connections"] [data-toggle="tooltip"][data-original-title="Red Line"] [aria-label="Red Line"]|
+             ) != []
     end
 
     test "renders a fare zone and hides platforms not served at the station" do
@@ -76,7 +87,7 @@ defmodule DotcomWeb.Components.LineDiagram.StopCardTest do
 
       assert html |> Floki.find(".c-icon__cr-zone") |> Floki.text() |> String.trim() == "Zone 2"
       assert Floki.find(html, ".platform_name") == []
-      assert Floki.find(html, ".connections a") == []
+      assert Floki.find(html, ~s|[aria-label="Connections"] [data-toggle="tooltip"]|) == []
     end
   end
 end
