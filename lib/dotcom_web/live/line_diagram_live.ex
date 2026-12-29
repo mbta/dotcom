@@ -1609,7 +1609,16 @@ defmodule DotcomWeb.LineDiagramLive do
         selected_route_patterns: patterns,
         stops_by_id: stops_by_id
       }) do
-    group_by_stop = green_group_by_stop(patterns, stops_by_id)
+    group_by_stop =
+      case Enum.uniq_by(patterns, & &1.route_id) do
+        [_] ->
+          # all patterns from single route = one branch selected
+          # don't group the stops in this case
+          %{}
+
+        _ ->
+          green_group_by_stop(patterns, stops_by_id)
+      end
 
     segments
     |> Enum.flat_map(& &1.stops)
