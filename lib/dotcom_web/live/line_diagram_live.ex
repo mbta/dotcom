@@ -155,7 +155,6 @@ defmodule DotcomWeb.LineDiagramLive do
       squiggle: 1
     ]
 
-  import Fares, only: [inner_harbor_dock?: 1]
   on_mount DotcomWeb.Hooks.AssignRoute
   on_mount {DotcomWeb.Hooks.Alerts, :line_page}
   on_mount {DotcomWeb.Hooks.Breadcrumbs, :schedule_page}
@@ -1201,6 +1200,35 @@ defmodule DotcomWeb.LineDiagramLive do
     """
   end
 
+  defp atypical_stop_group(%{stops: [single_stop]} = assigns) do
+    {_stop_id, occurrence} = List.first(assigns.stop_keys)
+
+    assigns =
+      assigns
+      |> assign(:branch_stop, single_stop)
+      |> assign(:occurrence, occurrence)
+
+    ~H"""
+    <li class={search_class(branch_stop_to_stop(@branch_stop, @stops_by_id), @search_phrase) <> " m-schedule-diagram__stop stop_list_main_result relative"}>
+      <.stop_card_segment
+        :if={@branch_stop && !Enum.empty?(@stop_id_to_segment)}
+        segment_data={@branch_stop}
+        occurrence={@occurrence}
+      />
+      <.stop_card
+        stop={branch_stop_to_stop(@branch_stop, @stops_by_id)}
+        bus_route?={@bus_route?}
+        route={@route}
+        direction_id={@direction_id}
+        search_phrase={@search_phrase}
+        stop_x={segment_indent(@branch_stop, @route)}
+        occurrence={@occurrence}
+        annotation={~t(Less common stop)}
+      />
+    </li>
+    """
+  end
+
   defp atypical_stop_group(assigns) do
     last_stop_key =
       if assigns.index > 0 do
@@ -1268,13 +1296,8 @@ defmodule DotcomWeb.LineDiagramLive do
               {gettext(
                 "Hide %{count} %{stop_label}",
                 %{
-                  count: assigns.stops |> Enum.count(),
-                  stop_label:
-                    if assigns.stops |> Enum.count() > 1 do
-                      assigns.stop_type_label_plural
-                    else
-                      assigns.stop_type_label
-                    end
+                  count: Enum.count(@stops),
+                  stop_label: @stop_type_label_plural
                 }
               )}
             </span>
@@ -1293,13 +1316,8 @@ defmodule DotcomWeb.LineDiagramLive do
               {gettext(
                 "Show %{count} %{stop_label}",
                 %{
-                  count: assigns.stops |> Enum.count(),
-                  stop_label:
-                    if assigns.stops |> Enum.count() > 1 do
-                      assigns.stop_type_label_plural
-                    else
-                      assigns.stop_type_label
-                    end
+                  count: Enum.count(@stops),
+                  stop_label: @stop_type_label_plural
                 }
               )}
             </span>
@@ -1338,142 +1356,31 @@ defmodule DotcomWeb.LineDiagramLive do
   end
 
   attr :stop, Stops.Stop, required: true
-  attr :bus_route?, :integer, required: true
+  attr :bus_route?, :boolean, required: true
   attr :route, Routes.Route, required: true
-  attr :direction_id, :string, required: true
+  attr :direction_id, :any, required: true
   attr :search_phrase, :string, default: ""
   attr :stop_x, :integer, default: 50
   attr :occurrence, :integer, default: 1
+  attr :annotation, :string, default: nil
 
   defp stop_card(assigns) do
-    stop_id =
-      if assigns.stop.parent_id do
-        assigns.stop.parent_id
-      else
-        assigns.stop.id
-      end
-
-    stop_name_parts =
-      Regex.named_captures(
-        ~r/^(?<start>.*)(?<match>#{assigns.search_phrase})(?<end>.*)$/iU,
-        assigns.stop.name
-      )
-
-    assigns =
-      assigns
-      |> assign(:connections, stop_connections(stop_id, assigns.route.id))
-      |> assign(
-        :stop_name_parts,
-        if is_nil(stop_name_parts) do
-          %{"start" => assigns.stop.name, "match" => "", "end" => ""}
-        else
-          stop_name_parts
-        end
-      )
+    stop_id = assigns.stop.parent_id || assigns.stop.id
+    assigns = assign(assigns, :connections, stop_connections(stop_id, assigns.route.id))
 
     ~H"""
-    <section
-      id={"stop_card-#{@stop.id}#{if @occurrence > 1, do: "-occurrence-#{@occurrence}"}"}
-      class="m-schedule-diagram__content flex justify-between p-1 stop_card"
-      style={"margin-left: calc( #{@stop_x}px + 1rem )"}
-    >
-      <div data-id="wrapper" class="w-full flex flex-row justify-between">
-        <div data-id="left" class="flex flex-col w-full" style="width: calc( 100% - 1rem )">
-          <div data-id="top" class="flex flex-row w-full justify-between mb-1">
-            <.link
-              class="w-full flex flex-row"
-              navigate={
-                ~p"/departures?route_id=#{@route.id}&stop_id=#{@stop.id}&direction_id=#{@direction_id}"
-              }
-            >
-              <h4 class="m-schedule-diagram__stop-link notranslate mr-2">
-                {@stop_name_parts |> Map.get("start")}<span class="u-highlight strong">{@stop_name_parts |> Map.get("match")}</span>{@stop_name_parts
-                |> Map.get("end")}
-              </h4>
-              <.a11y_and_parking
-                stop={@stop}
-                bus_route?={@bus_route?}
-                tooltip_placement={:bottom}
-                rounded?={true}
-              />
-            </.link>
-            <div data-id="right" class="flex flex-row m-schedule-diagram__features">
-              <span
-                :if={!is_nil(@stop.zone) and @route.type == 2}
-                class="c-icon__cr-zone h-[1.25rem]"
-              >
-                {gettext("Zone %{zone}", %{zone: @stop.zone})}
-              </span>
-              <span
-                :if={@route.type == 4 and inner_harbor_dock?(@stop)}
-                class="c-icon__cr-zone h-[1.25rem]"
-              >
-                {~t"Zone 1A"}
-              </span>
-            </div>
-          </div>
-          <div
-            :if={
-              !is_nil(@stop.platform_name) and
-                Dotcom.ScheduleFinder.Platforms.has_platforms?(
-                  @route.type,
-                  if(@stop.parent_id, do: @stop.parent_id, else: @stop.id)
-                )
-            }
-            data-id="middle"
-            class="platform_name mt-[-0.25rem] mb-1 font-semibold"
-          >
-            {@stop.platform_name}
-          </div>
-          <div
-            data-id="bottom"
-            class="connections flex flex-row w-full flex-wrap mt-1"
-            aria-label={~t"Connections"}
-          >
-            <.link
-              :for={route <- @connections}
-              class="mr-1"
-              navigate={~p"/schedules/#{route.id}/line"}
-            >
-              <.tooltip title={connection_route_name(route)} placement={:top}>
-                <DotcomWeb.RouteComponents.route_icon
-                  size="small"
-                  route={route}
-                />
-              </.tooltip>
-            </.link>
-          </div>
-        </div>
-        <div data-id="right" class="flex-col content-center">
-          <.link navigate={
-            ~p"/departures?route_id=#{@route.id}&stop_id=#{@stop.id}&direction_id=#{@direction_id}"
-          }>
-            <.icon
-              name="chevron-right"
-              class="h-3 w-2 fill-gray-dark ml-3 mr-2 shrink-0"
-              aria-label={connection_route_name(@route)}
-            />
-          </.link>
-        </div>
-      </div>
-    </section>
+    <DotcomWeb.Components.LineDiagram.StopCard.stop_card
+      stop={@stop}
+      bus_route?={@bus_route?}
+      route={@route}
+      direction_id={@direction_id}
+      connections={@connections}
+      search_phrase={@search_phrase}
+      stop_x={@stop_x}
+      occurrence={@occurrence}
+      annotation={@annotation}
+    />
     """
-  end
-
-  defp connection_route_name(%{type: 2} = _route) do
-    "Commuter Rail"
-  end
-
-  defp connection_route_name(%{type: 4} = _route) do
-    ~t"Ferry"
-  end
-
-  defp connection_route_name(%{type: 3, name: name} = _route) do
-    gettext("Route %{num}", %{num: name})
-  end
-
-  defp connection_route_name(%{name: name} = _route) do
-    name
   end
 
   defp stop_connections(stop_id, route_id) do
