@@ -1201,7 +1201,7 @@ defmodule DotcomWeb.LineDiagramLive do
   end
 
   defp atypical_stop_group(%{stops: [single_stop]} = assigns) do
-    {_stop_id, occurrence} = branch_stop_to_stop_key(single_stop, assigns.stop_id_to_segment)
+    {_stop_id, occurrence} = List.first(assigns.stop_keys)
 
     assigns =
       assigns
@@ -1221,7 +1221,7 @@ defmodule DotcomWeb.LineDiagramLive do
         route={@route}
         direction_id={@direction_id}
         search_phrase={@search_phrase}
-        stop_x={segment_indent(@branch_stop)}
+        stop_x={segment_indent(@branch_stop, @route)}
         occurrence={@occurrence}
         annotation={~t(Less common stop)}
       />
