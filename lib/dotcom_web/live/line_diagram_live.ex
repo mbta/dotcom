@@ -1232,45 +1232,8 @@ defmodule DotcomWeb.LineDiagramLive do
   end
 
   defp atypical_stop_group(assigns) do
-    last_stop_key =
-      if assigns.index > 0 do
-        assigns.segments
-        |> Enum.at(assigns.index - 1)
-        |> elem(0)
-        |> Map.fetch!(:stop_keys)
-        |> List.last()
-      else
-        nil
-      end
-
-    next_stop_key =
-      if assigns.index + 1 < assigns.segments |> Enum.count() do
-        assigns.segments
-        |> Enum.at(assigns.index + 1)
-        |> elem(0)
-        |> Map.fetch!(:stop_keys)
-        |> List.first()
-      else
-        nil
-      end
-
-    this_stop_key = List.first(assigns.stop_keys)
-
-    segment_data = interpolated_segment(assigns.stop_id_to_segment, last_stop_key, this_stop_key)
-
-    next_segment_data =
-      if next_stop_key do
-        assigns.stop_id_to_segment |> Map.fetch!(next_stop_key)
-      else
-        nil
-      end
-
-    last_segment_data =
-      if last_stop_key do
-        assigns.stop_id_to_segment |> Map.fetch!(last_stop_key)
-      else
-        nil
-      end
+    {segment_data, next_segment_data, last_segment_data} =
+      collapsed_stop_segment_data(assigns)
 
     assigns =
       assigns
@@ -1333,6 +1296,46 @@ defmodule DotcomWeb.LineDiagramLive do
       </DotcomWeb.Components.unstyled_accordion>
     </li>
     """
+  end
+
+  defp collapsed_stop_segment_data(assigns) do
+    last_stop_key = previous_stop_key(assigns)
+    next_stop_key = next_stop_key(assigns)
+    this_stop_key = List.first(assigns.stop_keys)
+
+    segment_data =
+      interpolated_segment(assigns.stop_id_to_segment, last_stop_key, this_stop_key)
+
+    next_segment_data = fetch_segment_data(assigns.stop_id_to_segment, next_stop_key)
+    last_segment_data = fetch_segment_data(assigns.stop_id_to_segment, last_stop_key)
+
+    {segment_data, next_segment_data, last_segment_data}
+  end
+
+  defp previous_stop_key(assigns) do
+    if assigns.index > 0 do
+      assigns.segments
+      |> Enum.at(assigns.index - 1)
+      |> elem(0)
+      |> Map.fetch!(:stop_keys)
+      |> List.last()
+    end
+  end
+
+  defp next_stop_key(assigns) do
+    if assigns.index + 1 < length(assigns.segments) do
+      assigns.segments
+      |> Enum.at(assigns.index + 1)
+      |> elem(0)
+      |> Map.fetch!(:stop_keys)
+      |> List.first()
+    end
+  end
+
+  defp fetch_segment_data(_stop_id_to_segment, nil), do: nil
+
+  defp fetch_segment_data(stop_id_to_segment, stop_key) do
+    Map.fetch!(stop_id_to_segment, stop_key)
   end
 
   defp stop_icon(%{route: %{type: 3}} = assigns) do
