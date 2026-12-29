@@ -1235,11 +1235,17 @@ defmodule DotcomWeb.LineDiagramLive do
     {segment_data, next_segment_data, last_segment_data} =
       collapsed_stop_segment_data(assigns)
 
+    summary_indent =
+      assigns.stops
+      |> Enum.map(&segment_indent(&1, assigns.route))
+      |> Enum.max()
+
     assigns =
       assigns
       |> assign(:segment_data, segment_data)
       |> assign(:next_segment_data, next_segment_data)
       |> assign(:last_segment_data, last_segment_data)
+      |> assign(:summary_indent, summary_indent)
 
     ~H"""
     <li class="w-full m-schedule-diagram__stop border-xs border-gray-lightest stop_list_main_result relative pl-0 pb-0 pr-0 pt-0">
@@ -1260,7 +1266,7 @@ defmodule DotcomWeb.LineDiagramLive do
             />
           </div>
           <span
-            class={["self-stretch group-open:opacity-0", @route.id == "Green" && "w-0"]}
+            class="w-0 self-stretch group-open:opacity-0"
             data-test="collapsed-stop-squiggle"
           >
             <.squiggle
@@ -1272,16 +1278,13 @@ defmodule DotcomWeb.LineDiagramLive do
           </span>
           <div
             class={[
-              "flex gap-sm items-baseline",
-              if(@route.id == "Green", do: "self-center", else: "ml-md")
+              "flex gap-xs items-center",
+              @route.id == "Green" && "self-center"
             ]}
             data-test="collapsed-stop-label"
-            style={
-              if @route.id == "Green",
-                do: "margin-left: calc(#{segment_indent(%{stop_lane: :right}, @route)}px + 1.5rem)"
-            }
+            style={"margin-left: calc(#{@summary_indent}px + 1.25rem)"}
           >
-            <.icon name="caret-right" class="h-3 w-3 group-open:rotate-90" />
+            <.icon name="caret-right" class="fill-charcoal-30 size-4 group-open:rotate-90" />
             <div class="py-sm">
               <div>
                 <%= if @route.id == "Green" do %>

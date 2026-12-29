@@ -550,6 +550,11 @@ defmodule DotcomWeb.LineDiagramLiveTest do
                "[data-test='collapsed-stop-squiggle'] [data-test='squiggle-connection']"
              )
 
+      assert has_element?(
+               view,
+               "[data-test='collapsed-stop-label'][style='margin-left: calc(15px + 1.25rem)']"
+             )
+
       summary =
         view
         |> element("[data-test='collapsed-stop-group'] summary")
@@ -565,9 +570,27 @@ defmodule DotcomWeb.LineDiagramLiveTest do
 
       squiggle_classes = element_classes(summary, "[data-test='collapsed-stop-squiggle']")
       assert "self-stretch" in squiggle_classes
+      assert "w-0" in squiggle_classes
 
       container_classes = element_classes(summary, "[data-test='squiggle']")
       assert Enum.all?(["relative", "flex", "h-full"], &(&1 in container_classes))
+
+      segments =
+        put_in(
+          segments,
+          [Access.at(1), Access.key!(:stops), Access.at(1), Access.key!(:stop_lane)],
+          :right
+        )
+
+      stub(GTFSRouteBranching.Mock, :calculate, fn _, _, _, _ -> {nil, nil, segments} end)
+
+      {:ok, view, _html} =
+        live(recycle(conn), "/schedules/#{route.id}/line_new?variant=#{pattern.id}")
+
+      assert has_element?(
+               view,
+               "[data-test='collapsed-stop-label'][style='margin-left: calc(35px + 1.25rem)']"
+             )
     end
 
     test "only collapses less-common bus stops when other stops remain visible", %{route: route} do
@@ -751,7 +774,17 @@ defmodule DotcomWeb.LineDiagramLiveTest do
           container_classes = element_classes(detail, "[data-test='squiggle']")
           assert Enum.all?(["relative", "flex", "h-full"], &(&1 in container_classes))
 
-          assert ["margin-left: calc(55px + 1.5rem)"] =
+          lane_xs = %{left: 15, center: 35, right: 55}
+
+          rightmost_x =
+            stops
+            |> Enum.flat_map(fn stop ->
+              [stop.stop_lane | Enum.flat_map(stop.connections, &[&1.from_lane, &1.to_lane])]
+            end)
+            |> Enum.map(&Map.fetch!(lane_xs, &1))
+            |> Enum.max()
+
+          assert ["margin-left: calc(#{rightmost_x}px + 1.25rem)"] ==
                    Floki.attribute(detail, "[data-test='collapsed-stop-label']", "style")
 
           lane_x = %{left: "15", center: "35", right: "55"}[first.stop_lane]
