@@ -138,10 +138,12 @@ defmodule DotcomWeb.LineDiagramHelpers do
   attr :segment_data, BranchStop, required: true
   attr :occurrence, :integer, default: 1
   attr :show_marker?, :boolean, default: true
+  attr :id_suffix, :string, default: ""
+  attr :route, :map, default: nil
 
   def stop_card_segment(assigns) do
     pattern_id =
-      "diagonalHatch-#{assigns.segment_data.stop_id}#{if assigns.occurrence > 1, do: "-occurrence-#{assigns.occurrence}"}"
+      "diagonalHatch-#{assigns.segment_data.stop_id}#{if assigns.occurrence > 1, do: "-occurrence-#{assigns.occurrence}"}#{assigns.id_suffix}"
 
     assigns =
       assigns
@@ -175,9 +177,9 @@ defmodule DotcomWeb.LineDiagramHelpers do
       <%= for connection <- @segment_data.connections do %>
         <line
           data-test="segment-connection"
-          x1={lane_to_x(connection.from_lane)}
+          x1={lane_to_x(connection.from_lane, @route)}
           y1={vpos_to_y(connection.from_vpos)}
-          x2={lane_to_x(connection.to_lane)}
+          x2={lane_to_x(connection.to_lane, @route)}
           y2={vpos_to_y(connection.to_vpos)}
           stroke-width="10"
           stroke={if(disruption_pattern?(connection), do: "url(##{@pattern_id})")}
@@ -187,7 +189,7 @@ defmodule DotcomWeb.LineDiagramHelpers do
       <%= if @show_marker? do %>
         <%= if @marker_type == :normal do %>
           <circle
-            cx={lane_to_x(@segment_data.stop_lane)}
+            cx={lane_to_x(@segment_data.stop_lane, @route)}
             cy={vpos_to_y(:center)}
             r="4"
             class="line-diagram-svg__stop"
@@ -196,8 +198,8 @@ defmodule DotcomWeb.LineDiagramHelpers do
           />
         <% else %>
           <svg
-            x={lane_to_x(@segment_data.stop_lane) - @marker_size / 2}
-            y="1em"
+            x={lane_to_x(@segment_data.stop_lane, @route) - @marker_size / 2}
+            y={vpos_to_y(:center)}
             width={@marker_size}
             height={@marker_size}
             viewBox="-2 -2 52 52"
@@ -238,11 +240,11 @@ defmodule DotcomWeb.LineDiagramHelpers do
     """
   end
 
-  defp lane_to_x(:left), do: 15
-  defp lane_to_x(:right), do: 35
-  # Keep trunk left
-  defp lane_to_x(:center), do: 15
-  defp lane_to_x(_), do: 15
+  defp lane_to_x(:left, %{id: "Green"}), do: 15
+  defp lane_to_x(:center, %{id: "Green"}), do: 35
+  defp lane_to_x(:right, %{id: "Green"}), do: 55
+  defp lane_to_x(:right, _route), do: 35
+  defp lane_to_x(_lane, _route), do: 15
 
   defp vpos_to_y(:top), do: -1
   defp vpos_to_y(:center), do: "1.5em"
@@ -251,29 +253,39 @@ defmodule DotcomWeb.LineDiagramHelpers do
 
   defp svg_utility_classes(), do: "line-diagram-svg overflow-visible pointer-events-none"
 
-  def segment_indent(%Stops.Stop{}) do
-    lane_to_x(:left)
+  def segment_indent(segment_data, route \\ nil)
+
+  def segment_indent(%Stops.Stop{}, route) do
+    lane_to_x(:left, route)
   end
 
-  def segment_indent(segment_data) do
+  def segment_indent(%{connections: connections, stop_lane: stop_lane}, %{id: "Green"} = route) do
+    connections
+    |> Enum.flat_map(&[&1.from_lane, &1.to_lane])
+    |> then(&[stop_lane | &1])
+    |> Enum.map(&lane_to_x(&1, route))
+    |> Enum.max()
+  end
+
+  def segment_indent(segment_data, route) do
     cond do
       !(segment_data |> Map.has_key?(:connections)) ->
-        lane_to_x(segment_data.stop_lane)
+        lane_to_x(segment_data.stop_lane, route)
 
       segment_data.connections
       |> Enum.any?(fn connection ->
         connection.from_lane == :right or connection.to_lane == :right
       end) ->
-        lane_to_x(:right)
+        lane_to_x(:right, route)
 
       segment_data.connections
       |> Enum.any?(fn connection ->
         connection.from_lane == :center or connection.to_lane == :center
       end) ->
-        lane_to_x(:center)
+        lane_to_x(:center, route)
 
       true ->
-        lane_to_x(segment_data.stop_lane)
+        lane_to_x(segment_data.stop_lane, route)
     end
   end
 
@@ -384,37 +396,59 @@ defmodule DotcomWeb.LineDiagramHelpers do
   end
 
   def squiggle(assigns) do
-    squiggle_lane =
-      cond do
-        connected_lane?(assigns.last_segment_data, assigns.next_segment_data, :left) -> :left
-        connected_lane?(assigns.last_segment_data, assigns.next_segment_data, :center) -> :center
-        connected_lane?(assigns.last_segment_data, assigns.next_segment_data, :right) -> :right
-        true -> :left
+    {squiggle_lane, last_segment_data, next_segment_data} =
+      case Map.get(assigns, :collapsed_stops, []) do
+        [first | _] = stops ->
+          # The squiggle follows this branch; passing lanes must cross both group boundaries.
+          {first.stop_lane, List.last(stops), first}
+
+        [] ->
+          lane =
+            cond do
+              connected_lane?(assigns.last_segment_data, assigns.next_segment_data, :left) ->
+                :left
+
+              connected_lane?(assigns.last_segment_data, assigns.next_segment_data, :center) ->
+                :center
+
+              connected_lane?(assigns.last_segment_data, assigns.next_segment_data, :right) ->
+                :right
+
+              true ->
+                :left
+            end
+
+          {lane, assigns.last_segment_data, assigns.next_segment_data}
       end
 
-    assigns = assigns |> assign(:squiggle_lane, squiggle_lane)
+    assigns =
+      assign(assigns,
+        squiggle_lane: squiggle_lane,
+        last_segment_data: last_segment_data,
+        next_segment_data: next_segment_data
+      )
 
     ~H"""
-    <div style="flex">
+    <div class="relative flex h-full">
       <MbtaMetro.Components.Icon.icon
         type="icon-svg"
         aria-hidden
         name="icon-squiggle"
-        class={"ml-[-0.225rem] #{route_to_stroke_class(@route)} relative top-[-1px] h-[48px] "}
-        style={"margin-left: calc( #{lane_to_x( @squiggle_lane )}px - 1.5rem )"}
+        class={"ml-[-0.225rem] #{route_to_stroke_class(@route)} relative top-[-1px] h-[48px] shrink-0"}
+        style={"margin-left: calc( #{lane_to_x(@squiggle_lane, @route)}px - 1.5rem )"}
       />
       <svg
         role="img"
-        class={svg_utility_classes() <> " ml-[-2.125rem]"}
+        class={svg_utility_classes() <> " left-0"}
         aria-hidden
         height="100%"
       >
         <line
           :if={extra_lane?(@squiggle_lane, @last_segment_data, @next_segment_data, :left)}
           data-test="extra-connection-left"
-          x1={lane_to_x(:left)}
+          x1={lane_to_x(:left, @route)}
           y1={vpos_to_y(:top)}
-          x2={lane_to_x(:left)}
+          x2={lane_to_x(:left, @route)}
           y2={vpos_to_y(:bottom)}
           stroke-width="10"
           class="line-diagram-svg__line"
@@ -423,9 +457,9 @@ defmodule DotcomWeb.LineDiagramHelpers do
         <line
           :if={extra_lane?(@squiggle_lane, @last_segment_data, @next_segment_data, :center)}
           data-test="extra-connection-left"
-          x1={lane_to_x(:center)}
+          x1={lane_to_x(:center, @route)}
           y1={vpos_to_y(:top)}
-          x2={lane_to_x(:center)}
+          x2={lane_to_x(:center, @route)}
           y2={vpos_to_y(:bottom)}
           stroke-width="10"
           class="line-diagram-svg__line"
@@ -434,9 +468,9 @@ defmodule DotcomWeb.LineDiagramHelpers do
         <line
           :if={extra_lane?(@squiggle_lane, @last_segment_data, @next_segment_data, :right)}
           data-test="extra-connection-left"
-          x1={lane_to_x(:right)}
+          x1={lane_to_x(:right, @route)}
           y1={vpos_to_y(:top)}
-          x2={lane_to_x(:right)}
+          x2={lane_to_x(:right, @route)}
           y2={vpos_to_y(:bottom)}
           stroke-width="10"
           class="line-diagram-svg__line"
