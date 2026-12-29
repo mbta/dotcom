@@ -150,8 +150,10 @@ defmodule DotcomWeb.ComponentsTest do
         |> Floki.parse_fragment!()
 
       assert Floki.attribute(tooltip, "data-toggle") == ["tooltip"]
+      assert Floki.attribute(tooltip, "data-trigger") == ["manual"]
       assert Floki.attribute(tooltip, "data-placement") == ["#{assigns.placement}"]
-      assert Floki.attribute(tooltip, "title") == ["#{assigns.title}"]
+      assert Floki.attribute(tooltip, "data-original-title") == [assigns.title]
+      assert Floki.attribute(tooltip, "title") == []
       assert Floki.text(tooltip) =~ assigns.content
     end
   end

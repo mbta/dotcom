@@ -240,17 +240,19 @@ defmodule DotcomWeb.Components do
   @doc """
   Basic tooltip to display content on hover.
 
-  This uses Bootstrap's JS plugin under the hood.
+  This uses Bootstrap's JS plugin under the hood. The text is kept in
+  `data-original-title` so LiveView updates don't conflict with Bootstrap's
+  changes to the `title` attribute.
   """
   def tooltip(assigns) do
     ~H"""
     <span
       class={@class}
       data-html="true"
-      data-trigger="hover"
+      data-trigger="manual"
       data-toggle="tooltip"
       data-placement={@placement}
-      title={@title}
+      data-original-title={@title}
     >
       {render_slot(@inner_block)}
     </span>
