@@ -1303,7 +1303,7 @@ defmodule DotcomWeb.LineDiagramLive do
             </span>
           </div>
           <div class="overflow-visible h-[3rem] relative group-open:hidden flex items-center">
-            <span class={["h-full", @route.id == "Green" && "w-0"]}><.squiggle
+            <span class="h-full w-0"><.squiggle
               route={@route}
               next_segment_data={@next_segment_data}
               last_segment_data={@last_segment_data}

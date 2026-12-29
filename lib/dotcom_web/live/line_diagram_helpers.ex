@@ -433,9 +433,9 @@ defmodule DotcomWeb.LineDiagramHelpers do
       <MbtaMetro.Components.Icon.icon
         type="icon-svg"
         aria-hidden
-        name="icon-squiggle"
-        class={"ml-[-0.225rem] #{route_to_stroke_class(@route)} relative top-[-1px] h-[48px] shrink-0"}
-        style={"margin-left: calc( #{lane_to_x(@squiggle_lane, @route)}px - 1.5rem )"}
+        name="icon-squiggle-compact"
+        class={"block h-full w-[31px] shrink-0 overflow-visible #{route_to_stroke_class(@route)}"}
+        style={"margin-left: #{lane_to_x(@squiggle_lane, @route) - 15}px"}
       />
       <svg
         role="img"

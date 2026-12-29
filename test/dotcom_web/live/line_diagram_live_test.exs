@@ -663,9 +663,9 @@ defmodule DotcomWeb.LineDiagramLiveTest do
           lane_x = %{left: 15, center: 35, right: 55}[first.stop_lane]
 
           assert [style] =
-                   Floki.attribute(detail, "summary svg[style*='margin-left: calc']", "style")
+                   Floki.attribute(detail, "summary svg[style*='margin-left:']", "style")
 
-          assert style =~ "calc( #{lane_x}px - 1.5rem )"
+          assert style == "margin-left: #{lane_x - 15}px"
 
           assert [_] =
                    Floki.find(
