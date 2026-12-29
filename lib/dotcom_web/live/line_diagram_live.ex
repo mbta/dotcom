@@ -391,6 +391,8 @@ defmodule DotcomWeb.LineDiagramLive do
   def handle_info(%Phoenix.Socket.Broadcast{event: "presence_diff"}, socket),
     do: {:noreply, socket}
 
+  def handle_info(_, socket), do: {:noreply, socket}
+
   @impl true
   def handle_async("route_pdfs", {:ok, route_pdfs}, socket) do
     {:noreply, assign(socket, :route_pdfs, route_pdfs)}
