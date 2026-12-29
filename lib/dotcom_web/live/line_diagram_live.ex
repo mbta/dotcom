@@ -1288,9 +1288,15 @@ defmodule DotcomWeb.LineDiagramLive do
             <div class="py-sm">
               <div>
                 <%= if @route.id == "Green" do %>
-                  {ngettext("%{count} stop", "%{count} stops", length(@stops))}
+                  {ngettext(
+                    "<strong>%{count}</strong> stop",
+                    "<strong>%{count}</strong> stops",
+                    length(@stops)
+                  )
+                  |> raw()}
                 <% else %>
-                  {gettext("%{count} less common stops", count: length(@stops))}
+                  {gettext("<strong>%{count}</strong> less common stops", count: length(@stops))
+                  |> raw()}
                 <% end %>
               </div>
               <div :if={@route.id != "Green"} class="text-xs text-charcoal-30">
