@@ -1245,11 +1245,11 @@ defmodule DotcomWeb.LineDiagramLive do
     <li class="w-full m-schedule-diagram__stop border-xs border-gray-lightest stop_list_main_result relative pl-0 pb-0 pr-0 pt-0">
       <DotcomWeb.Components.unstyled_accordion
         class="w-full"
-        summary_class="ml-2 block"
-        chevron_class="absolute right-[1rem] top-[0.5rem]"
+        summary_class="ml-2 inline-flex w-full"
+        chevron_class="hidden"
       >
         <:heading>
-          <div class="overflow-clip h-[3rem] hidden relative group-open:flex">
+          <div class="hidden group-open:block">
             <.stop_card_segment
               :if={assigns.index > 0 and is_nil(@segment_data |> Map.get(:id, nil))}
               segment_data={@segment_data}
@@ -1257,35 +1257,35 @@ defmodule DotcomWeb.LineDiagramLive do
               id_suffix={"-group-#{@index}"}
               route={@route}
             />
-            <span style={"margin-left: calc( #{segment_indent(@segment_data, @route)}px + 1rem )"}>
-              {gettext(
-                "Hide %{count} %{stop_label}",
-                %{
-                  count: Enum.count(@stops),
-                  stop_label: @stop_type_label_plural
-                }
-              )}
-            </span>
           </div>
-          <div class="overflow-visible h-[3rem] relative group-open:hidden flex items-center">
-            <span class="h-full w-0"><.squiggle
+          <span class={["group-open:opacity-0", @route.id == "Green" && "w-0"]}>
+            <.squiggle
               route={@route}
               next_segment_data={@next_segment_data}
               last_segment_data={@last_segment_data}
               collapsed_stops={if @route.id == "Green", do: @stops, else: []}
-            /></span>
-            <span
-              class="relative t-0"
-              style={"margin-left: calc( #{segment_indent(%{stop_lane: :right}, @route)}px + #{if @route.id == "Green", do: "1.5rem", else: "0.5rem"} )"}
-            >
-              {gettext(
-                "Show %{count} %{stop_label}",
-                %{
-                  count: Enum.count(@stops),
-                  stop_label: @stop_type_label_plural
-                }
-              )}
-            </span>
+            />
+          </span>
+          <div
+            class={["flex gap-sm items-baseline", @route.id != "Green" && "ml-md"]}
+            style={
+              if @route.id == "Green",
+                do: "margin-left: calc(#{segment_indent(%{stop_lane: :right}, @route)}px + 1.5rem)"
+            }
+          >
+            <.icon name="caret-right" class="h-3 w-3 group-open:rotate-90" />
+            <div class="py-sm">
+              <div>
+                <%= if @route.id == "Green" do %>
+                  {ngettext("%{count} stop", "%{count} stops", length(@stops))}
+                <% else %>
+                  {gettext("%{count} less common stops", count: length(@stops))}
+                <% end %>
+              </div>
+              <div :if={@route.id != "Green"} class="text-xs text-charcoal-30">
+                {~t(Only served at certain times of day)}
+              </div>
+            </div>
           </div>
         </:heading>
         <:content>

@@ -502,6 +502,41 @@ defmodule DotcomWeb.LineDiagramLiveTest do
   end
 
   describe "stop groups" do
+    test "describes less common bus stops", %{conn: conn, route: route, pattern_a: pattern} do
+      [common, uncommon_a, uncommon_b | _] = pattern.stop_ids
+
+      segments = [
+        %GTFSRouteBranching.Segment{
+          typical?: true,
+          stops: [
+            %GTFSRouteBranching.Segment.BranchStop{
+              stop_id: common,
+              stop_lane: :left,
+              connections: []
+            }
+          ]
+        },
+        %GTFSRouteBranching.Segment{
+          typical?: false,
+          stops:
+            Enum.map([uncommon_a, uncommon_b], fn id ->
+              %GTFSRouteBranching.Segment.BranchStop{
+                stop_id: id,
+                stop_lane: :left,
+                connections: []
+              }
+            end)
+        }
+      ]
+
+      stub(GTFSRouteBranching.Mock, :calculate, fn _, _, _, _ -> {nil, nil, segments} end)
+
+      {:ok, view, _html} = live(conn, "/schedules/#{route.id}/line_new?variant=#{pattern.id}")
+
+      assert has_element?(view, "details summary", "2 less common stops")
+      assert has_element?(view, "details summary", "Only served at certain times of day")
+    end
+
     test "only collapses less-common bus stops when other stops remain visible", %{route: route} do
       common = %GTFSRouteBranching.Segment.BranchStop{stop_id: "common"}
       uncommon = %GTFSRouteBranching.Segment.BranchStop{stop_id: "uncommon"}
@@ -659,22 +694,21 @@ defmodule DotcomWeb.LineDiagramLiveTest do
           |> Floki.parse_fragment!()
           |> Floki.find("details")
 
-        for {detail, [first | _]} <- Enum.zip(details, collapsed_groups) do
-          lane_x = %{left: 15, center: 35, right: 55}[first.stop_lane]
-
-          assert [style] =
-                   Floki.attribute(detail, "summary svg[style*='margin-left:']", "style")
-
-          assert style == "margin-left: #{lane_x - 15}px"
-
+        for {detail, [_ | _] = stops} <- Enum.zip(details, collapsed_groups) do
           assert [_] =
                    Floki.find(
                      detail,
                      "summary .relative.flex.h-full > svg.line-diagram-svg.left-0"
                    )
 
-          assert [_] = Floki.find(detail, "summary.block")
-          assert [_] = Floki.find(detail, ~s|summary [class~="group-open:flex"]|)
+          assert [_] = Floki.find(detail, "summary.inline-flex")
+          assert [_] = Floki.find(detail, ~s|summary [class~="group-open:block"]|)
+
+          assert ["margin-left: calc(55px + 1.5rem)"] =
+                   Floki.attribute(detail, "summary div.items-baseline", "style")
+
+          assert detail |> Floki.find("summary") |> Floki.text() |> String.trim() ==
+                   "#{length(stops)} stops"
         end
       end
     end
