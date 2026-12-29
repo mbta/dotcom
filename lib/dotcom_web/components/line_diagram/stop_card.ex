@@ -118,7 +118,7 @@ defmodule DotcomWeb.Components.LineDiagram.StopCard do
     ~H"""
     <div
       data-id="bottom"
-      class="flex flex-wrap gap-1 items-center"
+      class="py-xs flex flex-wrap gap-1 items-center"
       aria-label={~t"Connections"}
     >
       <.tooltip
