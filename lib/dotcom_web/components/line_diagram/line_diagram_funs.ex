@@ -58,28 +58,17 @@ defmodule DotcomWeb.Components.LineDiagram.LineDiagramFuns do
 
   defp line_diagram_fun_segment_header(assigns) do
     ~H"""
-    <% shape_expanded = segment_to_header_shape_expanded(@segment) %>
-    <% shape_collapsed = segment_to_header_shape_collapsed(@segment) %>
     <div class="border-xs border-b-0 border-gray-lighter p-2 flex gap-4 items-center">
       <div class="block group-open:hidden">
-        <.line_diagram_row_shape shape={shape_collapsed} row_count={3} />
+        <.line_diagram_row_shape shape={segment_to_header_shape_collapsed(@segment)} row_count={3} />
       </div>
       <div class="hidden group-open:block">
-        <.line_diagram_row_shape shape={shape_expanded} row_count={3} />
+        <.line_diagram_row_shape shape={segment_to_header_shape_expanded(@segment)} row_count={3} />
       </div>
 
       <div class="text-gray-lighter">
-        <div>
-          <span class="text-sm">{(@segment.typical? && "Typical Segment") || "Atypical Segment"}</span>
-          <span :if={@segment.name} class="text-xs">({@segment.name})</span>
-        </div>
-
-        <div :if={!valid_shape?(shape_expanded)}>
-          <pre class="text-xs">{inspect shape_expanded, pretty: true}</pre>
-        </div>
-        <div :if={!valid_shape?(shape_collapsed)}>
-          <pre class="text-xs">{inspect shape_collapsed, pretty: true}</pre>
-        </div>
+        <span class="text-sm">Atypical Segment</span>
+        <span :if={@segment.name} class="text-xs">({@segment.name})</span>
       </div>
     </div>
     """
@@ -91,17 +80,13 @@ defmodule DotcomWeb.Components.LineDiagram.LineDiagramFuns do
 
   defp line_diagram_fun_stop(assigns) do
     ~H"""
-    <% shape = sticks_to_shape(@branch_stop.connections) %>
     <div class={[
       "border-xs border-b-0 border-gray-lighter p-2 flex gap-4 items-center",
       @atypical && "bg-gray-lightest"
     ]}>
-      <.line_diagram_row_shape shape={shape} row_count={5} />
+      <.line_diagram_row_shape shape={sticks_to_shape(@branch_stop.connections)} row_count={5} />
 
-      <details>
-        <summary>{@stop.name}</summary>
-        <pre class="text-xs">{inspect shape, pretty: true}</pre>
-      </details>
+      <div>{@stop.name}</div>
     </div>
     """
   end
