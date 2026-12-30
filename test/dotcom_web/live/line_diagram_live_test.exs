@@ -10,6 +10,10 @@ defmodule DotcomWeb.LineDiagramLiveTest do
   alias Phoenix.LiveView.AsyncResult
   alias Test.Support.{Factories, PredictedScheduleHelper, PredictionsManager}
 
+  defp element_classes(html, selector) do
+    html |> Floki.attribute(selector, "class") |> hd() |> String.split()
+  end
+
   setup_all do
     _ = start_supervised({Phoenix.PubSub, name: Vehicles.PubSub})
 
@@ -502,6 +506,93 @@ defmodule DotcomWeb.LineDiagramLiveTest do
   end
 
   describe "stop groups" do
+    test "describes less common bus stops", %{conn: conn, route: route, pattern_a: pattern} do
+      [common, uncommon_a, uncommon_b | _] = pattern.stop_ids
+
+      segments = [
+        %GTFSRouteBranching.Segment{
+          typical?: true,
+          stops: [
+            %GTFSRouteBranching.Segment.BranchStop{
+              stop_id: common,
+              stop_lane: :left,
+              connections: []
+            }
+          ]
+        },
+        %GTFSRouteBranching.Segment{
+          typical?: false,
+          stops:
+            Enum.map([uncommon_a, uncommon_b], fn id ->
+              %GTFSRouteBranching.Segment.BranchStop{
+                stop_id: id,
+                stop_lane: :left,
+                connections: []
+              }
+            end)
+        }
+      ]
+
+      stub(GTFSRouteBranching.Mock, :calculate, fn _, _, _, _ -> {nil, nil, segments} end)
+
+      {:ok, view, _html} = live(conn, "/schedules/#{route.id}/line_new?variant=#{pattern.id}")
+
+      assert has_element?(view, "[data-test='collapsed-stop-label']", "2 less common stops")
+
+      assert has_element?(
+               view,
+               "[data-test='collapsed-stop-label']",
+               "Only served at certain times of day"
+             )
+
+      assert has_element?(
+               view,
+               "[data-test='collapsed-stop-squiggle'] [data-test='squiggle-connection']"
+             )
+
+      assert has_element?(
+               view,
+               "[data-test='collapsed-stop-label'][style='margin-left: calc(15px + 1.25rem)']"
+             )
+
+      summary =
+        view
+        |> element("[data-test='collapsed-stop-group'] summary")
+        |> render()
+        |> Floki.parse_fragment!()
+
+      summary_classes = element_classes(summary, "summary")
+      assert "flex" in summary_classes
+      assert "min-h-[48px]" in summary_classes
+
+      label_classes = element_classes(summary, "[data-test='collapsed-stop-label']")
+      refute "self-center" in label_classes
+
+      squiggle_classes = element_classes(summary, "[data-test='collapsed-stop-squiggle']")
+      assert "self-stretch" in squiggle_classes
+      assert "w-0" in squiggle_classes
+
+      container_classes = element_classes(summary, "[data-test='squiggle']")
+      assert Enum.all?(["relative", "flex", "h-full"], &(&1 in container_classes))
+
+      segments =
+        put_in(
+          segments,
+          [Access.at(1), Access.key!(:stops), Access.at(1), Access.key!(:stop_lane)],
+          :right
+        )
+
+      stub(GTFSRouteBranching.Mock, :calculate, fn _, _, _, _ -> {nil, nil, segments} end)
+
+      {:ok, view, _html} =
+        live(recycle(conn), "/schedules/#{route.id}/line_new?variant=#{pattern.id}")
+
+      assert has_element?(
+               view,
+               "[data-test='collapsed-stop-label'][style='margin-left: calc(35px + 1.25rem)']"
+             )
+    end
+
     test "only collapses less-common bus stops when other stops remain visible", %{route: route} do
       common = %GTFSRouteBranching.Segment.BranchStop{stop_id: "common"}
       uncommon = %GTFSRouteBranching.Segment.BranchStop{stop_id: "uncommon"}
@@ -654,27 +745,53 @@ defmodule DotcomWeb.LineDiagramLiveTest do
 
         details =
           view
-          |> element(".m-schedule-diagram ol")
           |> render()
           |> Floki.parse_fragment!()
-          |> Floki.find("details")
+          |> Floki.find("[data-test='collapsed-stop-group']")
 
-        for {detail, [first | _]} <- Enum.zip(details, collapsed_groups) do
-          lane_x = %{left: 15, center: 35, right: 55}[first.stop_lane]
+        assert length(details) == length(collapsed_groups)
+        assert details != []
 
-          assert [style] =
-                   Floki.attribute(detail, "summary svg[style*='margin-left:']", "style")
+        for {detail, [first | _] = stops} <- Enum.zip(details, collapsed_groups) do
+          assert [_] = Floki.find(detail, "[data-test='squiggle-lines']")
 
-          assert style == "margin-left: #{lane_x - 15}px"
+          line_classes = element_classes(detail, "[data-test='squiggle-lines']")
+          assert Enum.all?(["line-diagram-svg", "left-0"], &(&1 in line_classes))
 
-          assert [_] =
-                   Floki.find(
-                     detail,
-                     "summary .relative.flex.h-full > svg.line-diagram-svg.left-0"
-                   )
+          summary_classes = element_classes(detail, "summary")
+          assert "flex" in summary_classes
 
-          assert [_] = Floki.find(detail, "summary.block")
-          assert [_] = Floki.find(detail, ~s|summary [class~="group-open:flex"]|)
+          label_classes = element_classes(detail, "[data-test='collapsed-stop-label']")
+          assert "self-center" in label_classes
+
+          expanded_classes = element_classes(detail, "[data-test='expanded-stop-connections']")
+          assert "relative" in expanded_classes
+          assert "group-open:block" in expanded_classes
+
+          squiggle_classes = element_classes(detail, "[data-test='collapsed-stop-squiggle']")
+          assert "self-stretch" in squiggle_classes
+
+          container_classes = element_classes(detail, "[data-test='squiggle']")
+          assert Enum.all?(["relative", "flex", "h-full"], &(&1 in container_classes))
+
+          lane_xs = %{left: 15, center: 35, right: 55}
+
+          rightmost_x =
+            stops
+            |> Enum.flat_map(fn stop ->
+              [stop.stop_lane | Enum.flat_map(stop.connections, &[&1.from_lane, &1.to_lane])]
+            end)
+            |> Enum.map(&Map.fetch!(lane_xs, &1))
+            |> Enum.max()
+
+          assert ["margin-left: calc(#{rightmost_x}px + 1.25rem)"] ==
+                   Floki.attribute(detail, "[data-test='collapsed-stop-label']", "style")
+
+          lane_x = %{left: "15", center: "35", right: "55"}[first.stop_lane]
+          assert [^lane_x] = Floki.attribute(detail, "[data-test='squiggle-connection']", "x1")
+
+          assert detail |> Floki.find("summary") |> Floki.text() |> String.trim() ==
+                   "#{length(stops)} stops"
         end
       end
     end

@@ -46,9 +46,9 @@ defmodule DotcomWeb.LineDiagramHelpersTest do
     test "aligns the compact icon and passing lines with the diagram lanes" do
       route = Factories.Routes.Route.build(:route, %{id: "1", type: 3})
 
-      for {lanes, expected_left, passing_x} <- [
-            {[:left, :right], "margin-left: 0px", ["35"]},
-            {[:right], "margin-left: 20px", []}
+      for {lanes, expected_left, squiggle_x, passing_x} <- [
+            {[:left, :right], "margin-left: 0px", "15", ["35"]},
+            {[:right], "margin-left: 20px", "35", []}
           ] do
         connections =
           for lane <- lanes do
@@ -70,14 +70,27 @@ defmodule DotcomWeb.LineDiagramHelpersTest do
           })
           |> Floki.parse_fragment!()
 
-        [icon] = Floki.find(html, "svg:not(.line-diagram-svg)")
+        [icon] = Floki.find(html, "[data-test='squiggle-icon']")
         assert Floki.attribute(icon, "style") == [expected_left]
-        assert Floki.attribute(icon, "class") |> hd() |> String.contains?("overflow-visible")
+        icon_classes = icon |> Floki.attribute("class") |> hd() |> String.split()
+
+        assert Enum.all?(
+                 ["relative", "h-[48px]", "self-center", "overflow-visible"],
+                 &(&1 in icon_classes)
+               )
 
         assert Floki.attribute(html, "line[data-test='extra-connection-left']", "x1") ==
                  passing_x
 
-        assert [_] = Floki.find(html, "svg.line-diagram-svg.left-0")
+        assert [line] = Floki.find(html, "line[data-test='squiggle-connection']")
+        assert Floki.attribute(line, "x1") == [squiggle_x]
+        assert Floki.attribute(line, "x2") == [squiggle_x]
+        assert Floki.attribute(line, "y1") == ["-1"]
+        assert Floki.attribute(line, "y2") == ["100%"]
+
+        [lines] = Floki.find(html, "[data-test='squiggle-lines']")
+        line_classes = lines |> Floki.attribute("class") |> hd() |> String.split()
+        assert Enum.all?(["line-diagram-svg", "left-0"], &(&1 in line_classes))
       end
     end
   end

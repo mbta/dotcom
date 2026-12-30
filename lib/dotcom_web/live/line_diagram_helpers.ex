@@ -429,20 +429,23 @@ defmodule DotcomWeb.LineDiagramHelpers do
       )
 
     ~H"""
-    <div class="relative flex h-full">
-      <MbtaMetro.Components.Icon.icon
-        type="icon-svg"
-        aria-hidden
-        name="icon-squiggle-compact"
-        class={"block h-full w-[31px] shrink-0 overflow-visible #{route_to_stroke_class(@route)}"}
-        style={"margin-left: #{lane_to_x(@squiggle_lane, @route) - 15}px"}
-      />
+    <div class="relative flex h-full" data-test="squiggle">
       <svg
         role="img"
         class={svg_utility_classes() <> " left-0"}
         aria-hidden
         height="100%"
+        data-test="squiggle-lines"
       >
+        <line
+          data-test="squiggle-connection"
+          x1={lane_to_x(@squiggle_lane, @route)}
+          y1={vpos_to_y(:top)}
+          x2={lane_to_x(@squiggle_lane, @route)}
+          y2={vpos_to_y(:bottom)}
+          stroke-width="10"
+          class="line-diagram-svg__line"
+        />
         <line
           :if={extra_lane?(@squiggle_lane, @last_segment_data, @next_segment_data, :left)}
           data-test="extra-connection-left"
@@ -476,6 +479,14 @@ defmodule DotcomWeb.LineDiagramHelpers do
           class="line-diagram-svg__line"
         />
       </svg>
+      <MbtaMetro.Components.Icon.icon
+        type="icon-svg"
+        aria-hidden
+        name="icon-squiggle-compact"
+        data-test="squiggle-icon"
+        class={"relative block h-[48px] w-[31px] shrink-0 self-center overflow-visible #{route_to_stroke_class(@route)}"}
+        style={"margin-left: #{lane_to_x(@squiggle_lane, @route) - 15}px"}
+      />
     </div>
     """
   end
