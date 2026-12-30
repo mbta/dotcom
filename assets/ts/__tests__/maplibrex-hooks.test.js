@@ -10,9 +10,13 @@ jest.mock("maplibrex", () => ({
 }));
 
 describe("MaplibreX hooks", () => {
-  it("enables cooperative gestures on each map after mounting", () => {
-    const elements = [{ id: "first" }, { id: "second" }];
+  it("enables cooperative gestures and adds event handlers on each map after mounting", () => {
+    const elements = [
+      { id: "first", addEventListener: jest.fn() },
+      { id: "second", addEventListener: jest.fn() }
+    ];
     const maps = elements.map(el => ({
+      el: el,
       getContainer: () => el,
       cooperativeGestures: { enable: jest.fn() }
     }));
@@ -26,6 +30,7 @@ describe("MaplibreX hooks", () => {
       expect(MapHooks.MapHook.mounted).toHaveBeenNthCalledWith(index + 1);
       expect(MapHooks.MapHook.mounted.mock.instances[index]).toBe(hook);
       expect(maps[index].cooperativeGestures.enable).toHaveBeenCalledTimes(1);
+      expect(maps[index].el.addEventListener).toHaveBeenCalledTimes(2);
     });
 
     expect(hooks.MapHook.updated).toBe(MapHooks.MapHook.updated);
