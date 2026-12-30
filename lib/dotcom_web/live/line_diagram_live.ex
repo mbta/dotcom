@@ -519,7 +519,6 @@ defmodule DotcomWeb.LineDiagramLive do
       id: vehicle.id,
       coordinates: [vehicle.longitude, vehicle.latitude],
       bearing: vehicle.bearing,
-      offset: if(is_nil(vehicle.bearing), do: [0, 0], else: vehicle_puck_offset(vehicle.bearing)),
       rotation:
         if(is_nil(vehicle.bearing), do: nil, else: Integer.mod(vehicle.bearing + 45, 360)),
       icon: icon,
@@ -565,13 +564,6 @@ defmodule DotcomWeb.LineDiagramLive do
       route.id == "Blue" -> {"icon-subway", "bearing_blue"}
       true -> {"icon-subway", "bearing_silver"}
     end
-  end
-
-  defp vehicle_puck_offset(bearing) do
-    radians = bearing * :math.pi() / 180
-    # Half the size-7 puck's diagonal, in rem, from its center to its tip.
-    distance = 0.875 * :math.sqrt(2)
-    [-:math.sin(radians) * distance, :math.cos(radians) * distance]
   end
 
   defp other_color(icon_class) do
@@ -1526,11 +1518,10 @@ defmodule DotcomWeb.LineDiagramLive do
         transition={1000}
         popup_html={render_popup(vehicle.popup)}
         popup_focus_after_open={false}
-        popup_offset={if is_nil(vehicle.bearing), do: 15, else: 5}
+        popup_offset={15}
       >
         <div
           class="m-line-map__vehicle"
-          style={"transform: translate(#{Enum.at(vehicle.offset, 0)}rem, #{Enum.at(vehicle.offset, 1)}rem)"}
         >
           <div
             class="m-line-map__vehicle-layer"
