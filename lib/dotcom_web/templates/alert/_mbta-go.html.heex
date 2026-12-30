@@ -2,7 +2,7 @@
   <div class="m-alerts-ad__image">
     {DotcomWeb.Endpoint
     |> static_url("/images/mbta-go-phone.png")
-    |> PhoenixHTMLHelpers.Tag.img_tag()}
+    |> PhoenixHTMLHelpers.Tag.img_tag(alt: "")}
   </div>
   <div class="m-alerts-ad__content">
     <h3>{~t(Know on the Go)}</h3>
