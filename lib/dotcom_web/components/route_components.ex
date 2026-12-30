@@ -100,6 +100,7 @@ defmodule DotcomWeb.RouteComponents do
           type="icon-svg"
           name="stop-pin"
           class="h-6 w-6 absolute -left-7 -top-6"
+          aria-hidden
         />
       </div>
       {render_slot(@inner_block)}

@@ -102,6 +102,24 @@ defmodule DotcomWeb.LineDiagramLiveTest do
     |> Enum.map(&(Floki.text(&1) |> String.trim()))
   end
 
+  defp marker_config(marker) do
+    [config] = Floki.attribute(marker, "data-config")
+    Jason.decode!(config)
+  end
+
+  defp vehicle_popup(view, vehicle_id) do
+    %{"popup" => %{"html" => popup}} =
+      view
+      |> element(
+        ~s|#new-map-vehicles [id="new-map-vehicle-#{vehicle_id}"][phx-hook="MarkerHook"]|
+      )
+      |> render()
+      |> Floki.parse_fragment!()
+      |> marker_config()
+
+    popup
+  end
+
   def stop_name_for_id(stop_id), do: "Stop #{stop_id}"
 
   describe "predicted-schedules subscriptions" do
@@ -171,10 +189,7 @@ defmodule DotcomWeb.LineDiagramLiveTest do
         live(conn, "/schedules/#{route.id}/line_new?schedule_direction[direction_id]=0")
 
       for vehicle <- vehicles do
-        assert has_element?(
-                 view,
-                 ~s|#new-map-vehicles [data-marker-id="#{vehicle.id}"][data-popup*="Waiting to depart"]|
-               )
+        assert vehicle_popup(view, vehicle.id) =~ "Waiting to depart"
       end
 
       view
@@ -184,10 +199,7 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       assert stop_names(view) == Enum.map(pattern.stop_ids, &"Stop #{&1}")
 
       for vehicle <- vehicles do
-        assert has_element?(
-                 view,
-                 ~s|#new-map-vehicles [data-marker-id="#{vehicle.id}"][data-popup*="Waiting to depart"]|
-               )
+        assert vehicle_popup(view, vehicle.id) =~ "Waiting to depart"
       end
     end
 
@@ -255,12 +267,11 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       {:ok, view, _html} =
         live(conn, "/schedules/#{route.id}/line_new?schedule_direction[direction_id]=0")
 
-      marker = ~s|#new-map-vehicles [data-marker-id="#{vehicle.id}"]|
-      assert has_element?(view, marker <> ~s|[data-popup*="Now at"]|)
-      assert_push_event(view, "fit-bounds", %{})
+      assert vehicle_popup(view, vehicle.id) =~ "Now at"
+      assert_push_event(view, "map:fit_bounds", %{})
 
       send(view.pid, {:predicted_schedules, scope, {:ok, [predicted_schedule]}})
-      assert has_element?(view, marker <> ~s|[data-popup*="Waiting to depart"]|)
+      assert vehicle_popup(view, vehicle.id) =~ "Waiting to depart"
 
       arrived = %{
         predicted_schedule
@@ -268,17 +279,17 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       }
 
       send(view.pid, {:predicted_schedules, scope, {:ok, [arrived]}})
-      assert has_element?(view, marker <> ~s|[data-popup*="Now at"]|)
+      assert vehicle_popup(view, vehicle.id) =~ "Now at"
 
       for reset <- [{:ok, []}, :loading] do
         send(view.pid, {:predicted_schedules, scope, {:ok, [predicted_schedule]}})
-        assert has_element?(view, marker <> ~s|[data-popup*="Waiting to depart"]|)
+        assert vehicle_popup(view, vehicle.id) =~ "Waiting to depart"
 
         send(view.pid, {:predicted_schedules, scope, reset})
-        assert has_element?(view, marker <> ~s|[data-popup*="Now at"]|)
+        assert vehicle_popup(view, vehicle.id) =~ "Now at"
       end
 
-      refute_push_event(view, "fit-bounds", %{}, 50)
+      refute_push_event(view, "map:fit_bounds", %{}, 50)
     end
 
     test "clears old-direction data and ignores stale snapshots", %{
@@ -315,27 +326,24 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       {:ok, view, _html} =
         live(conn, "/schedules/#{route.id}/line_new?schedule_direction[direction_id]=0")
 
-      marker = ~s|#new-map-vehicles [data-marker-id="#{vehicle.id}"]|
-      waiting = marker <> ~s|[data-popup*="Waiting to depart"]|
-      now_at = marker <> ~s|[data-popup*="Now at"]|
-      assert has_element?(view, waiting)
+      assert vehicle_popup(view, vehicle.id) =~ "Waiting to depart"
 
       view |> element("#direction-filter") |> render_click()
       # Refresh the marker to observe the cleared prediction state.
       send(view.pid, {:vehicles_changed, []})
-      assert has_element?(view, now_at)
+      assert vehicle_popup(view, vehicle.id) =~ "Now at"
 
       send(view.pid, {:predicted_schedules, outbound, {:ok, snapshot}})
-      assert has_element?(view, now_at)
+      assert vehicle_popup(view, vehicle.id) =~ "Now at"
 
       send(view.pid, {:predicted_schedules, inbound, {:ok, snapshot}})
-      assert has_element?(view, waiting)
+      assert vehicle_popup(view, vehicle.id) =~ "Waiting to depart"
 
       send(view.pid, {:predicted_schedules, outbound, :loading})
-      assert has_element?(view, waiting)
+      assert vehicle_popup(view, vehicle.id) =~ "Waiting to depart"
 
       send(view.pid, {:predicted_schedules, %{inbound | route_id: "another-route"}, {:ok, []}})
-      assert has_element?(view, waiting)
+      assert vehicle_popup(view, vehicle.id) =~ "Waiting to depart"
     end
 
     test "records and logs subscription failures", %{conn: conn, route: route} do
@@ -459,8 +467,7 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       {:ok, view, _html} =
         live(conn, "/schedules/#{route.id}/line_new?schedule_direction[direction_id]=0")
 
-      marker = ~s|#new-map-vehicles [data-marker-id="#{vehicle.id}"]|
-      assert has_element?(view, marker <> ~s|[data-popup*="Now at"]|)
+      assert vehicle_popup(view, vehicle.id) =~ "Now at"
       assert 1 = :erlang.trace(view.pid, true, [:receive])
 
       PredictionsManager.publish(scope, predictions, [{"reset", predictions}])
@@ -478,7 +485,7 @@ defmodule DotcomWeb.LineDiagramLiveTest do
 
       assert 1 = :erlang.trace(view.pid, false, [:receive])
       assert MapSet.new(predicted_schedules) == MapSet.new(expected)
-      assert has_element?(view, marker <> ~s|[data-popup*="Waiting to depart"]|)
+      assert vehicle_popup(view, vehicle.id) =~ "Waiting to depart"
 
       assert has_element?(view, "#direction-filter")
       pid = feed_pid.()
@@ -491,6 +498,355 @@ defmodule DotcomWeb.LineDiagramLiveTest do
 
       send(pid, :check_subscribers)
       assert_receive {:DOWN, ^ref, :process, ^pid, :normal}
+    end
+  end
+
+  describe "stop groups" do
+    test "only collapses less-common bus stops when other stops remain visible", %{route: route} do
+      common = %GTFSRouteBranching.Segment.BranchStop{stop_id: "common"}
+      uncommon = %GTFSRouteBranching.Segment.BranchStop{stop_id: "uncommon"}
+
+      segments = [
+        %GTFSRouteBranching.Segment{typical?: true, stops: [common]},
+        %GTFSRouteBranching.Segment{typical?: false, stops: [uncommon]}
+      ]
+
+      assert [
+               {%{typical?: true, stops: [^common]}, 0},
+               {%{typical?: false, stops: [^uncommon]}, 1}
+             ] =
+               DotcomWeb.LineDiagramLive.stop_groups(%{
+                 route: route,
+                 line_diagram_segments: segments
+               })
+
+      assert [{%{typical?: true, stops: [^common, ^uncommon]}, 0}] =
+               DotcomWeb.LineDiagramLive.stop_groups(%{
+                 route: %{route | id: "CR-Newburyport", type: 2},
+                 line_diagram_segments: segments
+               })
+
+      assert [{%{typical?: true, stops: [^uncommon]}, 0}] =
+               DotcomWeb.LineDiagramLive.stop_groups(%{
+                 route: route,
+                 line_diagram_segments: [List.last(segments)]
+               })
+
+      assert [{%{typical?: true, stops: [^uncommon]}, 0}] =
+               DotcomWeb.LineDiagramLive.stop_groups(%{
+                 route: %{route | id: "CR-Newburyport", type: 2},
+                 line_diagram_segments: [List.last(segments)]
+               })
+    end
+  end
+
+  describe "consolidated Green Line stop groups" do
+    setup %{route: route} do
+      green = %{route | id: "Green", type: 0}
+
+      patterns =
+        for direction <- [0, 1], do: Test.Support.LineDiagramFixtures.green_patterns(direction)
+
+      stops = Test.Support.LineDiagramFixtures.green_stops()
+      by_id = Map.new(stops, &{&1.id, &1})
+
+      stop_order =
+        ~w(place-mdftf place-balsq place-gilmn place-unsqu place-lech place-gover place-coecl place-prmnl place-symcl place-hsmnl place-kencl place-fenwy place-longw place-river place-smary place-hwsst place-clmnl place-bland place-buest place-lake)
+
+      stub(Routes.Repo.Mock, :get, fn _ -> green end)
+
+      stub(RoutePatterns.Repo.Mock, :by_route_id, fn "Green", opts ->
+        Enum.at(patterns, Keyword.fetch!(opts, :direction_id))
+      end)
+
+      stub(Stops.Repo.Mock, :get, &Map.get(by_id, &1))
+
+      stub(Stops.Repo.Mock, :by_route, fn _, direction ->
+        ids = if direction == 0, do: stop_order, else: Enum.reverse(stop_order)
+        Enum.map(ids, &Map.fetch!(by_id, &1))
+      end)
+
+      stub(GTFSRouteBranching.Mock, :calculate, &GTFSRouteBranching.calculate/4)
+
+      %{patterns: patterns, stops_by_id: by_id}
+    end
+
+    test "keeps five separate branch groups in both directions", %{conn: conn} do
+      expected =
+        MapSet.new(
+          [
+            ~w(place-bland place-buest),
+            ~w(place-smary place-hwsst),
+            ~w(place-fenwy place-longw),
+            ~w(place-prmnl place-symcl),
+            ~w(place-balsq place-gilmn)
+          ],
+          &MapSet.new/1
+        )
+
+      for direction <- [0, 1] do
+        {:ok, view, _html} =
+          live(recycle(conn), "/schedules/Green/line_new?direction_id=#{direction}")
+
+        assigns = :sys.get_state(view.pid).socket.assigns
+        groups = DotcomWeb.LineDiagramLive.stop_groups(assigns)
+
+        collapsed =
+          for {%{typical?: false, stops: stops}, _} <- groups, into: MapSet.new() do
+            MapSet.new(stops, & &1.stop_id)
+          end
+
+        assert collapsed == expected
+      end
+    end
+
+    test "keeps branch boundaries visible in both directions", %{conn: conn} do
+      boundaries =
+        ~w(place-kencl place-coecl place-lech place-lake place-clmnl place-river place-hsmnl place-mdftf)
+
+      for direction <- [0, 1] do
+        {:ok, view, _html} =
+          live(recycle(conn), "/schedules/Green/line_new?direction_id=#{direction}")
+
+        assigns = :sys.get_state(view.pid).socket.assigns
+        groups = DotcomWeb.LineDiagramLive.stop_groups(assigns)
+
+        visible_ids =
+          for {%{typical?: true, stops: stops}, _} <- groups,
+              stop <- stops,
+              into: MapSet.new(),
+              do: stop.stop_id
+
+        assert Enum.all?(boundaries, &MapSet.member?(visible_ids, &1))
+      end
+    end
+
+    test "renders one detail per collapsed branch in both directions", %{conn: conn} do
+      for direction <- [0, 1] do
+        {:ok, view, _html} =
+          live(recycle(conn), "/schedules/Green/line_new?direction_id=#{direction}")
+
+        assigns = :sys.get_state(view.pid).socket.assigns
+        groups = DotcomWeb.LineDiagramLive.stop_groups(assigns)
+
+        assert length(groups |> Enum.flat_map(fn {group, _} -> group.stops end)) ==
+                 length(Enum.flat_map(assigns.line_diagram_segments, & &1.stops))
+
+        details =
+          view
+          |> element(".m-schedule-diagram ol")
+          |> render()
+          |> Floki.parse_fragment!()
+          |> Floki.find("details")
+
+        assert length(details) == 5
+      end
+    end
+
+    test "renders collapsed branch summaries in their branch lanes", %{conn: conn} do
+      for direction <- [0, 1] do
+        {:ok, view, _html} =
+          live(recycle(conn), "/schedules/Green/line_new?direction_id=#{direction}")
+
+        assigns = :sys.get_state(view.pid).socket.assigns
+        groups = DotcomWeb.LineDiagramLive.stop_groups(assigns)
+        collapsed_groups = for {%{typical?: false, stops: stops}, _} <- groups, do: stops
+
+        details =
+          view
+          |> element(".m-schedule-diagram ol")
+          |> render()
+          |> Floki.parse_fragment!()
+          |> Floki.find("details")
+
+        for {detail, [first | _]} <- Enum.zip(details, collapsed_groups) do
+          lane_x = %{left: 15, center: 35, right: 55}[first.stop_lane]
+
+          assert [style] =
+                   Floki.attribute(detail, "summary svg[style*='margin-left:']", "style")
+
+          assert style == "margin-left: #{lane_x - 15}px"
+
+          assert [_] =
+                   Floki.find(
+                     detail,
+                     "summary .relative.flex.h-full > svg.line-diagram-svg.left-0"
+                   )
+
+          assert [_] = Floki.find(detail, "summary.block")
+          assert [_] = Floki.find(detail, ~s|summary [class~="group-open:flex"]|)
+        end
+      end
+    end
+
+    test "renders passing lanes for collapsed branches", %{conn: conn} do
+      for direction <- [0, 1] do
+        {:ok, view, _html} =
+          live(recycle(conn), "/schedules/Green/line_new?direction_id=#{direction}")
+
+        assigns = :sys.get_state(view.pid).socket.assigns
+        groups = DotcomWeb.LineDiagramLive.stop_groups(assigns)
+        collapsed_groups = for {%{typical?: false, stops: stops}, _} <- groups, do: stops
+
+        details =
+          view
+          |> element(".m-schedule-diagram ol")
+          |> render()
+          |> Floki.parse_fragment!()
+          |> Floki.find("details")
+
+        for {detail, [first | _] = stops} <- Enum.zip(details, collapsed_groups) do
+          expected_passing_lanes =
+            for {lane, x} <- [left: 15, center: 35, right: 55],
+                lane != first.stop_lane,
+                Enum.any?(first.connections, &(&1.from_lane == lane and &1.from_vpos == :top)),
+                Enum.any?(
+                  List.last(stops).connections,
+                  &(&1.to_lane == lane and &1.to_vpos == :bottom)
+                ),
+                do: Integer.to_string(x)
+
+          actual_passing_lanes =
+            Floki.attribute(detail, "summary line[data-test='extra-connection-left']", "x1")
+
+          assert Enum.sort(actual_passing_lanes) == Enum.sort(expected_passing_lanes)
+        end
+      end
+    end
+
+    test "retains selected variants and groups only their branch", %{
+      conn: conn,
+      patterns: patterns
+    } do
+      [_, _, _, e_pattern] = Enum.at(patterns, 0)
+
+      {:ok, view, _html} =
+        live(conn, "/schedules/Green/line_new?direction_id=0&variant=#{e_pattern.id}")
+
+      assigns = :sys.get_state(view.pid).socket.assigns
+      assert Enum.map(assigns.selected_route_patterns, & &1.id) == [e_pattern.id]
+
+      assert Enum.count(DotcomWeb.LineDiagramLive.stop_groups(assigns), fn {group, _} ->
+               not group.typical?
+             end) == 2
+
+      refute has_element?(view, ~s|circle[data-stop-id="place-lake"]|)
+      assert has_element?(view, ~s|circle[data-stop-id="place-hsmnl"]|)
+      assert has_element?(view, ~s|circle[data-stop-id="place-mdftf"]|)
+
+      [b_pattern | _] = Enum.at(patterns, 0)
+
+      view
+      |> element(~s|#variant-menu-menu li[phx-value-option="#{b_pattern.id}"]|)
+      |> render_click()
+
+      assert has_element?(view, ~s|circle[data-stop-id="place-lake"]|)
+      refute has_element?(view, ~s|circle[data-stop-id="place-hsmnl"]|)
+
+      assert length(
+               Floki.find(Floki.parse_document!(render(view)), ".m-schedule-diagram ol details")
+             ) == 1
+
+      view |> element("#variant-menu-menu li:not([phx-value-option])") |> render_click()
+
+      assert length(
+               Floki.find(Floki.parse_document!(render(view)), ".m-schedule-diagram ol details")
+             ) == 5
+    end
+
+    test "does not collapse a partial branch without both boundaries", %{
+      conn: conn,
+      patterns: patterns
+    } do
+      [_, _, _, e_pattern] = Enum.at(patterns, 0)
+
+      partial = %{
+        e_pattern
+        | stop_ids: Enum.reject(e_pattern.stop_ids, &(&1 == "platform-place-hsmnl"))
+      }
+
+      stub(RoutePatterns.Repo.Mock, :by_route_id, fn "Green", _ -> [partial] end)
+
+      {:ok, view, _html} = live(conn, "/schedules/Green/line_new?direction_id=0")
+      groups = :sys.get_state(view.pid).socket.assigns.stop_groups
+
+      assert [%{stops: stops}] = for({%{typical?: false} = group, _} <- groups, do: group)
+      assert MapSet.new(stops, & &1.stop_id) == MapSet.new(~w(place-balsq place-gilmn))
+
+      assert has_element?(
+               view,
+               ~s|.m-schedule-diagram ol > div > li circle[data-stop-id="place-prmnl"]|
+             )
+    end
+
+    test "preserves repeated stop occurrences inside a branch", %{
+      conn: conn,
+      patterns: patterns,
+      stops_by_id: stops_by_id
+    } do
+      [b_pattern | _] = Enum.at(patterns, 0)
+
+      repeated_stops =
+        ~w(place-gover place-coecl place-kencl place-bland place-buest place-bland place-lake)
+
+      b_pattern = %{b_pattern | stop_ids: Enum.map(repeated_stops, &"platform-#{&1}")}
+      stub(RoutePatterns.Repo.Mock, :by_route_id, fn "Green", _ -> [b_pattern] end)
+
+      stub(Stops.Repo.Mock, :by_route, fn _, _ ->
+        repeated_stops |> Enum.uniq() |> Enum.map(&Map.fetch!(stops_by_id, &1))
+      end)
+
+      {:ok, view, _html} = live(conn, "/schedules/Green/line_new?direction_id=0")
+      assigns = :sys.get_state(view.pid).socket.assigns
+      assert Map.has_key?(assigns.stop_id_to_segment, {"place-bland", 1})
+      assert Map.has_key?(assigns.stop_id_to_segment, {"place-bland", 2})
+      assert has_element?(view, ~s|#diagonalHatch-place-bland|)
+      assert has_element?(view, ~s|#diagonalHatch-place-bland-occurrence-2|)
+
+      assert [%{stops: stops}] =
+               for({%{typical?: false} = group, _} <- assigns.stop_groups, do: group)
+
+      assert Enum.map(stops, & &1.stop_id) == ~w(place-bland place-buest place-bland)
+    end
+
+    test "keeps named boundaries visible even if a pattern visits one inside another range", %{
+      conn: conn,
+      patterns: patterns,
+      stops_by_id: stops_by_id
+    } do
+      [b_pattern | _] = Enum.at(patterns, 0)
+
+      stop_ids =
+        ~w(place-gover place-coecl place-kencl place-bland place-mdftf place-buest place-lake)
+
+      b_pattern = %{b_pattern | stop_ids: Enum.map(stop_ids, &"platform-#{&1}")}
+      stub(RoutePatterns.Repo.Mock, :by_route_id, fn "Green", _ -> [b_pattern] end)
+
+      stub(Stops.Repo.Mock, :by_route, fn _, _ ->
+        Enum.map(stop_ids, &Map.fetch!(stops_by_id, &1))
+      end)
+
+      {:ok, view, _html} = live(conn, "/schedules/Green/line_new?direction_id=0")
+      groups = :sys.get_state(view.pid).socket.assigns.stop_groups
+
+      assert Enum.any?(groups, fn {group, _} ->
+               group.typical? and Enum.any?(group.stops, &(&1.stop_id == "place-mdftf"))
+             end)
+    end
+
+    test "keeps fallback stops visible when branching data is unavailable", %{
+      conn: conn,
+      patterns: patterns
+    } do
+      [_, _, _, e_pattern] = Enum.at(patterns, 0)
+      stub(GTFSRouteBranching.Mock, :calculate, fn _, _, _, _ -> {nil, nil, []} end)
+
+      {:ok, view, _html} =
+        live(conn, "/schedules/Green/line_new?direction_id=0&variant=#{e_pattern.id}")
+
+      refute has_element?(view, ".m-schedule-diagram ol details")
+      assert has_element?(view, ~s|#stop_card-platform-place-balsq|)
+      assert has_element?(view, ~s|#stop_card-platform-place-hsmnl|)
     end
   end
 
@@ -798,12 +1154,12 @@ defmodule DotcomWeb.LineDiagramLiveTest do
 
       assert has_element?(
                view,
-               ~s|#new-map-vehicles [data-marker-id="branch-c-vehicle_bearingA"]|
+               ~s|#new-map-vehicles [id="new-map-vehicle-branch-c-vehicle"][phx-hook="MarkerHook"]|
              )
 
       refute has_element?(
                view,
-               ~s|#new-map-vehicles [data-marker-id="branch-b-vehicle_bearingA"]|
+               ~s|#new-map-vehicles [id="new-map-vehicle-branch-b-vehicle"][phx-hook="MarkerHook"]|
              )
 
       view
@@ -812,32 +1168,35 @@ defmodule DotcomWeb.LineDiagramLiveTest do
 
       assert has_element?(
                view,
-               ~s|#new-map-vehicles [data-marker-id="branch-b-vehicle_bearingA"]|
+               ~s|#new-map-vehicles [id="new-map-vehicle-branch-b-vehicle"][phx-hook="MarkerHook"]|
              )
 
       refute has_element?(
                view,
-               ~s|#new-map-vehicles [data-marker-id="branch-c-vehicle_bearingA"]|
+               ~s|#new-map-vehicles [id="new-map-vehicle-branch-c-vehicle"][phx-hook="MarkerHook"]|
              )
 
       assert :ok =
                Vehicles.Repo.sync_send(vehicle_repo, {:update, [%{branch_b | latitude: 42.4}]})
 
-      assert has_element?(
-               view,
-               ~s|#new-map-vehicles [data-marker-id="branch-b-vehicle_bearingA"][data-coordinates="[-71.06,42.4]"]|
-             )
+      [config] =
+        view
+        |> render()
+        |> Floki.parse_document!()
+        |> Floki.attribute("#new-map-vehicle-branch-b-vehicle", "data-config")
+
+      assert Jason.decode!(config)["lngLat"] == [-71.06, 42.4]
 
       view |> element("#variant-menu-menu li:not([phx-value-option])") |> render_click()
 
       assert has_element?(
                view,
-               ~s|#new-map-vehicles [data-marker-id="branch-c-vehicle_bearingA"]|
+               ~s|#new-map-vehicles [id="new-map-vehicle-branch-c-vehicle"][phx-hook="MarkerHook"]|
              )
 
       assert has_element?(
                view,
-               ~s|#new-map-vehicles [data-marker-id="branch-b-vehicle_bearingA"]|
+               ~s|#new-map-vehicles [id="new-map-vehicle-branch-b-vehicle"][phx-hook="MarkerHook"]|
              )
     end
   end
@@ -918,6 +1277,13 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       {:ok, view, _html} = live(conn, "/schedules/#{route.id}/line_new?variant=#{pattern.id}")
 
       assert stop_names(view) == ["Stop #{stop_a}", "Stop #{stop_b}", "Stop #{stop_a}"]
+
+      assert view
+             |> render()
+             |> Floki.parse_document!()
+             |> Floki.find(~s|#new-map-stops [phx-hook="MarkerHook"]|)
+             |> length() == 2
+
       refute has_element?(view, ".stop_list_main_result .line-diagram-svg")
     end
   end
@@ -1085,7 +1451,7 @@ defmodule DotcomWeb.LineDiagramLiveTest do
 
       {:ok, view, _html} = live(conn, "/schedules/#{route.id}/line_new?variant=#{pattern.id}")
 
-      assert has_element?(view, ~s|[title="Parking available"]|)
+      assert has_element?(view, ~s|[data-original-title="Parking available"]|)
     end
 
     test "shows accessibility for accessible stops", %{
@@ -1128,7 +1494,7 @@ defmodule DotcomWeb.LineDiagramLiveTest do
 
       {:ok, view, _html} = live(conn, "/schedules/#{route.id}/line_new?variant=#{pattern.id}")
 
-      assert has_element?(view, ~s|[title="Accessible"]|)
+      assert has_element?(view, ~s|[data-original-title="Accessible"]|)
     end
 
     test "shows accessibility for bus stops by default", %{
@@ -1161,7 +1527,7 @@ defmodule DotcomWeb.LineDiagramLiveTest do
 
       {:ok, view, _html} = live(conn, "/schedules/#{route.id}/line_new?variant=#{pattern.id}")
 
-      assert has_element?(view, ~s|[title="Accessible"]|)
+      assert has_element?(view, ~s|[data-original-title="Accessible"]|)
     end
 
     test "does not assume non-bus stops are accessible", %{
@@ -1172,8 +1538,6 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       stub(Routes.Repo.Mock, :get, fn _ -> %{route | type: 2} end)
       canonical_pattern = %{pattern | canonical: true}
       stub(RoutePatterns.Repo.Mock, :by_route_id, fn _, _ -> [canonical_pattern] end)
-
-      {:ok, view, _html} = live(conn, "/schedules/#{route.id}/line_new?variant=#{pattern.id}")
 
       segments = [
         %GTFSRouteBranching.Segment{
@@ -1198,7 +1562,10 @@ defmodule DotcomWeb.LineDiagramLiveTest do
         end
       )
 
-      refute has_element?(view, ~s|[title="Accessible"]|)
+      {:ok, view, _html} = live(conn, "/schedules/#{route.id}/line_new?variant=#{pattern.id}")
+
+      assert has_element?(view, ".stop_card")
+      refute has_element?(view, ~s|[data-original-title="Accessible"]|)
     end
   end
 
@@ -1481,6 +1848,12 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       view |> render() |> Floki.parse_document!()
     end
 
+    defp vehicle_offset(marker) do
+      [style] = Floki.attribute(marker, ".m-line-map__vehicle", "style")
+      [_, x, y] = Regex.run(~r/translate\(([^ ]+)rem, ([^ ]+)rem\)/, style)
+      {String.to_float(x), String.to_float(y)}
+    end
+
     test "renders a marker for each stop with a popup, and fits to them", %{
       conn: conn,
       route: route,
@@ -1488,16 +1861,18 @@ defmodule DotcomWeb.LineDiagramLiveTest do
     } do
       {:ok, view, _html} = live(conn, "/schedules/#{route.id}/line_new?variant=#{a.id}")
 
-      stops = view |> new_map_html() |> Floki.find("#new-map-stops [data-coordinates]")
+      stops = view |> new_map_html() |> Floki.find(~s|#new-map-stops [phx-hook="MarkerHook"]|)
 
       assert length(stops) == length(Enum.uniq(a.stop_ids))
-      assert has_element?(view, ~s|#new-map-stops[phx-hook="IconMarkers"][data-map-id="new-map"]|)
 
       stop_names_in_popups =
         stops
         |> Enum.map(fn stop ->
-          assert [_] = Floki.attribute(stop, "data-marker-id")
-          assert [popup] = Floki.attribute(stop, "data-popup")
+          assert %{
+                   "mapId" => "new-map",
+                   "lngLat" => [_, _],
+                   "popup" => %{"html" => popup, "focusAfterOpen" => false, "offset" => 10}
+                 } = marker_config(stop)
 
           popup
           |> Floki.parse_document!()
@@ -1510,12 +1885,11 @@ defmodule DotcomWeb.LineDiagramLiveTest do
                |> Enum.map(&stop_name_for_id/1)
                |> MapSet.new()
 
-      assert has_element?(view, ~s|#new-map-fit[phx-hook="FitBounds"]|)
-
-      assert_push_event(view, "fit-bounds", %{
-        map_id: "new-map",
+      assert_push_event(view, "map:fit_bounds", %{
+        id: "new-map",
         bounds: [[_, _], [_, _]],
-        padding: 50
+        padding: 50,
+        maxZoom: 16
       })
     end
 
@@ -1543,7 +1917,7 @@ defmodule DotcomWeb.LineDiagramLiveTest do
           "/schedules/#{route.id}/line_new?schedule_direction[direction_id]=0&variant=#{a.id}"
         )
 
-      assert_push_event(view, "fit-bounds", %{})
+      assert_push_event(view, "map:fit_bounds", %{})
 
       assert :ok =
                Vehicles.Repo.sync_send(vehicle_repo, {
@@ -1552,24 +1926,13 @@ defmodule DotcomWeb.LineDiagramLiveTest do
                })
 
       render(view)
-      refute_push_event(view, "fit-bounds", %{}, 50)
+      refute_push_event(view, "map:fit_bounds", %{}, 50)
 
       view
       |> element(~s|#variant-menu-menu li[phx-value-option="#{b.id}"]|)
       |> render_click()
 
-      assert_push_event(view, "fit-bounds", %{map_id: "new-map"})
-    end
-
-    test "stacks vehicle markers above stop markers", %{conn: conn, route: route} do
-      {:ok, view, _html} = live(conn, "/schedules/#{route.id}/line_new")
-
-      z_index = fn id ->
-        [value] = view |> new_map_html() |> Floki.attribute("##{id}", "data-z-index")
-        String.to_integer(value)
-      end
-
-      assert z_index.("new-map-vehicles") > z_index.("new-map-stops")
+      assert_push_event(view, "map:fit_bounds", %{id: "new-map"})
     end
 
     test "renders an outline layer and a route layer sharing one source", %{
@@ -1579,10 +1942,9 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       {:ok, view, _html} = live(conn, "/schedules/#{route.id}/line_new")
       html = new_map_html(view)
 
-      assert [outline] = Floki.attribute(html, "#new-map-lines-outline", "data-config")
+      assert [outline] = Floki.attribute(html, "#new-map-lines-outline", "data-geojson")
 
-      assert %{"source" => %{"data" => %{"type" => "FeatureCollection", "features" => features}}} =
-               Jason.decode!(outline)
+      assert %{"type" => "FeatureCollection", "features" => features} = Jason.decode!(outline)
 
       assert Enum.all?(features, &(&1["geometry"]["type"] == "LineString"))
 
@@ -1609,32 +1971,23 @@ defmodule DotcomWeb.LineDiagramLiveTest do
 
       {:ok, view, _html} = live(conn, "/schedules/#{route.id}/line_new")
 
-      assert [marker_bottom, marker_puck, marker_symbol] =
-               view |> new_map_html() |> Floki.find("#new-map-vehicles [data-coordinates]")
+      assert [marker] =
+               view |> new_map_html() |> Floki.find(~s|[id="new-map-vehicle-#{vehicle.id}"]|)
 
-      assert Floki.attribute(marker_bottom, "data-marker-id") == [vehicle.id <> "_bearingA"]
+      assert %{
+               "lngLat" => [-71.06, 42.35],
+               "transition" => 1000,
+               "popup" => %{"html" => popup, "focusAfterOpen" => false, "offset" => 5}
+             } = marker_config(marker)
 
-      assert Floki.attribute(
-               new_map_html(view),
-               "#new-map-vehicles",
-               "data-animation-duration-ms"
-             ) ==
-               ["1000"]
-
-      assert Floki.attribute(new_map_html(view), "#new-map-stops", "data-animation-duration-ms") ==
-               []
-
-      # The icon starts at -45 in the drawing so we add 45 to the rotation
-      assert Floki.attribute(marker_bottom, "data-rotation") == ["135"]
-      assert Floki.attribute(marker_bottom, "data-coordinates") == ["[-71.06,42.35]"]
-
-      for marker <- [marker_bottom, marker_puck, marker_symbol] do
-        assert Floki.attribute(marker, "data-animation-group") == [vehicle.id]
-        assert [encoded] = Floki.attribute(marker, "data-offset-rem")
-        assert [x, y] = Jason.decode!(encoded)
-        assert_in_delta x, -0.875 * :math.sqrt(2), 0.000001
-        assert_in_delta y, 0, 0.000001
-      end
+      assert popup != ""
+      assert length(Floki.find(marker, ".m-line-map__vehicle-layer")) == 2
+      assert length(Floki.find(marker, ~s|[style="transform: rotate(135deg)"]|)) == 1
+      assert length(Floki.find(marker, ".m-line-map__puck path")) == 1
+      assert length(Floki.find(marker, ".m-line-map__vehicle-layer svg")) == 2
+      {x, y} = vehicle_offset(marker)
+      assert_in_delta x, -0.875 * :math.sqrt(2), 0.000001
+      assert_in_delta y, 0, 0.000001
     end
 
     test "updates vehicle markers when a vehicle moves", %{
@@ -1661,17 +2014,35 @@ defmodule DotcomWeb.LineDiagramLiveTest do
 
       render(view)
 
-      assert [marker, _, _] =
-               view |> new_map_html() |> Floki.find("#new-map-vehicles [data-coordinates]")
+      assert [marker] =
+               view |> new_map_html() |> Floki.find(~s|[id="new-map-vehicle-#{vehicle.id}"]|)
 
-      assert Floki.attribute(marker, "data-marker-id") == [vehicle.id <> "_bearingA"]
-      # The icon starts at -45 in the drawing so we add 45 to the rotation
-      assert Floki.attribute(marker, "data-rotation") == ["225"]
-      assert Floki.attribute(marker, "data-coordinates") == ["[-71.1,42.4]"]
-      assert [encoded] = Floki.attribute(marker, "data-offset-rem")
-      assert [x, y] = Jason.decode!(encoded)
+      assert marker_config(marker)["lngLat"] == [-71.1, 42.4]
+      assert length(Floki.find(marker, ~s|[style="transform: rotate(225deg)"]|)) == 1
+      {x, y} = vehicle_offset(marker)
       assert_in_delta x, 0, 0.000001
       assert_in_delta y, -0.875 * :math.sqrt(2), 0.000001
+      [bearing_icon | _] = Floki.find(marker, ".m-line-map__vehicle-layer svg")
+
+      updated = %{updated | bearing: nil}
+      assert :ok = Vehicles.Repo.sync_send(vehicle_repo, {:update, [updated]})
+
+      assert [marker] =
+               view |> new_map_html() |> Floki.find(~s|[id="new-map-vehicle-#{vehicle.id}"]|)
+
+      assert marker_config(marker)["lngLat"] == [-71.1, 42.4]
+      assert marker_config(marker)["popup"]["offset"] == 15
+      [no_bearing_icon | _] = Floki.find(marker, ".m-line-map__vehicle-layer svg")
+      refute no_bearing_icon == bearing_icon
+      assert length(Floki.find(marker, ".m-line-map__puck circle")) == 1
+
+      assert :ok = Vehicles.Repo.sync_send(vehicle_repo, {:update, [%{updated | bearing: 0}]})
+
+      assert [marker] =
+               view |> new_map_html() |> Floki.find(~s|[id="new-map-vehicle-#{vehicle.id}"]|)
+
+      assert length(Floki.find(marker, ~s|[style="transform: rotate(45deg)"]|)) == 1
+      assert marker_config(marker)["popup"]["offset"] == 5
     end
 
     test "switches vehicle subscriptions when the direction changes", %{
@@ -1703,7 +2074,7 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       end)
 
       assert :ok = Vehicles.Repo.sync_send(vehicle_repo, {:add, [vehicle]})
-      assert has_element?(view, ~s|#new-map-vehicles [data-marker-id="#{vehicle.id}_bearingA"]|)
+      assert has_element?(view, ~s|[id="new-map-vehicle-#{vehicle.id}"][phx-hook="MarkerHook"]|)
       assert_receive {:vehicle_snapshot, _, 1}
 
       old_direction_vehicle = %{vehicle | id: "old-direction", direction_id: 0}
@@ -1728,19 +2099,23 @@ defmodule DotcomWeb.LineDiagramLiveTest do
 
       {:ok, view, _html} = live(conn, "/schedules/#{route.id}/line_new")
 
-      assert [marker, _, _] =
-               view |> new_map_html() |> Floki.find("#new-map-vehicles [data-coordinates]")
+      assert [marker] =
+               view |> new_map_html() |> Floki.find(~s|[id="new-map-vehicle-#{vehicle.id}"]|)
 
-      assert Floki.attribute(marker, "data-marker-id") == [vehicle.id <> "_bearingNilA"]
-      assert Floki.attribute(marker, "name") != ["vehicle-halo-light"]
-      assert Floki.attribute(marker, "data-offset-rem") == [""]
+      assert length(Floki.find(marker, ".m-line-map__vehicle-layer svg")) == 2
+      assert length(Floki.find(marker, ".m-line-map__puck circle")) == 1
+      assert Floki.find(marker, ~s|[style^="transform: rotate"]|) == []
+
+      assert Floki.attribute(marker, ".m-line-map__vehicle", "style") == [
+               "transform: translate(0rem, 0rem)"
+             ]
     end
   end
 
   describe "variant map updates" do
     defp outline_features(html) do
-      [config] = Floki.attribute(html, "#new-map-lines-outline", "data-config")
-      Jason.decode!(config)["source"]["data"]["features"]
+      [data] = Floki.attribute(html, "#new-map-lines-outline", "data-geojson")
+      Jason.decode!(data)["features"]
     end
 
     test "reuses loaded stops when switching variants", %{
@@ -1827,7 +2202,7 @@ defmodule DotcomWeb.LineDiagramLiveTest do
 
         assert length(outline_features(html)) == 1
 
-        assert length(Floki.find(html, "#new-map-stops [data-coordinates]")) ==
+        assert length(Floki.find(html, ~s|#new-map-stops [phx-hook="MarkerHook"]|)) ==
                  length(Enum.uniq(pattern.stop_ids))
       end
 

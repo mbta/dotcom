@@ -39,9 +39,49 @@
   padding-left: 0;
 }
 
-.m-schedule-line__stop-popup {
-  // Must stay above the z-index set on marker groups (see `z_index` on `icon_markers`).
-  // The map wrapper is `isolate`d so this can't overlap dropdowns outside the map.
+#new-map .maplibregl-marker:has(.m-line-map__stop) {
+  z-index: 1;
+}
+
+#new-map .maplibregl-marker:has(.m-line-map__vehicle) {
+  z-index: 2;
+}
+
+.m-line-map__vehicle {
+  display: grid;
+  height: 2.25rem;
+  place-items: center;
+  width: 2.25rem;
+}
+
+.m-line-map__vehicle-layer {
+  display: flex;
+  grid-area: 1 / 1;
+  // Rotated layers create stacking contexts; keep all layers in DOM order.
+  z-index: 0;
+}
+
+.m-line-map__vehicle .m-line-map__puck {
+  overflow: visible;
+
+  path,
+  circle {
+    paint-order: stroke fill;
+    stroke: rgb(0 0 0 / 75%);
+  }
+
+  path {
+    stroke-width: 8;
+  }
+
+  circle {
+    stroke-width: 5;
+  }
+}
+
+.m-schedule-line__stop-popup,
+#new-map .maplibregl-popup {
+  // The map wrapper is isolated, so this stays below dropdowns outside the map.
   z-index: $z-index-map-popup;
 
   .maplibregl-popup-content {
@@ -68,96 +108,96 @@
     }
   }
 
-
   .popup-title {
     margin-top: -0.25rem;
     margin-right: 1rem;
   }
 }
 
-.m-schedule-line__stop-popup {
-  &[class*="maplibregl-popup-anchor-bottom"] .maplibregl-popup-tip {
+#new-map {
+  [class*="maplibregl-popup-anchor-bottom"] .maplibregl-popup-tip {
     border-top-color: $black;
   }
 
-  &[class*="maplibregl-popup-anchor-top"] .maplibregl-popup-tip {
+  [class*="maplibregl-popup-anchor-top"] .maplibregl-popup-tip {
     border-bottom-color: $black;
   }
 
-  &.maplibregl-popup-anchor-right .maplibregl-popup-tip {
+  .maplibregl-popup-anchor-right .maplibregl-popup-tip {
     border-left-color: $black;
   }
 
-  &.maplibregl-popup-anchor-left .maplibregl-popup-tip {
+  .maplibregl-popup-anchor-left .maplibregl-popup-tip {
     border-right-color: $black;
   }
 }
 
-  .connections {
-    svg {
-      margin-top: 0.2rem;
-      margin-left: 0.1rem;
-      height: 1.25rem;
-      &[aria-label="commuter rail"], &[aria-label="ferry"] {
-        scale: 1.25;
-      }
+.connections {
+  svg {
+    margin-top: 0.2rem;
+    margin-left: 0.1rem;
+    height: 1.25rem;
+    &[aria-label="commuter rail"],
+    &[aria-label="ferry"] {
+      scale: 1.25;
     }
   }
+}
 
- .vehicle_white {
-  *{
-    fill: #FFFFFF;
+.vehicle_white {
+  * {
+    fill: #ffffff;
   }
- }
- .vehicle_black {
-  *{
+}
+.vehicle_black {
+  * {
     fill: #000000;
   }
- }
+}
 
- .bearing_white {
-    *{
-      fill: #FFFFFF;
-      opacity: 0.9;
-    }
+.bearing_white {
+  * {
+    fill: #ffffff;
+    opacity: 0.9;
   }
-  .bearing_red {
-    *{
-      fill: $brand-red-line;
-    }
+}
+.bearing_red {
+  * {
+    fill: $brand-red-line;
   }
-  .bearing_orange {
-    *{
-      fill: $brand-orange-line;
-    }
+}
+.bearing_orange {
+  * {
+    fill: $brand-orange-line;
   }
-  .bearing_blue {
-    *{
-      fill: $brand-blue-line;
-    }
+}
+.bearing_blue {
+  * {
+    fill: $brand-blue-line;
   }
-  .bearing_green {
-   *{
-      fill: $brand-green-line;
-    }
+}
+.bearing_green {
+  * {
+    fill: $brand-green-line;
   }
-  .bearing_silver {
-    *{
-      fill: $brand-silver-line;
-    }
+}
+.bearing_silver {
+  * {
+    fill: $brand-silver-line;
   }
-  .bearing_bus {
-    *{
-      fill: $brand-bus;
-    }
+}
+.bearing_bus {
+  * {
+    fill: $brand-bus;
   }
-  .bearing_cr {
-    *{
-      fill: $brand-commuter-rail;
-    }
+}
+.bearing_cr {
+  * {
+    fill: $brand-commuter-rail;
   }
-  .bearing_ferry {
-    *{
-      fill: $brand-ferry;
-    }
+}
+.bearing_ferry {
+  * {
+    fill: $brand-ferry;
   }
+}
