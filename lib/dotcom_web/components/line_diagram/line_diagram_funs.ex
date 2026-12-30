@@ -66,6 +66,35 @@ defmodule DotcomWeb.Components.LineDiagram.LineDiagramFuns do
         <.line_diagram_row_shape shape={segment_to_header_shape_expanded(@segment)} row_count={3} />
       </div>
 
+      <div class="w-[60px] self-stretch shrink-0 relative">
+        <svg class="foobar absolute inset-0 size-full overflow-visible">
+          <line
+            x1="10"
+            y1="-2"
+            x2="10"
+            y2="100%"
+            stroke-width="10"
+            class="stroke-brand-bus"
+          />
+          <line
+            x1="30"
+            y1="-2"
+            x2="30"
+            y2="100%"
+            stroke-width="10"
+            class="stroke-brand-bus"
+          />
+          <line
+            x1="50"
+            y1="-2"
+            x2="50"
+            y2="100%"
+            stroke-width="10"
+            class="stroke-brand-bus"
+          />
+        </svg>
+      </div>
+
       <div class="text-gray-lighter">
         <span class="text-sm">Atypical Segment</span>
         <span :if={@segment.name} class="text-xs">({@segment.name})</span>
@@ -86,6 +115,35 @@ defmodule DotcomWeb.Components.LineDiagram.LineDiagramFuns do
     ]}>
       <.line_diagram_row_shape shape={sticks_to_shape(@branch_stop.connections)} row_count={5} />
 
+      <div class="w-[60px] self-stretch shrink-0 relative">
+        <svg class="foobar absolute inset-0 size-full overflow-visible">
+          <line
+            x1="10"
+            y1="-2"
+            x2="10"
+            y2="100%"
+            stroke-width="10"
+            class="stroke-brand-bus"
+          />
+          <line
+            x1="30"
+            y1="-2"
+            x2="30"
+            y2="100%"
+            stroke-width="10"
+            class="stroke-brand-bus"
+          />
+          <line
+            x1="50"
+            y1="-2"
+            x2="50"
+            y2="100%"
+            stroke-width="10"
+            class="stroke-brand-bus"
+          />
+        </svg>
+      </div>
+
       <div>{@stop.name}</div>
     </div>
     """
@@ -94,7 +152,7 @@ defmodule DotcomWeb.Components.LineDiagram.LineDiagramFuns do
   defp line_diagram_row_shape(assigns) do
     ~H"""
     <% coords = 0..(@row_count - 1) |> Enum.flat_map(fn x -> 0..4 |> Enum.map(fn y -> {x, y} end) end) %>
-    <div class="flex items-center gap-4">
+    <div class="flex items-center gap-4 shrink-0">
       <div class="size-5">
         <.icon
           :if={valid_shape?(@shape)}
