@@ -72,40 +72,152 @@ defmodule DotcomWeb.Components.LineDiagram.LineDiagramFuns do
         <.line_diagram_row_shape shape={segment_to_header_shape_expanded(@segment)} row_count={3} />
       </div>
 
-      <div class="w-[60px] self-stretch shrink-0 relative">
-        <svg class="foobar absolute inset-0 size-full overflow-visible">
-          <line
-            x1="10"
-            y1="-2"
-            x2="10"
-            y2="100%"
-            stroke-width="10"
-            class="stroke-brand-bus"
-          />
-          <line
-            x1="30"
-            y1="-2"
-            x2="30"
-            y2="100%"
-            stroke-width="10"
-            class="stroke-brand-bus"
-          />
-          <line
-            x1="50"
-            y1="-2"
-            x2="50"
-            y2="100%"
-            stroke-width="10"
-            class="stroke-brand-bus"
-          />
-        </svg>
-      </div>
+      <.line_diagram_row_header_expanded_svg segment={@segment} />
+      <.line_diagram_row_header_collapsed_svg segment={@segment} />
 
       <div class="text-gray-lighter">
         <span class="text-sm">Atypical Segment</span>
         <span :if={@segment.name} class="text-xs">({@segment.name})</span>
       </div>
     </div>
+    """
+  end
+
+  defp line_diagram_row_header_expanded_svg(assigns) do
+    ~H"""
+    <% first_stop_top_connections =
+      @segment.stops |> List.first() |> then(& &1.connections) |> Enum.filter(&(&1.from_vpos == :top)) %>
+    <div class="hidden group-open:block w-[60px] self-stretch shrink-0 relative">
+      <svg class="absolute inset-0 size-full overflow-visible">
+        <line
+          :for={stick <- first_stop_top_connections}
+          x1={lane_to_x(stick.from_lane)}
+          x2={lane_to_x(stick.from_lane)}
+          y1="0%"
+          y2="100%"
+          stroke-width="10"
+          class="stroke-brand-bus"
+          stroke-linecap="round"
+        />
+      </svg>
+    </div>
+    """
+  end
+
+  defp line_diagram_row_header_collapsed_svg(assigns) do
+    ~H"""
+    <% first_stop_top_connections =
+      @segment.stops
+      |> List.first()
+      |> then(& &1.connections)
+      |> Enum.filter(&(&1.from_vpos == :top))
+
+    last_stop_bottom_connections =
+      @segment.stops
+      |> List.last()
+      |> then(& &1.connections)
+      |> Enum.filter(&(&1.to_vpos == :bottom)) %>
+    <div class="block group-open:hidden w-[60px] self-stretch shrink-0 flex flex-col">
+      <div class="w-full grow relative">
+        <svg class="absolute inset-0 size-full overflow-visible">
+          <line
+            :for={connection <- first_stop_top_connections}
+            x1={lane_to_x(connection.from_lane)}
+            x2={lane_to_x(connection.from_lane)}
+            y1="0%"
+            y2="100%"
+            stroke-width="10"
+            class="stroke-brand-bus"
+            stroke-linecap="round"
+          />
+        </svg>
+      </div>
+      <div class="w-full h-[36px] relative">
+        <svg class="absolute inset-0 size-full overflow-visible">
+          <line
+            :for={connection <- first_stop_top_connections |> Enum.filter(&(&1.to_vpos == :bottom))}
+            x1={lane_to_x(connection.from_lane)}
+            x2={lane_to_x(connection.from_lane)}
+            y1="0%"
+            y2="100%"
+            stroke-width="10"
+            class="stroke-brand-bus"
+            stroke-linecap="round"
+          />
+
+          <.squiggle
+            :for={
+              connection <-
+                (first_stop_top_connections
+                 |> Enum.filter(&(&1.to_vpos == :center))) ++
+                  (last_stop_bottom_connections
+                   |> Enum.filter(&(&1.from_vpos == :center)))
+            }
+            connection={connection}
+          />
+        </svg>
+      </div>
+      <div class="w-full grow relative">
+        <svg class="absolute inset-0 size-full overflow-visible">
+          <line
+            :for={connection <- last_stop_bottom_connections}
+            x1={lane_to_x(connection.to_lane)}
+            x2={lane_to_x(connection.to_lane)}
+            y1="0%"
+            y2="100%"
+            stroke-width="10"
+            class="stroke-brand-bus"
+            stroke-linecap="round"
+          />
+        </svg>
+        </div>
+    </div>
+    """
+  end
+
+  defp squiggle(assigns) do
+    ~H"""
+    <path
+      d={[
+        "M #{lane_to_x(@connection.from_lane) - 10},18",
+        "L #{lane_to_x(@connection.from_lane) + 10},18"
+      ]}
+      stroke-width="10"
+      class="stroke-black"
+      stroke-linecap="round"
+    />
+    <path
+      d={[
+        "M #{lane_to_x(@connection.from_lane) - 10},18",
+        "L #{lane_to_x(@connection.from_lane) + 10},18"
+      ]}
+      stroke-width="10"
+      class="stroke-brand-bus opacity-50"
+      stroke-linecap="round"
+    />
+    <path
+      d={[
+        "M #{lane_to_x(@connection.from_lane)},36",
+        "L #{lane_to_x(@connection.from_lane)},30",
+        "L #{lane_to_x(@connection.from_lane) + 10},18"
+      ]}
+      stroke-width="10"
+      class="stroke-brand-bus"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path
+      d={[
+        "M #{lane_to_x(@connection.from_lane)},0",
+        "L #{lane_to_x(@connection.from_lane)},6",
+        "L #{lane_to_x(@connection.from_lane) - 10},18"
+      ]}
+      fill="none"
+      stroke-width="10"
+      class="stroke-brand-bus"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
     """
   end
 
