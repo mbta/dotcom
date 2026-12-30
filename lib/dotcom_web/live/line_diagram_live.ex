@@ -1520,9 +1520,7 @@ defmodule DotcomWeb.LineDiagramLive do
         popup_focus_after_open={false}
         popup_offset={15}
       >
-        <div
-          class="m-line-map__vehicle"
-        >
+        <div class="m-line-map__vehicle">
           <div
             class="m-line-map__vehicle-layer"
             style={if vehicle.rotation, do: "transform: rotate(#{vehicle.rotation}deg)"}
