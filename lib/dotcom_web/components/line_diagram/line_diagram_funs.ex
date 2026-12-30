@@ -115,39 +115,60 @@ defmodule DotcomWeb.Components.LineDiagram.LineDiagramFuns do
     ]}>
       <.line_diagram_row_shape shape={sticks_to_shape(@branch_stop.connections)} row_count={5} />
 
-      <div class="w-[60px] self-stretch shrink-0 relative">
-        <svg class="foobar absolute inset-0 size-full overflow-visible">
-          <line
-            x1="10"
-            y1="-2"
-            x2="10"
-            y2="100%"
-            stroke-width="10"
-            class="stroke-brand-bus"
-          />
-          <line
-            x1="30"
-            y1="-2"
-            x2="30"
-            y2="100%"
-            stroke-width="10"
-            class="stroke-brand-bus"
-          />
-          <line
-            x1="50"
-            y1="-2"
-            x2="50"
-            y2="100%"
-            stroke-width="10"
-            class="stroke-brand-bus"
-          />
-        </svg>
-      </div>
+      <.line_diagram_row_svg branch_stop={@branch_stop} />
 
       <div>{@stop.name}</div>
     </div>
     """
   end
+
+  defp line_diagram_row_svg(assigns) do
+    ~H"""
+    <div class="w-[60px] self-stretch shrink-0 relative">
+      <svg class="foobar absolute inset-0 size-full overflow-visible">
+        <line
+          :for={stick <- @branch_stop.connections |> Enum.filter(&(&1.to_vpos == :bottom))}
+          x1={lane_to_x(stick.to_lane)}
+          x2={lane_to_x(stick.to_lane)}
+          y1={vpos_to_y(stick.to_vpos)}
+          y2="100%"
+          stroke-width="10"
+          class="stroke-brand-bus"
+          stroke-linecap="round"
+        />
+
+        <path
+          :for={stick <- @branch_stop.connections}
+          d={[
+            "M #{lane_to_x(stick.from_lane)},#{vpos_to_y(stick.from_vpos)}",
+            "C #{lane_to_x(stick.from_lane)},#{vpos_to_y(stick.to_vpos)}",
+            "  #{lane_to_x(stick.to_lane)},#{vpos_to_y(stick.from_vpos)}",
+            "  #{lane_to_x(stick.to_lane)},#{vpos_to_y(stick.to_vpos)}"
+          ]}
+          stroke-width="10"
+          class="stroke-brand-bus"
+          stroke-linecap="round"
+          fill="none"
+        />
+
+        <circle
+          cx={lane_to_x(@branch_stop.stop_lane)}
+          cy={vpos_to_y(:center)}
+          r="4"
+          fill="white"
+        />
+      </svg>
+    </div>
+    """
+  end
+
+  defp lane_to_x(:left), do: 10
+  defp lane_to_x(:center), do: 30
+  defp lane_to_x(:right), do: 50
+
+  defp vpos_to_y(:top), do: 0
+  defp vpos_to_y(:center), do: 30
+  defp vpos_to_y(:bottom), do: 60
 
   defp line_diagram_row_shape(assigns) do
     ~H"""
