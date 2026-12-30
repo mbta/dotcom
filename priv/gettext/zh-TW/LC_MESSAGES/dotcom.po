@@ -536,8 +536,8 @@ msgstr "大多數巴士站的除雪作業由當地市鎮政府負責，或由其
 
 #: lib/dotcom_web/templates/schedule/_timetable_icon_key.html.heex
 #, elixir-autogen, elixir-format
-msgid "At stations with multiple tracks outside of North, South, Back Bay, and Ruggles Stations, inbound trains board from Track 2, and outbound trains board from Track 1 unless otherwise specified. Scheduled track changes will be denoted by the %{icon} symbol. Check %{t_alerts_link} for real-time track changes."
-msgstr "除North、South、Back Bay和Ruggles車站外，除非另有說明，設有多條軌道車站的往市中心方向列車會從2號軌道月臺上車，往郊區方向列車則從1號軌道月臺上車。表定軌道月臺變更將以 %{icon} 符號標示。查看 %{t_alerts_link} 以掌握即時軌道月臺異動。"
+msgid "At stations with multiple tracks outside of North, South, Back Bay, and Ruggles Stations, inbound trains board from Track 2, and outbound trains board from Track 1 unless otherwise specified. Scheduled track changes will be denoted by the %{icon} symbol. Get %{mbta_go_link} for real-time track changes."
+msgstr ""
 
 #: lib/dotcom_web/templates/event/show.html.heex
 #, elixir-autogen, elixir-format
@@ -1068,11 +1068,6 @@ msgstr "有遮蔽的自行車架"
 #, elixir-autogen, elixir-format
 msgid "Covered bike racks are available"
 msgstr "提供有遮蔽的自行車架"
-
-#: lib/dotcom_web/templates/alert/_t-alerts.html.heex
-#, elixir-autogen, elixir-format
-msgid "Create an Account"
-msgstr "建立帳戶"
 
 #: lib/dotcom_web/components/stops/parking_amenity.html.heex
 #, elixir-autogen, elixir-format
@@ -1796,16 +1791,6 @@ msgstr "招手停靠站"
 msgid "Flag the bus in any safe place along the route"
 msgstr "在路線沿途任何安全地點招手示意巴士停靠"
 
-#: lib/dotcom_web/templates/customer_support/_service_updates.html.heex
-#, elixir-autogen, elixir-format
-msgid "Follow @MBTA on Twitter"
-msgstr "在 Twitter 上追蹤 @MBTA"
-
-#: lib/dotcom_web/templates/customer_support/_service_updates.html.heex
-#, elixir-autogen, elixir-format
-msgid "Follow @MBTA_CR on Twitter"
-msgstr "在 Twitter 上追蹤 @MBTA_CR"
-
 #: lib/dotcom_web/components/trip_planner/helpers.ex
 #, elixir-autogen, elixir-format
 msgid "Follow signs for %{street_name}"
@@ -1879,6 +1864,21 @@ msgstr "全長架高月臺，讓列車編組中的每節車廂都能無階差上
 msgid "Georges Island"
 msgstr "Georges Island"
 
+#: lib/dotcom_web/views/layout_view.ex
+#, elixir-autogen, elixir-format
+msgid "Get %{app_name} for live notifications"
+msgstr ""
+
+#: lib/dotcom_web/templates/page/_alerts.html.heex
+#, elixir-autogen, elixir-format
+msgid "Get <strong>%{app_name}</strong> for live notifications"
+msgstr ""
+
+#: lib/dotcom_web/templates/alert/_mbta-go.html.heex
+#, elixir-autogen, elixir-format
+msgid "Get <strong>%{appname}</strong>"
+msgstr ""
+
 #: lib/dotcom_web/templates/fare/_nearby_locations.html.heex
 #, elixir-autogen, elixir-format
 msgid "Get Directions"
@@ -1893,11 +1893,6 @@ msgstr "參與改革"
 #, elixir-autogen, elixir-format
 msgid "Get Service Updates"
 msgstr "取得服務最新資訊"
-
-#: lib/dotcom_web/templates/alert/_t-alerts.html.heex
-#, elixir-autogen, elixir-format
-msgid "Get T-Alerts"
-msgstr "接收 T-Alerts 通知"
 
 #: lib/dotcom_web/views/layout_view.ex
 #, elixir-autogen, elixir-format
@@ -1918,6 +1913,16 @@ msgstr "在車站內移動"
 #, elixir-autogen, elixir-format
 msgid "Get directions to this parking facility"
 msgstr "查詢前往此停車場的路線"
+
+#: lib/dotcom_web/templates/customer_support/_service_updates.html.heex
+#, elixir-autogen, elixir-format
+msgid "Get live notifications and arrival times for the routes you care about."
+msgstr ""
+
+#: lib/dotcom_web/templates/customer_support/_service_updates.html.heex
+#, elixir-autogen, elixir-format
+msgid "Get the %{app_name} app"
+msgstr ""
 
 #: lib/dotcom_web/templates/layout/_footer_links.html.heex
 #: lib/dotcom_web/views/layout_view.ex
@@ -2125,6 +2130,11 @@ msgstr "六月節 (Juneteenth)"
 msgid "Know a local store owner who might be interested in joining our retail network? Suggest a retailer and we'll reach out to them on your behalf."
 msgstr "您認識可能有興趣加入我們銷售據點網絡的當地店家嗎？歡迎推薦，我們會代您與對方聯絡。"
 
+#: lib/dotcom_web/templates/alert/_mbta-go.html.heex
+#, elixir-autogen, elixir-format
+msgid "Know on the Go"
+msgstr ""
+
 #: lib/holiday/repo.ex
 #, elixir-autogen, elixir-format
 msgid "Labor Day"
@@ -2329,6 +2339,11 @@ msgstr "路線與行車路線"
 #, elixir-autogen, elixir-format
 msgid "List view"
 msgstr "以清單檢視"
+
+#: lib/dotcom_web/templates/alert/_mbta-go.html.heex
+#, elixir-autogen, elixir-format
+msgid "Live notifications and arrival times for the routes you care about"
+msgstr ""
 
 #: lib/dotcom_web/controllers/alert_controller.ex
 #: lib/dotcom_web/live/commuter_rail_alerts_live.ex
@@ -3507,11 +3522,6 @@ msgstr "問題"
 msgid "Rail"
 msgstr "鐵路"
 
-#: lib/dotcom_web/templates/customer_support/_service_updates.html.heex
-#, elixir-autogen, elixir-format
-msgid "Receive notifications of MBTA service alerts by email or text."
-msgstr "透過電子郵件或簡訊接收 MBTA 服務警示通知。"
-
 #: lib/dotcom_web/templates/news_entry/_recent_news.html.heex
 #, elixir-autogen, elixir-format
 msgid "Recent News on the T"
@@ -3974,28 +3984,8 @@ msgstr "接駁巴士"
 
 #: lib/dotcom_web/views/layout_view.ex
 #, elixir-autogen, elixir-format
-msgid "Sign Up for Service Alerts"
-msgstr "註冊接收服務警示"
-
-#: lib/dotcom_web/templates/alert/_t-alerts.html.heex
-#, elixir-autogen, elixir-format
-msgid "Sign in"
-msgstr "登入"
-
-#: lib/dotcom_web/views/layout_view.ex
-#, elixir-autogen, elixir-format
 msgid "Sign up for Auto-pay"
 msgstr "註冊自動付款"
-
-#: lib/dotcom_web/templates/customer_support/_service_updates.html.heex
-#, elixir-autogen, elixir-format
-msgid "Sign up for T-Alerts"
-msgstr "註冊接收 T-Alerts 通知"
-
-#: lib/dotcom_web/templates/page/_alerts.html.heex
-#, elixir-autogen, elixir-format
-msgid "Sign up for alert notifications"
-msgstr "註冊接收警示通知"
 
 #: lib/dotcom_web/templates/mode/_grid_buttons_bus.html.heex
 #: lib/dotcom_web/views/helpers.ex
@@ -4339,11 +4329,6 @@ msgstr "搭乘電梯前往%{street_name}"
 #, elixir-autogen, elixir-format
 msgid "Tell Us What You Think"
 msgstr "告訴我們您的看法"
-
-#: lib/dotcom_web/templates/alert/_t-alerts.html.heex
-#, elixir-autogen, elixir-format
-msgid "Tell us about your regular trips and receive text or email alerts that are relevant to you, at times when you want them."
-msgstr "告訴我們您平時的行程，並在您指定的時間透過簡訊或電子郵件接收相關警示。"
 
 #: lib/dotcom_web/components/trip_planner/results.ex
 #, elixir-autogen, elixir-format

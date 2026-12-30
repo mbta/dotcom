@@ -99,7 +99,9 @@ defmodule DotcomWeb.LayoutView do
             links: [
               {~t(Trip Planner), "/trip-planner", :internal_link},
               {~t(Service Alerts), "/alerts", :internal_link},
-              {~t(Sign Up for Service Alerts), "https://alerts.mbta.com/", :external_link},
+              # TODO: link/campaign check
+              {gettext("Get %{app_name} for live notifications", app_name: "MBTA Go"), "/goapp",
+               :internal_link},
               {~t(Parking), "/parking", :internal_link},
               {~t(Bikes), "/bikes", :internal_link},
               {~t(User Guides), "/guides", :internal_link},

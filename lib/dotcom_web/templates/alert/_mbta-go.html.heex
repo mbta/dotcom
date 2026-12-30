@@ -1,0 +1,15 @@
+<div class="m-alerts-ad">
+  <div class="m-alerts-ad__image">
+    {DotcomWeb.Endpoint
+    |> static_url("/images/mbta-go-phone.png")
+    |> PhoenixHTMLHelpers.Tag.img_tag(alt: "")}
+  </div>
+  <div class="m-alerts-ad__content">
+    <h3>{~t(Know on the Go)}</h3>
+    <p>{~t(Live notifications and arrival times for the routes you care about)}</p>
+    <%!-- TODO: link/campaign tracking --%>
+    <a class="m-alerts-ad__link m-alerts-ad__link--create" href="/goapp">
+      {gettext("Get <strong>%{appname}</strong>", appname: "MBTA Go") |> raw()}
+    </a>
+  </div>
+</div>

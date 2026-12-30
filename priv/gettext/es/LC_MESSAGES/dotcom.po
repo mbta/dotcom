@@ -545,10 +545,8 @@ msgstr "En la mayoría de las paradas de autobús, la ciudad o el pueblo es resp
 
 #: lib/dotcom_web/templates/schedule/_timetable_icon_key.html.heex
 #, elixir-autogen, elixir-format
-msgid "At stations with multiple tracks outside of North, South, Back Bay, and Ruggles Stations, inbound trains board from Track 2, and outbound trains board from Track 1 unless otherwise specified. Scheduled track changes will be denoted by the %{icon} symbol. Check %{t_alerts_link} for real-time track changes."
-msgstr "En las estaciones con varias vías, salvo North Station, South Station, Back Bay y Ruggles, los trenes de entrada a la ciudad se abordan desde la vía 2"
-" y los de salida de la ciudad, desde la vía 1, a menos que se indique otra cosa. Los cambios de vía programados se indicarán con el símbolo %{icon}. Consulte"
-" %{t_alerts_link} para conocer los cambios de vía en tiempo real."
+msgid "At stations with multiple tracks outside of North, South, Back Bay, and Ruggles Stations, inbound trains board from Track 2, and outbound trains board from Track 1 unless otherwise specified. Scheduled track changes will be denoted by the %{icon} symbol. Get %{mbta_go_link} for real-time track changes."
+msgstr ""
 
 #: lib/dotcom_web/templates/event/show.html.heex
 #, elixir-autogen, elixir-format
@@ -1081,11 +1079,6 @@ msgstr "Portabicicletas cubiertos"
 #, elixir-autogen, elixir-format
 msgid "Covered bike racks are available"
 msgstr "Hay portabicicletas cubiertos disponibles"
-
-#: lib/dotcom_web/templates/alert/_t-alerts.html.heex
-#, elixir-autogen, elixir-format
-msgid "Create an Account"
-msgstr "Crear una cuenta"
 
 #: lib/dotcom_web/components/stops/parking_amenity.html.heex
 #, elixir-autogen, elixir-format
@@ -1809,16 +1802,6 @@ msgstr "Parada a solicitud"
 msgid "Flag the bus in any safe place along the route"
 msgstr "Haga señas para que el autobús se detenga en cualquier lugar seguro de la ruta"
 
-#: lib/dotcom_web/templates/customer_support/_service_updates.html.heex
-#, elixir-autogen, elixir-format
-msgid "Follow @MBTA on Twitter"
-msgstr "Siga a @MBTA en Twitter"
-
-#: lib/dotcom_web/templates/customer_support/_service_updates.html.heex
-#, elixir-autogen, elixir-format
-msgid "Follow @MBTA_CR on Twitter"
-msgstr "Siga a @MBTA_CR en Twitter"
-
 #: lib/dotcom_web/components/trip_planner/helpers.ex
 #, elixir-autogen, elixir-format
 msgid "Follow signs for %{street_name}"
@@ -1892,6 +1875,21 @@ msgstr "Andén de nivel alto completo para permitir el abordaje a nivel en todos
 msgid "Georges Island"
 msgstr "Georges Island"
 
+#: lib/dotcom_web/views/layout_view.ex
+#, elixir-autogen, elixir-format
+msgid "Get %{app_name} for live notifications"
+msgstr ""
+
+#: lib/dotcom_web/templates/page/_alerts.html.heex
+#, elixir-autogen, elixir-format
+msgid "Get <strong>%{app_name}</strong> for live notifications"
+msgstr ""
+
+#: lib/dotcom_web/templates/alert/_mbta-go.html.heex
+#, elixir-autogen, elixir-format
+msgid "Get <strong>%{appname}</strong>"
+msgstr ""
+
 #: lib/dotcom_web/templates/fare/_nearby_locations.html.heex
 #, elixir-autogen, elixir-format
 msgid "Get Directions"
@@ -1906,11 +1904,6 @@ msgstr "Participe"
 #, elixir-autogen, elixir-format
 msgid "Get Service Updates"
 msgstr "Reciba actualizaciones del servicio"
-
-#: lib/dotcom_web/templates/alert/_t-alerts.html.heex
-#, elixir-autogen, elixir-format
-msgid "Get T-Alerts"
-msgstr "Reciba T-Alerts"
 
 #: lib/dotcom_web/views/layout_view.ex
 #, elixir-autogen, elixir-format
@@ -1931,6 +1924,16 @@ msgstr "Desplácese por la estación"
 #, elixir-autogen, elixir-format
 msgid "Get directions to this parking facility"
 msgstr "Cómo llegar a este estacionamiento"
+
+#: lib/dotcom_web/templates/customer_support/_service_updates.html.heex
+#, elixir-autogen, elixir-format
+msgid "Get live notifications and arrival times for the routes you care about."
+msgstr ""
+
+#: lib/dotcom_web/templates/customer_support/_service_updates.html.heex
+#, elixir-autogen, elixir-format
+msgid "Get the %{app_name} app"
+msgstr ""
 
 #: lib/dotcom_web/templates/layout/_footer_links.html.heex
 #: lib/dotcom_web/views/layout_view.ex
@@ -2140,6 +2143,11 @@ msgid "Know a local store owner who might be interested in joining our retail ne
 msgstr "¿Conoce a algún propietario de un comercio local que podría estar interesado en incorporarse a nuestra red de comercios? Recomiende a un comerciante y"
 " nos pondremos en contacto con esa persona en su nombre."
 
+#: lib/dotcom_web/templates/alert/_mbta-go.html.heex
+#, elixir-autogen, elixir-format
+msgid "Know on the Go"
+msgstr ""
+
 #: lib/holiday/repo.ex
 #, elixir-autogen, elixir-format
 msgid "Labor Day"
@@ -2344,6 +2352,11 @@ msgstr "Líneas y rutas"
 #, elixir-autogen, elixir-format
 msgid "List view"
 msgstr "Vista de lista"
+
+#: lib/dotcom_web/templates/alert/_mbta-go.html.heex
+#, elixir-autogen, elixir-format
+msgid "Live notifications and arrival times for the routes you care about"
+msgstr ""
 
 #: lib/dotcom_web/controllers/alert_controller.ex
 #: lib/dotcom_web/live/commuter_rail_alerts_live.ex
@@ -3535,11 +3548,6 @@ msgstr "Pregunta"
 msgid "Rail"
 msgstr "Ferrocarril"
 
-#: lib/dotcom_web/templates/customer_support/_service_updates.html.heex
-#, elixir-autogen, elixir-format
-msgid "Receive notifications of MBTA service alerts by email or text."
-msgstr "Reciba notificaciones de alertas de servicio de la MBTA por correo electrónico o mensaje de texto."
-
 #: lib/dotcom_web/templates/news_entry/_recent_news.html.heex
 #, elixir-autogen, elixir-format
 msgid "Recent News on the T"
@@ -4004,28 +4012,8 @@ msgstr "Enlaces"
 
 #: lib/dotcom_web/views/layout_view.ex
 #, elixir-autogen, elixir-format
-msgid "Sign Up for Service Alerts"
-msgstr "Regístrese para recibir alertas de servicio"
-
-#: lib/dotcom_web/templates/alert/_t-alerts.html.heex
-#, elixir-autogen, elixir-format
-msgid "Sign in"
-msgstr "Iniciar sesión"
-
-#: lib/dotcom_web/views/layout_view.ex
-#, elixir-autogen, elixir-format
 msgid "Sign up for Auto-pay"
 msgstr "Regístrese para el pago automático"
-
-#: lib/dotcom_web/templates/customer_support/_service_updates.html.heex
-#, elixir-autogen, elixir-format
-msgid "Sign up for T-Alerts"
-msgstr "Regístrese para recibir T-Alerts"
-
-#: lib/dotcom_web/templates/page/_alerts.html.heex
-#, elixir-autogen, elixir-format
-msgid "Sign up for alert notifications"
-msgstr "Regístrese para recibir notificaciones de alertas"
 
 #: lib/dotcom_web/templates/mode/_grid_buttons_bus.html.heex
 #: lib/dotcom_web/views/helpers.ex
@@ -4369,11 +4357,6 @@ msgstr "Tome el ascensor hasta %{street_name}"
 #, elixir-autogen, elixir-format
 msgid "Tell Us What You Think"
 msgstr "Díganos qué piensa"
-
-#: lib/dotcom_web/templates/alert/_t-alerts.html.heex
-#, elixir-autogen, elixir-format
-msgid "Tell us about your regular trips and receive text or email alerts that are relevant to you, at times when you want them."
-msgstr "Cuéntenos sobre sus viajes habituales y reciba alertas por mensaje de texto o correo electrónico que sean relevantes para usted, en los horarios que prefiera."
 
 #: lib/dotcom_web/components/trip_planner/results.ex
 #, elixir-autogen, elixir-format

@@ -63,9 +63,6 @@ defmodule DotcomWeb.CommuterRailAlertsLive do
     ~H"""
     <div class="container">
       <.alerts_layout mode={@id}>
-        <:sidebar_bottom>
-          {DotcomWeb.AlertView.render("_t-alerts.html")}
-        </:sidebar_bottom>
         <:main_section>
           <section id="current_status">
             <.alerts_commuter_rail_status commuter_rail_status={@commuter_rail_status} />
@@ -86,6 +83,9 @@ defmodule DotcomWeb.CommuterRailAlertsLive do
             </.alerts_page_content_layout>
           </section>
         </:main_section>
+        <:sidebar_bottom>
+          {DotcomWeb.AlertView.render("_mbta-go.html")}
+        </:sidebar_bottom>
       </.alerts_layout>
     </div>
     """
