@@ -714,7 +714,7 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       end
     end
 
-    test "retains selected variants and groups only their branch", %{
+    test "shows all stops for a selected branch and restores groups for all branches", %{
       conn: conn,
       patterns: patterns
     } do
@@ -726,9 +726,20 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       assigns = :sys.get_state(view.pid).socket.assigns
       assert Enum.map(assigns.selected_route_patterns, & &1.id) == [e_pattern.id]
 
-      assert Enum.count(DotcomWeb.LineDiagramLive.stop_groups(assigns), fn {group, _} ->
-               not group.typical?
-             end) == 2
+      assert Enum.all?(assigns.stop_groups, fn {group, _} -> group.typical? end)
+      refute has_element?(view, ".m-schedule-diagram ol details")
+      assert has_element?(view, ~s|#stop_card-place-balsq|)
+      assert has_element?(view, ~s|#stop_card-place-prmnl|)
+
+      same_branch_patterns = [e_pattern, %{e_pattern | id: "another-e-pattern"}]
+
+      assert Enum.all?(
+               DotcomWeb.LineDiagramLive.stop_groups(%{
+                 assigns
+                 | selected_route_patterns: same_branch_patterns
+               }),
+               fn {group, _} -> group.typical? end
+             )
 
       refute has_element?(view, ~s|circle[data-stop-id="place-lake"]|)
       assert has_element?(view, ~s|circle[data-stop-id="place-hsmnl"]|)
@@ -743,9 +754,8 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       assert has_element?(view, ~s|circle[data-stop-id="place-lake"]|)
       refute has_element?(view, ~s|circle[data-stop-id="place-hsmnl"]|)
 
-      assert length(
-               Floki.find(Floki.parse_document!(render(view)), ".m-schedule-diagram ol details")
-             ) == 1
+      refute has_element?(view, ".m-schedule-diagram ol details")
+      assert has_element?(view, ~s|#stop_card-place-bland|)
 
       view |> element("#variant-menu-menu li:not([phx-value-option])") |> render_click()
 
@@ -758,20 +768,28 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       conn: conn,
       patterns: patterns
     } do
-      [_, _, _, e_pattern] = Enum.at(patterns, 0)
+      [b_pattern, _, _, e_pattern] = Enum.at(patterns, 0)
 
       partial = %{
         e_pattern
         | stop_ids: Enum.reject(e_pattern.stop_ids, &(&1 == "platform-place-hsmnl"))
       }
 
-      stub(RoutePatterns.Repo.Mock, :by_route_id, fn "Green", _ -> [partial] end)
+      stub(RoutePatterns.Repo.Mock, :by_route_id, fn "Green", _ -> [b_pattern, partial] end)
 
       {:ok, view, _html} = live(conn, "/schedules/Green/line_new?direction_id=0")
       groups = :sys.get_state(view.pid).socket.assigns.stop_groups
 
-      assert [%{stops: stops}] = for({%{typical?: false} = group, _} <- groups, do: group)
-      assert MapSet.new(stops, & &1.stop_id) == MapSet.new(~w(place-balsq place-gilmn))
+      collapsed =
+        for {%{typical?: false, stops: stops}, _} <- groups, into: MapSet.new() do
+          MapSet.new(stops, & &1.stop_id)
+        end
+
+      assert collapsed ==
+               MapSet.new([
+                 MapSet.new(~w(place-balsq place-gilmn)),
+                 MapSet.new(~w(place-bland place-buest))
+               ])
 
       assert has_element?(
                view,
@@ -784,16 +802,18 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       patterns: patterns,
       stops_by_id: stops_by_id
     } do
-      [b_pattern | _] = Enum.at(patterns, 0)
+      [b_pattern, c_pattern | _] = Enum.at(patterns, 0)
 
       repeated_stops =
         ~w(place-gover place-coecl place-kencl place-bland place-buest place-bland place-lake)
 
       b_pattern = %{b_pattern | stop_ids: Enum.map(repeated_stops, &"platform-#{&1}")}
-      stub(RoutePatterns.Repo.Mock, :by_route_id, fn "Green", _ -> [b_pattern] end)
+      stub(RoutePatterns.Repo.Mock, :by_route_id, fn "Green", _ -> [b_pattern, c_pattern] end)
 
       stub(Stops.Repo.Mock, :by_route, fn _, _ ->
-        repeated_stops |> Enum.uniq() |> Enum.map(&Map.fetch!(stops_by_id, &1))
+        (repeated_stops ++ ~w(place-smary place-hwsst place-clmnl))
+        |> Enum.uniq()
+        |> Enum.map(&Map.fetch!(stops_by_id, &1))
       end)
 
       {:ok, view, _html} = live(conn, "/schedules/Green/line_new?direction_id=0")
@@ -803,10 +823,10 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       assert has_element?(view, ~s|#diagonalHatch-place-bland|)
       assert has_element?(view, ~s|#diagonalHatch-place-bland-occurrence-2|)
 
-      assert [%{stops: stops}] =
-               for({%{typical?: false} = group, _} <- assigns.stop_groups, do: group)
-
-      assert Enum.map(stops, & &1.stop_id) == ~w(place-bland place-buest place-bland)
+      assert Enum.any?(assigns.stop_groups, fn {group, _} ->
+               not group.typical? and
+                 Enum.map(group.stops, & &1.stop_id) == ~w(place-bland place-buest place-bland)
+             end)
     end
 
     test "keeps named boundaries visible even if a pattern visits one inside another range", %{
@@ -814,16 +834,18 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       patterns: patterns,
       stops_by_id: stops_by_id
     } do
-      [b_pattern | _] = Enum.at(patterns, 0)
+      [b_pattern, c_pattern | _] = Enum.at(patterns, 0)
 
       stop_ids =
         ~w(place-gover place-coecl place-kencl place-bland place-mdftf place-buest place-lake)
 
       b_pattern = %{b_pattern | stop_ids: Enum.map(stop_ids, &"platform-#{&1}")}
-      stub(RoutePatterns.Repo.Mock, :by_route_id, fn "Green", _ -> [b_pattern] end)
+      stub(RoutePatterns.Repo.Mock, :by_route_id, fn "Green", _ -> [b_pattern, c_pattern] end)
 
       stub(Stops.Repo.Mock, :by_route, fn _, _ ->
-        Enum.map(stop_ids, &Map.fetch!(stops_by_id, &1))
+        (stop_ids ++ ~w(place-smary place-hwsst place-clmnl))
+        |> Enum.uniq()
+        |> Enum.map(&Map.fetch!(stops_by_id, &1))
       end)
 
       {:ok, view, _html} = live(conn, "/schedules/Green/line_new?direction_id=0")
@@ -832,6 +854,12 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       assert Enum.any?(groups, fn {group, _} ->
                group.typical? and Enum.any?(group.stops, &(&1.stop_id == "place-mdftf"))
              end)
+
+      for stop_id <- ~w(place-bland place-buest) do
+        assert Enum.any?(groups, fn {group, _} ->
+                 not group.typical? and Enum.any?(group.stops, &(&1.stop_id == stop_id))
+               end)
+      end
     end
 
     test "keeps fallback stops visible when branching data is unavailable", %{
