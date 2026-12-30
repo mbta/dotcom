@@ -125,7 +125,7 @@ defmodule DotcomWeb.Components.LineDiagram.LineDiagramFuns do
   defp line_diagram_row_svg(assigns) do
     ~H"""
     <div class="w-[60px] self-stretch shrink-0 relative">
-      <svg class="foobar absolute inset-0 size-full overflow-visible">
+      <svg class="absolute inset-0 size-full overflow-visible">
         <line
           :for={stick <- @branch_stop.connections |> Enum.filter(&(&1.to_vpos == :bottom))}
           x1={lane_to_x(stick.to_lane)}
