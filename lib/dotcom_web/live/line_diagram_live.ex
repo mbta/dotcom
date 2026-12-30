@@ -8,7 +8,11 @@ defmodule DotcomWeb.LineDiagramLive do
   """
 
   use DotcomWeb, :live_view
+
   require Logger
+
+  import DotcomWeb.Components.LineDiagram.LineDiagramFuns, only: [line_diagram_funs: 1]
+
   alias DotcomWeb.RouteComponents
   alias GTFSRouteBranching.Segment.BranchStop
   alias Phoenix.LiveView.AsyncResult
@@ -857,7 +861,12 @@ defmodule DotcomWeb.LineDiagramLive do
 
         <h1>Segments</h1>
         <div>
-          <.line_diagram_funs segments={@line_diagram_segments} stops_by_id={@stops_by_id} />
+          <.line_diagram_funs
+            segments={@line_diagram_segments}
+            stops_by_id={@stops_by_id}
+            route={@route}
+            direction_id={@direction_id}
+          />
         </div>
       </div>
       <div class="col-span-12 md:col-span-5 lg:col-span-4 lg:col-start-9 gap-xl flex flex-col">
@@ -868,14 +877,6 @@ defmodule DotcomWeb.LineDiagramLive do
         <.guides guides={@guides} />
       </div>
     </div>
-    """
-  end
-
-  alias DotcomWeb.Components.LineDiagram.LineDiagramFuns
-
-  defp line_diagram_funs(assigns) do
-    ~H"""
-    <LineDiagramFuns.line_diagram_funs segments={@segments} stops_by_id={@stops_by_id} />
     """
   end
 
