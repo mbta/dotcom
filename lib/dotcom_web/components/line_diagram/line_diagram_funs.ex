@@ -62,10 +62,10 @@ defmodule DotcomWeb.Components.LineDiagram.LineDiagramFuns do
     <% shape_collapsed = segment_to_header_shape_collapsed(@segment) %>
     <div class="border-xs border-b-0 border-gray-lighter p-2 flex gap-4 items-center">
       <div class="block group-open:hidden">
-        <.line_diagram_segment_row_shape shape={shape_collapsed} />
+        <.line_diagram_row_shape shape={shape_collapsed} row_count={3} />
       </div>
       <div class="hidden group-open:block">
-        <.line_diagram_segment_row_shape shape={shape_expanded} />
+        <.line_diagram_row_shape shape={shape_expanded} row_count={3} />
       </div>
 
       <div class="text-gray-lighter">
@@ -85,9 +85,30 @@ defmodule DotcomWeb.Components.LineDiagram.LineDiagramFuns do
     """
   end
 
-  defp line_diagram_segment_row_shape(assigns) do
+  attr :atypical, :boolean, default: false
+  attr :branch_stop, BranchStop, required: true
+  attr :stop, Stops.Stop, required: true
+
+  defp line_diagram_fun_stop(assigns) do
     ~H"""
-    <% coords = 0..2 |> Enum.flat_map(fn x -> 0..4 |> Enum.map(fn y -> {x, y} end) end) %>
+    <% shape = sticks_to_shape(@branch_stop.connections) %>
+    <div class={[
+      "border-xs border-b-0 border-gray-lighter p-2 flex gap-4 items-center",
+      @atypical && "bg-gray-lightest"
+    ]}>
+      <.line_diagram_row_shape shape={shape} row_count={5} />
+
+      <details>
+        <summary>{@stop.name}</summary>
+        <pre class="text-xs">{inspect shape, pretty: true}</pre>
+      </details>
+    </div>
+    """
+  end
+
+  defp line_diagram_row_shape(assigns) do
+    ~H"""
+    <% coords = 0..(@row_count - 1) |> Enum.flat_map(fn x -> 0..4 |> Enum.map(fn y -> {x, y} end) end) %>
     <div class="flex items-center gap-4">
       <div class="size-5">
         <.icon
@@ -108,53 +129,6 @@ defmodule DotcomWeb.Components.LineDiagram.LineDiagramFuns do
         <div :for={coord <- coords}>
           <pre class="text-xs m-0">{@shape |> Map.get(coord, " ")}</pre>
         </div>
-      </div>
-    </div>
-    """
-  end
-
-  attr :atypical, :boolean, default: false
-  attr :branch_stop, BranchStop, required: true
-  attr :stop, Stops.Stop, required: true
-
-  defp line_diagram_fun_stop(assigns) do
-    ~H"""
-    <% shape = sticks_to_shape(@branch_stop.connections) %>
-    <div class={[
-      "border-xs border-b-0 border-gray-lighter p-2 flex gap-4 items-center",
-      @atypical && "bg-gray-lightest"
-    ]}>
-      <.line_diagram_row_shape shape={shape} />
-
-      <details>
-        <summary>{@stop.name}</summary>
-        <pre class="text-xs">{inspect shape, pretty: true}</pre>
-      </details>
-    </div>
-    """
-  end
-
-  defp line_diagram_row_shape(assigns) do
-    ~H"""
-    <% coords = 0..4 |> Enum.flat_map(fn x -> 0..4 |> Enum.map(fn y -> {x, y} end) end) %>
-    <div class="size-5">
-      <.icon
-        :if={valid_shape?(@shape)}
-        type="solid"
-        name="circle-check"
-        class="opacity-50 fill-green-line"
-      />
-      <.icon
-        :if={!valid_shape?(@shape)}
-        type="solid"
-        name="circle-exclamation"
-        class="fill-red-line"
-      />
-    </div>
-
-    <div class="grid grid-cols-5">
-      <div :for={coord <- coords}>
-        <pre class="text-xs m-0">{@shape |> Map.get(coord, " ")}</pre>
       </div>
     </div>
     """
