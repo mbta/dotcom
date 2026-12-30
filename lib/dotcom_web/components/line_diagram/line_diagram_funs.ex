@@ -59,10 +59,10 @@ defmodule DotcomWeb.Components.LineDiagram.LineDiagramFuns do
   defp line_diagram_fun_segment_header(assigns) do
     ~H"""
     <div class="border-xs border-b-0 border-gray-lighter px-2 flex gap-4 items-center">
-      <div class="block group-open:hidden">
+      <div class="block group-open:hidden shrink-0">
         <.line_diagram_row_shape shape={segment_to_header_shape_collapsed(@segment)} row_count={3} />
       </div>
-      <div class="hidden group-open:block">
+      <div class="hidden group-open:block shrink-0">
         <.line_diagram_row_shape shape={segment_to_header_shape_expanded(@segment)} row_count={3} />
       </div>
 
