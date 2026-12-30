@@ -1284,7 +1284,7 @@ defmodule DotcomWeb.LineDiagramLive do
             />
           </div>
           <span
-            class="w-0 self-stretch group-open:opacity-0"
+            class="w-0 self-stretch group-open:hidden"
             data-test="collapsed-stop-squiggle"
           >
             <.squiggle
