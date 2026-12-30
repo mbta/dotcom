@@ -712,42 +712,14 @@ defmodule DotcomWeb.LineDiagramLive do
           alerts: @priority_alerts,
           date_time: @date
         )}
-        <div class="m-schedule-direction mb-4">
-          <div class="m-schedule-direction__direction">
-            {Routes.Route.direction_name(@route, @direction_id)}
-          </div>
-          <div
-            :if={@show_variant_picker?}
-            class="-ml-[0.375rem]"
-          >
-            <.variant_picker
-              route={@route}
-              route_patterns={@route_patterns}
-              selected_variant={@selected_variant}
-            />
-          </div>
-          <div
-            :if={!@show_variant_picker?}
-            class="m-schedule-direction__route-pattern"
-          >
-            {Routes.Route.direction_destination(@route, @direction_id)}
-          </div>
-          <.link
-            :if={Routes.Route.direction_name(@route, 1 - @direction_id)}
-            id="direction-filter"
-            patch={@other_direction_path}
-            class="m-schedule-direction__button btn btn-primary"
-            replace
-          >
-            <.icon
-              type="icon-svg"
-              aria-hidden
-              name="icon-change-direction"
-              class="size-4 mr-0.5 fill-current"
-            />
-            {~t(Change Direction)}
-          </.link>
-        </div>
+        <.direction_and_variant_switcher
+          direction_id={@direction_id}
+          other_direction_path={@other_direction_path}
+          route={@route}
+          route_patterns={@route_patterns}
+          selected_variant={@selected_variant}
+          show_variant_picker?={@show_variant_picker?}
+        />
 
         <div class="flex flex-col gap-2 isolate">
           <.map
@@ -1164,6 +1136,52 @@ defmodule DotcomWeb.LineDiagramLive do
         }>
           {~t(View Schedule)}
         </a>
+      </div>
+    </div>
+    """
+  end
+
+  defp direction_and_variant_switcher(assigns) do
+    ~H"""
+    <div class="mb-4 p-4 border-xs border-brand-primary flex flex-col min-[1088px]:flex-row gap-2">
+      <div>
+        <div class="ml-1 text-sm font-bold uppercase">
+          {Routes.Route.direction_name(@route, @direction_id)}
+        </div>
+        <div
+          :if={@show_variant_picker?}
+          data-test="variant-picker"
+        >
+          <.variant_picker
+            route={@route}
+            route_patterns={@route_patterns}
+            selected_variant={@selected_variant}
+          />
+        </div>
+        <div
+          :if={!@show_variant_picker?}
+          data-test="variant-label"
+          class="ml-1 text-[1.3125rem] font-bold"
+        >
+          {Routes.Route.direction_destination(@route, @direction_id)}
+        </div>
+      </div>
+      <div class="ml-auto shrink-0 self-end w-full min-[1088px]:w-auto">
+        <.link
+          :if={Routes.Route.direction_name(@route, 1 - @direction_id)}
+          id="direction-filter"
+          patch={@other_direction_path}
+          class="btn btn-primary w-full"
+          replace
+        >
+          <.icon
+            type="icon-svg"
+            aria-hidden
+            name="icon-change-direction"
+            class="size-4 mr-0.5 fill-current"
+          />
+          {~t(Change Direction)}
+        </.link>
       </div>
     </div>
     """
