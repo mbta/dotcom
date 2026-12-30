@@ -58,7 +58,7 @@ defmodule DotcomWeb.Components.LineDiagram.LineDiagramFuns do
 
   defp line_diagram_fun_segment_header(assigns) do
     ~H"""
-    <div class="border-xs border-b-0 border-gray-lighter p-2 flex gap-4 items-center">
+    <div class="border-xs border-b-0 border-gray-lighter px-2 flex gap-4 items-center">
       <div class="block group-open:hidden">
         <.line_diagram_row_shape shape={segment_to_header_shape_collapsed(@segment)} row_count={3} />
       </div>
@@ -81,7 +81,7 @@ defmodule DotcomWeb.Components.LineDiagram.LineDiagramFuns do
   defp line_diagram_fun_stop(assigns) do
     ~H"""
     <div class={[
-      "border-xs border-b-0 border-gray-lighter p-2 flex gap-4 items-center",
+      "border-xs border-b-0 border-gray-lighter px-2 flex gap-4 items-center",
       @atypical && "bg-gray-lightest"
     ]}>
       <.line_diagram_row_shape shape={sticks_to_shape(@branch_stop.connections)} row_count={5} />
