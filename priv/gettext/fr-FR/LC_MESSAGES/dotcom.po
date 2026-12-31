@@ -295,14 +295,14 @@ msgstr "711 pour les personnes utilisant un téléscripteur (TTY) ; VRS pour le
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
 msgid "<strong>%{count}</strong> less common stops"
-msgstr ""
+msgstr "<strong>%{count}</strong> arrêts moins fréquents"
 
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
 msgid "<strong>%{count}</strong> stop"
 msgid_plural "<strong>%{count}</strong> stops"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "<strong>%{count}</strong> arrêt"
+msgstr[1] "<strong>%{count}</strong> arrêts"
 
 #: lib/dotcom_web/live/trip_planner_live.ex
 #, elixir-autogen, elixir-format
@@ -3094,7 +3094,7 @@ msgstr "En cours"
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
 msgid "Only served at certain times of day"
-msgstr ""
+msgstr "Service assuré uniquement à certaines heures de la journée"
 
 #: lib/dotcom_web/templates/fare/proposed_sales_locations.html.heex
 #, elixir-autogen, elixir-format
