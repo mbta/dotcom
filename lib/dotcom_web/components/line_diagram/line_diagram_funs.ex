@@ -7,6 +7,8 @@ defmodule DotcomWeb.Components.LineDiagram.LineDiagramFuns do
 
   alias GTFSRouteBranching.Segment.BranchStop
 
+  @routes_repo Application.compile_env!(:dotcom, :repo_modules)[:routes]
+
   def line_diagram_funs(assigns) do
     ~H"""
     <div class="border-b-xs border-gray-lighter">
@@ -234,7 +236,7 @@ defmodule DotcomWeb.Components.LineDiagram.LineDiagramFuns do
           bus_route?={@route.type == 3}
           route={@route}
           direction_id={@direction_id}
-          connections={[]}
+          connections={stop_connections(@stop.id, @route.id)}
           search_phrase=""
           stop_x={0}
           occurrence={1}
@@ -243,6 +245,24 @@ defmodule DotcomWeb.Components.LineDiagram.LineDiagramFuns do
       </div>
     </div>
     """
+  end
+
+  defp stop_connections(stop_id, route_id) do
+    @routes_repo.by_stop(stop_id, include: "stop.connecting_stops")
+    |> Enum.reject(fn route -> route.id == route_id end)
+    |> consolidate_type(2)
+    |> consolidate_type(4)
+  end
+
+  defp consolidate_type(connections, type) do
+    # Only keep the first #{type} connection
+    first_found = connections |> Enum.find(fn route -> route.type == type end)
+
+    if first_found do
+      connections |> Enum.reject(fn route -> route.type == type and route != first_found end)
+    else
+      connections
+    end
   end
 
   defp line_diagram_row_svg(assigns) do
