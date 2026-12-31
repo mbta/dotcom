@@ -288,13 +288,13 @@ msgstr "TTY 使用者可撥打 711；ASL 使用者可使用 VRS"
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
 msgid "<strong>%{count}</strong> less common stops"
-msgstr ""
+msgstr "<strong>%{count}</strong> 個較不常見的停靠站"
 
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
 msgid "<strong>%{count}</strong> stop"
 msgid_plural "<strong>%{count}</strong> stops"
-msgstr[0] ""
+msgstr[0] "<strong>%{count}</strong> 個停靠站"
 
 #: lib/dotcom_web/live/trip_planner_live.ex
 #, elixir-autogen, elixir-format
@@ -3067,7 +3067,7 @@ msgstr "正在進行"
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
 msgid "Only served at certain times of day"
-msgstr ""
+msgstr "僅於特定時段提供服務"
 
 #: lib/dotcom_web/templates/fare/proposed_sales_locations.html.heex
 #, elixir-autogen, elixir-format
