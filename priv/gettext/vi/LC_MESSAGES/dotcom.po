@@ -288,13 +288,13 @@ msgstr "711 dành cho người gọi TTY;  VRS dành cho người gọi ASL"
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
 msgid "<strong>%{count}</strong> less common stops"
-msgstr ""
+msgstr "<strong>%{count}</strong> điểm dừng ít tuyến"
 
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
 msgid "<strong>%{count}</strong> stop"
 msgid_plural "<strong>%{count}</strong> stops"
-msgstr[0] ""
+msgstr[0] "<strong>%{count}</strong> điểm dừng"
 
 #: lib/dotcom_web/live/trip_planner_live.ex
 #, elixir-autogen, elixir-format
@@ -3084,7 +3084,7 @@ msgstr "Đang diễn ra"
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
 msgid "Only served at certain times of day"
-msgstr ""
+msgstr "Chỉ phục vụ vào một số thời điểm trong ngày"
 
 #: lib/dotcom_web/templates/fare/proposed_sales_locations.html.heex
 #, elixir-autogen, elixir-format
