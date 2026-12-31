@@ -717,42 +717,14 @@ defmodule DotcomWeb.LineDiagramLive do
           alerts: @priority_alerts,
           date_time: @date
         )}
-        <div class="m-schedule-direction mb-4">
-          <div class="m-schedule-direction__direction">
-            {Routes.Route.direction_name(@route, @direction_id)}
-          </div>
-          <div
-            :if={@show_variant_picker?}
-            class="-ml-[0.375rem]"
-          >
-            <.variant_picker
-              route={@route}
-              route_patterns={@route_patterns}
-              selected_variant={@selected_variant}
-            />
-          </div>
-          <div
-            :if={!@show_variant_picker?}
-            class="m-schedule-direction__route-pattern"
-          >
-            {Routes.Route.direction_destination(@route, @direction_id)}
-          </div>
-          <.link
-            :if={Routes.Route.direction_name(@route, 1 - @direction_id)}
-            id="direction-filter"
-            patch={@other_direction_path}
-            class="m-schedule-direction__button btn btn-primary"
-            replace
-          >
-            <.icon
-              type="icon-svg"
-              aria-hidden
-              name="icon-change-direction"
-              class="size-4 mr-0.5 fill-current"
-            />
-            {~t(Change Direction)}
-          </.link>
-        </div>
+        <.direction_and_variant_switcher
+          direction_id={@direction_id}
+          other_direction_path={@other_direction_path}
+          route={@route}
+          route_patterns={@route_patterns}
+          selected_variant={@selected_variant}
+          show_variant_picker?={@show_variant_picker?}
+        />
 
         <div class="flex flex-col gap-2 isolate">
           <.map
@@ -1184,6 +1156,52 @@ defmodule DotcomWeb.LineDiagramLive do
     """
   end
 
+  defp direction_and_variant_switcher(assigns) do
+    ~H"""
+    <div class="mb-4 p-4 border-xs border-brand-primary flex flex-col min-[1088px]:flex-row gap-2">
+      <div>
+        <div class="ml-1 text-sm font-bold uppercase">
+          {Routes.Route.direction_name(@route, @direction_id)}
+        </div>
+        <div
+          :if={@show_variant_picker?}
+          data-test="variant-picker"
+        >
+          <.variant_picker
+            route={@route}
+            route_patterns={@route_patterns}
+            selected_variant={@selected_variant}
+          />
+        </div>
+        <div
+          :if={!@show_variant_picker?}
+          data-test="variant-label"
+          class="ml-1 text-[1.3125rem] font-bold"
+        >
+          {Routes.Route.direction_destination(@route, @direction_id)}
+        </div>
+      </div>
+      <div class="ml-auto shrink-0 self-end w-full min-[1088px]:w-auto">
+        <.link
+          :if={Routes.Route.direction_name(@route, 1 - @direction_id)}
+          id="direction-filter"
+          patch={@other_direction_path}
+          class="btn btn-primary w-full"
+          replace
+        >
+          <.icon
+            type="icon-svg"
+            aria-hidden
+            name="icon-change-direction"
+            class="size-4 mr-0.5 fill-current"
+          />
+          {~t(Change Direction)}
+        </.link>
+      </div>
+    </div>
+    """
+  end
+
   defp branch_stop_to_stop(%Stops.Stop{} = stop, _) do
     stop
   end
@@ -1247,61 +1265,31 @@ defmodule DotcomWeb.LineDiagramLive do
   end
 
   defp atypical_stop_group(assigns) do
-    last_stop_key =
-      if assigns.index > 0 do
-        assigns.segments
-        |> Enum.at(assigns.index - 1)
-        |> elem(0)
-        |> Map.fetch!(:stop_keys)
-        |> List.last()
-      else
-        nil
-      end
+    {segment_data, next_segment_data, last_segment_data} =
+      collapsed_stop_segment_data(assigns)
 
-    next_stop_key =
-      if assigns.index + 1 < assigns.segments |> Enum.count() do
-        assigns.segments
-        |> Enum.at(assigns.index + 1)
-        |> elem(0)
-        |> Map.fetch!(:stop_keys)
-        |> List.first()
-      else
-        nil
-      end
-
-    this_stop_key = List.first(assigns.stop_keys)
-
-    segment_data = interpolated_segment(assigns.stop_id_to_segment, last_stop_key, this_stop_key)
-
-    next_segment_data =
-      if next_stop_key do
-        assigns.stop_id_to_segment |> Map.fetch!(next_stop_key)
-      else
-        nil
-      end
-
-    last_segment_data =
-      if last_stop_key do
-        assigns.stop_id_to_segment |> Map.fetch!(last_stop_key)
-      else
-        nil
-      end
+    summary_indent =
+      assigns.stops
+      |> Enum.map(&segment_indent(&1, assigns.route))
+      |> Enum.max()
 
     assigns =
       assigns
       |> assign(:segment_data, segment_data)
       |> assign(:next_segment_data, next_segment_data)
       |> assign(:last_segment_data, last_segment_data)
+      |> assign(:summary_indent, summary_indent)
 
     ~H"""
     <li class="w-full m-schedule-diagram__stop border-xs border-gray-lightest stop_list_main_result relative pl-0 pb-0 pr-0 pt-0">
       <DotcomWeb.Components.unstyled_accordion
         class="w-full"
-        summary_class="ml-2 block"
-        chevron_class="absolute right-[1rem] top-[0.5rem]"
+        summary_class="ml-2 flex w-full min-h-[48px]"
+        chevron_class="hidden"
+        data-test="collapsed-stop-group"
       >
         <:heading>
-          <div class="overflow-clip h-[3rem] hidden relative group-open:flex">
+          <div class="relative hidden group-open:block" data-test="expanded-stop-connections">
             <.stop_card_segment
               :if={assigns.index > 0 and is_nil(@segment_data |> Map.get(:id, nil))}
               segment_data={@segment_data}
@@ -1309,35 +1297,45 @@ defmodule DotcomWeb.LineDiagramLive do
               id_suffix={"-group-#{@index}"}
               route={@route}
             />
-            <span style={"margin-left: calc( #{segment_indent(@segment_data, @route)}px + 1rem )"}>
-              {gettext(
-                "Hide %{count} %{stop_label}",
-                %{
-                  count: Enum.count(@stops),
-                  stop_label: @stop_type_label_plural
-                }
-              )}
-            </span>
           </div>
-          <div class="overflow-visible h-[3rem] relative group-open:hidden flex items-center">
-            <span class="h-full w-0"><.squiggle
+          <span
+            class="w-0 self-stretch group-open:hidden"
+            data-test="collapsed-stop-squiggle"
+          >
+            <.squiggle
               route={@route}
               next_segment_data={@next_segment_data}
               last_segment_data={@last_segment_data}
               collapsed_stops={if @route.id == "Green", do: @stops, else: []}
-            /></span>
-            <span
-              class="relative t-0"
-              style={"margin-left: calc( #{segment_indent(%{stop_lane: :right}, @route)}px + #{if @route.id == "Green", do: "1.5rem", else: "0.5rem"} )"}
-            >
-              {gettext(
-                "Show %{count} %{stop_label}",
-                %{
-                  count: Enum.count(@stops),
-                  stop_label: @stop_type_label_plural
-                }
-              )}
-            </span>
+            />
+          </span>
+          <div
+            class={[
+              "flex gap-xs items-center",
+              @route.id == "Green" && "self-center"
+            ]}
+            data-test="collapsed-stop-label"
+            style={"margin-left: calc(#{@summary_indent}px + 1.25rem)"}
+          >
+            <.icon name="caret-right" class="fill-charcoal-30 size-4 group-open:rotate-90" />
+            <div class="py-sm">
+              <div>
+                <%= if @route.id == "Green" do %>
+                  {ngettext(
+                    "<strong>%{count}</strong> stop",
+                    "<strong>%{count}</strong> stops",
+                    length(@stops)
+                  )
+                  |> raw()}
+                <% else %>
+                  {gettext("<strong>%{count}</strong> less common stops", count: length(@stops))
+                  |> raw()}
+                <% end %>
+              </div>
+              <div :if={@route.id != "Green"} class="text-xs text-charcoal-30">
+                {~t(Only served at certain times of day)}
+              </div>
+            </div>
           </div>
         </:heading>
         <:content>
@@ -1348,6 +1346,46 @@ defmodule DotcomWeb.LineDiagramLive do
       </DotcomWeb.Components.unstyled_accordion>
     </li>
     """
+  end
+
+  defp collapsed_stop_segment_data(assigns) do
+    last_stop_key = previous_stop_key(assigns)
+    next_stop_key = next_stop_key(assigns)
+    this_stop_key = List.first(assigns.stop_keys)
+
+    segment_data =
+      interpolated_segment(assigns.stop_id_to_segment, last_stop_key, this_stop_key)
+
+    next_segment_data = fetch_segment_data(assigns.stop_id_to_segment, next_stop_key)
+    last_segment_data = fetch_segment_data(assigns.stop_id_to_segment, last_stop_key)
+
+    {segment_data, next_segment_data, last_segment_data}
+  end
+
+  defp previous_stop_key(assigns) do
+    if assigns.index > 0 do
+      assigns.segments
+      |> Enum.at(assigns.index - 1)
+      |> elem(0)
+      |> Map.fetch!(:stop_keys)
+      |> List.last()
+    end
+  end
+
+  defp next_stop_key(assigns) do
+    if assigns.index + 1 < length(assigns.segments) do
+      assigns.segments
+      |> Enum.at(assigns.index + 1)
+      |> elem(0)
+      |> Map.fetch!(:stop_keys)
+      |> List.first()
+    end
+  end
+
+  defp fetch_segment_data(_stop_id_to_segment, nil), do: nil
+
+  defp fetch_segment_data(stop_id_to_segment, stop_key) do
+    Map.fetch!(stop_id_to_segment, stop_key)
   end
 
   defp stop_icon(%{route: %{type: 3}} = assigns) do
@@ -1624,7 +1662,16 @@ defmodule DotcomWeb.LineDiagramLive do
         selected_route_patterns: patterns,
         stops_by_id: stops_by_id
       }) do
-    group_by_stop = green_group_by_stop(patterns, stops_by_id)
+    group_by_stop =
+      case Enum.uniq_by(patterns, & &1.route_id) do
+        [_] ->
+          # all patterns from single route = one branch selected
+          # don't group the stops in this case
+          %{}
+
+        _ ->
+          green_group_by_stop(patterns, stops_by_id)
+      end
 
     segments
     |> Enum.flat_map(& &1.stops)

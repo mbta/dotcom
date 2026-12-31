@@ -292,6 +292,18 @@ msgstr ""
 msgid "711 for TTY callers;  VRS for ASL callers"
 msgstr ""
 
+#: lib/dotcom_web/live/line_diagram_live.ex
+#, elixir-autogen, elixir-format
+msgid "<strong>%{count}</strong> less common stops"
+msgstr ""
+
+#: lib/dotcom_web/live/line_diagram_live.ex
+#, elixir-autogen, elixir-format
+msgid "<strong>%{count}</strong> stop"
+msgid_plural "<strong>%{count}</strong> stops"
+msgstr[0] ""
+msgstr[1] ""
+
 #: lib/dotcom_web/live/trip_planner_live.ex
 #, elixir-autogen, elixir-format
 msgid "<strong>Use caution:</strong> Wheelchair-accessible directions are not adjusted for temporary elevator outages. Elevator alerts are shown in trip suggestions when available."
@@ -1984,11 +1996,6 @@ msgstr ""
 msgid "Hide"
 msgstr ""
 
-#: lib/dotcom_web/live/line_diagram_live.ex
-#, elixir-autogen, elixir-format
-msgid "Hide %{count} %{stop_label}"
-msgstr ""
-
 #: lib/dotcom_web/components/trip_planner/transit_leg.ex
 #, elixir-autogen, elixir-format
 msgid "Hide Details"
@@ -3065,6 +3072,11 @@ msgstr ""
 msgid "Ongoing"
 msgstr ""
 
+#: lib/dotcom_web/live/line_diagram_live.ex
+#, elixir-autogen, elixir-format
+msgid "Only served at certain times of day"
+msgstr ""
+
 #: lib/dotcom_web/templates/fare/proposed_sales_locations.html.heex
 #, elixir-autogen, elixir-format
 msgid "Or,"
@@ -3921,11 +3933,6 @@ msgstr ""
 #: lib/dotcom_web/live/upcoming_departures_live.ex
 #, elixir-autogen, elixir-format
 msgid "Show"
-msgstr ""
-
-#: lib/dotcom_web/live/line_diagram_live.ex
-#, elixir-autogen, elixir-format
-msgid "Show %{count} %{stop_label}"
 msgstr ""
 
 #: lib/dotcom_web/live/schedule_finder_live.ex

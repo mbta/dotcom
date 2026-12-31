@@ -10,6 +10,10 @@ defmodule DotcomWeb.LineDiagramLiveTest do
   alias Phoenix.LiveView.AsyncResult
   alias Test.Support.{Factories, PredictedScheduleHelper, PredictionsManager}
 
+  defp element_classes(html, selector) do
+    html |> Floki.attribute(selector, "class") |> hd() |> String.split()
+  end
+
   setup_all do
     _ = start_supervised({Phoenix.PubSub, name: Vehicles.PubSub})
 
@@ -502,6 +506,93 @@ defmodule DotcomWeb.LineDiagramLiveTest do
   end
 
   describe "stop groups" do
+    test "describes less common bus stops", %{conn: conn, route: route, pattern_a: pattern} do
+      [common, uncommon_a, uncommon_b | _] = pattern.stop_ids
+
+      segments = [
+        %GTFSRouteBranching.Segment{
+          typical?: true,
+          stops: [
+            %GTFSRouteBranching.Segment.BranchStop{
+              stop_id: common,
+              stop_lane: :left,
+              connections: []
+            }
+          ]
+        },
+        %GTFSRouteBranching.Segment{
+          typical?: false,
+          stops:
+            Enum.map([uncommon_a, uncommon_b], fn id ->
+              %GTFSRouteBranching.Segment.BranchStop{
+                stop_id: id,
+                stop_lane: :left,
+                connections: []
+              }
+            end)
+        }
+      ]
+
+      stub(GTFSRouteBranching.Mock, :calculate, fn _, _, _, _ -> {nil, nil, segments} end)
+
+      {:ok, view, _html} = live(conn, "/schedules/#{route.id}/line_new?variant=#{pattern.id}")
+
+      assert has_element?(view, "[data-test='collapsed-stop-label']", "2 less common stops")
+
+      assert has_element?(
+               view,
+               "[data-test='collapsed-stop-label']",
+               "Only served at certain times of day"
+             )
+
+      assert has_element?(
+               view,
+               "[data-test='collapsed-stop-squiggle'] [data-test='squiggle-connection']"
+             )
+
+      assert has_element?(
+               view,
+               "[data-test='collapsed-stop-label'][style='margin-left: calc(15px + 1.25rem)']"
+             )
+
+      summary =
+        view
+        |> element("[data-test='collapsed-stop-group'] summary")
+        |> render()
+        |> Floki.parse_fragment!()
+
+      summary_classes = element_classes(summary, "summary")
+      assert "flex" in summary_classes
+      assert "min-h-[48px]" in summary_classes
+
+      label_classes = element_classes(summary, "[data-test='collapsed-stop-label']")
+      refute "self-center" in label_classes
+
+      squiggle_classes = element_classes(summary, "[data-test='collapsed-stop-squiggle']")
+      assert "self-stretch" in squiggle_classes
+      assert "w-0" in squiggle_classes
+
+      container_classes = element_classes(summary, "[data-test='squiggle']")
+      assert Enum.all?(["relative", "flex", "h-full"], &(&1 in container_classes))
+
+      segments =
+        put_in(
+          segments,
+          [Access.at(1), Access.key!(:stops), Access.at(1), Access.key!(:stop_lane)],
+          :right
+        )
+
+      stub(GTFSRouteBranching.Mock, :calculate, fn _, _, _, _ -> {nil, nil, segments} end)
+
+      {:ok, view, _html} =
+        live(recycle(conn), "/schedules/#{route.id}/line_new?variant=#{pattern.id}")
+
+      assert has_element?(
+               view,
+               "[data-test='collapsed-stop-label'][style='margin-left: calc(35px + 1.25rem)']"
+             )
+    end
+
     test "only collapses less-common bus stops when other stops remain visible", %{route: route} do
       common = %GTFSRouteBranching.Segment.BranchStop{stop_id: "common"}
       uncommon = %GTFSRouteBranching.Segment.BranchStop{stop_id: "uncommon"}
@@ -654,27 +745,53 @@ defmodule DotcomWeb.LineDiagramLiveTest do
 
         details =
           view
-          |> element(".m-schedule-diagram ol")
           |> render()
           |> Floki.parse_fragment!()
-          |> Floki.find("details")
+          |> Floki.find("[data-test='collapsed-stop-group']")
 
-        for {detail, [first | _]} <- Enum.zip(details, collapsed_groups) do
-          lane_x = %{left: 15, center: 35, right: 55}[first.stop_lane]
+        assert length(details) == length(collapsed_groups)
+        assert details != []
 
-          assert [style] =
-                   Floki.attribute(detail, "summary svg[style*='margin-left:']", "style")
+        for {detail, [first | _] = stops} <- Enum.zip(details, collapsed_groups) do
+          assert [_] = Floki.find(detail, "[data-test='squiggle-lines']")
 
-          assert style == "margin-left: #{lane_x - 15}px"
+          line_classes = element_classes(detail, "[data-test='squiggle-lines']")
+          assert Enum.all?(["line-diagram-svg", "left-0"], &(&1 in line_classes))
 
-          assert [_] =
-                   Floki.find(
-                     detail,
-                     "summary .relative.flex.h-full > svg.line-diagram-svg.left-0"
-                   )
+          summary_classes = element_classes(detail, "summary")
+          assert "flex" in summary_classes
 
-          assert [_] = Floki.find(detail, "summary.block")
-          assert [_] = Floki.find(detail, ~s|summary [class~="group-open:flex"]|)
+          label_classes = element_classes(detail, "[data-test='collapsed-stop-label']")
+          assert "self-center" in label_classes
+
+          expanded_classes = element_classes(detail, "[data-test='expanded-stop-connections']")
+          assert "relative" in expanded_classes
+          assert "group-open:block" in expanded_classes
+
+          squiggle_classes = element_classes(detail, "[data-test='collapsed-stop-squiggle']")
+          assert "self-stretch" in squiggle_classes
+
+          container_classes = element_classes(detail, "[data-test='squiggle']")
+          assert Enum.all?(["relative", "flex", "h-full"], &(&1 in container_classes))
+
+          lane_xs = %{left: 15, center: 35, right: 55}
+
+          rightmost_x =
+            stops
+            |> Enum.flat_map(fn stop ->
+              [stop.stop_lane | Enum.flat_map(stop.connections, &[&1.from_lane, &1.to_lane])]
+            end)
+            |> Enum.map(&Map.fetch!(lane_xs, &1))
+            |> Enum.max()
+
+          assert ["margin-left: calc(#{rightmost_x}px + 1.25rem)"] ==
+                   Floki.attribute(detail, "[data-test='collapsed-stop-label']", "style")
+
+          lane_x = %{left: "15", center: "35", right: "55"}[first.stop_lane]
+          assert [^lane_x] = Floki.attribute(detail, "[data-test='squiggle-connection']", "x1")
+
+          assert detail |> Floki.find("summary") |> Floki.text() |> String.trim() ==
+                   "#{length(stops)} stops"
         end
       end
     end
@@ -714,7 +831,7 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       end
     end
 
-    test "retains selected variants and groups only their branch", %{
+    test "shows all stops for a selected branch and restores groups for all branches", %{
       conn: conn,
       patterns: patterns
     } do
@@ -726,9 +843,20 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       assigns = :sys.get_state(view.pid).socket.assigns
       assert Enum.map(assigns.selected_route_patterns, & &1.id) == [e_pattern.id]
 
-      assert Enum.count(DotcomWeb.LineDiagramLive.stop_groups(assigns), fn {group, _} ->
-               not group.typical?
-             end) == 2
+      assert Enum.all?(assigns.stop_groups, fn {group, _} -> group.typical? end)
+      refute has_element?(view, ".m-schedule-diagram ol details")
+      assert has_element?(view, ~s|#stop_card-place-balsq|)
+      assert has_element?(view, ~s|#stop_card-place-prmnl|)
+
+      same_branch_patterns = [e_pattern, %{e_pattern | id: "another-e-pattern"}]
+
+      assert Enum.all?(
+               DotcomWeb.LineDiagramLive.stop_groups(%{
+                 assigns
+                 | selected_route_patterns: same_branch_patterns
+               }),
+               fn {group, _} -> group.typical? end
+             )
 
       refute has_element?(view, ~s|circle[data-stop-id="place-lake"]|)
       assert has_element?(view, ~s|circle[data-stop-id="place-hsmnl"]|)
@@ -743,9 +871,8 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       assert has_element?(view, ~s|circle[data-stop-id="place-lake"]|)
       refute has_element?(view, ~s|circle[data-stop-id="place-hsmnl"]|)
 
-      assert length(
-               Floki.find(Floki.parse_document!(render(view)), ".m-schedule-diagram ol details")
-             ) == 1
+      refute has_element?(view, ".m-schedule-diagram ol details")
+      assert has_element?(view, ~s|#stop_card-place-bland|)
 
       view |> element("#variant-menu-menu li:not([phx-value-option])") |> render_click()
 
@@ -758,20 +885,28 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       conn: conn,
       patterns: patterns
     } do
-      [_, _, _, e_pattern] = Enum.at(patterns, 0)
+      [b_pattern, _, _, e_pattern] = Enum.at(patterns, 0)
 
       partial = %{
         e_pattern
         | stop_ids: Enum.reject(e_pattern.stop_ids, &(&1 == "platform-place-hsmnl"))
       }
 
-      stub(RoutePatterns.Repo.Mock, :by_route_id, fn "Green", _ -> [partial] end)
+      stub(RoutePatterns.Repo.Mock, :by_route_id, fn "Green", _ -> [b_pattern, partial] end)
 
       {:ok, view, _html} = live(conn, "/schedules/Green/line_new?direction_id=0")
       groups = :sys.get_state(view.pid).socket.assigns.stop_groups
 
-      assert [%{stops: stops}] = for({%{typical?: false} = group, _} <- groups, do: group)
-      assert MapSet.new(stops, & &1.stop_id) == MapSet.new(~w(place-balsq place-gilmn))
+      collapsed =
+        for {%{typical?: false, stops: stops}, _} <- groups, into: MapSet.new() do
+          MapSet.new(stops, & &1.stop_id)
+        end
+
+      assert collapsed ==
+               MapSet.new([
+                 MapSet.new(~w(place-balsq place-gilmn)),
+                 MapSet.new(~w(place-bland place-buest))
+               ])
 
       assert has_element?(
                view,
@@ -784,16 +919,18 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       patterns: patterns,
       stops_by_id: stops_by_id
     } do
-      [b_pattern | _] = Enum.at(patterns, 0)
+      [b_pattern, c_pattern | _] = Enum.at(patterns, 0)
 
       repeated_stops =
         ~w(place-gover place-coecl place-kencl place-bland place-buest place-bland place-lake)
 
       b_pattern = %{b_pattern | stop_ids: Enum.map(repeated_stops, &"platform-#{&1}")}
-      stub(RoutePatterns.Repo.Mock, :by_route_id, fn "Green", _ -> [b_pattern] end)
+      stub(RoutePatterns.Repo.Mock, :by_route_id, fn "Green", _ -> [b_pattern, c_pattern] end)
 
       stub(Stops.Repo.Mock, :by_route, fn _, _ ->
-        repeated_stops |> Enum.uniq() |> Enum.map(&Map.fetch!(stops_by_id, &1))
+        (repeated_stops ++ ~w(place-smary place-hwsst place-clmnl))
+        |> Enum.uniq()
+        |> Enum.map(&Map.fetch!(stops_by_id, &1))
       end)
 
       {:ok, view, _html} = live(conn, "/schedules/Green/line_new?direction_id=0")
@@ -803,10 +940,10 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       assert has_element?(view, ~s|#diagonalHatch-place-bland|)
       assert has_element?(view, ~s|#diagonalHatch-place-bland-occurrence-2|)
 
-      assert [%{stops: stops}] =
-               for({%{typical?: false} = group, _} <- assigns.stop_groups, do: group)
-
-      assert Enum.map(stops, & &1.stop_id) == ~w(place-bland place-buest place-bland)
+      assert Enum.any?(assigns.stop_groups, fn {group, _} ->
+               not group.typical? and
+                 Enum.map(group.stops, & &1.stop_id) == ~w(place-bland place-buest place-bland)
+             end)
     end
 
     test "keeps named boundaries visible even if a pattern visits one inside another range", %{
@@ -814,16 +951,18 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       patterns: patterns,
       stops_by_id: stops_by_id
     } do
-      [b_pattern | _] = Enum.at(patterns, 0)
+      [b_pattern, c_pattern | _] = Enum.at(patterns, 0)
 
       stop_ids =
         ~w(place-gover place-coecl place-kencl place-bland place-mdftf place-buest place-lake)
 
       b_pattern = %{b_pattern | stop_ids: Enum.map(stop_ids, &"platform-#{&1}")}
-      stub(RoutePatterns.Repo.Mock, :by_route_id, fn "Green", _ -> [b_pattern] end)
+      stub(RoutePatterns.Repo.Mock, :by_route_id, fn "Green", _ -> [b_pattern, c_pattern] end)
 
       stub(Stops.Repo.Mock, :by_route, fn _, _ ->
-        Enum.map(stop_ids, &Map.fetch!(stops_by_id, &1))
+        (stop_ids ++ ~w(place-smary place-hwsst place-clmnl))
+        |> Enum.uniq()
+        |> Enum.map(&Map.fetch!(stops_by_id, &1))
       end)
 
       {:ok, view, _html} = live(conn, "/schedules/Green/line_new?direction_id=0")
@@ -832,6 +971,12 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       assert Enum.any?(groups, fn {group, _} ->
                group.typical? and Enum.any?(group.stops, &(&1.stop_id == "place-mdftf"))
              end)
+
+      for stop_id <- ~w(place-bland place-buest) do
+        assert Enum.any?(groups, fn {group, _} ->
+                 not group.typical? and Enum.any?(group.stops, &(&1.stop_id == stop_id))
+               end)
+      end
     end
 
     test "keeps fallback stops visible when branching data is unavailable", %{
@@ -1654,7 +1799,13 @@ defmodule DotcomWeb.LineDiagramLiveTest do
 
       assert has_element?(
                view,
-               ".m-schedule-direction__route-pattern",
+               "[data-test=\"variant-label\"]",
+               Routes.Route.direction_destination(route, 0)
+             )
+
+      refute has_element?(
+               view,
+               "[data-test=\"variant-picker\"]",
                Routes.Route.direction_destination(route, 0)
              )
     end
