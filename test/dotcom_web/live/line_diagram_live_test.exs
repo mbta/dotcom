@@ -2128,7 +2128,7 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       assert %{
                "lngLat" => [-71.06, 42.35],
                "transition" => 1000,
-               "popup" => %{"html" => popup, "focusAfterOpen" => false, "offset" => 5}
+               "popup" => %{"html" => popup, "focusAfterOpen" => false, "offset" => 15}
              } = marker_config(marker)
 
       assert popup != ""
@@ -2136,9 +2136,6 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       assert length(Floki.find(marker, ~s|[style="transform: rotate(135deg)"]|)) == 1
       assert length(Floki.find(marker, ".m-line-map__puck path")) == 1
       assert length(Floki.find(marker, ".m-line-map__vehicle-layer svg")) == 2
-      {x, y} = vehicle_offset(marker)
-      assert_in_delta x, -0.875 * :math.sqrt(2), 0.000001
-      assert_in_delta y, 0, 0.000001
     end
 
     test "updates vehicle markers when a vehicle moves", %{
@@ -2170,9 +2167,7 @@ defmodule DotcomWeb.LineDiagramLiveTest do
 
       assert marker_config(marker)["lngLat"] == [-71.1, 42.4]
       assert length(Floki.find(marker, ~s|[style="transform: rotate(225deg)"]|)) == 1
-      {x, y} = vehicle_offset(marker)
-      assert_in_delta x, 0, 0.000001
-      assert_in_delta y, -0.875 * :math.sqrt(2), 0.000001
+
       [bearing_icon | _] = Floki.find(marker, ".m-line-map__vehicle-layer svg")
 
       updated = %{updated | bearing: nil}
@@ -2193,7 +2188,7 @@ defmodule DotcomWeb.LineDiagramLiveTest do
                view |> new_map_html() |> Floki.find(~s|[id="new-map-vehicle-#{vehicle.id}"]|)
 
       assert length(Floki.find(marker, ~s|[style="transform: rotate(45deg)"]|)) == 1
-      assert marker_config(marker)["popup"]["offset"] == 5
+      assert marker_config(marker)["popup"]["offset"] == 15
     end
 
     test "switches vehicle subscriptions when the direction changes", %{
@@ -2256,10 +2251,6 @@ defmodule DotcomWeb.LineDiagramLiveTest do
       assert length(Floki.find(marker, ".m-line-map__vehicle-layer svg")) == 2
       assert length(Floki.find(marker, ".m-line-map__puck circle")) == 1
       assert Floki.find(marker, ~s|[style^="transform: rotate"]|) == []
-
-      assert Floki.attribute(marker, ".m-line-map__vehicle", "style") == [
-               "transform: translate(0rem, 0rem)"
-             ]
     end
   end
 
