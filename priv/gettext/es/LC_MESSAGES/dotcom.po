@@ -295,14 +295,14 @@ msgstr "711 para usuarios de relé telefónico de texto (TTY) y servicio de retr
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
 msgid "<strong>%{count}</strong> less common stops"
-msgstr ""
+msgstr "<strong>%{count}</strong> paradas menos frecuentes"
 
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
 msgid "<strong>%{count}</strong> stop"
 msgid_plural "<strong>%{count}</strong> stops"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "<strong>%{count}</strong> parada"
+msgstr[1] "<strong>%{count}</strong> paradas"
 
 #: lib/dotcom_web/live/trip_planner_live.ex
 #, elixir-autogen, elixir-format
@@ -3093,7 +3093,7 @@ msgstr "En curso"
 #: lib/dotcom_web/live/line_diagram_live.ex
 #, elixir-autogen, elixir-format
 msgid "Only served at certain times of day"
-msgstr ""
+msgstr "Solo tiene servicio a ciertas horas del día"
 
 #: lib/dotcom_web/templates/fare/proposed_sales_locations.html.heex
 #, elixir-autogen, elixir-format
