@@ -40,6 +40,7 @@ defmodule DotcomWeb.Components.LineDiagram.StopCard do
           </span>
           <div data-id="top" class="flex flex-row w-full justify-between mb-1">
             <.link
+              id={"card_link_#{@stop.id}_#{@occurrence}"}
               class="w-full flex flex-row"
               navigate={
                 ~p"/departures?route_id=#{@route.id}&stop_id=#{@stop.id}&direction_id=#{@direction_id}"
@@ -62,15 +63,11 @@ defmodule DotcomWeb.Components.LineDiagram.StopCard do
           <.connections routes={@connections} />
         </div>
         <div data-id="right" class="flex-col content-center">
-          <.link navigate={
-            ~p"/departures?route_id=#{@route.id}&stop_id=#{@stop.id}&direction_id=#{@direction_id}"
-          }>
-            <.icon
-              name="chevron-right"
-              class="h-3 w-2 fill-gray-dark ml-3 mr-2 shrink-0"
-              aria-label={connection_route_name(@route)}
-            />
-          </.link>
+          <.icon
+            name="chevron-right"
+            class="h-3 w-2 fill-gray-dark ml-3 mr-2 shrink-0"
+            aria-label={connection_route_name(@route)}
+          />
         </div>
       </div>
     </section>

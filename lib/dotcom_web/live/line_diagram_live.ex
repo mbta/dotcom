@@ -1198,8 +1198,10 @@ defmodule DotcomWeb.LineDiagramLive do
   defp typical_stop_group(assigns) do
     ~H"""
     <li
-      :for={{branch_stop, {_stop_id, occurrence}} <- Enum.zip(@stops, @stop_keys)}
-      class={search_class(branch_stop_to_stop(branch_stop, @stops_by_id), @search_phrase) <> " m-schedule-diagram__stop border-xs border-gray-lightest stop_list_main_result relative"}
+      :for={{branch_stop, {stop_id, occurrence}} <- Enum.zip(@stops, @stop_keys)}
+      class={search_class(branch_stop_to_stop(branch_stop, @stops_by_id), @search_phrase) <> " m-schedule-diagram__stop border-xs border-gray-lightest stop_list_main_result relative cursor-pointer"}
+      phx-click={JS.dispatch("click", to: "#card_link_#{stop_id}_#{occurrence}")}
+      style="pointer-events: all"
     >
       <.stop_card_segment
         :if={!Enum.empty?(@stop_id_to_segment)}
