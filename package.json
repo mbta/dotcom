@@ -9,7 +9,7 @@
     "node-cron": "4.6.0",
     "node-json-logger": "0.3.0",
     "pm2": "7.1.4",
-    "redis": "6.2.1"
+    "redis": "6.4.0"
   },
   "scripts": {
     "install": "npm install --prefix assets --omit=optional",
